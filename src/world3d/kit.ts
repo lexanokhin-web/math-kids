@@ -111,6 +111,11 @@ export class Kit {
         return Math.max(min, Math.round(base * this.fine * (o.detail ?? 1)));
     }
 
+    /** Size after all scaling; small things need fewer corners */
+    private real(r: number, { scale = 1 }: PartOptions) {
+        return r * this.stack[this.stack.length - 1].getMaxScaleOnAxis() * (typeof scale === 'number' ? scale : Math.max(...scale.map(Math.abs)));
+    }
+
     add(geo: BufferGeometry, color: string, o: PartOptions = {}) {
         if (!geo.getIndex()) geo.setIndex([...Array(geo.getAttribute('position').count).keys()]);
         const p = geo.getAttribute('position');
@@ -140,6 +145,21 @@ export class Kit {
         return this;
     }
 
+    /** Takes over a finished model with its colours */
+    merge(geo: BufferGeometry, o: PartOptions = {}) {
+        const p = geo.getAttribute('position'), nn = geo.getAttribute('normal'), c = geo.getAttribute('color'), f = geo.getAttribute('fx'), h = geo.getAttribute('comb'), base = this.pos.length / 3;
+        const world = matrix(o, m4).premultiply(this.stack[this.stack.length - 1]);
+        m3.getNormalMatrix(world);
+        for (let i = 0; i < p.count; i++) {
+            v.fromBufferAttribute(p, i).applyMatrix4(world); n.fromBufferAttribute(nn, i).applyMatrix3(m3).normalize();
+            this.pos.push(v.x, v.y, v.z); this.nor.push(n.x, n.y, n.z); this.rgb.push(c.getX(i), c.getY(i), c.getZ(i)); this.fx.push(f.getX(i), f.getY(i));
+            if (this.fine >= 2) { if (h) t.fromBufferAttribute(h, i).applyMatrix3(m3).normalize(); else t.set(0, -1, 0); this.comb.push(t.x, t.y, t.z); }
+        }
+        const index = geo.getIndex()!;
+        for (let i = 0; i < index.count; i++) this.idx.push(base + index.getX(i));
+        return this;
+    }
+
     /** Everything built inside `build` is moved together */
     group(o: PartOptions, build: () => void) {
         this.stack.push(matrix(o, new Matrix4()).premultiply(this.stack[this.stack.length - 1]));
@@ -155,7 +175,7 @@ export class Kit {
     }
 
     ball(r: number, color: string, o: PartOptions = {}) {
-        const k = this.seg(r < 0.12 ? 7 : r < 0.35 ? 10 : 14, o, 5);
+        const big = this.real(r, o), k = this.seg(big < 0.03 ? 3.6 : big < 0.06 ? 5 : big < 0.12 ? 6.5 : big < 0.3 ? 9.5 : 13, o, 4);
         return this.add(new SphereGeometry(r, Math.round(k * 1.5), k), color, o);
     }
 
@@ -166,13 +186,13 @@ export class Kit {
 
     /** Upright pole; stands on its foot */
     rod(bottom: number, top: number, h: number, color: string, o: PartOptions & { open?: boolean } = {}) {
-        const geo = new CylinderGeometry(top, bottom, h, this.seg(Math.max(bottom, top) < 0.1 ? 8 : 16, o, 6), o.warp ? this.seg(6, o) : 1, o.open ?? false);
+        const geo = new CylinderGeometry(top, bottom, h, this.seg(Math.max(bottom, top) < 0.04 ? 5 : Math.max(bottom, top) < 0.1 ? 7 : 16, o, 5), o.warp ? this.seg(6, o) : 1, o.open ?? false);
         geo.translate(0, h / 2, 0);
         return this.add(geo, color, o);
     }
 
     ring(r: number, tube: number, color: string, o: PartOptions & { arc?: number } = {}) {
-        return this.add(new TorusGeometry(r, tube, this.seg(6, o), this.seg(r < 0.3 ? 16 : 28, o, 10), (o.arc ?? 360) * RAD), color, o);
+        return this.add(new TorusGeometry(r, tube, this.seg(tube < 0.03 ? 4 : 6, o), this.seg(r < 0.12 ? 11 : r < 0.3 ? 16 : 28, o, 8), (o.arc ?? 360) * RAD), color, o);
     }
 
     /** Turned on a lathe; points are [radius, height] from bottom to top */
@@ -184,7 +204,7 @@ export class Kit {
     /** Soft sausage through the points; the radius may change along the way */
     tube(points: Vec[], radius: number | ((t: number) => number), color: string, o: PartOptions & { closed?: boolean } = {}) {
         const curve = new CatmullRomCurve3(points.map(p => new Vector3(...p)), o.closed ?? false);
-        const along = this.seg(Math.max(8, points.length * 4), o), around = this.seg(8, o, 5);
+        const thin = (typeof radius === 'number' ? radius : radius(0.5)) < 0.03, along = this.seg(Math.max(thin ? 6 : 8, points.length * (thin ? 2.6 : 4)), o), around = this.seg(thin ? 4 : 8, o, 4);
         const frames = curve.computeFrenetFrames(along, o.closed ?? false), pos: number[] = [], nor: number[] = [], idx: number[] = [];
         for (let i = 0; i <= along; i++) {
             const at = curve.getPointAt(i / along), r = typeof radius === 'number' ? radius : radius(i / along);

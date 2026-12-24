@@ -4,7 +4,7 @@ import { CritterShape, type Mood } from './Critter';
 import { PLACES, openChapter, type Place } from './places';
 import { wishReady, type World } from './state';
 
-interface Props {
+export interface IslandProps {
     world: World;
     stars?: number;
     /** Left out for the small preview on the start page */
@@ -17,12 +17,15 @@ interface Props {
     onSelect?: (id: number | null) => void;
     onMove?: (id: number, x: number, y: number) => void;
     celebrate?: string | null;
+    /** Only the 3D island: the place the camera flies to, and how much of the picture the sheet covers */
+    focus?: string | null;
+    covered?: number;
 }
 
 const phase = () => { const h = new Date().getHours(); return h >= 20 || h < 6 ? 'night' : h >= 18 ? 'evening' : 'day'; };
 const FOG = [[318, 352], [200, 318], [68, 372], [90, 285], [318, 250], [200, 215], [342, 155], [66, 180], [205, 118]];
 
-const IslandScene = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorating = false, selected = null, onSelect, onMove, celebrate }: Props) => {
+const IslandScene = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorating = false, selected = null, onSelect, onMove, celebrate }: IslandProps) => {
     const open = openChapter(world);
     const [time] = useState(phase);
     const [drag, setDrag] = useState<number | null>(null);

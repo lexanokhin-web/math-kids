@@ -1,4 +1,4 @@
-import { Group, type Material, Mesh, type Vector3 } from 'three';
+import { Bone, BufferAttribute, Group, type Material, Matrix4, Mesh, Skeleton, SkinnedMesh, type Vector3 } from 'three';
 import type { CritterKind, Mood, Outfit } from '../world/Critter';
 import { blend, clamp, Kit, type Paint, smooth, type Vec } from './kit';
 import { dress } from './clothes';
@@ -386,7 +386,7 @@ export type PoseName = keyof typeof POSES;
 /** Builds the meshes of a figure once and moves its joints afterwards */
 export class Figure {
     readonly root = new Group();
-    readonly joints: Record<PartName, Group>;
+    readonly joints: Record<PartName, Bone>;
     readonly kind: CritterKind;
     readonly size: number;
     private readonly face: Mesh;
@@ -395,20 +395,36 @@ export class Figure {
     private readonly fine: number;
     private worn: Mesh[] = [];
 
-    constructor(kind: CritterKind, material: Material, fine = 1) {
+    /** `skinned` puts all parts into one draw call, for the live island */
+    constructor(kind: CritterKind, material: Material, fine = 1, skinned = false) {
         const look = LOOKS[kind];
         this.kind = kind; this.size = look.size ?? 1; this.material = material; this.fine = fine;
         const parts = Object.fromEntries((['body', 'head', 'tail', 'armL', 'armR', 'legL', 'legR'] as const).map(n => [n, new Kit(fine)])) as Parts;
         look.build(parts, look);
         const at: Record<PartName, Vec> = { body: [0, 0, 0], head: NECK, armL: ARM, armR: [-ARM[0], ARM[1], ARM[2]], legL: LEG, legR: [-LEG[0], LEG[1], LEG[2]], tail: TAIL };
+        const all = new Kit(fine), bones: Bone[] = [], owner: number[] = [];
         const joint = (name: PartName) => {
-            const g = new Group();
+            const g = new Bone();
             g.position.set(at[name][0], at[name][1], at[name][2]);
-            if (!parts[name].empty) g.add(new Mesh(parts[name].build(), material));
             this.root.add(g);
+            if (parts[name].empty) return g;
+            const geo = parts[name].build();
+            if (!skinned) { g.add(new Mesh(geo, material)); return g; }
+            all.merge(geo, { at: at[name] });
+            for (let i = geo.getAttribute('position').count; i > 0; i--) owner.push(bones.length);
+            bones.push(g); geo.dispose();
             return g;
         };
         this.joints = { body: joint('body'), head: joint('head'), armL: joint('armL'), armR: joint('armR'), legL: joint('legL'), legR: joint('legR'), tail: joint('tail') };
+        if (skinned) {
+            const geo = all.build(), index = new Uint16Array(owner.length * 4), weight = new Float32Array(owner.length * 4);
+            owner.forEach((o, i) => { index[i * 4] = o; weight[i * 4] = 1; });
+            geo.setAttribute('skinIndex', new BufferAttribute(index, 4)); geo.setAttribute('skinWeight', new BufferAttribute(weight, 4));
+            const mesh = new SkinnedMesh(geo, material);
+            mesh.frustumCulled = false;
+            mesh.bind(new Skeleton(bones, bones.map(b => new Matrix4().makeTranslation(-b.position.x, -b.position.y, -b.position.z))), new Matrix4());
+            this.root.add(mesh);
+        }
         const face = (f: Face) => faceKit(kind, look, f, fine).build();
         this.faces = { open: face('open'), happy: face('happy'), blink: face('blink'), think: face('think') };
         this.face = new Mesh(this.faces.open, material);
@@ -416,8 +432,15 @@ export class Figure {
         this.setPose(POSES.stand);
     }
 
+    private shown: Face = 'open';
     setFace(face: Face) {
+        this.shown = face;
         this.face.geometry = this.faces[face];
+    }
+
+    /** Closes the eyes for a moment, only when they are open */
+    blink(shut: boolean) {
+        this.face.geometry = this.faces[shut && this.shown === 'open' ? 'blink' : this.shown];
     }
 
     setMood(mood: Mood) {

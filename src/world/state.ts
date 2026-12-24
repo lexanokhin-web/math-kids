@@ -15,6 +15,8 @@ export interface World {
 }
 
 const KEY = 'mathkids_world';
+/** Picture of the child's own island for the start page */
+export const ISLAND_PIC = 'mathkids_island_pic';
 export const WISH_GOAL = 20;
 export const WISHES_PER_DAY = 3;
 
@@ -30,7 +32,7 @@ export const loadWorld = (): World => {
 export const saveWorld = (world: World) => {
     try { localStorage.setItem(KEY, JSON.stringify(world)); } catch (e) { console.error('Failed to save world', e); }
 };
-export const resetWorld = () => localStorage.removeItem(KEY);
+export const resetWorld = () => { localStorage.removeItem(KEY); localStorage.removeItem(ISLAND_PIC); };
 
 export const starsLeft = (xp: number, world: World) => Math.max(0, xp - world.spent);
 export const wishReady = (world: World) => world.wish !== null && world.wish.have >= WISH_GOAL;

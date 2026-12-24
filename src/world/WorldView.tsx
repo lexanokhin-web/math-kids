@@ -11,7 +11,7 @@ import { stopSpeech } from '../audio/player';
 import { soundManager } from '../utils/soundManager';
 import { BuildingArt } from './Buildings';
 import Critter, { type Mood } from './Critter';
-import IslandScene from './IslandScene';
+import Island from './Island';
 import { CHAPTERS, CLOTHES, DECOR, MAX_STAGE, PLACES, STAGE_NAMES, newStory, nextGoal, stageCost, type Place } from './places';
 import { WISHES_PER_DAY, WISH_GOAL, loadWorld, saveWorld, starsLeft, wishReady, type World } from './state';
 import { Hint, TranslateButton } from '../i18n/Translation';
@@ -130,7 +130,7 @@ const WorldView = () => {
     return (
         <div className="world">
             <div className="world-map">
-                <IslandScene world={world} stars={stars} onPlace={setPlace} foxMood={mood} celebrate={celebrate}
+                <Island world={world} stars={stars} onPlace={setPlace} foxMood={mood} celebrate={celebrate} focus={place?.id ?? null} covered={0.5}
                     onFox={() => { foxSays(FOX_LINES[Math.floor(Math.random() * FOX_LINES.length)]); soundManager.playSuccess(); }}
                     decorating={decorating} selected={picked} onSelect={setPicked}
                     onMove={(id, x, y) => setWorld(w => ({ ...w, decor: w.decor.map(d => (d.id === id ? { ...d, x, y } : d)) }))} />
