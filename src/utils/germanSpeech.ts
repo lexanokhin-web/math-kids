@@ -1,5 +1,14 @@
-// Helper for kid-friendly German speech synthesis
-export const speakGerman = (text: string, onEnd?: () => void, lang: 'de-DE' | 'en-GB' = 'de-DE') => {
+import { play, prepareVoice } from '../audio/player';
+
+void prepareVoice('de');
+
+/** Reads aloud: a recording where there is one, otherwise the voice of the device */
+export const speakGerman = (text: string | string[], onEnd?: () => void, lang: 'de-DE' | 'en-GB' = 'de-DE') => {
+    const parts = typeof text === 'string' ? [text] : text;
+    play(parts, lang === 'de-DE' ? 'de' : 'en', { onEnd, fallback: () => speakOnDevice(parts.join(' '), onEnd, lang) });
+};
+
+const speakOnDevice = (text: string, onEnd?: () => void, lang: 'de-DE' | 'en-GB' = 'de-DE') => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
         if (onEnd) onEnd();
         return;

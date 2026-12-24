@@ -171,3 +171,4 @@ i.goal-bar, i.goal-bar i { display: block; } i.goal-bar i { height: 100%; border
 .tr-text p + p { margin-top: 0.6em; }
 /* The app fonts have no Armenian letters */
 :lang(hy) { font-family: 'Nunito Variable', 'Noto Sans Armenian', 'Mshtakan', 'Segoe UI', Roboto, system-ui, sans-serif; }
+.tr-say { margin-left: 8px; }

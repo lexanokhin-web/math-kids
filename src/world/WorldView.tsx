@@ -7,6 +7,7 @@ import Modal from '../components/ui/Modal';
 import { SUBJECTS, findGame } from '../data/catalog';
 import { addXP, loadProgress } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
+import { stopSpeech } from '../audio/player';
 import { soundManager } from '../utils/soundManager';
 import { BuildingArt } from './Buildings';
 import Critter, { type Mood } from './Critter';
@@ -110,8 +111,8 @@ const WorldView = () => {
     };
     const turnPage = () => {
         if (!story) return;
+        stopSpeech();
         if (story.page < CHAPTERS[story.chapter].pages.length - 1) { setStory({ ...story, page: story.page + 1 }); return; }
-        window.speechSynthesis?.cancel();
         if (story.chapter >= world.story) {
             setWorld(w => ({ ...w, story: story.chapter + 1 }));
             if (story.chapter > 0) party(story.chapter === CHAPTERS.length - 1);

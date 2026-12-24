@@ -6,6 +6,7 @@ import RewardCelebration, { type Reward } from '../components/RewardCelebration'
 import { LEVELS } from '../utils/levels';
 import { loadProgress, saveProgress, trackGeneralGame } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
+import { stopSpeech } from '../audio/player';
 import QuizStage from './QuizStage';
 import { TEXTS, type ReadingText } from './texte';
 import { Hint, TranslateButton } from '../i18n/Translation';
@@ -39,11 +40,11 @@ const Reader = ({ text }: { text: ReadingText }) => {
     const [showReward, setShowReward] = useState(false);
 
     const listen = () => {
-        if (speaking) { window.speechSynthesis?.cancel(); setSpeaking(false); return; }
+        if (speaking) { stopSpeech(); return; }
+        speakGerman([text.title, ...text.paragraphs], () => setSpeaking(false));
         setSpeaking(true);
-        speakGerman([text.title, ...text.paragraphs].join('. '), () => setSpeaking(false));
     };
-    const toQuestions = () => { window.speechSynthesis?.cancel(); setSpeaking(false); setIndex(0); };
+    const toQuestions = () => { stopSpeech(); setIndex(0); };
     const next = () => {
         setPeek(false);
         if (index + 1 < text.questions.length) { setIndex(index + 1); return; }

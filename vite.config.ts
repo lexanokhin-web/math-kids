@@ -43,6 +43,17 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
         runtimeCaching: [
           {
+            // Recordings are kept once they were fetched whole, see src/audio/player.ts
+            urlPattern: /\/audio\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'recordings',
+              rangeRequests: true,
+              expiration: { maxEntries: 1500 },
+              cacheableResponse: { statuses: [200] }
+            }
+          },
+          {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',
             options: {

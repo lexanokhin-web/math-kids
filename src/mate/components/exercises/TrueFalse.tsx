@@ -17,7 +17,7 @@ export default function TrueFalse({ exercise, onAnswer }: Props) {
   const { t, lang } = useLocalization();
 
   useEffect(() => {
-    if (autoSpeak) speak(translate(exercise.statement, lang) + '. ' + translate('Правда или ложь?', lang));
+    if (autoSpeak) speak(translate(exercise.statement, lang) + '. ' + translate('isTrueOrFalse', lang));
   }, [exercise.id, autoSpeak, speak, exercise.statement, lang]);
 
   const handleChoice = (choice: boolean) => {
@@ -45,7 +45,7 @@ export default function TrueFalse({ exercise, onAnswer }: Props) {
     <div className="exercise-tf">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
         <h2 className="exercise-tf__question">{translate(exercise.question, lang)}</h2>
-        <SpeakButton onClick={() => speak(translate(exercise.statement, lang) + '. ' + translate('Правда или ложь?', lang))} size="sm" />
+        <SpeakButton onClick={() => speak(translate(exercise.statement, lang) + '. ' + translate('isTrueOrFalse', lang))} size="sm" />
       </div>
       <div className="exercise-tf__statement">{translate(exercise.statement, lang)}</div>
 

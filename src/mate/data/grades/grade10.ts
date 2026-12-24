@@ -69,7 +69,7 @@ const grade10: GradeConfig = {
                     description: { ru: 'Перестановки и сочетания', de: 'Permutationen und Variationen' }, 
                     difficulty: 'hard', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
-                        { id: 'g10p1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 60, points: 25, question: '3! (3 факториал) = ?', template: '___', correctAnswer: '6' },
+                        { id: 'g10p1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 60, points: 25, question: { ru: '3! (3 факториал) = ?', de: '3! (3 Fakultät) = ?' }, template: '___', correctAnswer: '6' },
                         { id: 'g10p1-2', type: 'fill-blank', difficulty: 'hard', timeLimit: 80, points: 40, question: '4! = ?', template: '___', correctAnswer: '24' }
                     ],
                 },

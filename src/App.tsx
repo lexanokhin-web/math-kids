@@ -5,6 +5,7 @@ import { applyTheme } from './utils/theme';
 import { rememberGame } from './data/catalog';
 import AppShell from './components/ui/AppShell';
 import MainMenu from './components/MainMenu';
+import { stopSpeech } from './audio/player';
 
 const GameView = lazy(() => import('./components/GameView'));
 const SyllablesView = lazy(() => import('./components/SyllablesView'));
@@ -47,7 +48,7 @@ const RouteEffects = () => {
   useEffect(() => {
     rememberGame(pathname);
     window.scrollTo(0, 0);
-    return () => window.speechSynthesis?.cancel();
+    return stopSpeech;
   }, [pathname]);
   return null;
 };

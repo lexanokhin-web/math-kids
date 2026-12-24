@@ -8,6 +8,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameHeader from './ui/GameHeader';
 import { CircleQuestionMark, Grid2x2, Keyboard } from 'lucide-react';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import { speakGerman } from '../utils/germanSpeech';
 import { Hint } from '../i18n/Translation';
 
 export type TimeOfDay = 'morning' | 'day' | 'evening' | 'night';
@@ -207,42 +208,7 @@ export const getSmartGermanTime = (hour24: number, minutes: number): GermanTimeI
     };
 };
 
-// Text-to-speech for German with optimal voice selection
-export const speakGermanTime = (text: string): Promise<void> => {
-    return new Promise((resolve) => {
-        if (!('speechSynthesis' in window)) {
-            resolve();
-            return;
-        }
-
-        window.speechSynthesis.cancel();
-
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'de-DE';
-        utterance.rate = 0.82; // Clear educational pace
-        utterance.pitch = 1.05; // Cheerful friendly pitch
-
-        const voices = window.speechSynthesis.getVoices();
-        const deVoices = voices.filter(v => v.lang.startsWith('de') || v.lang === 'de_DE');
-        const bestVoice = deVoices.find(v =>
-            v.name.includes('Google') ||
-            v.name.includes('Natural') ||
-            v.name.includes('Anna') ||
-            v.name.includes('Katja') ||
-            v.name.includes('Marlene') ||
-            v.name.includes('Petra')
-        ) || deVoices[0];
-
-        if (bestVoice) {
-            utterance.voice = bestVoice;
-        }
-
-        utterance.onend = () => resolve();
-        utterance.onerror = () => resolve();
-
-        window.speechSynthesis.speak(utterance);
-    });
-};
+export const speakGermanTime = (text: string): Promise<void> => new Promise(resolve => speakGerman(text, resolve));
 
 interface ClockProblem {
     hour24: number;      // 0 to 23

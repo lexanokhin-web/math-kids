@@ -1,0 +1,97 @@
+import { audioId } from './id';
+
+/** Languages with recordings. Everything else falls back to the voice of the device. */
+export type VoiceLang = 'de' | 'ru' | 'uk' | 'en' | 'tr';
+const VOICES: readonly string[] = ['de', 'ru', 'uk', 'en', 'tr'];
+export const hasVoice = (lang: string): lang is VoiceLang => VOICES.includes(lang);
+
+// Each file is one string of ids, eight characters per recording
+const FILES: Record<VoiceLang, () => Promise<{ default: string }>> = {
+    de: () => import('./index/de.json'),
+    ru: () => import('./index/ru.json'),
+    uk: () => import('./index/uk.json'),
+    en: () => import('./index/en.json'),
+    tr: () => import('./index/tr.json'),
+};
+const known: Partial<Record<VoiceLang, Set<string>>> = {};
+let words: Record<string, number[]> | null = null;
+
+/** Loads the list of recordings early, so that a tap can start the sound at once (iOS needs that) */
+export const prepareVoice = async (lang: string) => {
+    if (!hasVoice(lang) || known[lang]) return;
+    try {
+        const ids = (await FILES[lang]()).default;
+        known[lang] = new Set(ids.match(/.{8}/g));
+    } catch { /* offline: the device voice reads */ }
+};
+export const prepareWords = async () => {
+    try { words ??= (await import('./index/words.json')).default as Record<string, number[]>; } catch { /* no highlighting */ }
+};
+
+let audio: HTMLAudioElement | null = null;
+let run = 0;
+let frame = 0;
+let waiting: (() => void) | undefined;
+
+/** Also tells whoever was listening that the reading is over */
+export const stopSpeech = () => {
+    run += 1;
+    cancelAnimationFrame(frame);
+    audio?.pause();
+    window.speechSynthesis?.cancel();
+    const ended = waiting;
+    waiting = undefined;
+    ended?.();
+};
+
+const urlOf = (text: string, lang: VoiceLang) => {
+    const id = audioId(text);
+    return known[lang]?.has(id) ? `/audio/${lang}/${id}.mp3` : null;
+};
+
+/** Players ask for parts of a file, which cannot be stored. Fetching it whole once makes it work offline. */
+const keep = (url: string) => { if (navigator.serviceWorker?.controller) fetch(url).catch(() => {}); };
+
+interface Options {
+    onEnd?: () => void;
+    /** Index of the word being read, for texts with word times */
+    onWord?: (index: number) => void;
+    /** Reads with the voice of the device when there is no recording or it cannot be played */
+    fallback: () => void;
+}
+
+/** Reads the texts one after the other. Stops whatever was being read before. */
+export const play = (texts: string[], lang: VoiceLang, { onEnd, onWord, fallback }: Options) => {
+    stopSpeech();
+    const mine = run;
+    waiting = onEnd;
+    const start = () => {
+        const urls = texts.map(t => urlOf(t, lang));
+        if (urls.some(u => u === null)) { waiting = undefined; fallback(); return; }
+        const player = (audio ??= new Audio());
+        const fail = () => { if (mine === run) { waiting = undefined; stopSpeech(); fallback(); } };
+        const next = (i: number) => {
+            if (mine !== run) return;
+            if (i === urls.length) { stopSpeech(); return; }
+            const times = onWord && words?.[audioId(texts[i])];
+            player.onended = () => next(i + 1);
+            player.onerror = fail;
+            player.src = urls[i]!;
+            player.play().then(() => keep(urls[i]!), fail);
+            if (!onWord || !times) return;
+            let shown = -1;
+            const follow = () => {
+                if (mine !== run) return;
+                const ms = player.currentTime * 1000;
+                let word = -1;
+                while (word + 1 < times.length && times[word + 1] <= ms) word += 1;
+                if (word !== shown) { shown = word; onWord(word); }
+                frame = requestAnimationFrame(follow);
+            };
+            follow();
+        };
+        next(0);
+    };
+    if (known[lang]) start();
+    else void prepareVoice(lang).then(() => { if (mine === run) start(); });
+};

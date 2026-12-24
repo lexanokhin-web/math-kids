@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useGameStore } from '../store/useGameStore';
 import { getAgeGroup } from '../styles/themes';
+import { play, stopSpeech } from '../../audio/player';
+import { speechText } from '../data/speechText';
 
 /**
- * Hook for text-to-speech using Web Speech API.
+ * Hook for reading aloud: a recording where there is one, otherwise the voice of the device.
  * Auto-speaks for kids (grades 1-4), manual for older students.
  */
 export function useSpeech() {
@@ -13,33 +15,8 @@ export function useSpeech() {
     const ageGroup = getAgeGroup(grade);
     const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
-    const speak = useCallback((text: string) => {
+    const speakOnDevice = useCallback((clean: string) => {
         if (!('speechSynthesis' in window)) return;
-
-        // Cancel any ongoing speech
-        window.speechSynthesis.cancel();
-
-        // Strip emojis and special symbols so TTS reads only text
-        const clean = text
-            .replace(/[\u{1F600}-\u{1F64F}]/gu, '')   // emoticons
-            .replace(/[\u{1F300}-\u{1F5FF}]/gu, '')   // misc symbols & pictographs
-            .replace(/[\u{1F680}-\u{1F6FF}]/gu, '')   // transport & map
-            .replace(/[\u{1F1E0}-\u{1F1FF}]/gu, '')   // flags
-            .replace(/[\u{2600}-\u{26FF}]/gu, '')     // misc symbols
-            .replace(/[\u{2700}-\u{27BF}]/gu, '')     // dingbats
-            .replace(/[\u{FE00}-\u{FE0F}]/gu, '')     // variation selectors
-            .replace(/[\u{1F900}-\u{1F9FF}]/gu, '')   // supplemental symbols
-            .replace(/[\u{1FA00}-\u{1FA6F}]/gu, '')   // chess symbols
-            .replace(/[\u{1FA70}-\u{1FAFF}]/gu, '')   // symbols extended-A
-            .replace(/[\u{200D}]/gu, '')               // zero width joiner
-            .replace(/[\u{20E3}]/gu, '')               // combining enclosing keycap
-            .replace(/[\u{E0020}-\u{E007F}]/gu, '')   // tags
-            .replace(/[\u{2194}-\u{21AA}]/gu, '')     // arrows
-            .replace(/[\u{231A}-\u{23F3}]/gu, '')     // misc technical
-            .replace(/[\u{25A0}-\u{25FF}]/gu, '')     // geometric shapes
-            .replace(/[\u{2B05}-\u{2B55}]/gu, '')     // misc symbols & arrows
-            .replace(/\s{2,}/g, ' ')                   // collapse multiple spaces
-            .trim();
 
         const utterance = new SpeechSynthesisUtterance(clean);
         utterance.lang = lang === 'de' ? 'de-DE' : 'ru-RU';
@@ -84,18 +61,19 @@ export function useSpeech() {
         window.speechSynthesis.speak(utterance);
     }, [ageGroup, lang]);
 
-    const stop = useCallback(() => {
-        window.speechSynthesis.cancel();
-    }, []);
+    const speak = useCallback((text: string) => {
+        const clean = speechText(text);
+        play([clean], lang, { fallback: () => speakOnDevice(clean) });
+    }, [lang, speakOnDevice]);
+
+    const stop = useCallback(() => stopSpeech(), []);
 
     // Auto-speak flag for kids
     const autoSpeak = ageGroup === 'kids';
 
     // Cleanup on unmount
     useEffect(() => {
-        return () => {
-            window.speechSynthesis.cancel();
-        };
+        return () => stopSpeech();
     }, []);
 
     return { speak, stop, autoSpeak };

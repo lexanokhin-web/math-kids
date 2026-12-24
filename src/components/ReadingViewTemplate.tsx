@@ -4,6 +4,7 @@ import { AArrowDown, AArrowUp, ArrowRight, Languages, Shuffle, Volume2 } from 'l
 import { shuffleArray } from '../utils/syllablesData';
 import { addXP, trackReading } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
+import { hasVoice, play, prepareVoice, prepareWords, stopSpeech as stopRecording, type VoiceLang } from '../audio/player';
 import { useTranslation } from '../i18n/language';
 import GameHeader from './ui/GameHeader';
 import RewardCelebration, { type Reward } from './RewardCelebration';
@@ -51,6 +52,9 @@ const ReadingViewTemplate = ({
     const { lang, t } = useTranslation();
     const translation = translate ? t(text) : null;
 
+    useEffect(() => { void prepareVoice('de'); void prepareWords(); }, []);
+    useEffect(() => { void prepareVoice(lang); }, [lang]);
+
     useEffect(() => {
         if (!locked) return;
         const timer = setTimeout(() => setLocked(false), readFirstSeconds * 1000);
@@ -65,28 +69,40 @@ const ReadingViewTemplate = ({
 
     const stopSpeech = useCallback(() => {
         clearTimeout(watchdog.current);
-        window.speechSynthesis?.cancel();
+        stopRecording();
         setSpeaking(false);
         setHighlight(-1);
     }, []);
 
     useEffect(() => () => clearTimeout(watchdog.current), []);
 
-    const speak = (words: string, lang: 'de-DE' | 'ru-RU') => {
+    /** Plays the recording, or lets the device read if there is none */
+    const read = (words: string, lang: VoiceLang) => {
+        stopSpeech();
+        const locale = lang === 'de' ? 'de-DE' : lang;
+        play([words], lang, {
+            onEnd: () => { setSpeaking(false); setHighlight(-1); },
+            onWord: lang === 'de' ? setHighlight : undefined,
+            fallback: () => speak(words, locale),
+        });
+        setSpeaking(true);
+    };
+
+    const speak = (words: string, lang: string) => {
         if (!('speechSynthesis' in window)) {
+            setSpeaking(false);
             setNotice('Dieses Gerät kann leider nicht vorlesen.');
             return;
         }
-        stopSpeech();
 
         const utterance = new SpeechSynthesisUtterance(words);
         utterance.lang = lang;
         utterance.rate = lang === 'de-DE' ? 0.7 : 0.9;
 
-        if (lang === 'ru-RU') {
+        if (lang !== 'de-DE') {
             // German keeps the system default voice, which is usually the best one on German devices
-            const russian = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('ru'));
-            const best = russian.find(v => /Google|Natural/.test(v.name)) ?? russian[0];
+            const voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith(lang));
+            const best = voices.find(v => /Google|Natural/.test(v.name)) ?? voices[0];
             if (best) utterance.voice = best;
         } else {
             utterance.onboundary = event => {
@@ -118,13 +134,13 @@ const ReadingViewTemplate = ({
             setNotice('Lies zuerst selbst. Gleich kannst du zuhören.');
             return;
         }
-        speak(text, 'de-DE');
+        read(text, 'de');
     };
 
     const toggleTranslation = () => {
         setShowTranslation(!showTranslation);
-        // Only Russian is read aloud so far
-        if (!showTranslation && lang === 'ru' && translation) speak(translation, 'ru-RU');
+        if (showTranslation) stopSpeech();
+        else if (translation && hasVoice(lang)) read(translation, lang);
     };
 
     const goNext = () => {
