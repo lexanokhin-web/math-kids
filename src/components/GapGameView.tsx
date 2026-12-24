@@ -7,6 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
+import { Hint } from '../i18n/Translation';
 
 const GapGameView = () => {
     const navigate = useNavigate();
@@ -52,8 +53,8 @@ const GapGameView = () => {
         // Save level to progress
         const newProgress = setGameLevel('gap', l);
         setPlayerProgress(newProgress);
-        const poolSize = l === 1 ? 30 : l === 2 ? 80 : expandedGapData.length;
-        const pool = expandedGapData.slice(0, poolSize);
+        const [from, to] = l === 1 ? [0, 30] : l === 2 ? [18, 50] : [36, expandedGapData.length];
+        const pool = expandedGapData.slice(from, to);
         const shuffled = [...pool].sort(() => 0.5 - Math.random());
         const session = shuffled.slice(0, 10);
         setActiveItems(session);
@@ -105,7 +106,7 @@ const GapGameView = () => {
 
             {!showLevelPicks && currentItem && (
                 <div className="play-stage">
-                    <h2 className="play-q">Fülle die Lücke!</h2>
+                    <h2 className="play-q">Fülle die Lücke!<Hint of="Fülle die Lücke!" /></h2>
                     
                     <div className="sheet sentence">
                         <span className="gap-emoji">{currentItem.emoji}</span>

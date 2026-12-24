@@ -3,7 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Gift } from 'lucide-react';
 import { loadProgress } from '../utils/progressManager';
 import { STICKER_COLLECTIONS, RARITY_CONFIG, type Sticker } from '../utils/stickerData';
-import getTranslation from '../utils/translationData';
+import { Hint } from '../i18n/Translation';
 import Modal from './ui/Modal';
 
 const TOTAL = STICKER_COLLECTIONS.reduce((sum, c) => sum + c.stickers.length, 0);
@@ -17,7 +17,6 @@ const StickerBookView = () => {
         .map(c => ({ ...c, count: c.stickers.filter(s => owned.has(s.id)).length }))
         .sort((a, b) => Number(b.count > 0) - Number(a.count > 0));
 
-    const russianName = selected ? getTranslation(selected.name) : null;
     const collectionName = selected && STICKER_COLLECTIONS.find(c => c.id === selected.collectionId)?.name;
 
     return (
@@ -67,9 +66,8 @@ const StickerBookView = () => {
                     <Modal label={selected.name} onClose={() => setSelected(null)}>
                         <div className="reward-sticker-card">
                             <span aria-hidden>{selected.emoji}</span>
-                            <strong>{selected.name}</strong>
+                            <strong>{selected.name}<Hint of={selected.name} /></strong>
                         </div>
-                        {russianName && russianName !== selected.name && <p className="modal-sub" lang="ru">{russianName}</p>}
                         <p className="modal-sub">{collectionName} · {RARITY_CONFIG[selected.rarity].name}</p>
                     </Modal>
                 )}

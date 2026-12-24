@@ -15,6 +15,7 @@ import {
     type TimeTheme,
     type GermanTimeInfo
 } from './ClockGameView';
+import { Hint } from '../i18n/Translation';
 
 export interface ClockWordsOption {
     phrase: string;
@@ -403,7 +404,7 @@ const ClockWordsGameView: React.FC = () => {
                     <span className="sky-icon-large">{currentTheme.icon}</span>
                     <div className="sky-text-stack">
                         <span className="sky-label-de">{currentTheme.nameDe}</span>
-                        <span className="sky-label-ru">{currentTheme.nameRu}</span>
+                        <span className="sky-label-ru"><Hint of={currentTheme.nameDe} /></span>
                     </div>
                 </div>
                 <div className="badge-24h-indicator">

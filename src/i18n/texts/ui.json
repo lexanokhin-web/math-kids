@@ -1,0 +1,149 @@
+{
+ "Baue die Brücke!": {
+  "ru": "Построй мост!",
+  "uk": "Збудуй міст!",
+  "en": "Build the bridge!",
+  "tr": "Köprüyü kur!",
+  "hy": "Կառուցի՛ր կամուրջը։"
+ },
+ "Fülle die Lücke!": {
+  "ru": "Заполни пропуск!",
+  "uk": "Заповни пропуск!",
+  "en": "Fill the gap!",
+  "tr": "Boşluğu doldur!",
+  "hy": "Լրացրո՛ւ բաց թողած բառը։"
+ },
+ "Finde die passenden Paare!": {
+  "ru": "Найди подходящие пары!",
+  "uk": "Знайди відповідні пари!",
+  "en": "Find the matching pairs!",
+  "tr": "Uygun çiftleri bul!",
+  "hy": "Գտի՛ր համապատասխան զույգերը։"
+ },
+ "Was reimt sich?": {
+  "ru": "Что рифмуется?",
+  "uk": "Що римується?",
+  "en": "What rhymes?",
+  "tr": "Hangisi kafiyeli?",
+  "hy": "Ի՞նչն է հանգավորվում։"
+ },
+ "Was kommt als Nächstes?": {
+  "ru": "Что идёт дальше?",
+  "uk": "Що буде далі?",
+  "en": "What comes next?",
+  "tr": "Sırada ne var?",
+  "hy": "Ի՞նչ է գալիս հաջորդը։"
+ },
+ "Merk dir die Reihenfolge!": {
+  "ru": "Запомни порядок!",
+  "uk": "Запам'ятай порядок!",
+  "en": "Remember the order!",
+  "tr": "Sırayı aklında tut!",
+  "hy": "Հիշի՛ր հերթականությունը։"
+ },
+ "In welcher Reihenfolge waren sie?": {
+  "ru": "В каком порядке они были?",
+  "uk": "У якому порядку вони були?",
+  "en": "What order were they in?",
+  "tr": "Hangi sıradaydılar?",
+  "hy": "Ի՞նչ հերթականությամբ էին դրանք։"
+ },
+ "Hänge die Silben an den Zug!": {
+  "ru": "Прицепи слоги к поезду!",
+  "uk": "Причепи склади до поїзда!",
+  "en": "Hook the syllables onto the train!",
+  "tr": "Heceleri trene tak!",
+  "hy": "Վանկերը միացրո՛ւ գնացքին։"
+ },
+ "Welches Wort ist das?": {
+  "ru": "Какое это слово?",
+  "uk": "Яке це слово?",
+  "en": "Which word is this?",
+  "tr": "Bu hangi kelime?",
+  "hy": "Ո՞ր բառն է սա։"
+ },
+ "Wie schwer soll es sein?": {
+  "ru": "Насколько сложно?",
+  "uk": "Наскільки складно?",
+  "en": "How hard should it be?",
+  "tr": "Ne kadar zor olsun?",
+  "hy": "Որքա՞ն բարդ լինի։"
+ },
+ "Einfach": {
+  "ru": "Легко",
+  "uk": "Легко",
+  "en": "Easy",
+  "tr": "Kolay",
+  "hy": "Հեշտ"
+ },
+ "Mittel": {
+  "ru": "Средне",
+  "uk": "Середньо",
+  "en": "Medium",
+  "tr": "Orta",
+  "hy": "Միջին"
+ },
+ "Schwer": {
+  "ru": "Сложно",
+  "uk": "Складно",
+  "en": "Hard",
+  "tr": "Zor",
+  "hy": "Բարդ"
+ },
+ "Tippe mich an, wenn du einen Tipp brauchst.": {
+  "ru": "Нажми на меня, если нужна подсказка.",
+  "uk": "Натисни на мене, якщо потрібна підказка.",
+  "en": "Tap me if you need a hint.",
+  "tr": "İpucu gerekirse bana dokun.",
+  "hy": "Հպվի՛ր ինձ, եթե հուշում է պետք։"
+ },
+ "Lies zuerst selbst.": {
+  "ru": "Сначала прочитай сам текст.",
+  "uk": "Спочатку прочитай текст.",
+  "en": "Read it yourself first.",
+  "tr": "Önce kendin oku.",
+  "hy": "Սկզբում ինքդ կարդա՛։"
+ },
+ "Was möchtest du heute üben?": {
+  "ru": "Что будем делать сегодня?",
+  "uk": "Що будемо робити сьогодні?",
+  "en": "What would you like to practise today?",
+  "tr": "Bugün ne çalışmak istersin?",
+  "hy": "Ի՞նչ ես ուզում սովորել այսօր։"
+ },
+ "In dieser Sprache siehst du Übersetzungen und Hilfe.": {
+  "ru": "На этом языке показываются переводы и подсказки.",
+  "uk": "Цією мовою показуються переклади й підказки.",
+  "en": "Translations and help appear in this language.",
+  "tr": "Çeviriler ve yardım bu dilde gösterilir.",
+  "hy": "Այս լեզվով կտեսնես թարգմանություններն ու հուշումները։"
+ },
+ "Nachmittag": {
+  "ru": "День",
+  "uk": "День",
+  "en": "Afternoon",
+  "tr": "Öğleden sonra",
+  "hy": "Ցերեկ"
+ },
+ "Foxis Insel": {
+  "ru": "Остров Фокси",
+  "uk": "Острів Фоксі",
+  "en": "Foxi's Island",
+  "tr": "Foxi'nin Adası",
+  "hy": "Ֆոքսիի կղզին"
+ },
+ "Welche Wörter bedeuten das Gleiche?": {
+  "ru": "Какие слова значат одно и то же?",
+  "uk": "Які слова означають те саме?",
+  "en": "Which words mean the same?",
+  "tr": "Hangi kelimeler aynı anlama gelir?",
+  "hy": "Ո՞ր բառերն ունեն նույն իմաստը։"
+ },
+ "Finde zu jedem Wort das Gegenteil.": {
+  "ru": "Найди к каждому слову противоположное.",
+  "uk": "Знайди до кожного слова протилежне.",
+  "en": "Find the opposite of each word.",
+  "tr": "Her kelimenin zıt anlamlısını bul.",
+  "hy": "Յուրաքանչյուր բառի համար գտի՛ր հականիշը։"
+ }
+}

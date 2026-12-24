@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import { Check, Grid2x2, Keyboard } from 'lucide-react';
 import { colorSchemes } from '../utils/theme';
 import { soundManager } from '../utils/soundManager';
+import { LANGUAGES, setLanguage, useTranslation } from '../i18n/language';
+import { Hint } from '../i18n/Translation';
 
 interface SettingsViewProps {
     themeId: string;
@@ -18,7 +20,7 @@ const PRESETS = [
     { value: 1000, label: 'bis 1000' },
 ];
 
-const Setting = ({ title, desc, children }: { title: string; desc?: string; children: ReactNode }) => (
+const Setting = ({ title, desc, children }: { title: string; desc?: ReactNode; children: ReactNode }) => (
     <section className="panel">
         <h2>{title}</h2>
         {desc && <p className="panel-desc">{desc}</p>}
@@ -26,7 +28,10 @@ const Setting = ({ title, desc, children }: { title: string; desc?: string; chil
     </section>
 );
 
+const LANG_DESC = 'In dieser Sprache siehst du Übersetzungen und Hilfe.';
+
 const SettingsView = ({ themeId, onThemeChange }: SettingsViewProps) => {
+    const { lang } = useTranslation();
     const [sound, setSound] = useState(() => soundManager.isEnabled());
     const [inputMode, setInputMode] = useState(() => localStorage.getItem('mathkids_input_mode') ?? 'choice');
     const [maxNumber, setMaxNumber] = useState(() => parseInt(localStorage.getItem('mathkids_difficulty') ?? '', 10) || 10);
@@ -53,6 +58,16 @@ const SettingsView = ({ themeId, onThemeChange }: SettingsViewProps) => {
     return (
         <div className="page">
             <h1 className="page-h1">Optionen</h1>
+
+            <Setting title="Sprache" desc={<>{LANG_DESC}<Hint of={LANG_DESC} /></>}>
+                <div className="pick-row" role="group" aria-label="Sprache">
+                    {LANGUAGES.map(l => (
+                        <button key={l.id} type="button" lang={l.id} className="pick" aria-pressed={lang === l.id} onClick={() => setLanguage(l.id)}>
+                            {l.name}
+                        </button>
+                    ))}
+                </div>
+            </Setting>
 
             <Setting title="Zahlenraum" desc="So groß werden die Zahlen bei Plus und Minus.">
                 <div className="pick-row" role="group" aria-label="Zahlenraum">

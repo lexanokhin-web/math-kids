@@ -5,6 +5,7 @@ import { trackGeneralGame } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameHeader from './ui/GameHeader';
+import { Hint } from '../i18n/Translation';
 
 const EMOJIS = ['🍎', '🍌', '🍓', '🍇', '🍉', '🥝', '🫐', '🍒', '🍑', '🍋', '🐶', '🐱', '🐰', '🦊', '🐻', '🐼', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🦄', '🦋', '🐝', '🐞', '🦖', '🐙', '🐬', '🐳', '🚗', '🚀', '✈️', '🚂', '🚁', '🚤', '🚲', '🚜', '⚽', '🏀', '🎾', '🎸', '🎹', '🎨', '🧩', '🧸', '🍦', '🍩', '🍪', '🍭'];
 
@@ -131,7 +132,7 @@ const SequenceMemoryGameView = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                     >
-                        <h2 className="play-q">Merk dir die Reihenfolge!</h2>
+                        <h2 className="play-q">Merk dir die Reihenfolge!<Hint of="Merk dir die Reihenfolge!" /></h2>
 
                         <div className="setup-field">
                             <span id="memory-count">Wie viele Karten?</span>
@@ -184,7 +185,7 @@ const SequenceMemoryGameView = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                     >
-                        <h2 className="play-q">In welcher Reihenfolge waren sie?</h2>
+                        <h2 className="play-q">In welcher Reihenfolge waren sie?<Hint of="In welcher Reihenfolge waren sie?" /></h2>
                         
                         <div className="pick-slots">
                             {sequence.map((_, idx) => (

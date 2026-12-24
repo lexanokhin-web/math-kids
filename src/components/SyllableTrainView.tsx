@@ -7,6 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
+import { Hint } from '../i18n/Translation';
 
 const SyllableTrainView = () => {
     const navigate = useNavigate();
@@ -126,7 +127,7 @@ const SyllableTrainView = () => {
 
             {!showLevelPicks && currentWord && (
                 <div className="play-stage">
-                    <h2 className="play-q">Hänge die Silben an den Zug!</h2>
+                    <h2 className="play-q">Hänge die Silben an den Zug!<Hint of="Hänge die Silben an den Zug!" /></h2>
                     <motion.div 
                         className="sheet picture"
                         animate={assembled.length === currentWord.syllables.length ? { scale: [1, 1.06, 1] } : {}}

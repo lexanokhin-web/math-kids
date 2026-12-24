@@ -6,6 +6,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
+import { Hint } from '../i18n/Translation';
 
 const BridgeGameView = () => {
     const navigate = useNavigate();
@@ -143,7 +144,7 @@ const BridgeGameView = () => {
 
             {!showLevelPicks && problem.q && (
                 <div className="play-stage">
-                    <h2 className="play-q">Baue die Brücke!</h2>
+                    <h2 className="play-q">Baue die Brücke!<Hint of="Baue die Brücke!" /></h2>
                     
                     <div className="sheet bridge-task">{problem.q.replace('-', '−')} = ?</div>
 

@@ -1,3 +1,4 @@
+import { countForWish, resetWorld } from '../world/state';
 import { STICKER_COLLECTIONS, RARITY_CONFIG } from './stickerData';
 import type { Sticker, Rarity } from './stickerData';
 
@@ -202,6 +203,7 @@ export const addXP = (amount: number, progress: Progress = loadProgress()): { pr
     if (bonuses.includes('synonyms')) finalAmount *= 2; // Synonyms: x2 XP!
     
     progress.xp += finalAmount;
+    countForWish(finalAmount);
     const today = dayKey();
     progress.dailyXp = (progress.dailyDate === today ? progress.dailyXp : 0) + finalAmount;
     progress.dailyDate = today;
@@ -478,6 +480,7 @@ export const setGameLevel = (gameId: string, level: number): Progress => {
 export const resetProgress = (): Progress => {
     const empty = getEmptyProgress();
     saveProgress(empty);
+    resetWorld();
     return empty;
 };
 

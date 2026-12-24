@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { CritterShape, type CritterKind } from '../../world/Critter';
 
 /* Small hand-drawn scenes for the game cards. All share one 200 x 125 stage, one palette and the same faces. */
 
@@ -154,7 +155,8 @@ const Cat = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
 const NIGHT = ['#2c3a7d', '#6f63c4'];
 
 /** [sky top, sky bottom, drawing] */
-const SCENES: Record<string, [string, string, ReactNode]> = {
+type Scene = [string, string, ReactNode];
+const SCENES: Record<string, Scene> = {
     '/game/addition': ['#bfe6ff', '#eaf8ff', <>
         <Cloud x={34} y={26} s={0.8} /><Cloud x={166} y={20} s={0.6} /><Hills />
         <Apple x={42} y={78} face /><Sign x={100} y={68} kind="+" c={C.blue} d={C.blueD} /><Apple x={158} y={78} c="#9ed64f" d="#6aa82a" face />
@@ -328,9 +330,33 @@ const SCENES: Record<string, [string, string, ReactNode]> = {
     </>],
 };
 
+/** One animal and the things it plays with: [animal, sky, ground, objects] */
+const BUDDIES: Record<string, [CritterKind, string, string, string]> = {
+    'teilen': ['bear', '#ffe9c9', '#e8b87a', '🍕🍰'], 'verdoppeln': ['rabbit', '#ffe0ea', '#8fd6a0', '🥕🥕'], 'sachaufgaben': ['mouse', '#d8efff', '#8fd6a0', '🧺🍎'],
+    'zehnerfreunde': ['panda', '#fff0c4', '#f4b860', '🤝🔟'], 'fehlende-zahl': ['owl', '#e8dcff', '#a98be0', '❓🔢'], 'rechenkette': ['pig', '#d6f3ea', '#6fcbb0', '🔗➕'], 'rechenzeichen': ['dragon', '#ffe3d1', '#f0965f', '🪄✖️'],
+    'geld': ['pig', '#fff0c4', '#e9b949', '💶🪙'], 'kalender': ['cat', '#d8efff', '#74b6ee', '📅🌤️'], 'masse': ['koala', '#e2f7d8', '#7cc97f', '📏⚖️'], 'formen': ['frog', '#e8dcff', '#9d7bea', '🔺🔵'],
+    'blitzblick': ['owl', '#d8efff', '#4d9bf5', '👀🎲'], 'nachbarzahlen': ['mouse', '#ffe0ea', '#f08fae', '🏠🏡'], 'zahlenstrahl': ['penguin', '#dff6ff', '#9cc8ff', '📍🏁'], 'stellenwert': ['bear', '#ffe9c9', '#e8b87a', '🧱🧮'], 'zahlwoerter': ['frog', '#fff0c4', '#8fd6a0', '💬🔢'], 'zahlen-ordnen': ['koala', '#d6f3ea', '#5fcfc0', '🪜🥇'], 'gerade': ['panda', '#e2f7d8', '#7cc97f', '⚖️🧦'], 'muster': ['cat', '#ffe0ea', '#f7a8c0', '🔴🔵'],
+    'mehrzahl': ['rabbit', '#fff0c4', '#8fd6a0', '🥚🐣'], 'verben': ['frog', '#d8efff', '#7cc97f', '🏃⚽'], 'vergangenheit': ['dragon', '#ffe9c9', '#d9a066', '⏳🦕'], 'steigern': ['bear', '#dff6ff', '#8fd6a0', '🌱🌳'],
+    'satzbau': ['mouse', '#ffe3d1', '#f0965f', '🧩✏️'], 'satzzeichen': ['penguin', '#e8dcff', '#b79cf0', '❓❗'], 'gross-klein': ['koala', '#ffe0ea', '#f08fae', '🔠🔡'], 'rechtschreiben': ['owl', '#e2f7d8', '#7cc97f', '📝✅'], 'fehlende-laute': ['hedgehog', '#fff0c4', '#f4b860', '🔍🐝'], 'anlaute': ['pig', '#d8efff', '#74b6ee', '👂🅰️'], 'abc': ['cat', '#d6f3ea', '#6fcbb0', '🔤📖'], 'wort-baumeister': ['bear', '#dff6ff', '#e8b87a', '🏗️🧱'], 'passt-nicht': ['panda', '#ffe3d1', '#f0965f', '🔎🍌'],
+    'raetsel': ['cat', '#d9d6ff', '#6f63c0', '🕯️❔'], 'stimmt-das': ['frog', '#d6f3ea', '#5fcfc0', '👍👎'], 'geschichten': ['rabbit', '#ffe0ea', '#f7a8c0', '🎬🎈'], 'texte': ['owl', '#e2f7d8', '#5bb98a', '📚🏮'],
+    'tiere': ['koala', '#e2f7d8', '#7cc97f', '🐘🦒'], 'natur': ['hedgehog', '#d8efff', '#8fd6a0', '🌻🌧️'], 'koerper': ['bear', '#ffe0ea', '#f7a8c0', '❤️🦷'], 'verkehr': ['penguin', '#dff6ff', '#a9b5c9', '🚦🚲'], 'weltall': ['cat', '#2d3a7c', '#6f63c0', '🚀🪐'], 'deutschland': ['dragon', '#fff0c4', '#8fd6a0', '🏰🥨'], 'englisch': ['mouse', '#d8efff', '#74b6ee', '☂️🫖'], 'englisch-reden': ['pig', '#ffe3d1', '#f0965f', '💬👋'], 'logik': ['owl', '#d6f3ea', '#6fcbb0', '🧠♟️'],
+};
+const buddyScene = (id: string): Scene | undefined => {
+    const buddy = BUDDIES[id.split('/').pop() ?? ''];
+    if (!buddy) return undefined;
+    const [kind, sky, ground, things] = buddy;
+    const [left, right] = Array.from(new Intl.Segmenter('de', { granularity: 'grapheme' }).segment(things), s => s.segment);
+    return [sky, '#ffffff', <>
+        <Cloud x={36} y={26} s={0.8} o={0.8} /><Cloud x={168} y={20} s={0.6} o={0.8} />
+        <path d="M0 98q52-22 104-6t96-8v41H0z" fill={ground} opacity=".55" /><path d="M0 110q60-14 120-3t80-5v23H0z" fill={ground} />
+        <g transform="translate(100 60) scale(.58)"><CritterShape kind={kind} mood="happy" /></g>
+        <text x="44" y="84" fontSize="38" textAnchor="middle" dominantBaseline="central" transform="rotate(-8 44 84)">{left}</text><text x="158" y="84" fontSize="38" textAnchor="middle" dominantBaseline="central" transform="rotate(8 158 84)">{right}</text>
+    </>];
+};
+
 const GameArt = ({ id }: { id: string }) => {
     const gradient = useId();
-    const scene = SCENES[id];
+    const scene = SCENES[id] ?? buddyScene(id);
     if (!scene) return null;
     const [top, bottom, drawing] = scene;
     return (

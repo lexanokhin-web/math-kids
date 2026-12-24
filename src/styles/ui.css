@@ -18,6 +18,8 @@
   --deutsch-soft: #ffe7e8;
   --reading: #1b7f53;
   --reading-soft: #dcf4e7;
+  --wissen: #7446c4;
+  --wissen-soft: #eee6ff;
 
   --go: #ff9a3d;
   --go-edge: #d9741a;
@@ -43,6 +45,7 @@
 [data-subject='math'] { --subject: var(--math); --subject-soft: var(--math-soft); }
 [data-subject='deutsch'] { --subject: var(--deutsch); --subject-soft: var(--deutsch-soft); }
 [data-subject='reading'] { --subject: var(--reading); --subject-soft: var(--reading-soft); }
+[data-subject='wissen'] { --subject: var(--wissen); --subject-soft: var(--wissen-soft); }
 
 body {
   background: var(--paper);
@@ -227,7 +230,7 @@ button { touch-action: manipulation; }
 .hero-go { margin-top: 12px; }
 
 /* Subject tabs look like the index tabs of the notebook below them */
-.subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 24px; }
+.subjects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 24px; }
 .subject {
   min-height: 48px;
   border: 0;
@@ -421,12 +424,13 @@ button { touch-action: manipulation; }
   inset: 0;
   z-index: 1000;
   display: grid;
-  place-items: end center;
+  place-items: start center;
   padding: 12px;
   background: rgb(30 39 70 / 0.6);
   overflow-y: auto;
 }
 .modal-card {
+  margin-top: auto;
   position: relative;
   width: 100%;
   max-width: 440px;
@@ -435,9 +439,9 @@ button { touch-action: manipulation; }
   background: var(--surface);
   text-align: center;
 }
-@media (min-width: 600px) { .modal { place-items: center; } .modal-card { padding: 30px; } }
+@media (min-width: 600px) { .modal-card { padding: 30px; margin-block: auto; } }
 .modal-card h2 { font-size: 1.625rem; font-weight: 900; line-height: 1.2; }
-.modal-x { position: absolute; top: 14px; right: 14px; }
+.modal-x { position: sticky; z-index: 3; top: 4px; float: right; margin: -8px -4px -40px 0; }
 .modal-icon { font-size: 3rem; line-height: 1.1; }
 .modal-sub { margin-top: 4px; color: var(--ink-2); }
 .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }

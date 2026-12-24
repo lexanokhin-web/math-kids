@@ -1,10 +1,15 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { Link } from 'react-router-dom';
 import { Award, Star, TrendingUp } from 'lucide-react';
 import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
 import Modal from './ui/Modal';
+import Critter from '../world/Critter';
+import { BuildingArt } from '../world/Buildings';
+import { PLACES, nextGoal } from '../world/places';
+import { loadWorld, wishReady } from '../world/state';
 
 export interface Reward {
     xp?: number;
@@ -36,6 +41,9 @@ const RewardCelebration = ({ show, onClose, reward }: RewardCelebrationProps) =>
 
     if (!reward) return null;
     const { xp = 10, achievement, sticker } = reward;
+    const world = loadWorld();
+    const goal = nextGoal(world);
+    const thankful = wishReady(world) ? PLACES.find(p => p.id === world.wish?.friend)?.friend : undefined;
 
     return (
         <AnimatePresence>
@@ -52,14 +60,23 @@ const RewardCelebration = ({ show, onClose, reward }: RewardCelebrationProps) =>
                             <strong>{sticker.name}</strong>
                         </motion.div>
                     ) : (
-                        <img src="/images/mascot_fox.webp" alt="" width={112} height={112} className="reward-fox" />
+                        <div className="reward-critter hop"><Critter kind="fox" mood="happy" outfit={world.outfit} /></div>
                     )}
                     <h2>{sticker ? 'Neuer Sticker!' : 'Geschafft!'}</h2>
                     <ul className="reward-list">
-                        <li><Star aria-hidden /> {xp} Punkte gesammelt</li>
+                        <li><Star aria-hidden /> {xp} Sterne gesammelt</li>
                         {leveledUp && <li><TrendingUp aria-hidden /> Nächstes Level erreicht</li>}
                         {achievement && <li><Award aria-hidden /> {achievement.title}</li>}
                     </ul>
+                    {goal.place && (
+                        <Link to="/insel" className="reward-goal">
+                            <BuildingArt id={goal.place.id} stage={(world.built[goal.place.id] ?? 0) + 1} />
+                            <span>
+                                <strong>{thankful ? `${thankful.name} hat ein Geschenk für dich!` : goal.missing ? `Noch ${goal.missing} Sterne ${goal.place.to}` : `${goal.place.name}: Jetzt ${world.built[goal.place.id] ? 'verschönern' : 'bauen'}!`}</strong>
+                                <i className="goal-bar"><i style={{ width: `${Math.min(1, goal.stars / goal.cost) * 100}%` }} /></i>
+                            </span>
+                        </Link>
+                    )}
                     <button type="button" className="btn btn-primary btn-wide" onClick={onClose}>Weiter</button>
                 </Modal>
             )}

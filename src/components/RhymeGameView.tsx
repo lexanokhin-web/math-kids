@@ -7,6 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
+import { Hint } from '../i18n/Translation';
 
 const RhymeGameView = () => {
     const navigate = useNavigate();
@@ -61,8 +62,8 @@ const RhymeGameView = () => {
         setPlayerProgress(newProgress);
         
         // Map 3 levels to source pool depth
-        const poolSize = l === 1 ? 30 : l === 2 ? 80 : expandedRhymeData.length;
-        const pool = expandedRhymeData.slice(0, poolSize);
+        const [from, to] = l === 1 ? [0, 25] : l === 2 ? [15, 42] : [25, expandedRhymeData.length];
+        const pool = expandedRhymeData.slice(from, to);
         
         // For Medium/Hard, we might want to skip the very introductory items too?
         // But user said "nothing delete".
@@ -122,7 +123,7 @@ const RhymeGameView = () => {
 
             {!showLevelPicks && currentPair && (
                 <div className="play-stage">
-                    <h2 className="play-q">Was reimt sich?</h2>
+                    <h2 className="play-q">Was reimt sich?<Hint of="Was reimt sich?" /></h2>
                     
                     <motion.div 
                         className="sheet picture"

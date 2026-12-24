@@ -1,8 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { House, Settings, Sticker, Trophy } from 'lucide-react';
+import { House, TreePalm, Settings, Sticker, Trophy } from 'lucide-react';
 
 const TABS = [
     { to: '/', label: 'Start', Icon: House },
+    { to: '/insel', label: 'Insel', Icon: TreePalm },
     { to: '/sticker-book', label: 'Sticker', Icon: Sticker },
     { to: '/progress', label: 'Erfolge', Icon: Trophy },
     { to: '/settings', label: 'Optionen', Icon: Settings },

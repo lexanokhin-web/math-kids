@@ -7,6 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
+import { Hint } from '../i18n/Translation';
 
 interface Card {
     id: string; // "img-id" or "word-id"
@@ -116,7 +117,7 @@ const ImageWordMatchView = () => {
 
             {!showLevelPicks && cards.length > 0 && (
                 <div className="play-stage">
-                    <h2 className="play-q">Finde die passenden Paare!</h2>
+                    <h2 className="play-q">Finde die passenden Paare!<Hint of="Finde die passenden Paare!" /></h2>
                     
                     <div className="match-grid">
                         {cards.map((card, idx) => (

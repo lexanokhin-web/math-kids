@@ -46,7 +46,7 @@ const GameHeader = ({ title, onBack, step, total, level, onLevel, score, childre
                     )}
                 </div>
                 {score !== undefined && (
-                    <span className="gh-score" aria-label={`${score} Punkte`}>
+                    <span className="gh-score" aria-label={`${score} Sterne`}>
                         <Star aria-hidden /> {score}
                     </span>
                 )}

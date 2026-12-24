@@ -65,7 +65,7 @@ export const elsaAnnaSentences: string[] = [
     "Elsa zaubert einen Regenbogen aus buntem Licht.",
     "Anna springt fröhlich in eine tiefe Schneewehe.",
     "Sven liebt es, wenn Kristoff ihn sanft bürstet.",
-    "Elsa macht eine große Esskulptur von einem Bären.",
+    "Elsa macht eine große Eisskulptur von einem Bären.",
     "Anna verteilt warme Suppe an die hungrigen Leute.",
     "Olaf beobachtet eine kleine Biene auf einer Blume.",
     "Kristoff trägt Anna über den tiefen Matsch.",

@@ -28,12 +28,12 @@ export const lolaSentences: string[] = [
 
     // Вещи
     'Das ist mein Ball.', 'Das ist mein Buch.', 'Das ist mein Heft.', 'Ich habe eine Tasche.',
-    'Ich nehme den Ball.', 'Ich lege das buch.', 'Ich sehe mein Spiel.', 'Ich finde mein Heft.',
+    'Ich nehme den Ball.', 'Ich lege das Buch.', 'Ich sehe mein Spiel.', 'Ich finde mein Heft.',
     'Deine Tasche ist lila.', 'Hier ist dein Buch.', 'Wo ist meine Tasche?',
 
     // Еда
     'Ich esse ein Brot.', 'Ich esse einen Apfel.', 'Ich esse eine Banane.', 'Ich trinke Wasser.',
-    'Ich trinke Saft.', 'Ich mag Brot.', 'Ich mag Apfel.', 'Ich will Wasser.',
+    'Ich trinke Saft.', 'Ich mag Brot.', 'Ich mag Äpfel.', 'Ich will Wasser.',
     'Ich will essen.', 'Ich habe Hunger.', 'Ich esse Bananen.', 'Du trinkst Milch.',
     'Schokolade ist gut.', 'Ein Apfel ist gesund.',
 
@@ -179,7 +179,7 @@ export const lolaStoriesLvl3: string[] = [
     'Der Hund bellt laut. Er sieht eine kleine Maus. Die Maus rennt schnell weg. Der Hund läuft hinterher. Aber die Maus ist schneller.',
     'Ich backe mit meiner Mama. Wir machen einen Schokokuchen. Der Teig riecht sehr gut. Jetzt kommt er in den Ofen. Wir freuen uns auf den Kuchen.',
     'Mein Fahrrad ist blau. Ich fahre auf dem Weg. Der Wind weht im Gesicht. Ich trage einen gelben Helm. Radfahren ist mein liebstes Hobby.',
-    'Im Garten blühen bunte Blumen. Ich gieße sie mit Wasser. Ein Schmetterling fliegt vorbei. Er setzt sich auf eine rose. Die Natur ist wirklich schön.',
+    'Im Garten blühen bunte Blumen. Ich gieße sie mit Wasser. Ein Schmetterling fliegt vorbei. Er setzt sich auf eine Rose. Die Natur ist wirklich schön.',
     'Der Winter ist endlich da. Es fällt viel weißer Schnee. Wir bauen einen großen Schneemann. Er hat eine dicke Nase. Wir tragen warme Mützen.',
     'Mein kleiner Bruder spielt gern. Er hat viele bunte Autos. Wir fahren ein schnelles Rennen. Sein Auto gewinnt dieses Mal. Wir lachen beide sehr laut.',
     'Wir gehen heute in den Zoo. Dort sehen wir viele Tiere. Der Elefant hat einen Rüssel. Die Affen klettern sehr hoch. Es ist ein toller Ausflug.',
@@ -200,7 +200,7 @@ export const lolaStoriesLvl3: string[] = [
     'Mein Bruder hat Geburtstag. Wir backen einen Kuchen. Es gibt viele Geschenke. Er freut sich sehr. Gemeinsam singen wir laut.',
     'Der Herbst ist kühl. Die Blätter sind bunt. Wir sammeln viele Kastanien. Wir basteln kleine Männchen. Das macht richtig Spaß.',
     'Ich habe einen Ball. Der Ball ist rot. Wir spielen im Park. Mein Freund fängt ihn. Wir lachen dabei viel.',
-    'Eine Spinne baut. Das Web ist groß. Es glänzt im Licht. Die Spinne wartet geduldig. Die Fliege fliegt vorbei.',
+    'Eine Spinne baut. Das Netz ist groß. Es glänzt im Licht. Die Spinne wartet geduldig. Die Fliege fliegt vorbei.',
     'Wir gehen spazieren. Der Wald ist grün. Wir sehen ein Reh. Es springt schnell weg. Die Stille ist schön.',
     'Mein Hund heißt Bello. Er hat braunes Fell. Wir gehen oft raus. Er rennt dem Ball nach. Bello ist mein Freund.',
     'Ich lese ein Buch. Die Geschichte ist spannend. Es geht um Piraten. Die Schatzsuche beginnt jetzt. Ich lese immer weiter.',
@@ -248,7 +248,7 @@ export const lolaStoriesLvl4: string[] = [
     'In der Schule schreiben wir heute ein Diktat. Ich spitze meinen Bleistift ganz vorsichtig. Ich konzentriere mich auf jedes Wort. Der Lehrer schreibt an die Tafel. Ich habe keine Fehler gemacht.',
     'In der Pause spielen wir Fangen. Wir rennen über den großen Schulhof. Alle Kinder lachen und rufen laut. Die Glocke läutet das Ende ein. Wir gehen ordentlich zurück ins Klassenzimmer.',
     'In Kunst malen wir mit Wasserfarben. Ich mische Blau und Gelb zu Grün. Mein Bild zeigt eine bunte Blumenwiese. Die Farben trocknen langsam auf dem Papier. Malen macht mir sehr viel Spaß.',
-    'Im Sportunterricht turnen wir heute. Wir klettern an der hohen Sprossenwand. Ich schaffe es bis ganz nach oben. Das erfordert viel Kraft und Mut. Wir machen auch eine Purzelbaum.',
+    'Im Sportunterricht turnen wir heute. Wir klettern an der hohen Sprossenwand. Ich schaffe es bis ganz nach oben. Das erfordert viel Kraft und Mut. Wir machen auch einen Purzelbaum.',
     'In der Bibliothek leihe ich ein Buch aus. Es geht um Sterne und Planeten. Ich lese es heute Abend im Bett. Das Buch hat viele tolle Fotos. Ich lerne viel über das Weltall.',
     'Wir rechnen heute schwierige Aufgaben. Plus und Minus sind für mich einfach. Der Lehrer lobt meine saubere Schrift. Ich helfe meinem Nachbarn bei einer Aufgabe. Mathe ist mein Lieblingsfach.',
     'In Sachkunde lernen wir über Bäume. Wir sammeln bunte Blätter im Wald. Ich weiß jetzt, wie eine Eiche aussieht. Wir kleben die Blätter in unser Heft. Die Natur ist sehr interessant.',

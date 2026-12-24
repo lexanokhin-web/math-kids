@@ -1,0 +1,84 @@
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowRight, Check, Volume2, VolumeX } from 'lucide-react';
+import GameHeader from '../components/ui/GameHeader';
+import RewardCelebration, { type Reward } from '../components/RewardCelebration';
+import { LEVELS } from '../utils/levels';
+import { loadProgress, saveProgress, trackGeneralGame } from '../utils/progressManager';
+import { speakGerman } from '../utils/germanSpeech';
+import QuizStage from './QuizStage';
+import { TEXTS, type ReadingText } from './texte';
+import { Hint, TranslateButton } from '../i18n/Translation';
+
+const doneTexts = () => (loadProgress().textsRead as string[] | undefined) ?? [];
+
+const Library = () => {
+    const [done] = useState(doneTexts);
+    return (
+        <div className="play" data-subject="reading">
+            <GameHeader title="Geschichten mit Fragen" />
+            <p className="library-count">{done.length} von {TEXTS.length} Texten gelesen</p>
+            {LEVELS.map(l => (
+                <section key={l.id} className="library-shelf">
+                    <h2><span aria-hidden>{l.icon}</span> {l.name}</h2>
+                    <ul>{TEXTS.filter(t => t.level === l.id).map(t => (
+                        <li key={t.id}><Link to={`/texte/${t.id}`} className={`book ${done.includes(t.id) ? 'is-done' : ''}`}><span className="book-cover" aria-hidden>{t.emoji}</span><strong>{t.title}<Hint of={t.title} /></strong>{done.includes(t.id) && <Check className="book-check" aria-label="Gelesen" />}</Link></li>
+                    ))}</ul>
+                </section>
+            ))}
+        </div>
+    );
+};
+
+const Reader = ({ text }: { text: ReadingText }) => {
+    const navigate = useNavigate();
+    const [index, setIndex] = useState(-1);
+    const [speaking, setSpeaking] = useState(false);
+    const [peek, setPeek] = useState(false);
+    const [reward, setReward] = useState<Reward | null>(null);
+    const [showReward, setShowReward] = useState(false);
+
+    const listen = () => {
+        if (speaking) { window.speechSynthesis?.cancel(); setSpeaking(false); return; }
+        setSpeaking(true);
+        speakGerman([text.title, ...text.paragraphs].join('. '), () => setSpeaking(false));
+    };
+    const toQuestions = () => { window.speechSynthesis?.cancel(); setSpeaking(false); setIndex(0); };
+    const next = () => {
+        setPeek(false);
+        if (index + 1 < text.questions.length) { setIndex(index + 1); return; }
+        const done = doneTexts(), first = !done.includes(text.id);
+        // New texts are worth more, reading one again still counts
+        const xp = first ? 15 + text.level * 5 : 10;
+        const res = trackGeneralGame('texte', xp, false);
+        if (first) { res.progress.textsRead = [...done, text.id]; saveProgress(res.progress); }
+        setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp });
+        setShowReward(true);
+    };
+    const body = <div className={`story-page level-${text.level}`}><span className="story-emoji" aria-hidden>{text.emoji}</span>{text.paragraphs.map((p, i) => <p key={i}>{p}</p>)}<TranslateButton of={text.paragraphs} /></div>;
+
+    return (
+        <div className="play" data-subject="reading">
+            <GameHeader title={text.title} onBack={() => navigate('/texte')} {...(index >= 0 ? { step: index + 1, total: text.questions.length } : {})} />
+            {index < 0 ? <>
+                {body}
+                <div className="reading-actions">
+                    <button type="button" className="btn" onClick={listen} aria-label={speaking ? 'Vorlesen stoppen' : 'Vorlesen'}>{speaking ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}</button>
+                    <button type="button" className="btn btn-primary reading-next" onClick={toQuestions}><span>Zu den Fragen</span> <ArrowRight aria-hidden /></button>
+                </div>
+            </> : <>
+                <button type="button" className="btn text-peek" aria-expanded={peek} onClick={() => setPeek(!peek)}>{peek ? 'Text zuklappen' : 'Im Text nachlesen'}</button>
+                {peek && body}
+                <QuizStage key={index} question={text.questions[index]} onDone={next} />
+            </>}
+            <RewardCelebration show={showReward} reward={reward} onClose={() => navigate('/texte')} />
+        </div>
+    );
+};
+
+const TextLibrary = () => {
+    const { id } = useParams();
+    const text = TEXTS.find(t => t.id === id);
+    return text ? <Reader key={text.id} text={text} /> : <Library />;
+};
+export default TextLibrary;

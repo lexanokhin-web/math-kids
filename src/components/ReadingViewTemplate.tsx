@@ -4,7 +4,7 @@ import { AArrowDown, AArrowUp, ArrowRight, Languages, Shuffle, Volume2 } from 'l
 import { shuffleArray } from '../utils/syllablesData';
 import { addXP, trackReading } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
-import getTranslation from '../utils/translationData';
+import { useTranslation } from '../i18n/language';
 import GameHeader from './ui/GameHeader';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
@@ -15,7 +15,7 @@ interface ReadingViewTemplateProps {
     defaultFontSize?: number;
     /** Seconds to read alone before listening and moving on. 0 turns it off. */
     readFirstSeconds?: number;
-    /** Offer the Russian translation */
+    /** Offer the translation */
     translate?: boolean;
     xp?: number;
     /** Count the card towards reading stickers and achievements */
@@ -42,11 +42,14 @@ const ReadingViewTemplate = ({
     const [locked, setLocked] = useState(readFirstSeconds > 0);
     const [speaking, setSpeaking] = useState(false);
     const [highlight, setHighlight] = useState(-1);
+    const [showTranslation, setShowTranslation] = useState(false);
     const [notice, setNotice] = useState<string | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const watchdog = useRef<number | undefined>(undefined);
 
     const text = cards[index % cards.length];
+    const { lang, t } = useTranslation();
+    const translation = translate ? t(text) : null;
 
     useEffect(() => {
         if (!locked) return;
@@ -118,10 +121,10 @@ const ReadingViewTemplate = ({
         speak(text, 'de-DE');
     };
 
-    const listenRussian = () => {
-        const translation = getTranslation(text);
-        if (translation) speak(translation, 'ru-RU');
-        else setNotice('Dafür gibt es noch keine Übersetzung.');
+    const toggleTranslation = () => {
+        setShowTranslation(!showTranslation);
+        // Only Russian is read aloud so far
+        if (!showTranslation && lang === 'ru' && translation) speak(translation, 'ru-RU');
     };
 
     const goNext = () => {
@@ -129,6 +132,7 @@ const ReadingViewTemplate = ({
         const sticker = countsAsReading ? trackReading().unlockedSticker : null;
         const { leveledUp, unlockedAchievement } = addXP(xp);
         setReadCount(count => count + 1);
+        setShowTranslation(false);
         setIndex(i => (i + 1) % cards.length);
         setLocked(readFirstSeconds > 0);
 
@@ -143,6 +147,7 @@ const ReadingViewTemplate = ({
     const shuffle = () => {
         stopSpeech();
         setCards(shuffleArray([...data]));
+        setShowTranslation(false);
         setIndex(0);
         setLocked(readFirstSeconds > 0);
     };
@@ -187,6 +192,8 @@ const ReadingViewTemplate = ({
                 </AnimatePresence>
             </button>
 
+            {showTranslation && translation && <p className="tr-text" lang={lang}>{translation}</p>}
+
             <p className="reading-tip" role="status">
                 {notice ?? (locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}
             </p>
@@ -195,9 +202,9 @@ const ReadingViewTemplate = ({
                 <button type="button" className="btn" onClick={listen} aria-disabled={locked}>
                     <Volume2 aria-hidden className={speaking ? 'is-speaking' : ''} /> Anhören
                 </button>
-                {translate && (
-                    <button type="button" className="btn" onClick={listenRussian} aria-label="Auf Russisch anhören">
-                        <Languages aria-hidden /> RU
+                {translation && (
+                    <button type="button" className="btn" onClick={toggleTranslation} aria-expanded={showTranslation} aria-label="Übersetzung">
+                        <Languages aria-hidden /> {lang.toUpperCase()}
                     </button>
                 )}
                 <button type="button" className="btn btn-primary reading-next" onClick={goNext} disabled={locked}>

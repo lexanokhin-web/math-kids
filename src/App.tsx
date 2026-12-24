@@ -36,6 +36,9 @@ const MultiplicationGameView = lazy(() => import('./components/MultiplicationGam
 const ClockGameView = lazy(() => import('./components/ClockGameView'));
 const ClockWordsGameView = lazy(() => import('./components/ClockWordsGameView'));
 const ClockPracticeDualView = lazy(() => import('./components/ClockPracticeDualView'));
+const QuizView = lazy(() => import('./quiz/QuizView'));
+const TextLibrary = lazy(() => import('./quiz/TextLibrary'));
+const WorldView = lazy(() => import('./world/WorldView'));
 const MateApp = lazy(() => import('./mate/App'));
 
 /** Remembers the last game for "Weiter lernen", starts pages at the top and stops leftover speech. */
@@ -72,6 +75,7 @@ function App() {
             <Routes>
               <Route element={<AppShell />}>
                 <Route path="/" element={<MainMenu />} />
+                <Route path="/insel" element={<WorldView />} />
                 <Route path="/progress" element={<ProgressView />} />
                 <Route path="/sticker-book" element={<StickerBookView />} />
                 <Route
@@ -106,6 +110,8 @@ function App() {
               <Route path="/clock" element={<ClockGameView />} />
               <Route path="/clock-words" element={<ClockWordsGameView />} />
               <Route path="/clock-dual" element={<ClockPracticeDualView />} />
+              <Route path="/quiz/:id" element={<QuizView />} />
+              <Route path="/texte/:id?" element={<TextLibrary />} />
               <Route path="/mate/*" element={<MateApp />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

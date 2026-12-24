@@ -1,6 +1,6 @@
 import type { Progress } from '../utils/progressManager';
 
-export type SubjectId = 'math' | 'deutsch' | 'reading';
+export type SubjectId = 'math' | 'deutsch' | 'reading' | 'wissen';
 
 export interface Game {
     to: string;
@@ -31,6 +31,18 @@ export const SUBJECTS: Subject[] = [
                     { to: '/game/subtraction', icon: '−', title: 'Minus', example: '9 − 5' },
                     { to: '/game/manual', icon: '±', title: 'Plus & Minus', example: 'Gemischt' },
                     { to: '/game/multiplication', icon: '×', title: 'Malrechnen', example: '3 × 4' },
+                    { to: '/quiz/teilen', icon: '🍕', title: 'Teilen', example: '12 : 3', levelId: 'quiz_teilen' },
+                    { to: '/quiz/verdoppeln', icon: '👯', title: 'Doppelt und halb', example: '5 + 5', levelId: 'quiz_verdoppeln' },
+                    { to: '/quiz/sachaufgaben', icon: '🧺', title: 'Rechengeschichten', example: 'Lesen und rechnen', levelId: 'quiz_sachaufgaben' },
+                ],
+            },
+            {
+                label: 'Kopfrechnen',
+                games: [
+                    { to: '/quiz/zehnerfreunde', icon: '🤝', title: 'Zehnerfreunde', example: '7 + ? = 10', levelId: 'quiz_zehnerfreunde' },
+                    { to: '/quiz/fehlende-zahl', icon: '❓', title: 'Fehlende Zahl', example: '5 + ? = 9', levelId: 'quiz_fehlende-zahl' },
+                    { to: '/quiz/rechenkette', icon: '🔗', title: 'Rechenkette', example: '4 + 3 − 2', levelId: 'quiz_rechenkette' },
+                    { to: '/quiz/rechenzeichen', icon: '🪄', title: 'Zeichen-Zauber', example: '6 ? 2 = 8', levelId: 'quiz_rechenzeichen' },
                 ],
             },
             {
@@ -49,12 +61,34 @@ export const SUBJECTS: Subject[] = [
                 ],
             },
             {
+                label: 'Alltag und Formen',
+                games: [
+                    { to: '/quiz/geld', icon: '💶', title: 'Geld zählen', example: '1 € und 50 ct', levelId: 'quiz_geld' },
+                    { to: '/quiz/kalender', icon: '📅', title: 'Kalender', example: 'Tage und Monate', levelId: 'quiz_kalender' },
+                    { to: '/quiz/masse', icon: '📏', title: 'Messen und wiegen', example: '1 m = 100 cm', levelId: 'quiz_masse' },
+                    { to: '/quiz/formen', icon: '🔺', title: 'Formen', example: 'Kreis, Würfel …', levelId: 'quiz_formen' },
+                ],
+            },
+            {
+                label: 'Zahlen entdecken',
+                games: [
+                    { to: '/quiz/blitzblick', icon: '👀', title: 'Blitzblick', example: 'Wie viele Punkte?', levelId: 'quiz_blitzblick' },
+                    { to: '/quiz/nachbarzahlen', icon: '🏘️', title: 'Nachbarzahlen', example: '6, ?, 8', levelId: 'quiz_nachbarzahlen' },
+                    { to: '/quiz/zahlenstrahl', icon: '📍', title: 'Zahlenstrahl', example: 'Wo steht der Pfeil?', levelId: 'quiz_zahlenstrahl' },
+                    { to: '/quiz/stellenwert', icon: '🧱', title: 'Zehner und Einer', example: '3 Z und 4 E', levelId: 'quiz_stellenwert' },
+                    { to: '/quiz/zahlwoerter', icon: '🗣️', title: 'Zahlwörter', example: 'einundzwanzig', levelId: 'quiz_zahlwoerter' },
+                    { to: '/quiz/zahlen-ordnen', icon: '🪜', title: 'Zahlen ordnen', example: 'Klein bis groß', levelId: 'quiz_zahlen-ordnen' },
+                    { to: '/quiz/gerade', icon: '⚖️', title: 'Gerade, ungerade', example: '2, 4, 6 …', levelId: 'quiz_gerade' },
+                ],
+            },
+            {
                 label: 'Zahlen & Logik',
                 games: [
                     { to: '/comparison', icon: '🐊', title: 'Größer oder kleiner', example: '12 < 13', levelId: 'comparison' },
                     { to: '/sequence', icon: '🐍', title: 'Zahlen-Schlange', example: '2, 4, 6, ?', levelId: 'sequence' },
                     { to: '/bridge', icon: '🌉', title: 'Rechen-Brücke', example: 'Schritt für Schritt', levelId: 'bridge' },
                     { to: '/sequence-memory', icon: '🧠', title: 'Merk-Meister', example: 'Reihenfolge merken' },
+                    { to: '/quiz/muster', icon: '🔴', title: 'Muster', example: 'Was kommt dann?', levelId: 'quiz_muster' },
                 ],
             },
         ],
@@ -68,6 +102,22 @@ export const SUBJECTS: Subject[] = [
                 games: [
                     { to: '/artikel', icon: '👑', title: 'Der, die, das', example: 'der Hund', levelId: 'artikel' },
                     { to: '/wortarten', icon: '🏷️', title: 'Wortarten', example: 'Nomen, Verb …', levelId: 'wortarten' },
+                    { to: '/quiz/mehrzahl', icon: '🐥', title: 'Eins und viele', example: 'die Maus, viele …', levelId: 'quiz_mehrzahl' },
+                    { to: '/quiz/verben', icon: '🏃', title: 'Verben beugen', example: 'ich gehe, du …', levelId: 'quiz_verben' },
+                    { to: '/quiz/vergangenheit', icon: '🦕', title: 'Früher und heute', example: 'ich gehe, ich ging', levelId: 'quiz_vergangenheit' },
+                    { to: '/quiz/steigern', icon: '📈', title: 'Steigern', example: 'groß, größer …', levelId: 'quiz_steigern' },
+                ],
+            },
+            {
+                label: 'Schreiben',
+                games: [
+                    { to: '/quiz/satzbau', icon: '🧩', title: 'Sätze bauen', example: 'Wörter ordnen', levelId: 'quiz_satzbau' },
+                    { to: '/quiz/satzzeichen', icon: '❗', title: 'Satzzeichen', example: 'Punkt oder Frage?', levelId: 'quiz_satzzeichen' },
+                    { to: '/quiz/gross-klein', icon: '🔠', title: 'Groß oder klein', example: 'Hund oder hund?', levelId: 'quiz_gross-klein' },
+                    { to: '/quiz/rechtschreiben', icon: '✅', title: 'Richtig schreiben', example: 'Biene oder Bine?', levelId: 'quiz_rechtschreiben' },
+                    { to: '/quiz/fehlende-laute', icon: '🐝', title: 'Fehlende Laute', example: 'B__ne', levelId: 'quiz_fehlende-laute' },
+                    { to: '/quiz/anlaute', icon: '🅰️', title: 'Anfangslaute', example: '_ffe', levelId: 'quiz_anlaute' },
+                    { to: '/quiz/abc', icon: '🔡', title: 'ABC-Ordnung', example: 'A, B, C …', levelId: 'quiz_abc' },
                 ],
             },
             {
@@ -80,6 +130,8 @@ export const SUBJECTS: Subject[] = [
                     { to: '/unscramble', icon: '🥗', title: 'Wort-Salat', example: 'S-U-A-H', levelId: 'unscramble' },
                     { to: '/image-match', icon: '🖼️', title: 'Bild & Wort', example: 'Paare finden', levelId: 'imageMatch' },
                     { to: '/syllables-train', icon: '🚂', title: 'Silben-Zug', example: 'Ap-fel', levelId: 'syllable' },
+                    { to: '/quiz/wort-baumeister', icon: '🏗️', title: 'Wort-Baumeister', example: 'Schnee + Mann', levelId: 'quiz_wort-baumeister' },
+                    { to: '/quiz/passt-nicht', icon: '🕵️', title: 'Was passt nicht?', example: 'Hund, Katze, Auto', levelId: 'quiz_passt-nicht' },
                 ],
             },
         ],
@@ -109,7 +161,46 @@ export const SUBJECTS: Subject[] = [
             {
                 label: 'Geschichten',
                 games: [
+                    { to: '/texte', icon: '📚', title: 'Geschichten mit Fragen', example: '30 Texte' },
                     { to: '/elsa-anna', icon: '❄️', title: 'Eiskönigin', example: 'Elsa & Anna' },
+                ],
+            },
+            {
+                label: 'Leserätsel',
+                games: [
+                    { to: '/quiz/raetsel', icon: '🕯️', title: 'Wer bin ich?', example: 'Rätsel lösen', levelId: 'quiz_raetsel' },
+                    { to: '/quiz/stimmt-das', icon: '🤔', title: 'Stimmt das?', example: 'Ja oder nein', levelId: 'quiz_stimmt-das' },
+                    { to: '/quiz/geschichten', icon: '🎬', title: 'Geschichten-Puzzle', example: 'Was kommt zuerst?', levelId: 'quiz_geschichten' },
+                ],
+            },
+        ],
+    },
+    {
+        id: 'wissen',
+        title: 'Wissen',
+        groups: [
+            {
+                label: 'Die Welt',
+                games: [
+                    { to: '/quiz/tiere', icon: '🐘', title: 'Tiere', example: 'Wer frisst was?', levelId: 'quiz_tiere' },
+                    { to: '/quiz/natur', icon: '🌱', title: 'Natur', example: 'Pflanzen und Wetter', levelId: 'quiz_natur' },
+                    { to: '/quiz/koerper', icon: '❤️', title: 'Mein Körper', example: 'Herz, Zähne …', levelId: 'quiz_koerper' },
+                    { to: '/quiz/verkehr', icon: '🚦', title: 'Verkehr', example: 'Sicher unterwegs', levelId: 'quiz_verkehr' },
+                    { to: '/quiz/weltall', icon: '🪐', title: 'Weltall', example: 'Sterne und Planeten', levelId: 'quiz_weltall' },
+                    { to: '/quiz/deutschland', icon: '🏰', title: 'Deutschland', example: 'Städte und Feste', levelId: 'quiz_deutschland' },
+                ],
+            },
+            {
+                label: 'Englisch',
+                games: [
+                    { to: '/quiz/englisch', icon: '🐶', title: 'Englische Wörter', example: 'dog = Hund', levelId: 'quiz_englisch' },
+                    { to: '/quiz/englisch-reden', icon: '💬', title: 'Englisch reden', example: 'How are you?', levelId: 'quiz_englisch-reden' },
+                ],
+            },
+            {
+                label: 'Knobeln',
+                games: [
+                    { to: '/quiz/logik', icon: '🧠', title: 'Logik', example: 'Wer ist am größten?', levelId: 'quiz_logik' },
                 ],
             },
         ],

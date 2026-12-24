@@ -6,6 +6,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
+import { Hint } from '../i18n/Translation';
 
 interface ComparisonProblem {
     left: number;
@@ -147,7 +148,7 @@ const ComparisonGameView = () => {
 
             {!showLevelPicks && problem && (
                 <div className="play-stage">
-                    <h2 className="play-q">Welches Zeichen passt?</h2>
+                    <h2 className="play-q">Welches Zeichen passt?<Hint of="Welches Zeichen passt?" /></h2>
 
                     <div className="sheet compare">
                         <span>{problem.leftLabel}</span>

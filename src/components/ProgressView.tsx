@@ -28,9 +28,9 @@ const ProgressView = () => {
             <section className="panel">
                 <div className="level-head">
                     <h2>Level {progress.level}</h2>
-                    <span>Noch {XP_PER_LEVEL - xp} Punkte bis Level {progress.level + 1}</span>
+                    <span>Noch {XP_PER_LEVEL - xp} Sterne bis Level {progress.level + 1}</span>
                 </div>
-                <div className="gh-bar" role="progressbar" aria-label="Punkte bis zum nächsten Level" aria-valuemin={0} aria-valuemax={XP_PER_LEVEL} aria-valuenow={xp}>
+                <div className="gh-bar" role="progressbar" aria-label="Sterne bis zum nächsten Level" aria-valuemin={0} aria-valuemax={XP_PER_LEVEL} aria-valuenow={xp}>
                     <span style={{ width: `${xp}%` }} />
                 </div>
                 <dl className="stats">
@@ -102,7 +102,7 @@ const ProgressView = () => {
                 {confirmReset && (
                     <Modal label="Fortschritt löschen" onClose={() => setConfirmReset(false)} showClose={false}>
                         <h2>Alles löschen?</h2>
-                        <p className="modal-sub">Punkte, Sticker und Pokale sind dann weg. Das kann man nicht rückgängig machen.</p>
+                        <p className="modal-sub">Sterne, Insel, Sticker und Pokale sind dann weg. Das kann man nicht rückgängig machen.</p>
                         <div className="modal-actions">
                             <button type="button" className="btn" onClick={() => setConfirmReset(false)}>Behalten</button>
                             <button

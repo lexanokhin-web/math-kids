@@ -8,13 +8,13 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameHeader from './ui/GameHeader';
 import { CircleQuestionMark, Grid2x2, Keyboard } from 'lucide-react';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import { Hint } from '../i18n/Translation';
 
 export type TimeOfDay = 'morning' | 'day' | 'evening' | 'night';
 
 export interface TimeTheme {
     key: TimeOfDay;
     nameDe: string;
-    nameRu: string;
     icon: string;
     skyGradient: string;
     dialGradient: [string, string];
@@ -34,7 +34,6 @@ export const getTimeTheme = (hour24: number): TimeTheme => {
         return {
             key: 'morning',
             nameDe: 'Morgen',
-            nameRu: 'Утро',
             icon: '🌅',
             skyGradient: 'linear-gradient(135deg, #fef08a 0%, #fed7aa 50%, #bae6fd 100%)',
             dialGradient: ['#ffffff', '#fef9c3'],
@@ -52,7 +51,6 @@ export const getTimeTheme = (hour24: number): TimeTheme => {
         return {
             key: 'day',
             nameDe: 'Nachmittag',
-            nameRu: 'День',
             icon: '☀️',
             skyGradient: 'linear-gradient(135deg, #38bdf8 0%, #7dd3fc 50%, #fef08a 100%)',
             dialGradient: ['#ffffff', '#f0f9ff'],
@@ -70,7 +68,6 @@ export const getTimeTheme = (hour24: number): TimeTheme => {
         return {
             key: 'evening',
             nameDe: 'Abend',
-            nameRu: 'Вечер',
             icon: '🌇',
             skyGradient: 'linear-gradient(135deg, #f43f5e 0%, #c084fc 60%, #6366f1 100%)',
             dialGradient: ['#fff1f2', '#fdf4ff'],
@@ -88,7 +85,6 @@ export const getTimeTheme = (hour24: number): TimeTheme => {
         return {
             key: 'night',
             nameDe: 'Nacht',
-            nameRu: 'Ночь',
             icon: '🌙',
             skyGradient: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%)',
             dialGradient: ['#1e293b', '#0f172a'],
@@ -649,7 +645,7 @@ const ClockGameView: React.FC = () => {
                 </button>
             </GameHeader>
 
-            {/* Daytime Sky Banner (Утро / День / Вечер / Ночь) */}
+            {/* Daytime Sky Banner */}
             <motion.div
                 className={`daytime-sky-banner is-${currentTheme.key}`}
                 style={{ background: currentTheme.skyGradient }}
@@ -661,7 +657,7 @@ const ClockGameView: React.FC = () => {
                     <span className="sky-icon-large">{currentTheme.icon}</span>
                     <div className="sky-text-stack">
                         <span className="sky-label-de">{currentTheme.nameDe}</span>
-                        <span className="sky-label-ru">{currentTheme.nameRu} ({is24Hour ? (problem.hour24 >= 12 ? '12:00 – 23:59' : '00:00 – 11:59') : '12h'})</span>
+                        <span className="sky-label-ru"><Hint of={currentTheme.nameDe} /> ({is24Hour ? (problem.hour24 >= 12 ? '12:00 – 23:59' : '00:00 – 11:59') : '12h'})</span>
                     </div>
                 </div>
 

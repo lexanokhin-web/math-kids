@@ -17,7 +17,7 @@ const Modal = ({ label, onClose, children, showClose = true }: ModalProps) => {
 
     useEffect(() => {
         const previous = document.activeElement as HTMLElement | null;
-        cardRef.current?.focus();
+        cardRef.current?.focus({ preventScroll: true });
 
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') closeRef.current();

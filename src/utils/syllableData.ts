@@ -17,7 +17,7 @@ export const syllableData: SyllableWord[] = [
     { word: 'Fahrrad', syllables: ['Fahr', 'rad'], emoji: '🚲' },
     { word: 'Apfel', syllables: ['Ap', 'fel'], emoji: '🍎' },
     { word: 'Erdbeere', syllables: ['Erd', 'bee', 're'], emoji: '🍓' },
-    { word: 'Melone', syllables: ['Me', 'lo', 'ne'], emoji: '🍉' },
+    { word: 'Melone', syllables: ['Me', 'lo', 'ne'], emoji: '🍈' },
     { word: 'Traube', syllables: ['Trau', 'be'], emoji: '🍇' },
     { word: 'Pinguin', syllables: ['Pin', 'gu', 'in'], emoji: '🐧' },
     { word: 'Schildkröte', syllables: ['Schild', 'krö', 'te'], emoji: '🐢' },

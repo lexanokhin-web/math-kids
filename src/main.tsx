@@ -5,6 +5,7 @@ import '@fontsource/andika/400.css'
 import './index.css'
 import './styles/ui.css'
 import './styles/games.css'
+import './styles/world.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
