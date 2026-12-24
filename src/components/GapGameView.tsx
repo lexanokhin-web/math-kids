@@ -98,7 +98,6 @@ const GapGameView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => currentItem ? setShowLevelPicks(false) : navigate('/')}
-                        icon="✍️"
                         title="Lücken-Füller"
                     />
                 )}

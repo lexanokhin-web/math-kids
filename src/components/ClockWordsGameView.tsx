@@ -817,7 +817,6 @@ const ClockWordsGameView: React.FC = () => {
                         gameId="clockWords"
                         currentLevel={level}
                         title="Uhrzeit auf Deutsch (Worte) ⏰"
-                        icon="⏰"
                         onSelectLevel={handleSelectLevel}
                         onClose={() => setShowLevelPicks(false)}
                     />

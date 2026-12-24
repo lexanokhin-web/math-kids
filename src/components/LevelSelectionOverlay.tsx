@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom';
+import GameArt from './ui/GameArt';
 import Modal from './ui/Modal';
 import { LEVELS } from '../utils/levels';
 
@@ -6,13 +8,14 @@ interface LevelSelectionOverlayProps {
     currentLevel: number;
     onSelectLevel: (level: number) => void;
     onClose: () => void;
-    icon: string;
     title: string;
 }
 
-const LevelSelectionOverlay = ({ currentLevel, onSelectLevel, onClose, icon, title }: LevelSelectionOverlayProps) => (
+const LevelSelectionOverlay = ({ currentLevel, onSelectLevel, onClose, title }: LevelSelectionOverlayProps) => {
+    const { pathname } = useLocation();
+    return (
     <Modal label={`${title}: Schwierigkeit wählen`} onClose={onClose}>
-        <span className="modal-icon" aria-hidden>{icon}</span>
+        <div className="modal-art"><GameArt id={pathname} /></div>
         <h2>{title}</h2>
         <p className="modal-sub">Wie schwer soll es sein?</p>
         <div className="level-list">
@@ -33,6 +36,7 @@ const LevelSelectionOverlay = ({ currentLevel, onSelectLevel, onClose, icon, tit
             ))}
         </div>
     </Modal>
-);
+    );
+};
 
 export default LevelSelectionOverlay;

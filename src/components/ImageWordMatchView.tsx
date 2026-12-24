@@ -109,7 +109,6 @@ const ImageWordMatchView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => cards.length > 0 ? setShowLevelPicks(false) : navigate('/')}
-                        icon="🖼️"
                         title="Bild + Wort"
                     />
                 )}

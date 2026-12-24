@@ -140,7 +140,6 @@ const ComparisonGameView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => problem ? setShowLevelPicks(false) : navigate('/')}
-                        icon="🐊"
                         title="Größer oder Kleiner?"
                     />
                 )}

@@ -115,7 +115,6 @@ const RhymeGameView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => currentPair ? setShowLevelPicks(false) : navigate('/')}
-                        icon="🕵️"
                         title="Reim-Detektiv"
                     />
                 )}

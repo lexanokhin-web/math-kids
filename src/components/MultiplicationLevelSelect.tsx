@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import GameArt from './ui/GameArt';
 import GameHeader from './ui/GameHeader';
 import { LEVELS } from '../utils/levels';
 
@@ -12,6 +13,7 @@ const DETAILS = [
 const MultiplicationLevelSelect = () => (
     <div className="play" data-subject="math">
         <GameHeader title="Malrechnen" />
+        <div className="page-art"><GameArt id="/game/multiplication" /></div>
         <div className="level-list level-list-page">
             {DETAILS.map((detail, i) => (
                 <Link key={detail.title} to={`/game/multiplication/level/${i + 1}`} className="level-row">

@@ -302,7 +302,6 @@ const WortartenGameView: React.FC = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => setShowLevelPicks(false)}
-                        icon="🏷️"
                         title="Wortarten (Klasse 2)"
                     />
                 )}

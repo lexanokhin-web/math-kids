@@ -136,7 +136,6 @@ const BridgeGameView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => charPos > 0 ? setShowLevelPicks(false) : navigate('/')}
-                        icon="🌉"
                         title="Rechen-Brücke"
                     />
                 )}

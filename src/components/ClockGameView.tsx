@@ -1152,7 +1152,6 @@ const ClockGameView: React.FC = () => {
                         gameId="clock"
                         currentLevel={level}
                         title="Uhren-Meister 24h ⏰"
-                        icon="⏰"
                         onSelectLevel={handleSelectLevel}
                         onClose={() => setShowLevelPicks(false)}
                     />

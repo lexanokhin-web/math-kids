@@ -129,7 +129,6 @@ const SequenceGameView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => currentSeq ? setShowLevelPicks(false) : navigate('/')}
-                        icon="🐍"
                         title="Zahlen-Schlange"
                     />
                 )}

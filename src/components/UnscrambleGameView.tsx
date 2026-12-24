@@ -109,7 +109,6 @@ const UnscrambleGameView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => currentWord ? setShowLevelPicks(false) : navigate('/')}
-                        icon="🥗"
                         title="Wort-Salat"
                     />
                 )}

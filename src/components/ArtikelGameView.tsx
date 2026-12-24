@@ -214,7 +214,6 @@ const ArtikelGameView: React.FC = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => setShowLevelPicks(false)}
-                        icon="👑"
                         title="Artikel-König (Klasse 2)"
                     />
                 )}

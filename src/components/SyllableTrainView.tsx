@@ -119,7 +119,6 @@ const SyllableTrainView = () => {
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
                         onClose={() => currentWord ? setShowLevelPicks(false) : navigate('/')}
-                        icon="🚂"
                         title="Silben-Zug"
                     />
                 )}

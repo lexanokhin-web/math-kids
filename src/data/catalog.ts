@@ -43,7 +43,7 @@ export const SUBJECTS: Subject[] = [
             {
                 label: 'Uhrzeit',
                 games: [
-                    { to: '/clock', icon: '⏰', title: 'Uhr lesen', example: '10:30', levelId: 'clock' },
+                    { to: '/clock', icon: '⏰', title: 'Uhr lesen', example: '10:10', levelId: 'clock' },
                     { to: '/clock-words', icon: '💬', title: 'Uhrzeit in Worten', example: 'Halb elf', levelId: 'clockWords' },
                     { to: '/clock-dual', icon: '🌙', title: 'Tag und Nacht', example: '1 Uhr = 13 Uhr' },
                 ],
@@ -79,7 +79,7 @@ export const SUBJECTS: Subject[] = [
                     { to: '/gap', icon: '✏️', title: 'Lücken-Füller', example: 'Der ___ bellt.', levelId: 'gap' },
                     { to: '/unscramble', icon: '🥗', title: 'Wort-Salat', example: 'S-U-A-H', levelId: 'unscramble' },
                     { to: '/image-match', icon: '🖼️', title: 'Bild & Wort', example: 'Paare finden', levelId: 'imageMatch' },
-                    { to: '/syllables-train', icon: '🚂', title: 'Silben-Zug', example: 'To-ma-te', levelId: 'syllable' },
+                    { to: '/syllables-train', icon: '🚂', title: 'Silben-Zug', example: 'Ap-fel', levelId: 'syllable' },
                 ],
             },
         ],

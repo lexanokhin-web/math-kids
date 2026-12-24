@@ -6,6 +6,7 @@ import { synonymsData } from '../utils/synonymsData';
 import { soundManager } from '../utils/soundManager';
 import { trackMatchingGame } from '../utils/progressManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
+import GameArt from './ui/GameArt';
 import GameHeader from './ui/GameHeader';
 import { LEVELS } from '../utils/levels';
 import type { WordPair } from '../utils/antonymsData';
@@ -147,6 +148,7 @@ const MatchingGameView = () => {
         return (
             <div className="play" data-subject="deutsch">
                 <GameHeader title={title} />
+                <div className="page-art"><GameArt id={`/matching/${isSynonyms ? 'synonyms' : 'antonyms'}`} /></div>
                 <div className="level-list level-list-page">
                     {LEVELS.map(l => (
                         <button key={l.id} type="button" className="level-row" onClick={() => handleLevelSelect(l.id as 1 | 2 | 3)}>

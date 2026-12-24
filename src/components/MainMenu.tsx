@@ -1,8 +1,9 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Flame, Play } from 'lucide-react';
 import { DAILY_GOAL_XP, XP_PER_LEVEL, loadProgress } from '../utils/progressManager';
 import { SUBJECTS, findGame, getGameLevel, getLastGame, type SubjectId } from '../data/catalog';
+import GameArt from './ui/GameArt';
 import LevelStars from './ui/LevelStars';
 
 const SUBJECT_KEY = 'mathkids_subject';
@@ -27,36 +28,34 @@ const MainMenu = () => {
 
     return (
         <div className="home" data-subject={subject.id}>
-            <header className="home-top">
-                <img src="/images/mascot_fox.webp" alt="" width={64} height={64} className="home-fox" />
-                <div className="home-hello">
+            <header className="hero">
+                <img src="/images/hero_fox.webp" alt="" width={794} height={630} className="hero-fox" fetchPriority="high" />
+                <div className="hero-body">
+                    <div className="hero-stats">
+                        <Link to="/progress" className="chip" aria-label={`Level ${progress.level}, ${progress.xp % XP_PER_LEVEL} von ${XP_PER_LEVEL} Punkten`}>
+                            Level {progress.level}
+                        </Link>
+                        {progress.streakCount > 0 && (
+                            <span className="chip chip-streak" aria-label={`${progress.streakCount} Tage in Folge geübt`}>
+                                <Flame aria-hidden /> {progress.streakCount}
+                            </span>
+                        )}
+                    </div>
                     <h1>Was möchtest du heute üben?</h1>
-                </div>
-                <div className="home-stats">
-                    {progress.streakCount > 0 && (
-                        <span className="chip chip-streak" aria-label={`${progress.streakCount} Tage in Folge geübt`}>
-                            <Flame aria-hidden /> {progress.streakCount}
-                        </span>
-                    )}
-                    <Link to="/progress" className="chip" aria-label={`Level ${progress.level}, ${progress.xp % XP_PER_LEVEL} von ${XP_PER_LEVEL} Punkten`}>
-                        Level {progress.level}
+                    <div className="goal">
+                        <div className="goal-text">
+                            {dailyDone && <Check aria-hidden />}
+                            <strong>{dailyDone ? 'Tagesziel geschafft!' : 'Tagesziel'}</strong>
+                            <span>{dailyDone ? `${progress.dailyXp} Punkte` : `${progress.dailyXp} von ${DAILY_GOAL_XP}`}</span>
+                        </div>
+                        <div className="goal-bar" aria-hidden><span style={{ width: `${dailyPart * 100}%` }} /></div>
+                    </div>
+                    <Link to={next.game.to} className="btn btn-primary hero-go">
+                        <Play aria-hidden />
+                        <span>{last ? 'Weiter' : 'Los geht’s'}: {next.game.title.startsWith('Stufe') ? `Lesen, ${next.game.title}` : next.game.title}</span>
                     </Link>
                 </div>
             </header>
-
-            <section className="today" aria-label="Heute">
-                <div className="today-ring" style={{ '--part': dailyPart } as CSSProperties}>
-                    {dailyDone ? <Check aria-hidden /> : <strong>{progress.dailyXp}</strong>}
-                </div>
-                <div className="today-text">
-                    <h2>{dailyDone ? 'Tagesziel geschafft!' : 'Dein Tagesziel'}</h2>
-                    <p>{dailyDone ? `${progress.dailyXp} Punkte heute. Super gemacht!` : `${progress.dailyXp} von ${DAILY_GOAL_XP} Punkten`}</p>
-                </div>
-                <Link to={next.game.to} className="btn btn-primary today-go">
-                    <Play aria-hidden />
-                    <span>{last ? 'Weiter' : 'Los geht’s'}: {next.game.title.startsWith('Stufe') ? `Lesen, ${next.game.title}` : next.game.title}</span>
-                </Link>
-            </section>
 
             <div className="subjects" role="group" aria-label="Fach wählen">
                 {SUBJECTS.map(s => (
@@ -83,12 +82,12 @@ const MainMenu = () => {
                                 return (
                                     <li key={game.to}>
                                         <Link to={game.to} className="tile">
-                                            <span className="tile-icon" aria-hidden>{game.icon}</span>
+                                            <GameArt id={game.to} />
                                             <span className="tile-text">
                                                 <span className="tile-title">{game.title}</span>
                                                 <span className="tile-example">{game.example}</span>
+                                                {level !== undefined && <LevelStars level={level} />}
                                             </span>
-                                            {level !== undefined && <LevelStars level={level} />}
                                         </Link>
                                     </li>
                                 );
@@ -99,7 +98,7 @@ const MainMenu = () => {
 
                 {subject.id === 'math' && (
                     <Link to="/mate" className="olympiad">
-                        <img src="/images/banner_olympiad.webp" alt="" width={96} height={72} loading="lazy" />
+                        <img src="/images/banner_olympiad.webp" alt="" width={800} height={446} loading="lazy" />
                         <span>
                             <strong>Mathe-Olympiade</strong>
                             <small>Knobelaufgaben für Klasse 1 bis 12</small>
