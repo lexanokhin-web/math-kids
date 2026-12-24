@@ -6,6 +6,7 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import GameHeader from './ui/GameHeader';
 
 const RhymeGameView = () => {
     const navigate = useNavigate();
@@ -103,19 +104,9 @@ const RhymeGameView = () => {
         }
     };
 
-const getDifficultyName = (l: number) => {
-    if (l === 1) return 'Einfach';
-    if (l === 2) return 'Mittel';
-    return 'Schwer';
-};
-
     return (
-        <div className="game-view rhyme-game">
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>←</button>
-                <button className="level-indicator-btn" onClick={() => setShowLevelPicks(true)}>{getDifficultyName(level)}</button>
-                <div className="round-counter">Runde {rounds}/10</div>
-            </div>
+        <div className="play" data-subject="deutsch">
+            <GameHeader title="Reim-Detektiv" step={rounds} total={10} level={level} onLevel={() => setShowLevelPicks(true)} />
 
             <AnimatePresence>
                 {showLevelPicks && (
@@ -131,27 +122,25 @@ const getDifficultyName = (l: number) => {
             </AnimatePresence>
 
             {!showLevelPicks && currentPair && (
-                <div className="rhyme-content">
-                    <h2 className="section-header center">Was reimt sich auf...</h2>
+                <div className="play-stage">
+                    <h2 className="play-q">Was reimt sich?</h2>
                     
                     <motion.div 
-                        className="target-word glass-card"
+                        className="sheet picture"
                         key={currentPair.word}
-                        initial={{ scale: 0.5, opacity: 0 }}
+                        initial={{ scale: 0.9, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                     >
                         <span className="big-emoji">{currentPair.emoji}</span>
-                        <span className="display-word">{currentPair.word}</span>
+                        <span className="word-hint">{currentPair.word}</span>
                     </motion.div>
 
-                    <div className="options-grid">
+                    <div className="choices choices-words">
                         {options.map((opt, i) => (
                             <motion.button
                                 key={`${opt}-${i}`}
-                                className={`opt-btn ${selected === opt ? (isCorrect ? 'correct' : 'wrong') : ''}`}
+                                className={`key choice ${selected === opt ? (isCorrect ? 'is-right' : 'is-wrong') : ''}`}
                                 onClick={() => handleSelect(opt)}
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
                             >
                                 {opt}
                             </motion.button>
@@ -168,30 +157,6 @@ const getDifficultyName = (l: number) => {
                 }}
                 reward={reward}
             />
-
-            <style>{`
-                .rhyme-game { padding: 20px; }
-                .level-indicator-btn {
-                    padding: 8px 16px; border-radius: 20px; background: #6c5ce7;
-                    color: white; border: none; font-weight: 800; cursor: pointer;
-                }
-                .rhyme-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
-                .target-word {
-                    display: flex; flex-direction: column; align-items: center; justify-content: center;
-                    padding: 30px 60px; background: white; color: #1e3a8a; border-radius: 40px;
-                    box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 8px solid #6c5ce7;
-                }
-                .big-emoji { font-size: 5rem; }
-                .display-word { font-size: 2.5rem; font-weight: 800; }
-
-                .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; width: 100%; max-width: 500px; }
-                .opt-btn {
-                    padding: 25px; background: white; border: 4px solid #e2e8f0; border-radius: 24px;
-                    font-size: 1.8rem; font-weight: 800; cursor: pointer; color: #1e3799;
-                }
-                .opt-btn.correct { background: #22c55e; color: white; border-color: #16a34a; }
-                .opt-btn.wrong { background: #ef4444; color: white; border-color: #dc2626; }
-            `}</style>
         </div>
     );
 };

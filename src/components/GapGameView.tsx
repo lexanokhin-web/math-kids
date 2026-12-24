@@ -6,6 +6,7 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import GameHeader from './ui/GameHeader';
 
 const GapGameView = () => {
     const navigate = useNavigate();
@@ -16,6 +17,7 @@ const GapGameView = () => {
     const [showReward, setShowReward] = useState(false);
     const [answer, setAnswer] = useState<string | null>(null);
     
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
     // Level State
     const [playerProgress, setPlayerProgress] = useState(loadProgress());
     const [level, setLevel] = useState(playerProgress.gapLevel || 1);
@@ -71,7 +73,7 @@ const GapGameView = () => {
         }
     }, [handleSelectLevel, level]);
 
-    const handleSelect = (opt: string) => {
+    const handleSelect = (opt: string, idx: number) => {
         if (answer || !currentItem || showReward) return;
 
         if (opt === currentItem.answer) {
@@ -80,22 +82,14 @@ const GapGameView = () => {
             setTimeout(() => startNextRound(), 1500);
         } else {
             soundManager.playIncorrect();
+            setWrongPick(idx);
+            setTimeout(() => setWrongPick(null), 600);
         }
     };
 
-const getDifficultyName = (l: number) => {
-    if (l === 1) return 'Einfach';
-    if (l === 2) return 'Mittel';
-    return 'Schwer';
-};
-
     return (
-        <div className="game-view gap-game">
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>←</button>
-                <button className="level-indicator-btn" onClick={() => setShowLevelPicks(true)}>{getDifficultyName(level)}</button>
-                <div className="round-counter">Runde {rounds}/10</div>
-            </div>
+        <div className="play" data-subject="deutsch">
+            <GameHeader title="Lücken-Füller" step={rounds} total={10} level={level} onLevel={() => setShowLevelPicks(true)} />
 
             <AnimatePresence>
                 {showLevelPicks && (
@@ -111,10 +105,10 @@ const getDifficultyName = (l: number) => {
             </AnimatePresence>
 
             {!showLevelPicks && currentItem && (
-                <div className="gap-content">
-                    <h2 className="section-header center">Fülle die Lücke!</h2>
+                <div className="play-stage">
+                    <h2 className="play-q">Fülle die Lücke!</h2>
                     
-                    <div className="sentence-display glass-card">
+                    <div className="sheet sentence">
                         <span className="gap-emoji">{currentItem.emoji}</span>
                         <div className="words-wrap">
                             {currentItem.sentence.map((w: string, i: number) => {
@@ -123,7 +117,7 @@ const getDifficultyName = (l: number) => {
                                     <span key={i} className={`s-word ${isGap ? 'gap-active' : ''}`}>
                                         {isGap ? (
                                             <span className="filled-text">
-                                                {answer || '______'}
+                                                {answer || '\u00a0'}
                                             </span>
                                         ) : w}
                                     </span>
@@ -132,14 +126,12 @@ const getDifficultyName = (l: number) => {
                         </div>
                     </div>
 
-                    <div className="options-list">
+                    <div className="choices choices-words">
                         {currentItem.options.map((opt: string, i: number) => (
                             <motion.button
                                 key={`${opt}-${i}`}
-                                className={`gap-opt-btn ${answer === opt ? 'correct' : ''}`}
-                                onClick={() => handleSelect(opt)}
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
+                                className={`key choice ${answer === opt ? 'is-right' : wrongPick === i ? 'is-wrong' : ''}`}
+                                onClick={() => handleSelect(opt, i)}
                             >
                                 {opt}
                             </motion.button>
@@ -156,33 +148,6 @@ const getDifficultyName = (l: number) => {
                 }}
                 reward={reward}
             />
-
-            <style>{`
-                .gap-game { padding: 20px; }
-                .level-indicator-btn {
-                    padding: 8px 16px; border-radius: 20px; background: #00b894;
-                    color: white; border: none; font-weight: 800; cursor: pointer;
-                }
-                .gap-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 50px; }
-                .sentence-display {
-                    padding: 40px; border-radius: 40px; background: white;
-                    display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 600px;
-                }
-                .gap-emoji { font-size: 5rem; }
-                .words-wrap {
-                    display: flex; flex-wrap: wrap; gap: 12px; font-size: 2.2rem;
-                    font-weight: 800; justify-content: center; color: #1e3a8a;
-                }
-                .s-word.gap-active { color: #3b82f6; border-bottom: 5px solid #3b82f6; min-width: 140px; text-align: center; }
-                .filled-text { color: #16a34a; }
-
-                .options-list { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
-                .gap-opt-btn {
-                    padding: 15px 35px; background: white; border: 4px solid #3b82f6; border-radius: 24px;
-                    font-size: 1.6rem; font-weight: 800; cursor: pointer; color: #1e3a8a;
-                }
-                .gap-opt-btn.correct { background: #16a34a; color: white; border-color: #15803d; }
-            `}</style>
         </div>
     );
 };

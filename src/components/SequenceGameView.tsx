@@ -5,6 +5,7 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import GameHeader from './ui/GameHeader';
 
 interface SequenceProblem {
     sequence: (number | null)[];
@@ -101,7 +102,7 @@ const SequenceGameView = () => {
     };
 
     const handleSelect = (val: number) => {
-        if (selected || !currentSeq || showReward) return;
+        if (selected !== null || !currentSeq || showReward) return;
         setSelected(val);
         if (val === currentSeq.answer) {
             soundManager.playCorrect();
@@ -117,19 +118,9 @@ const SequenceGameView = () => {
         setShowReward(false);
     };
 
-const getDifficultyName = (l: number) => {
-    if (l === 1) return 'Einfach';
-    if (l === 2) return 'Mittel';
-    return 'Schwer';
-};
-
     return (
-        <div className="game-view sequence-game">
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>←</button>
-                <button className="level-indicator-btn" onClick={() => setShowLevelPicks(true)}>{getDifficultyName(level)}</button>
-                <div className="round-counter">Schritt {rounds}/10</div>
-            </div>
+        <div className="play" data-subject="math">
+            <GameHeader title="Zahlen-Schlange" step={rounds} total={10} level={level} onLevel={() => setShowLevelPicks(true)} />
 
             <AnimatePresence>
                 {showLevelPicks && (
@@ -145,14 +136,14 @@ const getDifficultyName = (l: number) => {
             </AnimatePresence>
 
             {!showLevelPicks && currentSeq && (
-                <div className="sequence-content">
-                    <h2 className="section-header center">Was kommt als Nächstes?</h2>
+                <div className="play-stage">
+                    <h2 className="play-q">Was kommt als Nächstes?</h2>
                     
-                    <div className="sequence-trail">
+                    <div className="sheet sequence-trail">
                         {currentSeq.sequence.map((n, i) => (
                             <motion.div
                                 key={`step-${i}-${n}`}
-                                className={`seq-step ${n === null ? 'missing' : ''}`}
+                                className={`seq-step ${n === null ? (selected === currentSeq.answer ? 'is-right' : 'missing') : ''}`}
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
                                 transition={{ delay: i * 0.1 }}
@@ -162,14 +153,12 @@ const getDifficultyName = (l: number) => {
                         ))}
                     </div>
 
-                    <div className="options-row">
+                    <div className="choices choices-3">
                         {options.map((opt, i) => (
                             <motion.button
                                 key={`${opt}-${i}`}
-                                className={`opt-btn ${selected === opt ? (opt === currentSeq.answer ? 'correct' : 'wrong') : ''}`}
+                                className={`key choice ${selected === opt ? (opt === currentSeq.answer ? 'is-right' : 'is-wrong') : ''}`}
                                 onClick={() => handleSelect(opt)}
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
                             >
                                 {opt}
                             </motion.button>
@@ -183,38 +172,6 @@ const getDifficultyName = (l: number) => {
                 onClose={resetGame}
                 reward={reward}
             />
-
-            <style>{`
-                .sequence-game { padding: 20px; }
-                .level-indicator-btn {
-                    padding: 8px 16px; border-radius: 20px; background: #67e6dc;
-                    color: #1e3799; border: none; font-weight: 800; cursor: pointer;
-                }
-                .sequence-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 60px; }
-                .sequence-trail {
-                    display: flex; gap: 15px; padding: 40px; background: #f8fafc;
-                    border-radius: 40px; border-bottom: 8px solid #cbd5e1;
-                }
-                .seq-step {
-                    width: 85px; height: 85px; background: #3b82f6; color: white; border-radius: 24px;
-                    display: flex; align-items: center; justify-content: center;
-                    font-size: 2.2rem; font-weight: 800; box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-                }
-                .seq-step.missing { background: #e2e8f0; color: #94a3b8; border: 4px dashed #cbd5e1; }
-
-                .options-row { display: flex; gap: 20px; }
-                .opt-btn {
-                    width: 100px; height: 100px; border-radius: 28px; border: 4px solid #4f46e5;
-                    background: white; font-size: 2.5rem; font-weight: 800; cursor: pointer; color: #4f46e5;
-                }
-                .opt-btn.correct { background: #22c55e; color: white; border-color: #16a34a; }
-                .opt-btn.wrong { background: #ef4444; color: white; border-color: #dc2626; }
-
-                @media (max-width: 600px) {
-                    .sequence-trail { padding: 20px; gap: 10px; }
-                    .seq-step { width: 65px; height: 65px; font-size: 1.5rem; }
-                }
-            `}</style>
         </div>
     );
 };

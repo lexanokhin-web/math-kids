@@ -29,13 +29,13 @@ export const isVertical = (mode: GameMode): boolean => {
 
 export const getModeTitle = (mode: GameMode): string => {
     const titles: Record<GameMode, string> = {
-        addition: 'Plusrechnen',
-        subtraction: 'Minusrechnen',
+        addition: 'Plus',
+        subtraction: 'Minus',
         verticalAddition: 'Schriftlich Plus',
         verticalSubtraction: 'Schriftlich Minus',
-        manual: 'Selber tippen',
-        manualAddition: 'Plus (Selber tippen)',
-        manualSubtraction: 'Minus (Selber tippen)'
+        manual: 'Plus & Minus',
+        manualAddition: 'Plus',
+        manualSubtraction: 'Minus'
     };
     return titles[mode] || 'Mathematik';
 };

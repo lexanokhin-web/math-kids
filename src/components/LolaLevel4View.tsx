@@ -5,10 +5,9 @@ const LolaLevel4View = () => {
     return (
         <ReadingViewTemplate 
             data={lolaStoriesLvl4} 
-            title="Stories Lola (Level 4)" 
+            title="Lesen: Stufe 5" 
             storageKey="mathkids_reading_font_size_lvl4"
             defaultFontSize={1.8}
-            showStoriesMode={true}
         />
     );
 };

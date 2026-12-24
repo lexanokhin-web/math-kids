@@ -5,7 +5,7 @@ const LolaLevel2View = () => {
     return (
         <ReadingViewTemplate 
             data={lolaSentencesLvl2} 
-            title="Sentences Lola (Level 2)" 
+            title="Lesen: Stufe 3" 
             storageKey="mathkids_reading_font_size"
             defaultFontSize={2.5}
         />

@@ -5,7 +5,7 @@ const ExtendedSentencesView = () => {
     return (
         <ReadingViewTemplate 
             data={extendedSentences} 
-            title="Extended Sentences" 
+            title="Lesen: Stufe 1" 
             storageKey="mathkids_reading_font_size"
             defaultFontSize={2.2}
         />

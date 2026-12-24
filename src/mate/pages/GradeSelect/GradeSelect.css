@@ -226,7 +226,7 @@
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
     .grade-select {
-        padding: 1.5rem 1rem;
+        padding: 6rem 1rem 1.5rem;
     }
 
     .grade-select__logo {
@@ -246,3 +246,5 @@
         font-size: var(--fs-2xl);
     }
 }
+
+.grade-select__exit, .grade-select__lang .lang-btn { min-height: 44px; }

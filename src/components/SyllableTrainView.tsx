@@ -6,6 +6,7 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import GameHeader from './ui/GameHeader';
 
 const SyllableTrainView = () => {
     const navigate = useNavigate();
@@ -17,6 +18,7 @@ const SyllableTrainView = () => {
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
     
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
     // Level State
     const [playerProgress, setPlayerProgress] = useState(loadProgress());
     const [level, setLevel] = useState(playerProgress.syllableLevel || 1);
@@ -101,21 +103,14 @@ const SyllableTrainView = () => {
             }
         } else {
             soundManager.playIncorrect();
+            setWrongPick(idx);
+            setTimeout(() => setWrongPick(null), 600);
         }
     };
-const getDifficultyName = (l: number) => {
-    if (l === 1) return 'Einfach';
-    if (l === 2) return 'Mittel';
-    return 'Schwer';
-};
 
     return (
-        <div className="game-view syllable-train">
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>←</button>
-                <button className="level-indicator-btn" onClick={() => setShowLevelPicks(true)}>{getDifficultyName(level)}</button>
-                <div className="round-counter">Wort {rounds}/10</div>
-            </div>
+        <div className="play" data-subject="deutsch">
+            <GameHeader title="Silben-Zug" step={rounds} total={10} level={level} onLevel={() => setShowLevelPicks(true)} />
 
             <AnimatePresence>
                 {showLevelPicks && (
@@ -131,13 +126,14 @@ const getDifficultyName = (l: number) => {
             </AnimatePresence>
 
             {!showLevelPicks && currentWord && (
-                <div className="train-game-content">
+                <div className="play-stage">
+                    <h2 className="play-q">Hänge die Silben an den Zug!</h2>
                     <motion.div 
-                        className="image-hint glass-card"
-                        animate={assembled.length === currentWord.syllables.length ? { scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] } : {}}
+                        className="sheet picture"
+                        animate={assembled.length === currentWord.syllables.length ? { scale: [1, 1.06, 1] } : {}}
                     >
                         <span className="big-emoji">{currentWord.emoji}</span>
-                        <span className="word-hint">{assembled.length === currentWord.syllables.length ? currentWord.word : '???'}</span>
+                        <span className="word-hint">{assembled.length === currentWord.syllables.length ? currentWord.word : 'Welches Wort ist das?'}</span>
                     </motion.div>
 
                     <div className="train-track">
@@ -163,13 +159,11 @@ const getDifficultyName = (l: number) => {
                     </div>
 
                     {assembled.length < currentWord.syllables.length && (
-                        <div className="syllable-options">
+                        <div className="choices choices-flow">
                             {options.map((s, i) => (
                                 <motion.button
                                     key={`opt-${i}-${s}`}
-                                    className="syl-btn"
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
+                                    className={`key choice ${wrongPick === i ? 'is-wrong' : ''}`}
                                     onClick={() => handleSyllableClick(s, i)}
                                 >
                                     {s}
@@ -188,38 +182,6 @@ const getDifficultyName = (l: number) => {
                 }}
                 reward={reward}
             />
-
-            <style>{`
-                .syllable-train { padding: 20px; }
-                .level-indicator-btn {
-                    padding: 8px 16px; border-radius: 20px; background: #f39c12;
-                    color: white; border: none; font-weight: 800; cursor: pointer;
-                }
-                .train-game-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
-                .image-hint { padding: 30px; border-radius: 40px; text-align: center; min-width: 200px; }
-                .big-emoji { font-size: 5rem; display: block; }
-                .word-hint { font-size: 1.5rem; font-weight: 800; margin-top: 10px; }
-                .train-track {
-                    display: flex; align-items: flex-end; gap: 5px; padding: 20px;
-                    background: #f8fafc; border-radius: 30px; border-bottom: 8px solid #cbd5e1;
-                    width: 100%; overflow-x: auto; max-width: 800px;
-                }
-                .locomotive { font-size: 4rem; margin-right: 10px; }
-                .wagons-container { display: flex; gap: 8px; }
-                .wagon {
-                    width: 80px; height: 60px; background: #3b82f6; border-radius: 12px;
-                    display: flex; align-items: center; justify-content: center;
-                    color: white; font-weight: 800; font-size: 1.2rem; position: relative;
-                    border-bottom: 4px solid #1d4ed8;
-                }
-                .wagon.empty { background: #e2e8f0; border-bottom-color: #cbd5e1; color: #94a3b8; }
-                .syllable-options { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
-                .syl-btn {
-                    padding: 15px 30px; background: white; border: 4px solid #3b82f6;
-                    border-radius: 20px; font-weight: 800; font-size: 1.5rem;
-                    cursor: pointer; color: #1e3a8a;
-                }
-            `}</style>
         </div>
     );
 };

@@ -5,6 +5,8 @@ import confetti from 'canvas-confetti';
 import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
+import GameHeader from './ui/GameHeader';
+import { CircleQuestionMark } from 'lucide-react';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import {
     getTimeTheme,
@@ -220,7 +222,6 @@ const ClockWordsGameView: React.FC = () => {
         generateClockWordsProblem(level, is24Hour)
     );
     const [round, setRound] = useState(1);
-    const [score, setScore] = useState(0);
     const [streak, setStreak] = useState(0);
 
     const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -271,7 +272,6 @@ const ClockWordsGameView: React.FC = () => {
         setPlayerProgress(updatedProgress);
         setShowLevelPicks(false);
         setRound(1);
-        setScore(0);
         setStreak(0);
         setSelectedOption(null);
         setFeedback(null);
@@ -280,7 +280,7 @@ const ClockWordsGameView: React.FC = () => {
     };
 
     const handleSelectOption = (opt: ClockWordsOption) => {
-        if (feedback === 'correct') return; // Prevent double taps during transition
+        if (feedback !== null || showReward) return; // Prevent double taps during transition
 
         setSelectedOption(opt.phrase);
 
@@ -288,7 +288,6 @@ const ClockWordsGameView: React.FC = () => {
             soundManager.playCorrect();
             setFeedback('correct');
             setShowGermanPhrase(true);
-            setScore(s => s + 1);
             setStreak(s => s + 1);
 
             // Play clean German voiceover ONLY on correct answer
@@ -303,12 +302,10 @@ const ClockWordsGameView: React.FC = () => {
                 });
             }
 
-            // Track progress
-            const res = trackGeneralGame('clockWords');
-            setPlayerProgress(res.progress);
-
+            // Only a finished round counts as a game
             if (round >= 10) {
-                // Finish session
+                const res = trackGeneralGame('clockWords', 35, true);
+                setPlayerProgress(res.progress);
                 setTimeout(() => {
                     setRewardData({
                         xp: 35,
@@ -381,79 +378,21 @@ const ClockWordsGameView: React.FC = () => {
 
     return (
         <div className="clock-game-view clock-words-mode">
-            {/* Header with Nav, Level, Score & Controls */}
-            <div className="game-header">
-                <button
-                    type="button"
-                    className="back-button"
-                    onClick={() => navigate('/')}
-                    aria-label="Zurück zum Hauptmenü"
-                >
-                    ←
+            <GameHeader title="Uhrzeit in Worten" step={round} total={10} level={level} onLevel={() => setShowLevelPicks(true)}>
+                <button type="button" className="tool-btn" onClick={handleToggle24Hour} aria-pressed={is24Hour}>
+                    24 Stunden
                 </button>
-
-                {/* Level Picker Pill */}
-                <div
-                    className="clock-level-badge"
-                    onClick={() => setShowLevelPicks(true)}
-                    role="button"
-                    tabIndex={0}
-                    title="Schwierigkeitsgrad wählen"
-                >
-                    <span>{level === 1 ? '🌱 Einfach' : level === 2 ? '🚀 Mittel' : '👑 Schwer'}</span>
-                    <span className="level-arrow">▼</span>
-                </div>
-
-                <div className="score-display">
-                    <span className="star">⭐</span>
-                    <span>{score}</span>
-                </div>
-
-                {/* 24h vs 12h Toggle */}
-                <button
-                    type="button"
-                    className={`clock-format-toggle ${is24Hour ? 'active' : ''}`}
-                    onClick={handleToggle24Hour}
-                    title="24-Stunden / 12-Stunden Modus wechseln"
-                >
-                    {is24Hour ? '24h' : '12h'}
+                <button type="button" className="tool-btn" onClick={handleToggleHandsColor} aria-pressed={!isMonochrome}>
+                    Farbige Zeiger
                 </button>
-
-                {/* Hands Color Mode Toggle (Bicolor 🔴🔵 vs Monochrome ⚫⚫) */}
-                <button
-                    type="button"
-                    className={`clock-hands-toggle ${isMonochrome ? 'mono' : 'bicolor'}`}
-                    onClick={handleToggleHandsColor}
-                    title={isMonochrome ? 'Zeiger: Einfarbig (Klick für Rot/Blau)' : 'Zeiger: Rot/Blau (Klick für Einfarbig)'}
-                    aria-label="Zeigerfarben wechseln"
-                >
-                    {isMonochrome ? '⚫⚫' : '🔴🔵'}
+                <button type="button" className="tool-btn" onClick={() => setShowInfoModal(true)}>
+                    <CircleQuestionMark aria-hidden /> Hilfe
                 </button>
-
-                {/* Info Help Button */}
-                <button
-                    type="button"
-                    className="clock-info-btn"
-                    onClick={() => setShowInfoModal(true)}
-                    title="Erklärung der Uhrzeiger & Regeln"
-                    aria-label="Hilfe & Zeiger-Erklärung"
-                >
-                    ℹ️
-                </button>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="clock-progress-bar-container">
-                <div
-                    className="clock-progress-bar"
-                    style={{ width: `${(round / 10) * 100}%` }}
-                />
-                <span className="round-counter">Runde {round} / 10</span>
-            </div>
+            </GameHeader>
 
             {/* Daytime Sky Banner (Morgen, Nachmittag, Abend, Nacht) */}
             <motion.div
-                className="daytime-sky-banner"
+                className={`daytime-sky-banner is-${currentTheme.key}`}
                 key={currentTheme.key}
                 style={{ background: currentTheme.skyGradient }}
                 initial={{ opacity: 0.8, y: -6 }}

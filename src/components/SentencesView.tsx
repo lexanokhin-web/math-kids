@@ -5,7 +5,7 @@ const SentencesView = () => {
     return (
         <ReadingViewTemplate 
             data={lolaSentences} 
-            title="Sentences (Lola)" 
+            title="Lesen: Stufe 2" 
             storageKey="mathkids_reading_font_size"
             defaultFontSize={3.0}
         />

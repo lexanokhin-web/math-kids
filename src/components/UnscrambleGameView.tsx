@@ -6,6 +6,7 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import GameHeader from './ui/GameHeader';
 
 const UnscrambleGameView = () => {
     const navigate = useNavigate();
@@ -17,6 +18,7 @@ const UnscrambleGameView = () => {
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
     
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
     // Level State
     const [playerProgress, setPlayerProgress] = useState(loadProgress());
     const [level, setLevel] = useState(playerProgress.unscrambleLevel || 1);
@@ -91,22 +93,14 @@ const UnscrambleGameView = () => {
             }
         } else {
             soundManager.playIncorrect();
+            setWrongPick(idx);
+            setTimeout(() => setWrongPick(null), 600);
         }
     };
 
-const getDifficultyName = (l: number) => {
-    if (l === 1) return 'Einfach';
-    if (l === 2) return 'Mittel';
-    return 'Schwer';
-};
-
     return (
-        <div className="game-view unscramble-game">
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>←</button>
-                <button className="level-indicator-btn" onClick={() => setShowLevelPicks(true)}>{getDifficultyName(level)}</button>
-                <div className="round-counter">Wort {rounds}/10</div>
-            </div>
+        <div className="play" data-subject="deutsch">
+            <GameHeader title="Wort-Salat" step={rounds} total={10} level={level} onLevel={() => setShowLevelPicks(true)} />
 
             <AnimatePresence>
                 {showLevelPicks && (
@@ -122,11 +116,11 @@ const getDifficultyName = (l: number) => {
             </AnimatePresence>
 
             {!showLevelPicks && currentWord && (
-                <div className="unscramble-content">
-                    <h2 className="section-header center">Bringe die Buchstaben in Ordnung!</h2>
+                <div className="play-stage">
+                    <h2 className="play-q">Welches Wort ist das?</h2>
                     
-                    <div className="hint-circle glass-card">
-                        <span className="hint-emoji">{currentWord.emoji}</span>
+                    <div className="sheet picture">
+                        <span className="big-emoji">{currentWord.emoji}</span>
                     </div>
 
                     <div className="assembled-slots">
@@ -137,13 +131,11 @@ const getDifficultyName = (l: number) => {
                         ))}
                     </div>
 
-                    <div className="letter-options">
+                    <div className="choices choices-flow">
                         {options.map((l, i) => (
                             <motion.button
                                 key={`${l}-${i}`}
-                                className="letter-btn"
-                                whileHover={{ scale: 1.1, rotate: 5 }}
-                                whileTap={{ scale: 0.9 }}
+                                className={`key choice ${wrongPick === i ? 'is-wrong' : ''}`}
                                 onClick={() => handlePick(l, i)}
                             >
                                 {l}
@@ -161,34 +153,6 @@ const getDifficultyName = (l: number) => {
                 }}
                 reward={reward}
             />
-
-            <style>{`
-                .unscramble-game { padding: 20px; }
-                .level-indicator-btn {
-                    padding: 8px 16px; border-radius: 20px; background: #e67e22;
-                    color: white; border: none; font-weight: 800; cursor: pointer;
-                }
-                .unscramble-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
-                .hint-circle { width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: white; box-shadow: var(--shadow-lg); border: 6px solid #e67e22; }
-                .hint-emoji { font-size: 5rem; }
-
-                .assembled-slots { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; justify-content: center; }
-                .slot {
-                    width: 55px; height: 75px; background: #f1f5f9; border-bottom: 6px solid #cbd5e1; border-radius: 12px;
-                    display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; color: #1e3a8a;
-                }
-                .slot.filled { background: white; border-color: #e67e22; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-
-                .letter-options { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding-bottom: 40px; }
-                .letter-btn {
-                    width: 65px; height: 65px; background: #e67e22; color: white; border-radius: 18px; border: none; font-size: 1.8rem; font-weight: 800; cursor: pointer; box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
-                }
-
-                @media (max-width: 480px) {
-                    .slot { width: 40px; height: 55px; font-size: 1.5rem; }
-                    .letter-btn { width: 50px; height: 50px; font-size: 1.3rem; }
-                }
-            `}</style>
         </div>
     );
 };

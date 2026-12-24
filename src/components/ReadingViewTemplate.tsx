@@ -1,353 +1,212 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { AArrowDown, AArrowUp, ArrowRight, Languages, Shuffle, Volume2 } from 'lucide-react';
 import { shuffleArray } from '../utils/syllablesData';
-import { trackReading, addXP, loadProgress, updateStreak } from '../utils/progressManager';
+import { addXP, trackReading } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
-import { RARITY_CONFIG } from '../utils/stickerData';
-import type { Sticker } from '../utils/stickerData';
-import confetti from 'canvas-confetti';
-import getTranslation from "../utils/translationData.ts";
-import FontSizeSettings from './FontSizeSettings';
+import getTranslation from '../utils/translationData';
+import GameHeader from './ui/GameHeader';
+import RewardCelebration, { type Reward } from './RewardCelebration';
 
 interface ReadingViewTemplateProps {
     data: string[];
     title: string;
     storageKey: string;
     defaultFontSize?: number;
-    showStoriesMode?: boolean;
+    /** Seconds to read alone before listening and moving on. 0 turns it off. */
+    readFirstSeconds?: number;
+    /** Offer the Russian translation */
+    translate?: boolean;
+    xp?: number;
+    /** Count the card towards reading stickers and achievements */
+    countsAsReading?: boolean;
 }
+
+const MIN_FONT = 1.5;
+const MAX_FONT = 6;
 
 const ReadingViewTemplate = ({
     data,
     title,
     storageKey,
     defaultFontSize = 2.5,
-    showStoriesMode = false
+    readFirstSeconds = 5,
+    translate = true,
+    xp = 10,
+    countsAsReading = true,
 }: ReadingViewTemplateProps) => {
-    const navigate = useNavigate();
-    const [fontSize, setFontSize] = useState(() =>
-        parseFloat(localStorage.getItem(storageKey) || defaultFontSize.toString())
-    );
-    const [elements, setElements] = useState(() => shuffleArray([...data]));
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [isPressed, setIsPressed] = useState(false);
-    const [notification, setNotification] = useState<string | null>(null);
-    const [newSticker, setNewSticker] = useState<Sticker | null>(null);
-    const [highlightIndex, setHighlightIndex] = useState<number>(-1);
-    const [sessionScore, setSessionScore] = useState(0);
-    const [isLocked, setIsLocked] = useState(true);
-    const isSpeakingRef = useRef(false);
-    const lockTimerRef = useRef<number | null>(null);
+    const [fontSize, setFontSize] = useState(() => parseFloat(localStorage.getItem(storageKey) ?? '') || defaultFontSize);
+    const [cards, setCards] = useState(() => shuffleArray([...data]));
+    const [index, setIndex] = useState(0);
+    const [readCount, setReadCount] = useState(0);
+    const [locked, setLocked] = useState(readFirstSeconds > 0);
+    const [speaking, setSpeaking] = useState(false);
+    const [highlight, setHighlight] = useState(-1);
+    const [notice, setNotice] = useState<string | null>(null);
+    const [reward, setReward] = useState<Reward | null>(null);
+    const watchdog = useRef<number | undefined>(undefined);
+
+    const text = cards[index % cards.length];
 
     useEffect(() => {
-        if (isLocked) {
-            if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
-            lockTimerRef.current = setTimeout(() => {
-                setIsLocked(false);
-            }, 5000);
+        if (!locked) return;
+        const timer = setTimeout(() => setLocked(false), readFirstSeconds * 1000);
+        return () => clearTimeout(timer);
+    }, [locked, index, readFirstSeconds]);
+
+    useEffect(() => {
+        if (!notice) return;
+        const timer = setTimeout(() => setNotice(null), 2500);
+        return () => clearTimeout(timer);
+    }, [notice]);
+
+    const stopSpeech = useCallback(() => {
+        clearTimeout(watchdog.current);
+        window.speechSynthesis?.cancel();
+        setSpeaking(false);
+        setHighlight(-1);
+    }, []);
+
+    useEffect(() => () => clearTimeout(watchdog.current), []);
+
+    const speak = (words: string, lang: 'de-DE' | 'ru-RU') => {
+        if (!('speechSynthesis' in window)) {
+            setNotice('Dieses Gerät kann leider nicht vorlesen.');
+            return;
         }
+        stopSpeech();
 
-        return () => {
-            if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
-        };
-    }, [isLocked, currentIndex]); // Lock timer triggered by isLocked or currentIndex change
-
-    const updateFontSize = (size: number) => {
-        setFontSize(size);
-        localStorage.setItem(storageKey, size.toString());
-    };
-
-    const currentElement = elements[currentIndex % elements.length];
-
-    const speak = useCallback((text: string, lang: string = 'de-DE', onEnd?: () => void) => {
-        if (isSpeakingRef.current && lang === 'de-DE') return;
-
-        isSpeakingRef.current = true;
-        soundManager.playClick();
-
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(words);
         utterance.lang = lang;
         utterance.rate = lang === 'de-DE' ? 0.7 : 0.9;
 
-        // Only explicitly pick a voice for non-default languages (like RU) 
-        // to avoid overriding the optimized system default for the primary language (DE).
-        const voices = window.speechSynthesis.getVoices();
-        
-        if (lang.startsWith('ru')) {
-            // Find a Russian voice, prioritizing higher quality ones if possible
-            const russianVoices = voices.filter(v => v.lang.startsWith('ru'));
-            const bestRuVoice = russianVoices.find(v => v.name.includes('Google') || v.name.includes('Natural')) || russianVoices[0];
-            
-            if (bestRuVoice) {
-                utterance.voice = bestRuVoice;
-            }
-        }
-        // For 'de-DE', we'll rely on the browser's default choice on a German device, 
-        // as explicit selection sometimes picks a lower-quality legacy voice.
-
-        if (lang === 'de-DE') {
-            utterance.onboundary = (event) => {
-                if (event.name === 'word') {
-                    const charIndex = event.charIndex;
-                    const textBefore = text.substring(0, charIndex);
-                    const wordIndex = textBefore.trim() === '' ? 0 : textBefore.trim().split(/\s+/).length;
-                    setHighlightIndex(wordIndex);
-                }
+        if (lang === 'ru-RU') {
+            // German keeps the system default voice, which is usually the best one on German devices
+            const russian = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('ru'));
+            const best = russian.find(v => /Google|Natural/.test(v.name)) ?? russian[0];
+            if (best) utterance.voice = best;
+        } else {
+            utterance.onboundary = event => {
+                if (event.name !== 'word') return;
+                const before = words.slice(0, event.charIndex).trim();
+                setHighlight(before === '' ? 0 : before.split(/\s+/).length);
             };
         }
 
-        utterance.onend = () => {
-            isSpeakingRef.current = false;
-            setHighlightIndex(-1);
-            if (onEnd) onEnd();
+        const done = () => {
+            clearTimeout(watchdog.current);
+            setSpeaking(false);
+            setHighlight(-1);
+        };
+        utterance.onend = done;
+        utterance.onerror = event => {
+            // "interrupted" and "canceled" come from our own cancel() before the next utterance
+            if (event.error !== 'interrupted' && event.error !== 'canceled') done();
         };
 
-        window.speechSynthesis.cancel();
+        setSpeaking(true);
         window.speechSynthesis.speak(utterance);
-    }, []);
+        // Some devices without a matching voice never report the end
+        watchdog.current = window.setTimeout(done, 4000 + words.length * 180);
+    };
 
-    const handleTap = useCallback(() => {
-        if (isLocked) {
-            speak("Lies bitte zuerst", 'de-DE');
+    const listen = () => {
+        if (locked) {
+            setNotice('Lies zuerst selbst. Gleich kannst du zuhören.');
             return;
         }
-
-        speak(currentElement, 'de-DE', () => {
-            setSessionScore(s => s + 1);
-
-            // Gamification
-            const { unlockedSticker } = trackReading();
-            const { leveledUp, unlockedAchievement } = addXP(10);
-            updateStreak();
-
-            if (unlockedSticker) {
-                setNewSticker(unlockedSticker);
-                soundManager.playSticker();
-
-                const rarityColor = RARITY_CONFIG[unlockedSticker.rarity].color;
-                confetti({
-                    particleCount: 250,
-                    spread: 120,
-                    origin: { y: 0.6 },
-                    colors: [rarityColor, '#ffffff', '#ffd700']
-                });
-                setTimeout(() => setNewSticker(null), 5000);
-            } else if (leveledUp) {
-                setNotification(`Level Up! Level ${Math.floor(loadProgress().level)}`);
-                soundManager.playLevelUp();
-                confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
-                setTimeout(() => setNotification(null), 3000);
-            } else if (unlockedAchievement) {
-                setNotification(`${unlockedAchievement.title}!`);
-                soundManager.playSuccess();
-                setTimeout(() => setNotification(null), 3000);
-            }
-
-            setCurrentIndex(i => (i + 1) % elements.length);
-            setIsLocked(true);
-        });
-    }, [currentElement, elements.length, speak, isLocked]);
-
-    const handleShuffle = () => {
-        soundManager.playClick();
-        setIsLocked(true);
-        setElements(shuffleArray([...data]));
-        setCurrentIndex(0);
+        speak(text, 'de-DE');
     };
 
-    const handleRepeat = () => {
-        speak(currentElement, 'de-DE');
+    const listenRussian = () => {
+        const translation = getTranslation(text);
+        if (translation) speak(translation, 'ru-RU');
+        else setNotice('Dafür gibt es noch keine Übersetzung.');
     };
 
-    const handleTranslateRU = () => {
-        const translation = getTranslation(currentElement);
-        if (translation) {
-            speak(translation, 'ru-RU');
+    const goNext = () => {
+        stopSpeech();
+        const sticker = countsAsReading ? trackReading().unlockedSticker : null;
+        const { leveledUp, unlockedAchievement } = addXP(xp);
+        setReadCount(count => count + 1);
+        setIndex(i => (i + 1) % cards.length);
+        setLocked(readFirstSeconds > 0);
+
+        if (sticker || leveledUp || unlockedAchievement) {
+            soundManager.playLevelUp();
+            setReward({ xp, sticker, leveledUp, achievement: unlockedAchievement });
         } else {
-            speak("Übersetzung не найдена", 'de-DE');
+            soundManager.playCorrect();
         }
+    };
+
+    const shuffle = () => {
+        stopSpeech();
+        setCards(shuffleArray([...data]));
+        setIndex(0);
+        setLocked(readFirstSeconds > 0);
+    };
+
+    const changeFont = (delta: number) => {
+        const size = Math.min(MAX_FONT, Math.max(MIN_FONT, fontSize + delta));
+        setFontSize(size);
+        localStorage.setItem(storageKey, String(size));
     };
 
     return (
-        <div className="reading-view">
-            <AnimatePresence>
-                {notification && (
-                    <motion.div
-                        className="achievement-notification"
-                        initial={{ y: -100, opacity: 0 }}
-                        animate={{ y: 20, opacity: 1 }}
-                        exit={{ y: -100, opacity: 0 }}
-                    >
-                        {notification}
-                    </motion.div>
-                )}
-
-                {newSticker && (
-                    <motion.div
-                        className="sticker-reward-overlay"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={() => setNewSticker(null)}
-                        style={{ background: 'rgba(0,0,0,0.85)' }}
-                    >
-                        <motion.div
-                            className="reward-card-container"
-                            initial={{ scale: 0.5, rotate: -10 }}
-                            animate={{ scale: 1, rotate: 0 }}
-                            style={{
-                                background: 'white',
-                                padding: '40px',
-                                borderRadius: '40px',
-                                boxShadow: `0 0 50px ${RARITY_CONFIG[newSticker.rarity].color}`,
-                                textAlign: 'center',
-                                maxWidth: '350px',
-                                width: '90%'
-                            }}
-                        >
-                            <motion.h2
-                                className="reward-title"
-                                style={{ color: RARITY_CONFIG[newSticker.rarity].color, fontSize: '2.5rem', marginBottom: '10px' }}
-                            >
-                                NEUER STICKER!
-                            </motion.h2>
-
-                            <motion.div
-                                className="reward-sticker"
-                                style={{ fontSize: '10rem', margin: '20px 0' }}
-                                animate={{
-                                    rotate: [0, 10, -10, 0],
-                                    scale: [1, 1.1, 1]
-                                }}
-                                transition={{ repeat: Infinity, duration: 2 }}
-                            >
-                                {newSticker.emoji}
-                            </motion.div>
-
-                            <h3 style={{ fontSize: '1.8rem', margin: '0 0 10px 0' }}>{newSticker.name}</h3>
-                            <p style={{ color: '#64748b', fontSize: '1.1rem', marginBottom: '20px' }}>
-                                Seltenheit: <span style={{ color: RARITY_CONFIG[newSticker.rarity].color, fontWeight: 'bold' }}>
-                                    {RARITY_CONFIG[newSticker.rarity].name}
-                                </span>
-                            </p>
-
-                            <button
-                                className="reward-close-btn"
-                                onClick={() => setNewSticker(null)}
-                                style={{
-                                    background: RARITY_CONFIG[newSticker.rarity].color,
-                                    color: 'white',
-                                    padding: '12px 30px',
-                                    borderRadius: '15px',
-                                    border: 'none',
-                                    fontSize: '1.2rem',
-                                    fontWeight: 'bold',
-                                    cursor: 'pointer'
-                                }}
-                            >
-                                Super! ✨
-                            </button>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            <div className="reading-header">
-                <button className="back-button" onClick={() => navigate('/')}>
-                    ←
-                </button>
-                <h1 className="reading-title">{title}</h1>
-                <div className="streak-container">
-                    <div className="streak-indicator">
-                        <span>🔥</span>
-                        <span>{loadProgress().streakCount}</span>
-                    </div>
-                    <div className="streak-indicator session" style={{ background: 'var(--c-amber)', color: '#92400e' }}>
-                        <span>⭐</span>
-                        <span>{sessionScore}</span>
-                    </div>
+        <div className="play reading-play" data-subject="reading">
+            <GameHeader title={title} score={readCount}>
+                <div className="tool-group" role="group" aria-label="Schriftgröße">
+                    <button type="button" className="icon-btn" onClick={() => changeFont(-0.5)} disabled={fontSize <= MIN_FONT} aria-label="Schrift kleiner">
+                        <AArrowDown aria-hidden />
+                    </button>
+                    <button type="button" className="icon-btn" onClick={() => changeFont(0.5)} disabled={fontSize >= MAX_FONT} aria-label="Schrift größer">
+                        <AArrowUp aria-hidden />
+                    </button>
                 </div>
-            </div>
-
-            <div className="reading-controls">
-                <button className="control-button" onClick={handleShuffle}>
-                    🔀 Mischen
+                <button type="button" className="btn btn-quiet" onClick={shuffle}>
+                    <Shuffle aria-hidden /> Mischen
                 </button>
-                <button className="control-button ru-btn" onClick={handleTranslateRU} title="Übersetzung (RU)">
-                    RU
-                </button>
-                <button className="control-button" onClick={handleRepeat}>
-                    🔁 Wiederholen
-                </button>
-            </div>
+            </GameHeader>
 
-            <FontSizeSettings fontSize={fontSize} setFontSize={updateFontSize} />
+            <button type="button" className="reading-card" onClick={listen} aria-label={`${text}. Anhören`}>
+                <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                        key={`${index}-${text}`}
+                        className="reading-text"
+                        style={{ fontSize: `${fontSize}rem` }}
+                        initial={{ opacity: 0, x: 30 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -30 }}
+                        transition={{ duration: 0.16 }}
+                    >
+                        {text.split(/\s+/).map((word, i) => (
+                            <span key={i} className={i === highlight ? 'is-spoken' : ''}>{word} </span>
+                        ))}
+                    </motion.span>
+                </AnimatePresence>
+            </button>
 
-            <motion.div
-                className="word-card"
-                onClick={handleTap}
-                onMouseDown={() => setIsPressed(true)}
-                onMouseUp={() => setIsPressed(false)}
-                onMouseLeave={() => setIsPressed(false)}
-                animate={{
-                    scale: isPressed ? 0.96 : 1,
-                    y: isPressed ? 2 : 0
-                }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                style={{
-                    minHeight: showStoriesMode ? '300px' : '200px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    opacity: isLocked ? 0.9 : 1
-                }}
-            >
-                {isLocked && (
-                    <motion.div 
-                        key={`lock-${currentIndex}`}
-                        initial={{ width: '100%' }}
-                        animate={{ width: '0%' }}
-                        transition={{ duration: 5, ease: 'linear' }}
-                        style={{
-                            position: 'absolute',
-                            bottom: 0,
-                            left: 0,
-                            height: '6px',
-                            background: 'var(--c-sky)',
-                            zIndex: 2,
-                            boxShadow: '0 0 10px var(--c-sky)'
-                        }}
-                    />
-                )}
-                <div className="phrase-text" style={{
-                    fontSize: `${fontSize}rem`,
-                    padding: '20px',
-                    wordBreak: 'break-word',
-                    lineHeight: '1.4',
-                    textAlign: 'center'
-                }}>
-                    {currentElement.split(/\s+/).map((word, idx) => (
-                        <span
-                            key={idx}
-                            style={{
-                                color: highlightIndex === idx ? '#3b82f6' : 'inherit',
-                                transition: 'color 0.1s',
-                                display: 'inline-block',
-                                marginRight: '0.25em'
-                            }}
-                        >
-                            {word}
-                        </span>
-                    ))}
-                </div>
-            </motion.div>
-
-            <p style={{ textAlign: 'center', color: '#666', marginTop: 16 }}>
-                {showStoriesMode ? 'Tippe auf die Karte, um die Geschichte zu hören' : 'Tippe auf die Karte, um zuzuhören'}
+            <p className="reading-tip" role="status">
+                {notice ?? (locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}
             </p>
+
+            <div className="reading-actions">
+                <button type="button" className="btn" onClick={listen} aria-disabled={locked}>
+                    <Volume2 aria-hidden className={speaking ? 'is-speaking' : ''} /> Anhören
+                </button>
+                {translate && (
+                    <button type="button" className="btn" onClick={listenRussian} aria-label="Auf Russisch anhören">
+                        <Languages aria-hidden /> RU
+                    </button>
+                )}
+                <button type="button" className="btn btn-primary reading-next" onClick={goNext} disabled={locked}>
+                    {locked && <span key={index} className="reading-wait" style={{ animationDuration: `${readFirstSeconds}s` }} />}
+                    <span>Weiter</span> <ArrowRight aria-hidden />
+                </button>
+            </div>
+
+            <RewardCelebration show={reward !== null} reward={reward} onClose={() => setReward(null)} />
         </div>
     );
 };

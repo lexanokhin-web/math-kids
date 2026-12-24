@@ -6,6 +6,7 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
+import GameHeader from './ui/GameHeader';
 
 interface Card {
     id: string; // "img-id" or "word-id"
@@ -97,19 +98,9 @@ const ImageWordMatchView = () => {
         }
     };
 
-const getDifficultyName = (l: number) => {
-    if (l === 1) return 'Einfach';
-    if (l === 2) return 'Mittel';
-    return 'Schwer';
-};
-
     return (
-        <div className="game-view image-match-game">
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>←</button>
-                <button className="level-indicator-btn" onClick={() => setShowLevelPicks(true)}>{getDifficultyName(level)}</button>
-                <div className="score-display">⭐ {matched.length}/{cards.length / 2}</div>
-            </div>
+        <div className="play" data-subject="deutsch">
+            <GameHeader title="Bild & Wort" step={matched.length} total={cards.length / 2} level={level} onLevel={() => setShowLevelPicks(true)} />
 
             <AnimatePresence>
                 {showLevelPicks && (
@@ -125,21 +116,19 @@ const getDifficultyName = (l: number) => {
             </AnimatePresence>
 
             {!showLevelPicks && cards.length > 0 && (
-                <div className="match-content">
-                    <h2 className="section-header center">Finde die passenden Paare!</h2>
+                <div className="play-stage">
+                    <h2 className="play-q">Finde die passenden Paare!</h2>
                     
                     <div className="match-grid">
                         {cards.map((card, idx) => (
-                            <motion.div
+                            <motion.button
+                                type="button"
                                 key={card.id}
-                                className={`match-card glass-card ${selected.includes(idx) ? 'selected' : ''} ${matched.includes(card.matchId) ? 'matched' : ''}`}
+                                className={`match-card ${selected.includes(idx) ? 'selected' : ''} ${matched.includes(card.matchId) ? 'matched' : ''}`}
                                 onClick={() => handleCardClick(idx)}
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
                             >
                                 <span className={`card-content ${card.type === 'img' ? 'emoji' : 'word'}`}>{card.content}</span>
-                                {matched.includes(card.matchId) && <div className="done-overlay">✨</div>}
-                            </motion.div>
+                            </motion.button>
                         ))}
                     </div>
                 </div>
@@ -153,38 +142,6 @@ const getDifficultyName = (l: number) => {
                 }}
                 reward={reward}
             />
-
-            <style>{`
-                .image-match-game { padding: 20px; }
-                .level-indicator-btn {
-                    padding: 8px 16px; border-radius: 20px; background: #0fbcf9;
-                    color: white; border: none; font-weight: 800; cursor: pointer;
-                }
-                .match-grid {
-                    display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; 
-                    width: 100%; max-width: 800px; margin-top: 40px;
-                }
-                .match-card {
-                    height: 140px; background: white; border-radius: 30px;
-                    display: flex; align-items: center; justify-content: center;
-                    cursor: pointer; position: relative; border: 6px solid #e2e8f0;
-                    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
-                }
-                .match-card.selected { border-color: #0fbcf9; background: #f0fbff; box-shadow: 0 0 20px rgba(15, 188, 249, 0.3); }
-                .match-card.matched { border-color: #05c46b; background: #f0fff4; opacity: 0.6; pointer-events: none; }
-                
-                .card-content.emoji { font-size: 4rem; }
-                .card-content.word { font-size: 1.5rem; font-weight: 800; color: #1e3799; word-break: break-all; padding: 10px; text-align: center; }
-                
-                .done-overlay { position: absolute; top: 10px; right: 10px; font-size: 1.5rem; }
-
-                @media (max-width: 600px) {
-                    .match-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-                    .match-card { height: 110px; border-radius: 20px; }
-                    .card-content.emoji { font-size: 2.5rem; }
-                    .card-content.word { font-size: 0.9rem; }
-                }
-            `}</style>
         </div>
     );
 };

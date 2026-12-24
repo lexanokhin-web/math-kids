@@ -1,9 +1,10 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
 import { useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import confetti from 'canvas-confetti';
+import { Award, Star, TrendingUp } from 'lucide-react';
 import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
-import getTranslation from '../utils/translationData';
+import Modal from './ui/Modal';
 
 export interface Reward {
     xp?: number;
@@ -18,119 +19,49 @@ interface RewardCelebrationProps {
     reward: Reward | null;
 }
 
+const COLORS = ['#2563D9', '#D8404A', '#FF9A3D', '#1F9D57'];
+
 const RewardCelebration = ({ show, onClose, reward }: RewardCelebrationProps) => {
+    const leveledUp = Boolean(reward?.leveledUp);
+
     useEffect(() => {
-        if (show) {
-            // Initial burst
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                origin: { y: 0.6 },
-                colors: ['#4f46e5', '#ec4899', '#f59e0b', '#2dd4bf']
-            });
-
-            // Delayed fireworks if leveled up
-            if (reward?.leveledUp) {
-                const duration = 3 * 1000;
-                const end = Date.now() + duration;
-
-                const frame = () => {
-                    confetti({
-                        particleCount: 2,
-                        angle: 60,
-                        spread: 55,
-                        origin: { x: 0 },
-                        colors: ['#ec4899', '#f59e0b']
-                    });
-                    confetti({
-                        particleCount: 2,
-                        angle: 120,
-                        spread: 55,
-                        origin: { x: 1 },
-                        colors: ['#4f46e5', '#2dd4bf']
-                    });
-
-                    if (Date.now() < end) {
-                        requestAnimationFrame(frame);
-                    }
-                };
-                frame();
-            }
-        }
-    }, [show, reward]);
+        if (!show) return;
+        const burst = (particleCount: number) =>
+            confetti({ particleCount, spread: 80, origin: { y: 0.5 }, colors: COLORS, disableForReducedMotion: true });
+        burst(120);
+        if (!leveledUp) return;
+        const timer = setTimeout(() => burst(160), 600);
+        return () => clearTimeout(timer);
+    }, [show, leveledUp]);
 
     if (!reward) return null;
-
-    const { xp = 10, leveledUp, achievement, sticker } = reward;
+    const { xp = 10, achievement, sticker } = reward;
 
     return (
         <AnimatePresence>
             {show && (
-                <motion.div
-                    className="feedback-overlay celebrate-overlay"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onClick={onClose}
-                >
-                    <motion.div
-                        className="feedback-content celebrate-content reward-content"
-                        initial={{ scale: 0, rotate: -10 }}
-                        animate={{ scale: 1, rotate: 0 }}
-                        exit={{ scale: 0, rotate: 10 }}
-                        onClick={e => e.stopPropagation()}
-                    >
-                        <h2 className="reward-title">✨ Fantastisch! ✨</h2>
-                        
-                        <div className="reward-details">
-                            <div className="reward-item xp">
-                                <span className="icon">⭐</span>
-                                <span>+{xp} XP gesammelt</span>
-                            </div>
-
-                            {leveledUp && (
-                                <motion.div 
-                                    className="reward-item level-up celebrate-pulse"
-                                    initial={{ x: -20, opacity: 0 }}
-                                    animate={{ x: 0, opacity: 1 }}
-                                    transition={{ delay: 0.2 }}
-                                >
-                                    <span className="icon">🏆</span>
-                                    <span>LEVEL UP!</span>
-                                </motion.div>
-                            )}
-
-                            {achievement && (
-                                <motion.div 
-                                    className="reward-item achievement"
-                                    initial={{ x: -20, opacity: 0 }}
-                                    animate={{ x: 0, opacity: 1 }}
-                                    transition={{ delay: 0.4 }}
-                                >
-                                    <span className="icon">🎖️</span>
-                                    <span>{achievement.title}</span>
-                                </motion.div>
-                            )}
-                        </div>
-
-                        {sticker && (
-                            <motion.div 
-                                className="sticker-reveal"
-                                initial={{ scale: 0, y: 50 }}
-                                animate={{ scale: 1, y: 0 }}
-                                transition={{ type: 'spring', damping: 12, delay: 0.6 }}
-                            >
-                                <div className="sticker-glow" />
-                                <span className="sticker-emoji">{sticker.emoji}</span>
-                                <p className="sticker-name">{getTranslation('Neuer Sticker') || 'Neuer Sticker'}: {getTranslation(sticker.name) || sticker.name}</p>
-                            </motion.div>
-                        )}
-
-                        <button className="control-button shimmer-btn" onClick={onClose} style={{ marginTop: 30 }}>
-                            Weiter so! 🚀
-                        </button>
-                    </motion.div>
-                </motion.div>
+                <Modal label="Geschafft" onClose={onClose} showClose={false}>
+                    {sticker ? (
+                        <motion.div
+                            className="reward-sticker-card"
+                            initial={{ scale: 0.4, rotate: -14 }}
+                            animate={{ scale: 1, rotate: -4 }}
+                            transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.15 }}
+                        >
+                            <span aria-hidden>{sticker.emoji}</span>
+                            <strong>{sticker.name}</strong>
+                        </motion.div>
+                    ) : (
+                        <img src="/images/mascot_fox.webp" alt="" width={112} height={112} className="reward-fox" />
+                    )}
+                    <h2>{sticker ? 'Neuer Sticker!' : 'Geschafft!'}</h2>
+                    <ul className="reward-list">
+                        <li><Star aria-hidden /> {xp} Punkte gesammelt</li>
+                        {leveledUp && <li><TrendingUp aria-hidden /> Nächstes Level erreicht</li>}
+                        {achievement && <li><Award aria-hidden /> {achievement.title}</li>}
+                    </ul>
+                    <button type="button" className="btn btn-primary btn-wide" onClick={onClose}>Weiter</button>
+                </Modal>
             )}
         </AnimatePresence>
     );

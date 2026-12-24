@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
 
 :root {
   --color-primary: #6366f1;
@@ -13,7 +12,8 @@
   --c-amber: #fef3c7;
   --c-violet: #ede9fe;
   
-  --font-main: 'Outfit', sans-serif;
+  --font-main: 'Nunito Variable', system-ui, sans-serif;
+  --font-cartoon: var(--font-main);
   
   --radius-sm: 12px;
   --radius-md: 20px;

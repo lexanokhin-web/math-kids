@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { trackGeneralGame, loadProgress } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
+import GameHeader from './ui/GameHeader';
+import { CircleQuestionMark } from 'lucide-react';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import { speakGermanTime } from './ClockGameView';
 
@@ -94,7 +96,6 @@ const ClockPracticeDualView: React.FC = () => {
     };
 
     const [round, setRound] = useState(1);
-    const [score, setScore] = useState(0);
     const [streak, setStreak] = useState(0);
 
     // Mode 1: Dual Time State
@@ -133,7 +134,6 @@ const ClockPracticeDualView: React.FC = () => {
     const handleSwitchMode = (newMode: PracticeMode) => {
         setPracticeMode(newMode);
         setRound(1);
-        setScore(0);
         setStreak(0);
         resetInputs();
         if (newMode === 'dualTime') {
@@ -173,6 +173,7 @@ const ClockPracticeDualView: React.FC = () => {
 
     // Submit Dual Time Answer
     const handleSubmitDualTime = useCallback(() => {
+        if (feedback !== null || showReward) return;
         const valDay = parseInt(dayInput, 10);
         const valNight = parseInt(nightInput, 10);
 
@@ -194,7 +195,6 @@ const ClockPracticeDualView: React.FC = () => {
         if (isDayCorrect && isNightCorrect) {
             soundManager.playCorrect();
             setFeedback('correct');
-            setScore(s => s + 1);
             setStreak(s => s + 1);
 
             playVoice(`Richtig! ${dualProblem.hour12} Uhr und ${dualProblem.hour24} Uhr.`);
@@ -203,10 +203,10 @@ const ClockPracticeDualView: React.FC = () => {
                 confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
             }
 
-            const res = trackGeneralGame('clockDual');
-            setPlayerProgress(res.progress);
-
+            // Only a finished round counts as a game
             if (round >= 10) {
+                const res = trackGeneralGame('clockDual', 40, true);
+                setPlayerProgress(res.progress);
                 setTimeout(() => {
                     setRewardData({
                         xp: 40,
@@ -231,10 +231,11 @@ const ClockPracticeDualView: React.FC = () => {
                 setFeedback(null);
             }, 750);
         }
-    }, [dayInput, nightInput, dualProblem, streak, round, playVoice, nextProblem]);
+    }, [feedback, showReward, dayInput, nightInput, dualProblem, streak, round, playVoice, nextProblem]);
 
     // Handle Draw Hand click on a dial number
     const handleSelectDrawHour = (hourNum: number) => {
+        if (feedback !== null || showReward) return;
         soundManager.playClick();
         setSelectedHourHand(hourNum);
 
@@ -242,7 +243,6 @@ const ClockPracticeDualView: React.FC = () => {
         if (isCorrect) {
             soundManager.playCorrect();
             setFeedback('correct');
-            setScore(s => s + 1);
             setStreak(s => s + 1);
 
             const displayStr = `${drawProblem.targetHourDisplay} Uhr`;
@@ -252,10 +252,10 @@ const ClockPracticeDualView: React.FC = () => {
                 confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
             }
 
-            const res = trackGeneralGame('clockDual');
-            setPlayerProgress(res.progress);
-
+            // Only a finished round counts as a game
             if (round >= 10) {
+                const res = trackGeneralGame('clockDual', 40, true);
+                setPlayerProgress(res.progress);
                 setTimeout(() => {
                     setRewardData({
                         xp: 40,
@@ -315,73 +315,18 @@ const ClockPracticeDualView: React.FC = () => {
 
     return (
         <div className="clock-game-view clock-dual-practice-view">
-            {/* Header */}
-            <div className="game-header">
-                <button
-                    type="button"
-                    className="back-button"
-                    onClick={() => navigate('/')}
-                    aria-label="Zurück zum Hauptmenü"
-                >
-                    ←
-                </button>
-
-                {/* Mode Switcher Tabs */}
-                <div className="header-mode-toggle dual-practice-mode-toggle">
-                    <button
-                        type="button"
-                        className={`toggle-option ${practiceMode === 'dualTime' ? 'active' : ''}`}
-                        onClick={() => handleSwitchMode('dualTime')}
-                        title="1 & 13 Uhr (2 Uhrzeiten)"
-                    >
-                        ☀️🌙 2 Zeiten
-                    </button>
-                    <button
-                        type="button"
-                        className={`toggle-option ${practiceMode === 'drawHand' ? 'active' : ''}`}
-                        onClick={() => handleSwitchMode('drawHand')}
-                        title="Zeiger stellen"
-                    >
-                        ✏️ Zeiger
-                    </button>
+            <GameHeader title="Tag und Nacht" step={round} total={10}>
+                <div className="segmented" role="group" aria-label="Übung">
+                    <button type="button" aria-pressed={practiceMode === 'dualTime'} onClick={() => handleSwitchMode('dualTime')}>2 Uhrzeiten</button>
+                    <button type="button" aria-pressed={practiceMode === 'drawHand'} onClick={() => handleSwitchMode('drawHand')}>Zeiger stellen</button>
                 </div>
-
-                <div className="score-display">
-                    <span className="star">⭐</span>
-                    <span>{score}</span>
-                </div>
-
-                {/* Hand Color Toggle */}
-                <button
-                    type="button"
-                    className={`clock-hands-toggle ${isMonochrome ? 'mono' : 'bicolor'}`}
-                    onClick={handleToggleHandsColor}
-                    title={isMonochrome ? 'Zeiger: Einfarbig (Klick für Rot/Blau)' : 'Zeiger: Rot/Blau (Klick für Einfarbig)'}
-                    aria-label="Zeigerfarben wechseln"
-                >
-                    {isMonochrome ? '⚫⚫' : '🔴🔵'}
+                <button type="button" className="tool-btn" onClick={handleToggleHandsColor} aria-pressed={!isMonochrome}>
+                    Farbige Zeiger
                 </button>
-
-                {/* Helper Mascot & 24h Diagram Button */}
-                <button
-                    type="button"
-                    className="clock-info-btn mascot-diagram-btn"
-                    onClick={() => setShowHelperDiagram(true)}
-                    title="24-Stunden Rad (Hilfe)"
-                    aria-label="24h Übersicht"
-                >
-                    💡 24h
+                <button type="button" className="tool-btn" onClick={() => setShowHelperDiagram(true)}>
+                    <CircleQuestionMark aria-hidden /> Hilfe
                 </button>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="clock-progress-bar-container">
-                <div
-                    className="clock-progress-bar"
-                    style={{ width: `${(round / 10) * 100}%` }}
-                />
-                <span className="round-counter">Aufgabe {round} / 10</span>
-            </div>
+            </GameHeader>
 
             {/* Main Interactive Card */}
             <motion.div

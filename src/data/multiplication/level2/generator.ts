@@ -1,16 +1,8 @@
 import type { MultiplicationExerciseL2 } from './types';
+import { buildOptions } from '../options';
 
 function getRandomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function shuffleArray<T>(array: T[]): T[] {
-  const arr = [...array];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
 }
 
 export function generateLevel2Exercise(index: number): MultiplicationExerciseL2 {
@@ -23,12 +15,7 @@ export function generateLevel2Exercise(index: number): MultiplicationExerciseL2 
   const wrong2 = Math.max(1, product + (Math.random() > 0.5 ? b : -b) || product - 3);
   const wrong3 = Math.max(1, product + getRandomInt(-6, 6));
 
-  const rawOptions = Array.from(new Set([product, wrong1, wrong2, wrong3])).map(String);
-  while (rawOptions.length < 4) {
-    const extra = String(product + rawOptions.length * 2);
-    if (!rawOptions.includes(extra)) rawOptions.push(extra);
-  }
-  const options = shuffleArray(rawOptions);
+  const options = buildOptions(product, [wrong1, wrong2, wrong3]);
   const correctIndex = options.indexOf(String(product));
 
   return {
@@ -42,8 +29,8 @@ export function generateLevel2Exercise(index: number): MultiplicationExerciseL2 
     options,
     correctIndex,
     hint: {
-      de: `${a} × ${b} = ${product}`,
-      ru: `${a} × ${b} = ${product}`
+      de: `Denk an ${a} × ${b - 1} = ${a * (b - 1)}. Jetzt noch ${a} dazu.`,
+      ru: `Вспомни: ${a} × ${b - 1} = ${a * (b - 1)}. Теперь прибавь ещё ${a}.`
     }
   };
 }

@@ -10,6 +10,8 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
 import RewardCelebration, { type Reward } from './RewardCelebration';
+import GameHeader from './ui/GameHeader';
+import { Lightbulb } from 'lucide-react';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 
 interface SortedColumns {
@@ -263,38 +265,13 @@ const WortartenGameView: React.FC = () => {
         handleSort(colType);
     };
 
-    const getDifficultyName = (l: number) => {
-        if (l === 1) return 'Stufe 1: Basis';
-        if (l === 2) return 'Stufe 2: Entdecker';
-        return 'Stufe 3: Profi';
-    };
-
     return (
         <div className="game-view wortarten-game-view">
-            {/* Navigation Header */}
-            <div className="wortarten-nav glass-card">
-                <button className="back-button" onClick={() => navigate('/')} title="Hauptmenü">
-                    ←
+            <GameHeader title="Wortarten" step={currentIndex + 1} total={roundItems.length || 10} level={level} onLevel={() => setShowLevelPicks(true)}>
+                <button type="button" className="tool-btn" onClick={() => setShowRulesModal(true)}>
+                    <Lightbulb aria-hidden /> Regeln
                 </button>
-
-                <div className="wortarten-header-title">
-                    <div className="title-row">
-                        <span className="title-icon">🏷️</span>
-                        <h1 className="title-text">Wortarten-Sortierer</h1>
-                    </div>
-                    <button className="level-badge-btn" onClick={() => setShowLevelPicks(true)}>
-                        {getDifficultyName(level)} ▼
-                    </button>
-                </div>
-
-                <button 
-                    className="rules-btn" 
-                    onClick={() => setShowRulesModal(true)}
-                    title="Wortarten-Regeln"
-                >
-                    💡 Regeln
-                </button>
-            </div>
+            </GameHeader>
 
             {/* Mascot Banner */}
             <div className="mascot-bar glass-card">
@@ -315,21 +292,6 @@ const WortartenGameView: React.FC = () => {
                         🔥 {streak}x Serie!
                     </motion.div>
                 )}
-            </div>
-
-            {/* Progress Pills */}
-            <div className="progress-container">
-                <div className="progress-pills">
-                    {roundItems.map((_, i) => (
-                        <div
-                            key={i}
-                            className={`pill ${i < currentIndex ? 'done' : i === currentIndex ? 'active' : ''}`}
-                        />
-                    ))}
-                </div>
-                <div className="counter-text">
-                    {Math.min(currentIndex + 1, roundItems.length)} / {roundItems.length}
-                </div>
             </div>
 
             {/* Level Selection Modal */}
@@ -476,19 +438,19 @@ const WortartenGameView: React.FC = () => {
                                     className="quick-btn nomen"
                                     onClick={() => handleSort('nomen')}
                                 >
-                                    🔵 Nomen
+                                    Nomen
                                 </button>
                                 <button 
                                     className="quick-btn verb"
                                     onClick={() => handleSort('verb')}
                                 >
-                                    🔴 Verb
+                                    Verb
                                 </button>
                                 <button 
                                     className="quick-btn adjektiv"
                                     onClick={() => handleSort('adjektiv')}
                                 >
-                                    🟡 Adjektiv
+                                    Adjektiv
                                 </button>
                             </div>
                         </motion.div>
@@ -583,7 +545,7 @@ const WortartenGameView: React.FC = () => {
 
                     <div className="complete-summary-grid">
                         <div className="summary-col nomen">
-                            <h4>🔵 Nomen ({sortedColumns.nomen.length})</h4>
+                            <h4>Nomen ({sortedColumns.nomen.length})</h4>
                             <div className="summary-chips">
                                 {sortedColumns.nomen.map(w => (
                                     <span key={w.id} className="chip">{w.emoji} {w.word}</span>
@@ -601,7 +563,7 @@ const WortartenGameView: React.FC = () => {
                         </div>
 
                         <div className="summary-col adjektiv">
-                            <h4>🟡 Adjektive ({sortedColumns.adjektiv.length})</h4>
+                            <h4>Adjektive ({sortedColumns.adjektiv.length})</h4>
                             <div className="summary-chips">
                                 {sortedColumns.adjektiv.map(w => (
                                     <span key={w.id} className="chip">{w.emoji} {w.word}</span>
@@ -641,79 +603,6 @@ const WortartenGameView: React.FC = () => {
                     min-height: 100vh;
                     box-sizing: border-box;
                 }
-
-                /* Nav Header */
-                .wortarten-nav {
-                    width: 100%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    padding: 12px 18px;
-                    border-radius: 24px;
-                    margin-bottom: 12px;
-                    gap: 12px;
-                }
-
-                .back-button {
-                    font-size: 1.6rem;
-                    background: #f1f5f9;
-                    border: none;
-                    width: 44px;
-                    height: 44px;
-                    border-radius: 14px;
-                    cursor: pointer;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-weight: 800;
-                    color: #334155;
-                    transition: transform 0.15s;
-                }
-                .back-button:hover { transform: scale(1.08); }
-
-                .wortarten-header-title {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    gap: 4px;
-                }
-
-                .title-row {
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                }
-                .title-icon { font-size: 1.4rem; }
-                .title-text {
-                    font-size: 1.35rem;
-                    font-weight: 900;
-                    color: #1e293b;
-                    margin: 0;
-                }
-
-                .level-badge-btn {
-                    padding: 4px 14px;
-                    border-radius: 16px;
-                    background: #eff6ff;
-                    color: #2563eb;
-                    border: 1px solid #bfdbfe;
-                    font-weight: 700;
-                    font-size: 0.82rem;
-                    cursor: pointer;
-                }
-
-                .rules-btn {
-                    padding: 8px 14px;
-                    border-radius: 14px;
-                    background: #fef3c7;
-                    color: #b45309;
-                    border: none;
-                    font-weight: 800;
-                    font-size: 0.88rem;
-                    cursor: pointer;
-                    transition: transform 0.15s;
-                }
-                .rules-btn:hover { transform: scale(1.05); }
 
                 /* Mascot Banner */
                 .mascot-bar {
@@ -760,40 +649,6 @@ const WortartenGameView: React.FC = () => {
                     border-radius: 16px;
                     font-size: 0.9rem;
                     white-space: nowrap;
-                }
-
-                /* Progress Row */
-                .progress-container {
-                    width: 100%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    margin-bottom: 16px;
-                    padding: 0 4px;
-                }
-
-                .progress-pills {
-                    display: flex;
-                    gap: 6px;
-                }
-                .pill {
-                    width: 14px;
-                    height: 14px;
-                    border-radius: 50%;
-                    background: #e2e8f0;
-                    transition: all 0.3s;
-                }
-                .pill.done { background: #22c55e; }
-                .pill.active {
-                    background: #3b82f6;
-                    transform: scale(1.35);
-                    box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
-                }
-
-                .counter-text {
-                    font-weight: 800;
-                    color: #64748b;
-                    font-size: 0.9rem;
                 }
 
                 /* Active Word Section */

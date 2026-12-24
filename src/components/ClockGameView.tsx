@@ -5,6 +5,8 @@ import confetti from 'canvas-confetti';
 import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
+import GameHeader from './ui/GameHeader';
+import { CircleQuestionMark, Grid2x2, Keyboard } from 'lucide-react';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 
 export type TimeOfDay = 'morning' | 'day' | 'evening' | 'night';
@@ -370,7 +372,6 @@ const ClockGameView: React.FC = () => {
         generateClockProblem(level, is24Hour)
     );
     const [round, setRound] = useState(1);
-    const [score, setScore] = useState(0);
     const [streak, setStreak] = useState(0);
 
     // Input Mode: 'manual' (type hour & minute) vs 'choice' (choose from 4)
@@ -432,7 +433,6 @@ const ClockGameView: React.FC = () => {
         setPlayerProgress(updatedProgress);
         setShowLevelPicks(false);
         setRound(1);
-        setScore(0);
         setStreak(0);
         setHourInput('');
         setMinuteInput('');
@@ -461,7 +461,6 @@ const ClockGameView: React.FC = () => {
             soundManager.playCorrect();
             setFeedback('correct');
             setShowGermanPhrase(true);
-            setScore(s => s + 10 + streak * 2);
             setStreak(st => st + 1);
 
             // Trigger smart German audio pronunciation
@@ -630,84 +629,29 @@ const ClockGameView: React.FC = () => {
 
     return (
         <div className="game-view clock-game-view">
-            {/* Header */}
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>
-                    ←
-                </button>
-
-                <div className="clock-level-badge" onClick={() => setShowLevelPicks(true)}>
-                    <span>{level === 1 ? '🌱 Einfach' : level === 2 ? '🚀 Mittel' : '👑 Schwer'}</span>
-                    <span className="level-arrow">▼</span>
-                </div>
-
-                <div className="score-display">
-                    <span className="star">⭐</span>
-                    <span>{score}</span>
-                </div>
-
-                {/* 24h vs 12h Toggle */}
-                <button
-                    type="button"
-                    className={`clock-format-toggle ${is24Hour ? 'active' : ''}`}
-                    onClick={handleToggle24Hour}
-                    title="24-Stunden / 12-Stunden Modus wechseln"
-                >
-                    {is24Hour ? '24h' : '12h'}
-                </button>
-
-                {/* Hands Color Mode Toggle (Bicolor 🔴🔵 vs Monochrome ⚫⚫) */}
-                <button
-                    type="button"
-                    className={`clock-hands-toggle ${isMonochrome ? 'mono' : 'bicolor'}`}
-                    onClick={handleToggleHandsColor}
-                    title={isMonochrome ? 'Zeiger: Einfarbig (Klick für Rot/Blau)' : 'Zeiger: Rot/Blau (Klick für Einfarbig)'}
-                    aria-label="Zeigerfarben wechseln"
-                >
-                    {isMonochrome ? '⚫⚫' : '🔴🔵'}
-                </button>
-
-                {/* Info Help Button */}
-                <button
-                    type="button"
-                    className="clock-info-btn"
-                    onClick={() => setShowInfoModal(true)}
-                    title="Erklärung der Uhrzeiger"
-                    aria-label="Hilfe & Zeiger-Erklärung"
-                >
-                    ℹ️
-                </button>
-
-                {/* Input Mode Toggle */}
-                <div className="header-mode-toggle">
-                    <button
-                        type="button"
-                        className={`toggle-option ${inputMode === 'manual' ? 'active' : ''}`}
-                        onClick={() => setInputMode('manual')}
-                        title="Tippen"
-                    >
-                        ✍️
+            <GameHeader title="Uhr lesen" step={round} total={10} level={level} onLevel={() => setShowLevelPicks(true)}>
+                <div className="segmented" role="group" aria-label="Antworten">
+                    <button type="button" aria-pressed={inputMode === 'choice'} onClick={() => setInputMode('choice')} aria-label="Aus 4 wählen">
+                        <Grid2x2 aria-hidden />
                     </button>
-                    <button
-                        type="button"
-                        className={`toggle-option ${inputMode === 'choice' ? 'active' : ''}`}
-                        onClick={() => setInputMode('choice')}
-                        title="4 Optionen"
-                    >
-                        🔲
+                    <button type="button" aria-pressed={inputMode === 'manual'} onClick={() => setInputMode('manual')} aria-label="Selbst tippen">
+                        <Keyboard aria-hidden />
                     </button>
                 </div>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="clock-progress-bar-container">
-                <div className="clock-progress-bar" style={{ width: `${(round / 10) * 100}%` }} />
-                <span className="round-counter">Aufgabe {round} / 10</span>
-            </div>
+                <button type="button" className="tool-btn" onClick={handleToggle24Hour} aria-pressed={is24Hour}>
+                    24 Stunden
+                </button>
+                <button type="button" className="tool-btn" onClick={handleToggleHandsColor} aria-pressed={!isMonochrome}>
+                    Farbige Zeiger
+                </button>
+                <button type="button" className="tool-btn" onClick={() => setShowInfoModal(true)}>
+                    <CircleQuestionMark aria-hidden /> Hilfe
+                </button>
+            </GameHeader>
 
             {/* Daytime Sky Banner (Утро / День / Вечер / Ночь) */}
             <motion.div
-                className="daytime-sky-banner"
+                className={`daytime-sky-banner is-${currentTheme.key}`}
                 style={{ background: currentTheme.skyGradient }}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1111,7 +1055,7 @@ const ClockGameView: React.FC = () => {
                             className={`digital-slot hour-slot ${activeField === 'hours' ? 'active' : ''} ${feedback === 'incorrect' ? 'slot-error' : ''}`}
                             onClick={() => setActiveField('hours')}
                         >
-                            <span className="slot-label">STUNDE {is24Hour ? '(0–23)' : '(1–12)'}</span>
+                            <span className="slot-label">Stunde</span>
                             <span className="slot-value">
                                 {hourInput ? (hourInput.length === 1 ? `0${hourInput}` : hourInput) : '--'}
                             </span>
@@ -1123,7 +1067,7 @@ const ClockGameView: React.FC = () => {
                             className={`digital-slot minute-slot ${activeField === 'minutes' ? 'active' : ''} ${feedback === 'incorrect' ? 'slot-error' : ''}`}
                             onClick={() => setActiveField('minutes')}
                         >
-                            <span className="slot-label">MINUTE (0–59)</span>
+                            <span className="slot-label">Minute</span>
                             <span className="slot-value">
                                 {minuteInput ? (minuteInput.length === 1 ? `0${minuteInput}` : minuteInput) : '--'}
                             </span>

@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     artikelKlasse2List, 
@@ -11,6 +10,8 @@ import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressM
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
 import RewardCelebration, { type Reward } from './RewardCelebration';
+import GameHeader from './ui/GameHeader';
+import { Flame, Lightbulb } from 'lucide-react';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 
 type GameMode = 'quiz' | 'baskets';
@@ -26,7 +27,6 @@ const CATEGORIES: { id: 'all' | WortKategorie; label: string; icon: string }[] =
 ];
 
 const ArtikelGameView: React.FC = () => {
-    const navigate = useNavigate();
 
     // Player Progress & Level
     const [playerProgress, setPlayerProgress] = useState(loadProgress());
@@ -179,47 +179,18 @@ const ArtikelGameView: React.FC = () => {
 
     const currentItem = currentItems[currentIndex];
 
-    const getDifficultyName = (l: number) => {
-        if (l === 1) return 'Stufe 1: Basis';
-        if (l === 2) return 'Stufe 2: Entdecker';
-        return 'Stufe 3: Profi';
-    };
-
     return (
         <div className="game-view artikel-game-view">
-            {/* Header */}
-            <div className="artikel-nav-header glass-card">
-                <button className="back-button" onClick={() => navigate('/')} title="Hauptmenü">
-                    ←
+            <GameHeader title="Der, die, das" step={currentIndex + 1} total={currentItems.length || 10} level={level} onLevel={() => setShowLevelPicks(true)}>
+                <div className="segmented" role="group" aria-label="Spielart">
+                    <button type="button" aria-pressed={mode === 'quiz'} onClick={() => setMode('quiz')}>Quiz</button>
+                    <button type="button" aria-pressed={mode === 'baskets'} onClick={() => setMode('baskets')}>Körbe</button>
+                </div>
+                <button type="button" className="tool-btn" onClick={() => setShowTipsModal(true)}>
+                    <Lightbulb aria-hidden /> Tipps
                 </button>
-
-                <div className="artikel-header-center">
-                    <div className="artikel-title-badge">
-                        <span className="badge-icon">👑</span>
-                        <span className="badge-text">2. Klasse Deutsch</span>
-                    </div>
-                    <button className="level-pill-btn" onClick={() => setShowLevelPicks(true)}>
-                        {getDifficultyName(level)} ▼
-                    </button>
-                </div>
-
-                <div className="artikel-header-actions">
-                    <button 
-                        className="rule-tips-btn" 
-                        onClick={() => setShowTipsModal(true)}
-                        title="Artikel-Regeln ansehen"
-                    >
-                        💡 Tipps
-                    </button>
-                    <button 
-                        className="mode-toggle-btn"
-                        onClick={() => setMode(m => m === 'quiz' ? 'baskets' : 'quiz')}
-                        title="Modus wechseln"
-                    >
-                        {mode === 'quiz' ? '🧺 Körbe' : '⚡ Quiz'}
-                    </button>
-                </div>
-            </div>
+                {streak > 1 && <span className="chip chip-streak"><Flame aria-hidden /> {streak} am Stück</span>}
+            </GameHeader>
 
             {/* Category Filter Pills */}
             <div className="category-scroll-bar">
@@ -233,28 +204,6 @@ const ArtikelGameView: React.FC = () => {
                         <span>{cat.label}</span>
                     </button>
                 ))}
-            </div>
-
-            {/* Progress & Streak Bar */}
-            <div className="artikel-stats-bar">
-                <div className="progress-pills-row">
-                    {currentItems.map((_, i) => (
-                        <div
-                            key={i}
-                            className={`pill ${i < currentIndex ? 'done' : i === currentIndex ? 'active' : ''}`}
-                        />
-                    ))}
-                </div>
-                {streak > 1 && (
-                    <motion.div 
-                        className="streak-badge"
-                        initial={{ scale: 0.8 }}
-                        animate={{ scale: [1, 1.15, 1] }}
-                        transition={{ repeat: Infinity, duration: 2 }}
-                    >
-                        🔥 {streak}x Serie!
-                    </motion.div>
-                )}
             </div>
 
             {/* Level selection overlay */}
@@ -386,7 +335,6 @@ const ArtikelGameView: React.FC = () => {
                                 className="gender-btn der"
                                 onClick={() => handleSelect('der')}
                             >
-                                <span className="btn-color-dot">🔵</span>
                                 <span className="btn-label">DER</span>
                                 <span className="btn-sub">männlich</span>
                             </motion.button>
@@ -397,7 +345,6 @@ const ArtikelGameView: React.FC = () => {
                                 className="gender-btn die"
                                 onClick={() => handleSelect('die')}
                             >
-                                <span className="btn-color-dot">🔴</span>
                                 <span className="btn-label">DIE</span>
                                 <span className="btn-sub">weiblich</span>
                             </motion.button>
@@ -408,7 +355,6 @@ const ArtikelGameView: React.FC = () => {
                                 className="gender-btn das"
                                 onClick={() => handleSelect('das')}
                             >
-                                <span className="btn-color-dot">🟢</span>
                                 <span className="btn-label">DAS</span>
                                 <span className="btn-sub">sächlich</span>
                             </motion.button>
@@ -500,91 +446,6 @@ const ArtikelGameView: React.FC = () => {
                     min-height: 100vh;
                 }
 
-                .artikel-nav-header {
-                    width: 100%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    padding: 12px 18px;
-                    border-radius: 24px;
-                    margin-bottom: 12px;
-                    gap: 12px;
-                }
-
-                .back-button {
-                    font-size: 1.6rem;
-                    background: #f1f5f9;
-                    border: none;
-                    width: 44px;
-                    height: 44px;
-                    border-radius: 14px;
-                    cursor: pointer;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-weight: 800;
-                    color: #334155;
-                    transition: transform 0.15s;
-                }
-                .back-button:hover { transform: scale(1.08); }
-
-                .artikel-header-center {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    gap: 4px;
-                }
-
-                .artikel-title-badge {
-                    display: flex;
-                    align-items: center;
-                    gap: 6px;
-                    font-weight: 800;
-                    font-size: 1.1rem;
-                    color: #1e293b;
-                }
-
-                .level-pill-btn {
-                    padding: 4px 14px;
-                    border-radius: 16px;
-                    background: #eff6ff;
-                    color: #2563eb;
-                    border: 1px solid #bfdbfe;
-                    font-weight: 700;
-                    font-size: 0.85rem;
-                    cursor: pointer;
-                    transition: all 0.2s;
-                }
-                .level-pill-btn:hover {
-                    background: #dbeafe;
-                }
-
-                .artikel-header-actions {
-                    display: flex;
-                    gap: 8px;
-                }
-
-                .rule-tips-btn, .mode-toggle-btn {
-                    padding: 8px 12px;
-                    border-radius: 14px;
-                    border: none;
-                    font-weight: 700;
-                    font-size: 0.85rem;
-                    cursor: pointer;
-                    transition: transform 0.15s;
-                }
-                .rule-tips-btn {
-                    background: #fef3c7;
-                    color: #b45309;
-                }
-                .mode-toggle-btn {
-                    background: #e0e7ff;
-                    color: #4338ca;
-                }
-                .rule-tips-btn:hover, .mode-toggle-btn:hover {
-                    transform: scale(1.05);
-                }
-
                 .category-scroll-bar {
                     display: flex;
                     gap: 8px;
@@ -615,45 +476,6 @@ const ArtikelGameView: React.FC = () => {
                     color: white;
                     border-color: #3b82f6;
                     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-                }
-
-                .artikel-stats-bar {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    width: 100%;
-                    margin-bottom: 20px;
-                    padding: 0 4px;
-                }
-
-                .progress-pills-row {
-                    display: flex;
-                    gap: 6px;
-                    flex-wrap: wrap;
-                }
-                .pill {
-                    width: 14px;
-                    height: 14px;
-                    border-radius: 50%;
-                    background: #e2e8f0;
-                    transition: all 0.3s;
-                }
-                .pill.done {
-                    background: #22c55e;
-                }
-                .pill.active {
-                    background: #3b82f6;
-                    transform: scale(1.35);
-                    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
-                }
-
-                .streak-badge {
-                    font-weight: 900;
-                    color: #ea580c;
-                    background: #ffedd5;
-                    padding: 4px 12px;
-                    border-radius: 14px;
-                    font-size: 0.85rem;
                 }
 
                 .artikel-play-area {

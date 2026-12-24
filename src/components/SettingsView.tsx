@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, type ReactNode } from 'react';
+import { Check, Grid2x2, Keyboard } from 'lucide-react';
 import { colorSchemes } from '../utils/theme';
 import { soundManager } from '../utils/soundManager';
 
@@ -8,184 +8,105 @@ interface SettingsViewProps {
     onThemeChange: (id: string) => void;
 }
 
+const MIN = 5;
+const MAX = 1000;
+const PRESETS = [
+    { value: 10, label: 'bis 10' },
+    { value: 20, label: 'bis 20' },
+    { value: 50, label: 'bis 50' },
+    { value: 100, label: 'bis 100' },
+    { value: 1000, label: 'bis 1000' },
+];
+
+const Setting = ({ title, desc, children }: { title: string; desc?: string; children: ReactNode }) => (
+    <section className="panel">
+        <h2>{title}</h2>
+        {desc && <p className="panel-desc">{desc}</p>}
+        {children}
+    </section>
+);
+
 const SettingsView = ({ themeId, onThemeChange }: SettingsViewProps) => {
-    const navigate = useNavigate();
-    const [soundEnabled, setSoundEnabled] = useState(soundManager.isEnabled());
-    const [inputMode, setInputModeState] = useState<'choice' | 'manual'>(() => {
-        return (localStorage.getItem('mathkids_input_mode') as 'choice' | 'manual') || 'choice';
-    });
-    const [difficulty, setDifficulty] = useState<number>(() => {
-        const stored = localStorage.getItem('mathkids_difficulty');
-        return stored ? parseInt(stored, 10) : 10;
-    });
-    const [inputValue, setInputValue] = useState<string>(String(difficulty));
+    const [sound, setSound] = useState(() => soundManager.isEnabled());
+    const [inputMode, setInputMode] = useState(() => localStorage.getItem('mathkids_input_mode') ?? 'choice');
+    const [maxNumber, setMaxNumber] = useState(() => parseInt(localStorage.getItem('mathkids_difficulty') ?? '', 10) || 10);
+    const [draft, setDraft] = useState(String(maxNumber));
 
-    useEffect(() => {
-        localStorage.setItem('mathkids_difficulty', String(difficulty));
-    }, [difficulty]);
-
-    const handleSoundToggle = () => {
-        const newValue = !soundEnabled;
-        setSoundEnabled(newValue);
-        soundManager.setEnabled(newValue);
+    const saveMaxNumber = (value: number) => {
+        const safe = Math.min(MAX, Math.max(MIN, Math.round(value) || MIN));
+        setMaxNumber(safe);
+        setDraft(String(safe));
+        localStorage.setItem('mathkids_difficulty', String(safe));
     };
 
-    const handleInputModeChange = (mode: 'choice' | 'manual') => {
-        setInputModeState(mode);
+    const toggleSound = () => {
+        soundManager.setEnabled(!sound);
+        setSound(!sound);
+        if (!sound) soundManager.playCorrect();
+    };
+
+    const chooseInput = (mode: 'choice' | 'manual') => {
+        setInputMode(mode);
         localStorage.setItem('mathkids_input_mode', mode);
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const val = e.target.value;
-        setInputValue(val);
-        const parsed = parseInt(val, 10);
-        if (!isNaN(parsed) && parsed >= 5 && parsed <= 1000) {
-            setDifficulty(parsed);
-        }
-    };
-
-    const handleInputBlur = () => {
-        const parsed = parseInt(inputValue, 10);
-        if (isNaN(parsed) || parsed < 5) {
-            setDifficulty(5);
-            setInputValue('5');
-        } else if (parsed > 1000) {
-            setDifficulty(1000);
-            setInputValue('1000');
-        } else {
-            setDifficulty(parsed);
-            setInputValue(String(parsed));
-        }
-    };
-
-    const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const val = parseInt(e.target.value, 10);
-        setDifficulty(val);
-        setInputValue(String(val));
-    };
-
-    const handlePresetClick = (val: number) => {
-        setDifficulty(val);
-        setInputValue(String(val));
-    };
-
-    const quickPresets = [10, 20, 50, 100, 1000];
-
     return (
-        <div className="settings-view">
-            <div className="reading-header">
-                <button className="back-button" onClick={() => navigate('/')}>
-                    ←
+        <div className="page">
+            <h1 className="page-h1">Optionen</h1>
+
+            <Setting title="Zahlenraum" desc="So groß werden die Zahlen bei Plus und Minus.">
+                <div className="pick-row" role="group" aria-label="Zahlenraum">
+                    {PRESETS.map(p => (
+                        <button key={p.value} type="button" className="pick" aria-pressed={maxNumber === p.value} onClick={() => saveMaxNumber(p.value)}>
+                            {p.label}
+                        </button>
+                    ))}
+                </div>
+                <label className="field">
+                    Eigene Zahl ({MIN} bis {MAX})
+                    <input
+                        type="number"
+                        inputMode="numeric"
+                        min={MIN}
+                        max={MAX}
+                        value={draft}
+                        onChange={e => setDraft(e.target.value)}
+                        onBlur={() => saveMaxNumber(parseInt(draft, 10))}
+                        onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
+                    />
+                </label>
+            </Setting>
+
+            <Setting title="Antworten" desc="Gilt für Plus und Minus.">
+                <div className="segmented segmented-wide" role="group" aria-label="Antworten">
+                    <button type="button" aria-pressed={inputMode === 'choice'} onClick={() => chooseInput('choice')}>
+                        <Grid2x2 aria-hidden /> Aus 4 wählen
+                    </button>
+                    <button type="button" aria-pressed={inputMode === 'manual'} onClick={() => chooseInput('manual')}>
+                        <Keyboard aria-hidden /> Selbst tippen
+                    </button>
+                </div>
+            </Setting>
+
+            <Setting title="Ton">
+                <button type="button" className="switch-row" role="switch" aria-checked={sound} onClick={toggleSound}>
+                    <span>Töne bei richtigen und falschen Antworten</span>
+                    <span className="switch" aria-hidden />
                 </button>
-                <h1 className="page-title">Settings</h1>
-                <div style={{ width: 48 }} />
-            </div>
+            </Setting>
 
-            <div className="settings-content">
-                {/* Game Settings */}
-                <div className="settings-section">
-                    <h3>Game Settings</h3>
-
-                    <div className="setting-row">
-                        <label>Sound Effects</label>
-                        <label className="toggle-switch">
-                            <input
-                                type="checkbox"
-                                checked={soundEnabled}
-                                onChange={handleSoundToggle}
-                            />
-                            <span className="toggle-slider" />
-                        </label>
-                    </div>
-
-                    <div className="setting-row">
-                        <label>Eingabemodus</label>
-                        <div className="mode-segmented-control">
-                            <button
-                                type="button"
-                                className={`control-btn ${inputMode === 'choice' ? 'active' : ''}`}
-                                onClick={() => handleInputModeChange('choice')}
-                            >
-                                🔲 4 Optionen
-                            </button>
-                            <button
-                                type="button"
-                                className={`control-btn ${inputMode === 'manual' ? 'active' : ''}`}
-                                onClick={() => handleInputModeChange('manual')}
-                            >
-                                ✍️ Selber tippen
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="setting-row setting-row-difficulty">
-                        <div className="setting-row-header">
-                            <label htmlFor="max-number-input">Max Number</label>
-                            <input
-                                id="max-number-input"
-                                type="number"
-                                className="difficulty-number-input"
-                                min="5"
-                                max="1000"
-                                value={inputValue}
-                                onChange={handleInputChange}
-                                onBlur={handleInputBlur}
-                                aria-label="Max Number"
-                            />
-                        </div>
-                        <div className="difficulty-control">
-                            <input
-                                type="range"
-                                min="5"
-                                max="1000"
-                                value={difficulty}
-                                onChange={handleSliderChange}
-                                aria-label="Max Number Slider"
-                            />
-                        </div>
-                        <div className="difficulty-presets">
-                            {quickPresets.map(preset => (
-                                <button
-                                    key={preset}
-                                    type="button"
-                                    className={`preset-chip ${difficulty === preset ? 'active' : ''}`}
-                                    onClick={() => handlePresetClick(preset)}
-                                >
-                                    {preset}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-                        <label style={{ marginBottom: 12 }}>App Color Theme</label>
-                        <div className="theme-picker">
-                            {colorSchemes.map(scheme => (
-                                <div
-                                    key={scheme.id}
-                                    className={`theme-option ${themeId === scheme.id ? 'active' : ''}`}
-                                    onClick={() => onThemeChange(scheme.id)}
-                                >
-                                    <div
-                                        className="color-circle"
-                                        style={{
-                                            background: `linear-gradient(135deg, ${scheme.gradient[0]}, ${scheme.gradient[1]})`
-                                        }}
-                                    />
-                                    <span className="name">{scheme.name}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+            <Setting title="Farbe">
+                <div className="swatches" role="group" aria-label="Farbe">
+                    {colorSchemes.map(scheme => (
+                        <button key={scheme.id} type="button" className="swatch" aria-pressed={themeId === scheme.id} onClick={() => onThemeChange(scheme.id)}>
+                            <span className="swatch-dot" style={{ background: `linear-gradient(135deg, ${scheme.buttonColors[0]} 50%, ${scheme.buttonColors[2]} 50%)` }}>
+                                {themeId === scheme.id && <Check aria-hidden />}
+                            </span>
+                            {scheme.name}
+                        </button>
+                    ))}
                 </div>
-
-                {/* About */}
-                <div className="settings-section">
-                    <h3>About</h3>
-                    <p className="about-text">Math Kids v1.0</p>
-                    <p className="about-text">Learn math through play!</p>
-                </div>
-            </div>
+            </Setting>
         </div>
     );
 };

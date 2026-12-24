@@ -1,0 +1,73 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { X } from 'lucide-react';
+
+interface ModalProps {
+    label: string;
+    onClose: () => void;
+    children: ReactNode;
+    showClose?: boolean;
+}
+
+/** Dialog with focus handling and Escape. Wrap in <AnimatePresence> for the exit animation. */
+const Modal = ({ label, onClose, children, showClose = true }: ModalProps) => {
+    const cardRef = useRef<HTMLDivElement>(null);
+    const closeRef = useRef(onClose);
+    useEffect(() => { closeRef.current = onClose; });
+
+    useEffect(() => {
+        const previous = document.activeElement as HTMLElement | null;
+        cardRef.current?.focus();
+
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') closeRef.current();
+            if (e.key !== 'Tab' || !cardRef.current) return;
+            const items = cardRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input');
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            const active = document.activeElement;
+            if (e.shiftKey && (active === first || active === cardRef.current)) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+        };
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            previous?.focus?.();
+        };
+    }, []);
+
+    return (
+        <motion.div
+            className="modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => onClose()}
+        >
+            <motion.div
+                ref={cardRef}
+                className="modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-label={label}
+                tabIndex={-1}
+                initial={{ y: 40 }}
+                animate={{ y: 0 }}
+                exit={{ y: 40 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                onClick={e => e.stopPropagation()}
+            >
+                {showClose && (
+                    <button type="button" className="icon-btn modal-x" onClick={onClose} aria-label="Schließen">
+                        <X aria-hidden />
+                    </button>
+                )}
+                {children}
+            </motion.div>
+        </motion.div>
+    );
+};
+
+export default Modal;

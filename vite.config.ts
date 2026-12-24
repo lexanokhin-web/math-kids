@@ -10,13 +10,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
       manifest: {
-        name: 'Math Kids - Учим Математику',
+        name: 'Math Kids – Mathe, Deutsch & Lesen',
         short_name: 'Math Kids',
-        description: 'Интерактивное приложение для изучения математики детьми',
-        theme_color: '#6366f1',
-        background_color: '#1e1b4b',
+        description: 'Mathe, Deutsch und Lesen spielerisch üben',
+        lang: 'de',
+        theme_color: '#F2F7FD',
+        background_color: '#F2F7FD',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         scope: '/',
         start_url: '/',
         icons: [
@@ -39,7 +40,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

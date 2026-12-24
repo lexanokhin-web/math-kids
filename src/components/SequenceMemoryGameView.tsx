@@ -1,14 +1,21 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { Minus, Plus } from 'lucide-react';
 import { trackGeneralGame } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
+import GameHeader from './ui/GameHeader';
 
 const EMOJIS = ['🍎', '🍌', '🍓', '🍇', '🍉', '🥝', '🫐', '🍒', '🍑', '🍋', '🐶', '🐱', '🐰', '🦊', '🐻', '🐼', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🦄', '🦋', '🐝', '🐞', '🦖', '🐙', '🐬', '🐳', '🚗', '🚀', '✈️', '🚂', '🚁', '🚤', '🚲', '🚜', '⚽', '🏀', '🎾', '🎸', '🎹', '🎨', '🧩', '🧸', '🍦', '🍩', '🍪', '🍭'];
 
 type GameType = 'numbers' | 'images' | 'mixed';
 type GameState = 'setup' | 'showing' | 'playing' | 'finished';
+
+const GAME_TYPES: { type: GameType; label: string }[] = [
+    { type: 'numbers', label: 'Zahlen' },
+    { type: 'images', label: 'Bilder' },
+    { type: 'mixed', label: 'Beides' },
+];
 
 interface SequenceItem {
     id: number;
@@ -18,7 +25,6 @@ interface SequenceItem {
 }
 
 const SequenceMemoryGameView = () => {
-    const navigate = useNavigate();
     const [gameState, setGameState] = useState<GameState>('setup');
     const [itemCount, setItemCount] = useState(3);
     const [gameType, setGameType] = useState<GameType>('numbers');
@@ -31,6 +37,7 @@ const SequenceMemoryGameView = () => {
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
     const [rounds, setRounds] = useState(0);
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
 
     const generateSequence = useCallback(() => {
         const newSeq: SequenceItem[] = [];
@@ -108,81 +115,56 @@ const SequenceMemoryGameView = () => {
             }
         } else {
             soundManager.playIncorrect();
-            // Optional: visual feedback for wrong pick
+            setWrongPick(item.id);
+            setTimeout(() => setWrongPick(null), 600);
         }
     };
 
     return (
-        <div className="game-view sequence-memory-game">
-            <div className="game-header">
-                <button className="back-button" onClick={() => navigate('/')}>←</button>
-                <div className="game-title-small">Sequenz-Meister</div>
-                <div className="round-counter">Runde {rounds + 1}/5</div>
-            </div>
+        <div className="play" data-subject="math">
+            <GameHeader title="Merk-Meister" step={Math.min(5, rounds + 1)} total={5} />
 
-            <AnimatePresence mode="wait">
                 {gameState === 'setup' && (
                     <motion.div 
                         key="setup"
-                        className="setup-screen glass-card"
+                        className="sheet setup-screen"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
                     >
-                        <h2>Spiel-Einstellungen ⚙️</h2>
-                        
-                        <div className="setting-group">
-                            <label>Anzahl der Elemente: {itemCount}</label>
-                            <input 
-                                type="range" 
-                                min="3" 
-                                max="10" 
-                                value={itemCount} 
-                                onChange={(e) => setItemCount(parseInt(e.target.value))}
-                                className="range-slider"
-                            />
-                        </div>
+                        <h2 className="play-q">Merk dir die Reihenfolge!</h2>
 
-                        <div className="setting-group">
-                            <label>Art der Elemente:</label>
-                            <div className="type-toggle">
-                                <button 
-                                    className={gameType === 'numbers' ? 'active' : ''} 
-                                    onClick={() => setGameType('numbers')}
-                                >123</button>
-                                <button 
-                                    className={gameType === 'images' ? 'active' : ''} 
-                                    onClick={() => setGameType('images')}
-                                >🦁</button>
-                                <button 
-                                    className={gameType === 'mixed' ? 'active' : ''} 
-                                    onClick={() => setGameType('mixed')}
-                                >1🦁</button>
+                        <div className="setup-field">
+                            <span id="memory-count">Wie viele Karten?</span>
+                            <div className="stepper" role="group" aria-labelledby="memory-count">
+                                <button type="button" className="icon-btn" onClick={() => setItemCount(n => n - 1)} disabled={itemCount <= 3} aria-label="Weniger"><Minus aria-hidden /></button>
+                                <strong aria-live="polite">{itemCount}</strong>
+                                <button type="button" className="icon-btn" onClick={() => setItemCount(n => n + 1)} disabled={itemCount >= 10} aria-label="Mehr"><Plus aria-hidden /></button>
                             </div>
                         </div>
 
-                        <button className="start-btn-huge" onClick={generateSequence}>
-                            JETZT STARTEN! 🚀
-                        </button>
+                        <div className="segmented segmented-wide" role="group" aria-label="Art der Karten">
+                            {GAME_TYPES.map(({ type, label }) => (
+                                <button key={type} type="button" aria-pressed={gameType === type} onClick={() => setGameType(type)}>{label}</button>
+                            ))}
+                        </div>
+
+                        <button type="button" className="btn btn-primary btn-wide" onClick={generateSequence}>Los geht’s</button>
                     </motion.div>
                 )}
 
                 {gameState === 'showing' && (
                     <motion.div 
                         key="showing"
-                        className="game-content"
+                        className="play-stage"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
                     >
-                        <div className="timer-display">
-                            Merke dir die Reihenfolge! ⏳ {timeLeft}s
-                        </div>
+                        <h2 className="play-q">Gut merken! Noch {timeLeft} {timeLeft === 1 ? 'Sekunde' : 'Sekunden'}</h2>
                         <div className="sequence-display">
                             {sequence.map((item, idx) => (
                                 <motion.div 
                                     key={item.id}
-                                    className="sequence-item glass-card"
+                                    className="sequence-item"
                                     initial={{ scale: 0, rotate: -10 }}
                                     animate={{ scale: 1, rotate: 0 }}
                                     transition={{ delay: idx * 0.1 }}
@@ -198,19 +180,17 @@ const SequenceMemoryGameView = () => {
                 {gameState === 'playing' && (
                     <motion.div 
                         key="playing"
-                        className="game-content"
+                        className="play-stage"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                     >
-                        <div className="instruction-text">
-                            In welcher Reihenfolge waren sie? 🤔
-                        </div>
+                        <h2 className="play-q">In welcher Reihenfolge waren sie?</h2>
                         
                         <div className="pick-slots">
                             {sequence.map((_, idx) => (
                                 <motion.div 
                                     key={idx} 
-                                    className="pick-slot glass-card"
+                                    className="pick-slot"
                                     initial={{ y: -50, opacity: 0 }}
                                     animate={{ y: 0, opacity: 1 }}
                                     transition={{ delay: idx * 0.1 }}
@@ -231,7 +211,7 @@ const SequenceMemoryGameView = () => {
                         </div>
 
                         <motion.div 
-                            className="options-grid-seq"
+                            className="choices choices-flow"
                             initial={{ y: 100, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ type: 'spring', damping: 15 }}
@@ -239,10 +219,8 @@ const SequenceMemoryGameView = () => {
                             {shuffledOptions.map((item) => (
                                 <motion.button
                                     key={item.id}
-                                    className={`option-btn glass-card ${userPicks.some(p => p.id === item.id) ? 'hidden' : ''}`}
+                                    className={`key choice ${userPicks.some(p => p.id === item.id) ? 'is-used' : wrongPick === item.id ? 'is-wrong' : ''}`}
                                     onClick={() => handleItemClick(item)}
-                                    whileHover={{ scale: 1.1, zIndex: 10 }}
-                                    whileTap={{ scale: 0.9 }}
                                     layout
                                 >
                                     {item.value}
@@ -251,7 +229,6 @@ const SequenceMemoryGameView = () => {
                         </motion.div>
                     </motion.div>
                 )}
-            </AnimatePresence>
 
             <RewardCelebration 
                 show={showReward}
@@ -262,209 +239,6 @@ const SequenceMemoryGameView = () => {
                 }}
                 reward={reward}
             />
-
-            <style>{`
-                .sequence-memory-game {
-                    padding: 20px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    min-height: 100vh;
-                    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-                }
-
-                .setup-screen {
-                    width: 100%;
-                    max-width: 500px;
-                    padding: 40px;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 30px;
-                    text-align: center;
-                    margin-top: 50px;
-                    border-radius: 30px;
-                }
-
-                .setting-group {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 15px;
-                    text-align: left;
-                }
-
-                .setting-group label {
-                    font-size: 1.2rem;
-                    font-weight: 700;
-                    color: #1e40af;
-                }
-
-                .range-slider {
-                    width: 100%;
-                    height: 12px;
-                    -webkit-appearance: none;
-                    background: #cbd5e1;
-                    border-radius: 10px;
-                    outline: none;
-                }
-
-                .range-slider::-webkit-slider-thumb {
-                    -webkit-appearance: none;
-                    width: 25px;
-                    height: 25px;
-                    background: #3b82f6;
-                    border-radius: 50%;
-                    cursor: pointer;
-                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-                }
-
-                .type-toggle {
-                    display: grid;
-                    grid-template-columns: repeat(3, 1fr);
-                    gap: 10px;
-                }
-
-                .type-toggle button {
-                    padding: 15px;
-                    border: 2px solid #e2e8f0;
-                    background: white;
-                    border-radius: 15px;
-                    font-size: 1.5rem;
-                    cursor: pointer;
-                    transition: all 0.2s;
-                }
-
-                .type-toggle button.active {
-                    background: #3b82f6;
-                    border-color: #2563eb;
-                    color: white;
-                    transform: scale(1.05);
-                }
-
-                .start-btn-huge {
-                    margin-top: 20px;
-                    padding: 20px;
-                    font-size: 1.5rem;
-                    font-weight: 900;
-                    background: linear-gradient(to right, #f59e0b, #fbbf24);
-                    color: white;
-                    border: none;
-                    border-radius: 20px;
-                    cursor: pointer;
-                    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
-                }
-
-                .timer-display {
-                    font-size: 1.5rem;
-                    font-weight: 800;
-                    color: #1e40af;
-                    margin-bottom: 30px;
-                    text-align: center;
-                }
-
-                .sequence-display {
-                    display: flex;
-                    flex-wrap: wrap;
-                    justify-content: center;
-                    gap: 15px;
-                    max-width: 800px;
-                }
-
-                .sequence-item {
-                    width: 80px;
-                    height: 100px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    position: relative;
-                    background: white;
-                    border-radius: 15px;
-                    font-size: 2.5rem;
-                    font-weight: 800;
-                    border: 4px solid #3b82f6;
-                }
-
-                .item-order {
-                    position: absolute;
-                    bottom: -10px;
-                    background: #3b82f6;
-                    color: white;
-                    font-size: 0.9rem;
-                    padding: 2px 8px;
-                    border-radius: 10px;
-                }
-
-                .instruction-text {
-                    font-size: 1.5rem;
-                    font-weight: 800;
-                    color: #1e40af;
-                    margin-bottom: 20px;
-                    text-align: center;
-                }
-
-                .pick-slots {
-                    display: flex;
-                    flex-wrap: wrap;
-                    justify-content: center;
-                    gap: 10px;
-                    margin-bottom: 40px;
-                }
-
-                .pick-slot {
-                    width: 70px;
-                    height: 70px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    background: rgba(255, 255, 255, 0.5);
-                    border: 2px dashed #3b82f6;
-                    border-radius: 15px;
-                }
-
-                .slot-number {
-                    color: #64748b;
-                    font-weight: 700;
-                }
-
-                .picked-value {
-                    font-size: 2rem;
-                    font-weight: 800;
-                    color: #1e40af;
-                }
-
-                .options-grid-seq {
-                    display: flex;
-                    flex-wrap: wrap;
-                    justify-content: center;
-                    gap: 15px;
-                    max-width: 600px;
-                }
-
-                .option-btn {
-                    width: 80px;
-                    height: 80px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    background: white;
-                    border: 4px solid #e2e8f0;
-                    border-radius: 20px;
-                    font-size: 2.5rem;
-                    font-weight: 800;
-                    cursor: pointer;
-                    transition: all 0.2s;
-                }
-
-                .option-btn.hidden {
-                    opacity: 0;
-                    pointer-events: none;
-                    transform: scale(0.8);
-                }
-
-                .option-btn:hover {
-                    border-color: #3b82f6;
-                }
-            `}</style>
         </div>
     );
 };

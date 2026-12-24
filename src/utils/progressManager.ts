@@ -21,6 +21,9 @@ export interface Progress {
     unlockedStickers: string[];
     streakCount: number;
     lastPracticeDate: string | null;
+    /** XP collected on `dailyDate` (local calendar day) */
+    dailyXp: number;
+    dailyDate: string | null;
 
     // Game specific tracking
     artikelGamesCount: number;
@@ -75,7 +78,7 @@ const defaultAchievements: Achievement[] = [
     { id: 'synonym_pro', title: 'Sprach-Jongleur', description: 'Beende 10 Synonym-Spiele', requiredScore: 0, isUnlocked: false },
     { id: 'artikel_king', title: 'Artikel-König', description: 'Werde Meister der Artikel', requiredScore: 0, isUnlocked: false },
     { id: 'clock_master', title: 'Uhren-Meister', description: 'Lerne die Uhrzeit wie ein Profi', requiredScore: 0, isUnlocked: false },
-    { id: 'all_rounder', title: 'Всезнайка', description: 'Сыграй во все 10 новых игр', requiredScore: 0, isUnlocked: false },
+    { id: 'all_rounder', title: 'Alleskönner', description: 'Spiele 10 verschiedene Spiele', requiredScore: 0, isUnlocked: false },
 ];
 
 const STORAGE_KEY = 'mathkids_progress';
@@ -93,6 +96,8 @@ export const getEmptyProgress = (): Progress => ({
     unlockedStickers: [],
     streakCount: 0,
     lastPracticeDate: null,
+    dailyXp: 0,
+    dailyDate: null,
     artikelGamesCount: 0,
     artikelLevel: 1,
     syllableGamesCount: 0,
@@ -126,27 +131,34 @@ export const getEmptyProgress = (): Progress => ({
 });
 
 
+/** Local calendar day as YYYY-MM-DD, so a day ends at midnight where the child lives. */
+const dayKey = (offset = 0): string => {
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
 export const loadProgress = (): Progress => {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
-            const parsed = JSON.parse(stored);
-            
-            // Check for broken streaks
-            if (parsed.lastPracticeDate) {
-                const last = new Date(parsed.lastPracticeDate);
-                const today = new Date();
-                const diffDays = Math.floor((today.getTime() - last.getTime()) / (1000 * 3600 * 24));
-                
-                if (diffDays > 1) { // Missed more than 1 day
-                    parsed.streakCount = 0;
-                }
-            }
-            
-            return {
+            const parsed = JSON.parse(stored) as Partial<Progress>;
+            const unlocked = new Set((parsed.achievements ?? []).filter(a => a.isUnlocked).map(a => a.id));
+            const progress: Progress = {
                 ...getEmptyProgress(),
-                ...parsed
+                ...parsed,
+                // Texts always come from the code, only the unlocked state is stored
+                achievements: defaultAchievements.map(a => ({ ...a, isUnlocked: unlocked.has(a.id) })),
             };
+
+            // The streak breaks when neither today nor yesterday was practised
+            if (progress.lastPracticeDate && progress.lastPracticeDate < dayKey(-1)) {
+                progress.streakCount = 0;
+            }
+            if (progress.dailyDate !== dayKey()) {
+                progress.dailyXp = 0;
+            }
+            return progress;
         }
     } catch (e) {
         console.error('Failed to load progress', e);
@@ -154,37 +166,11 @@ export const loadProgress = (): Progress => {
     return getEmptyProgress();
 };
 
-export const updateStreak = (): { streak: number, newStreak: boolean } => {
-    const progress = loadProgress();
-    const today = new Date().toISOString().split('T')[0];
-    
-    if (progress.lastPracticeDate === today) {
-        return { streak: progress.streakCount, newStreak: false };
-    }
-    
-    let newStreak = false;
-    if (progress.lastPracticeDate) {
-        const lastDate = progress.lastPracticeDate;
-        const last = new Date(lastDate);
-        const nextDay = new Date(last);
-        nextDay.setDate(nextDay.getDate() + 1);
-        const tomorrow = nextDay.toISOString().split('T')[0];
-        
-        if (today === tomorrow) {
-            progress.streakCount += 1;
-            newStreak = true;
-        } else {
-            progress.streakCount = 1;
-            newStreak = true;
-        }
-    } else {
-        progress.streakCount = 1;
-        newStreak = true;
-    }
-    
+const markPracticedToday = (progress: Progress): void => {
+    const today = dayKey();
+    if (progress.lastPracticeDate === today) return;
+    progress.streakCount = progress.lastPracticeDate === dayKey(-1) ? progress.streakCount + 1 : 1;
     progress.lastPracticeDate = today;
-    saveProgress(progress);
-    return { streak: progress.streakCount, newStreak };
 };
 
 export const saveProgress = (progress: Progress): void => {
@@ -196,10 +182,13 @@ export const saveProgress = (progress: Progress): void => {
 };
 
 export const XP_PER_LEVEL = 100;
+export const DAILY_GOAL_XP = 50;
 
-export const addXP = (amount: number): { progress: Progress, leveledUp: boolean, unlockedAchievement: Achievement | null } => {
-    const progress = loadProgress();
-    
+/**
+ * Adds XP and saves. Callers that already changed a loaded progress object must pass it in:
+ * loading a second copy here would lose either their changes or the XP.
+ */
+export const addXP = (amount: number, progress: Progress = loadProgress()): { progress: Progress, leveledUp: boolean, unlockedAchievement: Achievement | null } => {
     // Check for level up bonus from collections
     const bonuses = getCollectionBonuses(progress);
     let finalAmount = amount;
@@ -213,6 +202,10 @@ export const addXP = (amount: number): { progress: Progress, leveledUp: boolean,
     if (bonuses.includes('synonyms')) finalAmount *= 2; // Synonyms: x2 XP!
     
     progress.xp += finalAmount;
+    const today = dayKey();
+    progress.dailyXp = (progress.dailyDate === today ? progress.dailyXp : 0) + finalAmount;
+    progress.dailyDate = today;
+    markPracticedToday(progress);
     
     let leveledUp = false;
     // Level Up Speed Modifiers
@@ -293,6 +286,7 @@ export const trackGeneralGame = (gameId: string, xpPoints: number = 10, wonAll: 
     const levelKey = `${gameId}Level`;
     const currentVal = (progress[countKey as keyof Progress] as number) || 0;
     progress[countKey] = currentVal + 1;
+    progress.gamesPlayed += 1;
     
     // Level up logic (max 3)
     if (wonAll) {
@@ -302,7 +296,7 @@ export const trackGeneralGame = (gameId: string, xpPoints: number = 10, wonAll: 
         }
     }
     
-    const xpResult = addXP(xpPoints);
+    const xpResult = addXP(xpPoints, progress);
     
     let unlockedSticker: Sticker | null = null;
     const totalGames = Object.keys(progress)
@@ -350,12 +344,13 @@ export const trackMatchingGame = (type: 'antonyms' | 'synonyms' = 'antonyms'): {
     } else {
         progress.matchingGamesCount += 1;
     }
+    progress.gamesPlayed += 1;
     
     // Total matching games for logic check
     const totalMatching = (progress.matchingGamesCount || 0) + (progress.synonymsGamesCount || 0);
 
     // Add XP for completing a game
-    const xpResult = addXP(10); // Standard reward + bonuses
+    const xpResult = addXP(10, progress); // Standard reward + bonuses
     
     let unlockedSticker: Sticker | null = null;
     
@@ -452,8 +447,12 @@ export const checkAchievements = (progress: Progress): Achievement | null => {
             if (achievement.id === 'artikel_king' && (progress.artikelGamesCount || 0) >= 10) {
                 achievement.isUnlocked = true; return achievement;
             }
+            if (achievement.id === 'clock_master' &&
+                progress.clockGamesCount + progress.clockWordsGamesCount + progress.clockDualGamesCount >= 10) {
+                achievement.isUnlocked = true; return achievement;
+            }
             if (achievement.id === 'all_rounder') {
-                const games = ['matching', 'synonyms', 'artikel', 'syllable_train', 'comparison', 'rhyme', 'sequence', 'gap', 'unscramble', 'sequenceMemory'];
+                const games = ['matching', 'synonyms', 'artikel', 'syllable', 'comparison', 'rhyme', 'sequence', 'gap', 'unscramble', 'sequenceMemory'];
                 const hasPlayedAll = games.every(g => {
                     const key = `${g}GamesCount` as keyof Progress;
                     const val = (progress[key] as number) || 0;
@@ -482,7 +481,7 @@ export const resetProgress = (): Progress => {
     return empty;
 };
 
-export const trackMultiplicationAnswer = (): {
+export const trackMultiplicationAnswer = (roundFinished: boolean = false): {
     progress: Progress;
     unlockedSticker: Sticker | null;
     leveledUp: boolean;
@@ -492,8 +491,9 @@ export const trackMultiplicationAnswer = (): {
     progress.totalCorrectAnswers += 1;
     const currentMul = ((progress.multiplicationCorrectCount as number) || 0) + 1;
     progress.multiplicationCorrectCount = currentMul;
+    if (roundFinished) progress.gamesPlayed += 1;
 
-    const xpResult = addXP(10);
+    const xpResult = addXP(10, progress);
     let unlockedSticker: Sticker | null = null;
 
     if (currentMul % 5 === 0) {
@@ -517,3 +517,9 @@ export const trackMultiplicationAnswer = (): {
     };
 };
 
+/** One correct answer in plus / minus practice. */
+export const trackMathAnswer = (): { progress: Progress; leveledUp: boolean; unlockedAchievement: Achievement | null } => {
+    const progress = loadProgress();
+    progress.totalCorrectAnswers += 1;
+    return addXP(5, progress);
+};

@@ -1,40 +1,53 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { applyTheme } from './utils/theme';
+import { rememberGame } from './data/catalog';
+import AppShell from './components/ui/AppShell';
 import MainMenu from './components/MainMenu';
-import GameView from './components/GameView';
-import SyllablesView from './components/SyllablesView';
-import TwoSyllableWordsView from './components/TwoSyllableWordsView';
-import PhrasesView from './components/PhrasesView';
-import SentencesView from './components/SentencesView';
-import LolaLevel2View from './components/LolaLevel2View';
-import LolaLevel3View from './components/LolaLevel3View';
-import LolaLevel4View from './components/LolaLevel4View';
-import ExtendedSentencesView from './components/ExtendedSentencesView';
-import ProgressView from './components/ProgressView';
-import SettingsView from './components/SettingsView';
-import ElsaAnnaView from './components/ElsaAnnaView';
-import StickerBookView from './components/StickerBookView';
-import MatchingGameView from './components/MatchingGameView';
-import ArtikelGameView from './components/ArtikelGameView';
-import WortartenGameView from './components/WortartenGameView';
-import SyllableTrainView from './components/SyllableTrainView';
-import ComparisonGameView from './components/ComparisonGameView';
-import RhymeGameView from './components/RhymeGameView';
-import SequenceGameView from './components/SequenceGameView';
-import GapGameView from './components/GapGameView';
-import UnscrambleGameView from './components/UnscrambleGameView';
 
-import SequenceMemoryGameView from './components/SequenceMemoryGameView';
-import BridgeGameView from './components/BridgeGameView';
-import ImageWordMatchView from './components/ImageWordMatchView';
-import MultiplicationLevelSelect from './components/MultiplicationLevelSelect';
-import MultiplicationGameView from './components/MultiplicationGameView';
-import ClockGameView from './components/ClockGameView';
-import ClockWordsGameView from './components/ClockWordsGameView';
-import ClockPracticeDualView from './components/ClockPracticeDualView';
-import MateApp from './mate/App';
-import './index.css';
+const GameView = lazy(() => import('./components/GameView'));
+const SyllablesView = lazy(() => import('./components/SyllablesView'));
+const TwoSyllableWordsView = lazy(() => import('./components/TwoSyllableWordsView'));
+const PhrasesView = lazy(() => import('./components/PhrasesView'));
+const SentencesView = lazy(() => import('./components/SentencesView'));
+const LolaLevel2View = lazy(() => import('./components/LolaLevel2View'));
+const LolaLevel3View = lazy(() => import('./components/LolaLevel3View'));
+const LolaLevel4View = lazy(() => import('./components/LolaLevel4View'));
+const ExtendedSentencesView = lazy(() => import('./components/ExtendedSentencesView'));
+const ProgressView = lazy(() => import('./components/ProgressView'));
+const SettingsView = lazy(() => import('./components/SettingsView'));
+const ElsaAnnaView = lazy(() => import('./components/ElsaAnnaView'));
+const StickerBookView = lazy(() => import('./components/StickerBookView'));
+const MatchingGameView = lazy(() => import('./components/MatchingGameView'));
+const ArtikelGameView = lazy(() => import('./components/ArtikelGameView'));
+const WortartenGameView = lazy(() => import('./components/WortartenGameView'));
+const SyllableTrainView = lazy(() => import('./components/SyllableTrainView'));
+const ComparisonGameView = lazy(() => import('./components/ComparisonGameView'));
+const RhymeGameView = lazy(() => import('./components/RhymeGameView'));
+const SequenceGameView = lazy(() => import('./components/SequenceGameView'));
+const GapGameView = lazy(() => import('./components/GapGameView'));
+const UnscrambleGameView = lazy(() => import('./components/UnscrambleGameView'));
+const SequenceMemoryGameView = lazy(() => import('./components/SequenceMemoryGameView'));
+const BridgeGameView = lazy(() => import('./components/BridgeGameView'));
+const ImageWordMatchView = lazy(() => import('./components/ImageWordMatchView'));
+const MultiplicationLevelSelect = lazy(() => import('./components/MultiplicationLevelSelect'));
+const MultiplicationGameView = lazy(() => import('./components/MultiplicationGameView'));
+const ClockGameView = lazy(() => import('./components/ClockGameView'));
+const ClockWordsGameView = lazy(() => import('./components/ClockWordsGameView'));
+const ClockPracticeDualView = lazy(() => import('./components/ClockPracticeDualView'));
+const MateApp = lazy(() => import('./mate/App'));
+
+/** Remembers the last game for "Weiter lernen", starts pages at the top and stops leftover speech. */
+const RouteEffects = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    rememberGame(pathname);
+    window.scrollTo(0, 0);
+    return () => window.speechSynthesis?.cancel();
+  }, [pathname]);
+  return null;
+};
 
 function App() {
   const [themeId, setThemeId] = useState(() =>
@@ -48,52 +61,58 @@ function App() {
   const handleThemeChange = (newThemeId: string) => {
     setThemeId(newThemeId);
     localStorage.setItem('mathkids_theme', newThemeId);
-    applyTheme(newThemeId);
   };
 
   return (
-    <BrowserRouter>
-      <div className="app-container">
-        <Routes>
-          <Route path="/" element={<MainMenu />} />
-          <Route path="/game/:mode" element={<GameView />} />
-          <Route path="/game/multiplication" element={<MultiplicationLevelSelect />} />
-          <Route path="/game/multiplication/level/:levelId" element={<MultiplicationGameView />} />
-          <Route path="/syllables" element={<SyllablesView />} />
-          <Route path="/words" element={<TwoSyllableWordsView />} />
-          <Route path="/phrases" element={<PhrasesView />} />
-          <Route path="/sentences" element={<SentencesView />} />
-          <Route path="/lola-level-2" element={<LolaLevel2View />} />
-          <Route path="/lola-level-3" element={<LolaLevel3View />} />
-          <Route path="/lola-level-4" element={<LolaLevel4View />} />
-          <Route path="/extended-sentences" element={<ExtendedSentencesView />} />
-          <Route path="/elsa-anna" element={<ElsaAnnaView />} />
-          <Route path="/progress" element={<ProgressView />} />
-          <Route path="/sticker-book" element={<StickerBookView />} />
-          <Route path="/matching/:type" element={<MatchingGameView />} />
-          <Route path="/artikel" element={<ArtikelGameView />} />
-          <Route path="/wortarten" element={<WortartenGameView />} />
-          <Route path="/syllables-train" element={<SyllableTrainView />} />
-          <Route path="/comparison" element={<ComparisonGameView />} />
-          <Route path="/rhyme" element={<RhymeGameView />} />
-          <Route path="/sequence" element={<SequenceGameView />} />
-          <Route path="/gap" element={<GapGameView />} />
-          <Route path="/unscramble" element={<UnscrambleGameView />} />
-
-          <Route path="/sequence-memory" element={<SequenceMemoryGameView />} />
-          <Route path="/bridge" element={<BridgeGameView />} />
-          <Route path="/image-match" element={<ImageWordMatchView />} />
-          <Route path="/clock" element={<ClockGameView />} />
-          <Route path="/clock-words" element={<ClockWordsGameView />} />
-          <Route path="/clock-dual" element={<ClockPracticeDualView />} />
-          <Route path="/mate/*" element={<MateApp />} />
-          <Route
-            path="/settings"
-            element={<SettingsView themeId={themeId} onThemeChange={handleThemeChange} />}
-          />
-        </Routes>
-      </div>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <RouteEffects />
+        <div className="app-container">
+          <Suspense fallback={<div className="page-loading" role="status" aria-label="Wird geladen" />}>
+            <Routes>
+              <Route element={<AppShell />}>
+                <Route path="/" element={<MainMenu />} />
+                <Route path="/progress" element={<ProgressView />} />
+                <Route path="/sticker-book" element={<StickerBookView />} />
+                <Route
+                  path="/settings"
+                  element={<SettingsView themeId={themeId} onThemeChange={handleThemeChange} />}
+                />
+              </Route>
+              <Route path="/game/:mode" element={<GameView />} />
+              <Route path="/game/multiplication" element={<MultiplicationLevelSelect />} />
+              <Route path="/game/multiplication/level/:levelId" element={<MultiplicationGameView />} />
+              <Route path="/syllables" element={<SyllablesView />} />
+              <Route path="/words" element={<TwoSyllableWordsView />} />
+              <Route path="/phrases" element={<PhrasesView />} />
+              <Route path="/sentences" element={<SentencesView />} />
+              <Route path="/lola-level-2" element={<LolaLevel2View />} />
+              <Route path="/lola-level-3" element={<LolaLevel3View />} />
+              <Route path="/lola-level-4" element={<LolaLevel4View />} />
+              <Route path="/extended-sentences" element={<ExtendedSentencesView />} />
+              <Route path="/elsa-anna" element={<ElsaAnnaView />} />
+              <Route path="/matching/:type" element={<MatchingGameView />} />
+              <Route path="/artikel" element={<ArtikelGameView />} />
+              <Route path="/wortarten" element={<WortartenGameView />} />
+              <Route path="/syllables-train" element={<SyllableTrainView />} />
+              <Route path="/comparison" element={<ComparisonGameView />} />
+              <Route path="/rhyme" element={<RhymeGameView />} />
+              <Route path="/sequence" element={<SequenceGameView />} />
+              <Route path="/gap" element={<GapGameView />} />
+              <Route path="/unscramble" element={<UnscrambleGameView />} />
+              <Route path="/sequence-memory" element={<SequenceMemoryGameView />} />
+              <Route path="/bridge" element={<BridgeGameView />} />
+              <Route path="/image-match" element={<ImageWordMatchView />} />
+              <Route path="/clock" element={<ClockGameView />} />
+              <Route path="/clock-words" element={<ClockWordsGameView />} />
+              <Route path="/clock-dual" element={<ClockPracticeDualView />} />
+              <Route path="/mate/*" element={<MateApp />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </div>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 
