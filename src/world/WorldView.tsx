@@ -9,8 +9,7 @@ import { addXP, loadProgress } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
 import { stopSpeech } from '../audio/player';
 import { soundManager } from '../utils/soundManager';
-import { BuildingArt } from './Buildings';
-import Critter, { type Mood } from './Critter';
+import Critter, { BuildingArt, ItemArt, type Mood } from './Critter';
 import Island from './Island';
 import { CHAPTERS, CLOTHES, DECOR, MAX_STAGE, PLACES, STAGE_NAMES, newStory, nextGoal, stageCost, type Place } from './places';
 import { WISHES_PER_DAY, WISH_GOAL, loadWorld, saveWorld, starsLeft, wishReady, type World } from './state';
@@ -200,9 +199,9 @@ const WorldView = () => {
                     <Modal key="decor" label="Insel schmücken" onClose={() => setSheet(null)}>
                         <h2>Insel schmücken</h2><p className="modal-sub world-have"><Stars n={stars} /></p>
                         {world.decor.length > 0 && <button type="button" className="btn btn-wide" onClick={decorate}>Sachen verschieben</button>}
-                        {bagItems.length > 0 && <><h3>In deiner Tasche</h3><div className="shop">{bagItems.map(([item, n]) => <button type="button" key={item} onClick={() => putDown(item)}><b>{item}</b><span>Hinstellen{n > 1 ? ` (${n})` : ''}</span></button>)}</div></>}
+                        {bagItems.length > 0 && <><h3>In deiner Tasche</h3><div className="shop">{bagItems.map(([item, n]) => <button type="button" key={item} onClick={() => putDown(item)}><ItemArt item={item} /><span className="sr-only">{item}</span><span>Hinstellen{n > 1 ? ` (${n})` : ''}</span></button>)}</div></>}
                         <h3>Neu</h3>
-                        <div className="shop">{DECOR.map(d => <button type="button" key={d.item} disabled={stars < d.cost} onClick={() => buyDecor(d.item, d.cost)}><b>{d.item}</b><strong>{d.name}</strong><span><Stars n={d.cost} /></span></button>)}</div>
+                        <div className="shop">{DECOR.map(d => <button type="button" key={d.item} disabled={stars < d.cost} onClick={() => buyDecor(d.item, d.cost)}><ItemArt item={d.item} /><strong>{d.name}</strong><span><Stars n={d.cost} /></span></button>)}</div>
                     </Modal>
                 )}
                 {sheet === 'clothes' && (

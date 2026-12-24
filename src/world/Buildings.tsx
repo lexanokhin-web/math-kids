@@ -92,6 +92,3 @@ export const BuildingShape = ({ id, stage }: { id: string; stage: number }) => (
         {stage >= 3 && <g transform={`translate(0 ${TOP[id] - (id === 'castle' ? 4 : 0)})`}>{[[-26, 10, 0.7], [26, 8, 0.8], [38, 34, 0.55], [-40, 36, 0.6]].map(([x, y, s], i) => <path key={i} className="twinkle" style={{ animationDelay: `${i * 0.4}s` }} transform={`translate(${x} ${y}) scale(${s})`} d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3z" fill="#ffc21c" stroke="#fff" strokeWidth="1.500" />)}</g>}
     </g>
 );
-export const BuildingArt = ({ id, stage }: { id: string; stage: number }) => (
-    <svg className="building-art" viewBox="-66 -112 132 126" aria-hidden focusable="false"><BuildingShape id={id} stage={stage} /></svg>
-);

@@ -93,12 +93,12 @@ const BODY: Record<string, (k: Kit) => void> = {
         k.group({ at: [0, 0.545, 0.425], rot: [-6, 0, 0] }, () => { k.rod(0.105, 0.105, 0.035, '#ffc933', { rot: [90, 0, 0], detail: 1.8 }); k.ring(0.1, 0.014, '#e09f1f', { at: [0, 0, 0.035], detail: 1.6 }); k.plate(starShape(0.066, 0.031), 0.024, '#fff0b0', { at: [0, 0, 0.042] }); });
     },
     cape: k => {
-        const arc = (u: number, v: number): Vec => { const a = (u - 0.5) * (1.9 + v * 0.5), r = 0.36 + v * 0.27 + 0.022 * Math.sin(u * 22) * v; return [Math.sin(a) * r, 0.93 - v * 0.78, -Math.cos(a) * r * 0.86 - 0.02]; };
+        const arc = (u: number, v: number): Vec => { const a = (u - 0.5) * (2.3 + v * 0.75), r = 0.36 + v * 0.42 + 0.03 * Math.sin(u * 22) * v; return [Math.sin(a) * r, 0.93 - v * 0.74, -Math.cos(a) * r * 0.8 - 0.02]; };
         for (const [off, color] of [[0, '#c5303c'], [0.022, '#e8454f']] as const) {
             const cols = Math.round(18 * k.fine);
             for (let i = 0; i < cols; i++) {
                 const line = (u: number) => [0, 0.33, 0.66, 1].map(v => { const p = arc(u, v); return [p[0], p[1], p[2] - off] as Vec; });
-                k.tube(line((i + 0.5) / cols), 0.62 * (1.35 / cols), color, { detail: 0.7 });
+                k.tube(line((i + 0.5) / cols), 0.62 * (1.85 / cols), color, { detail: 0.7 });
             }
         }
         k.ring(0.25, 0.045, '#e8454f', { at: [0, 0.925, 0.02], rot: [97, 0, 0], scale: [1.1, 1, 0.85] });

@@ -1,7 +1,7 @@
 // Renders the toy models to pictures: fur, soft shadows and smooth edges by averaging many slightly moved frames.
 // Not part of the app. Run through scripts/art/render.mjs while the dev server is up.
 import {
-    AdditiveBlending, Color, DirectionalLight, HalfFloatType, HemisphereLight, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshPhysicalMaterial,
+    AdditiveBlending, CanvasTexture, Color, DirectionalLight, HalfFloatType, HemisphereLight, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial,
     MeshStandardMaterial, NoBlending, Object3D, OrthographicCamera, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RawShaderMaterial, Scene,
     ShadowMaterial, Vector3, WebGLRenderer, WebGLRenderTarget, GLSL3,
 } from 'three';
@@ -91,6 +91,8 @@ export interface Shot {
     /** Strength of the soft shadow on the ground, 0 = none */
     ground?: number;
     frames?: number; exposure?: number; quality?: number; type?: 'image/webp' | 'image/png';
+    /** Two colours behind the picture, from top to bottom */
+    paper?: [string, string];
     key?: [number, number, number]; keyColor?: string; keyPower?: number; rim?: number; fill?: number; span?: number;
 }
 
@@ -128,11 +130,37 @@ export async function shoot(subject: Object3D, o: Shot) {
     quad.material = finish; finish.uniforms.tex.value = sum.texture; finish.uniforms.exposure.value = exposure;
     renderer.setRenderTarget(null); renderer.clear(); renderer.render(quadScene, flat);
     frame.dispose(); sum.dispose(); scene.remove(subject);
-    const blob = await new Promise<Blob>((ok, no) => renderer.domElement.toBlob(b => (b ? ok(b) : no(new Error('no picture'))), type, quality));
+    let canvas = renderer.domElement;
+    if (o.paper) {
+        canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+        const c = canvas.getContext('2d')!, g = c.createLinearGradient(0, 0, 0, height);
+        g.addColorStop(0, o.paper[0]); g.addColorStop(1, o.paper[1]); c.fillStyle = g; c.fillRect(0, 0, width, height); c.drawImage(renderer.domElement, 0, 0);
+    }
+    const blob = await new Promise<Blob>((ok, no) => canvas.toBlob(b => (b ? ok(b) : no(new Error('no picture'))), type, quality));
     return new Promise<string>(ok => { const reader = new FileReader(); reader.onload = () => ok(String(reader.result)); reader.readAsDataURL(blob); });
 }
 
-export { withFur, furLength };
+/** Everything outside `keep` only covers, it is not painted: for clothes that lie on top of another picture */
+function holdOut(root: Object3D, keep: Object3D[]) {
+    const own = new Set<Object3D>();
+    keep.forEach(k => k.traverse(o => own.add(o)));
+    const solid = new MeshStandardMaterial({ colorWrite: false }), fur = furMaterial.clone();
+    fur.onBeforeCompile = furMaterial.onBeforeCompile; fur.colorWrite = false; fur.customProgramCacheKey = () => 'hold-fur';
+    root.traverse(o => { if (o instanceof Mesh && !own.has(o)) { o.material = o instanceof InstancedMesh ? fur : solid; o.renderOrder = -1; } });
+}
+
+/** Soft dark spot where something stands */
+export function footprint(rx: number, rz: number, strength = 0.34) {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 128;
+    const c = canvas.getContext('2d')!, g = c.createRadialGradient(64, 64, 6, 64, 64, 63);
+    g.addColorStop(0, `rgba(30,45,90,${strength})`); g.addColorStop(0.55, `rgba(30,45,90,${strength * 0.55})`); g.addColorStop(1, 'rgba(30,45,90,0)');
+    c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+    const m = new Mesh(new PlaneGeometry(rx * 2, rz * 2).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false }));
+    m.position.y = 0.004;
+    return m;
+}
+
+export { withFur, holdOut };
 
 const jobs = import.meta.glob<Record<string, unknown>>('./jobs/*.ts');
 Object.assign(window, {

@@ -1,12 +1,13 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
 import { applyTheme } from './utils/theme';
 import { rememberGame } from './data/catalog';
 import AppShell from './components/ui/AppShell';
 import MainMenu from './components/MainMenu';
 import { stopSpeech } from './audio/player';
 
+/** Animations are loaded with the first page that needs them, the start page does without */
+const Motion = lazy(() => import('./components/ui/Motion'));
 const GameView = lazy(() => import('./components/GameView'));
 const SyllablesView = lazy(() => import('./components/SyllablesView'));
 const TwoSyllableWordsView = lazy(() => import('./components/TwoSyllableWordsView'));
@@ -68,7 +69,6 @@ function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <RouteEffects />
         <div className="app-container">
@@ -76,6 +76,7 @@ function App() {
             <Routes>
               <Route element={<AppShell />}>
                 <Route path="/" element={<MainMenu />} />
+                <Route element={<Motion />}>
                 <Route path="/insel" element={<WorldView />} />
                 <Route path="/progress" element={<ProgressView />} />
                 <Route path="/sticker-book" element={<StickerBookView />} />
@@ -83,7 +84,9 @@ function App() {
                   path="/settings"
                   element={<SettingsView themeId={themeId} onThemeChange={handleThemeChange} />}
                 />
+                </Route>
               </Route>
+              <Route element={<Motion />}>
               <Route path="/game/:mode" element={<GameView />} />
               <Route path="/game/multiplication" element={<MultiplicationLevelSelect />} />
               <Route path="/game/multiplication/level/:levelId" element={<MultiplicationGameView />} />
@@ -114,12 +117,12 @@ function App() {
               <Route path="/quiz/:id" element={<QuizView />} />
               <Route path="/texte/:id?" element={<TextLibrary />} />
               <Route path="/mate/*" element={<MateApp />} />
+              </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
         </div>
       </BrowserRouter>
-    </MotionConfig>
   );
 }
 

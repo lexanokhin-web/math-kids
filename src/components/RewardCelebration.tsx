@@ -6,8 +6,7 @@ import { Award, Star, TrendingUp } from 'lucide-react';
 import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
 import Modal from './ui/Modal';
-import Critter from '../world/Critter';
-import { BuildingArt } from '../world/Buildings';
+import Critter, { BuildingArt } from '../world/Critter';
 import { PLACES, nextGoal } from '../world/places';
 import { loadWorld, wishReady } from '../world/state';
 

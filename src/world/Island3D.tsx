@@ -5,7 +5,7 @@ import type { IslandProps } from './IslandScene';
 import { DECOR, PLACES, openChapter } from './places';
 import { ISLAND_PIC, wishReady } from './state';
 
-const phase = (): DayTime => { const h = new Date().getHours(); return h >= 20 || h < 6 ? 'night' : h >= 18 ? 'evening' : 'day'; };
+const phase = (): DayTime => { const h = import.meta.env.DEV && location.search.includes('hell') ? 12 : new Date().getHours(); return h >= 20 || h < 6 ? 'night' : h >= 18 ? 'evening' : 'day'; };
 
 /** The island as a toy world. Real buttons lie above the picture for the keyboard and the screen reader. */
 const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorating = false, selected = null, onSelect, onMove, celebrate = null, focus = null, covered = 0, onFail }: IslandProps & { onFail: () => void }) => {
@@ -55,7 +55,7 @@ const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorati
     useEffect(() => {
         if (!ready || focus || decorating) return;
         const t = window.setTimeout(() => {
-            const url = island.current?.picture(720, 400);
+            const url = island.current?.picture(1000, 620, 0.72);
             if (url) try { localStorage.setItem(ISLAND_PIC, url); } catch { /* full: the start page keeps the ready-made picture */ }
         }, 1400);
         return () => clearTimeout(t);

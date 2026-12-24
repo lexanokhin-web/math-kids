@@ -1,6 +1,7 @@
 import { useState, type PointerEvent } from 'react';
 import { BuildingShape } from './Buildings';
-import { CritterShape, type Mood } from './Critter';
+import type { Mood } from './Critter';
+import { CritterShape } from './CritterShape';
 import { PLACES, openChapter, type Place } from './places';
 import { wishReady, type World } from './state';
 

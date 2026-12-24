@@ -26,7 +26,7 @@ const HOUSE = 0.8, FRIEND = 0.5, FOX = 0.68, FOX_HOME = [214, 506] as const;
 const LIGHT = {
     day: { sun: '#fff1d6', power: 2.35, sky: '#eef7ff', soil: '#d8ecbc', fill: 2.05, top: '#58b4f2', low: '#cdeeff', shallow: '#7fe3e0', deep: '#2f9fe6', far: '#bfe6fb', night: 0 },
     evening: { sun: '#ffb27a', power: 2.3, sky: '#ffdcc4', soil: '#c3b68c', fill: 1.35, top: '#7a78c8', low: '#ffc79c', shallow: '#8fd6cf', deep: '#4a7fc4', far: '#ffc9a4', night: 0.55 },
-    night: { sun: '#a9bdff', power: 1.05, sky: '#7f92de', soil: '#3d5470', fill: 1.25, top: '#141d52', low: '#4058a8', shallow: '#4b93bd', deep: '#1f3f86', far: '#3a52a0', night: 1 },
+    night: { sun: '#b9caff', power: 1.35, sky: '#93a5ea', soil: '#48627e', fill: 1.6, top: '#141d52', low: '#4058a8', shallow: '#4b93bd', deep: '#1f3f86', far: '#3a52a0', night: 1 },
 } as const;
 
 const tmp = new Vector3(), tmp2 = new Vector3(), m4 = new Matrix4(), q = new Quaternion();
@@ -56,6 +56,11 @@ export class Island {
     private readonly sparks: { at: Vector3; go: Vector3; born: number; life: number; size: number }[] = [];
     private readonly clouds: Mesh[] = [];
     private readonly ring: Mesh;
+    private readonly day: DayTime;
+    private readonly sun = new DirectionalLight('#ffffff', 1);
+    private readonly air = new HemisphereLight('#ffffff', '#ffffff', 1);
+    private readonly sea = { uTime: this.time, uShallow: { value: new Color() }, uDeep: { value: new Color() }, uFar: { value: new Color() }, uFoam: { value: new Color() } };
+    private readonly sky = new SphereGeometry(90, 24, 16);
     private readonly fox: Figure;
     private readonly foxAt = new Vector3();
     private foxJump: { from: Vector3; to: Vector3; start: number; length: number } | null = null;
@@ -90,9 +95,9 @@ export class Island {
         this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'default', failIfMajorPerformanceCaveat: !new URLSearchParams(location.search).has('3d') });
         this.quality = Math.min(devicePixelRatio || 1, 2);
         this.fine = (navigator.hardwareConcurrency ?? 8) <= 4 ? 0.65 : 0.82;
-        const l = LIGHT[day], r = this.renderer;
+        this.day = day;
+        const r = this.renderer;
         r.toneMapping = NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap; r.shadowMap.autoUpdate = false;
-        this.glowing.value = l.night;
 
         const shine = (m: MeshLambertMaterial) => {
             m.onBeforeCompile = s => {
@@ -110,19 +115,16 @@ export class Island {
         this.skin = shine(new MeshLambertMaterial({ vertexColors: true }));
         this.plain = shine(new MeshLambertMaterial({ vertexColors: true, transparent: true }));
 
-        const sun = new DirectionalLight(l.sun, l.power);
+        const sun = this.sun;
         sun.position.set(-7, 13, 8); sun.castShadow = true;
         sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2.5;
         Object.assign(sun.shadow.camera, { left: -7.5, right: 7.5, top: 8.5, bottom: -8.5, near: 2, far: 34 });
-        this.scene.add(sun, new HemisphereLight(l.sky, l.soil, l.fill));
+        this.scene.add(sun, this.air);
 
-        const c = (x: string) => ({ value: new Color(x) });
-        this.scene.add(makeSea({ uTime: this.time, uShallow: c(l.shallow), uDeep: c(l.deep), uFar: c(l.far), uFoam: c(day === 'night' ? '#a9c4f5' : '#ffffff') }));
+        this.scene.add(makeSea(this.sea));
         this.scene.add(makeLand(innerWidth * this.quality > 900 ? 1280 : 900));
-        const sky = new SphereGeometry(90, 24, 16), tones: number[] = [], top = new Color(l.top), low = new Color(l.low), tone = new Color(), y = sky.getAttribute('position');
-        for (let i = 0; i < y.count; i++) { tone.lerpColors(low, top, smooth(0, 46, y.getY(i))); tones.push(tone.r, tone.g, tone.b); }
-        sky.setAttribute('color', new BufferAttribute(new Float32Array(tones), 3));
-        this.scene.add(new Mesh(sky, new MeshBasicMaterial({ vertexColors: true, side: BackSide, toneMapped: false })));
+        this.light(day);
+        this.scene.add(new Mesh(this.sky, new MeshBasicMaterial({ vertexColors: true, side: BackSide, toneMapped: false })));
 
         const dark = new CircleGeometry(1, 20).rotateX(-Math.PI / 2);
         this.shades = new InstancedMesh(dark, new MeshBasicMaterial({ color: '#1d3a2c', transparent: true, opacity: 0.2, depthWrite: false }), 16);
@@ -146,6 +148,17 @@ export class Island {
             () => { for (const [x, y2, z, s, seed] of [[-7.4, 3.2, -7, 1.5, 0], [6.8, 4, -9, 1.8, 2], [0.5, 5.2, -13, 2.1, 1], [8.6, 2.4, 1.5, 1.1, 1]]) { const w = [[[0, 0, 0, 0.8], [0.8, -0.1, 0.1, 0.55], [-0.85, -0.12, 0.1, 0.6], [0.35, 0.36, -0.1, 0.55], [-0.35, 0.3, 0, 0.5]], [[0, 0, 0, 0.7], [0.75, -0.08, 0, 0.6], [1.4, -0.18, 0, 0.4], [-0.75, -0.1, 0, 0.52], [0.3, 0.36, 0, 0.5]], [[0, 0, 0, 0.62], [0.66, -0.06, 0.1, 0.5], [-0.62, -0.1, 0, 0.44]]][seed]; const cloud = new Mesh(makeCloud(0.8, w).build(), this.skin); cloud.position.set(x, y2, z); cloud.scale.setScalar(s); cloud.userData.home = x; this.clouds.push(cloud); this.scene.add(cloud); } },
         );
         this.listen(canvas);
+    }
+
+    private light(day: DayTime) {
+        const l = LIGHT[day], { uShallow, uDeep, uFar, uFoam } = this.sea;
+        this.glowing.value = l.night;
+        this.sun.color.set(l.sun); this.sun.intensity = l.power;
+        this.air.color.set(l.sky); this.air.groundColor.set(l.soil); this.air.intensity = l.fill;
+        uShallow.value.set(l.shallow); uDeep.value.set(l.deep); uFar.value.set(l.far); uFoam.value.set(day === 'night' ? '#a9c4f5' : '#ffffff');
+        const y = this.sky.getAttribute('position'), top = new Color(l.top), low = new Color(l.low), tone = new Color(), tones = new Float32Array(y.count * 3);
+        for (let i = 0; i < y.count; i++) tone.lerpColors(low, top, smooth(0, 46, y.getY(i))).toArray(tones, i * 3);
+        this.sky.setAttribute('color', new BufferAttribute(tones, 3));
     }
 
     private mesh(geo: BufferGeometry, shadow = true) {
@@ -555,7 +568,7 @@ export class Island {
     }
 
     /** A picture of the child's own island for the start page */
-    picture(w: number, h: number): string | null {
+    picture(w: number, h: number, quality = 0.8): string | null {
         const { w: ow, h: oh } = this.size, yaw = this.view.yaw, keep = { ...this.view, at: this.view.at.clone() }, dpr = this.quality;
         this.renderer.setPixelRatio(1); this.renderer.setSize(w, h, false);
         this.camera.clearViewOffset(); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
@@ -563,10 +576,13 @@ export class Island {
         this.size = { w, h, dpr: 1 }; this.fit();
         const a = 31 * RAD, d = this.rest.dist * 0.93;
         this.camera.position.set(0.7, this.rest.at.y + Math.sin(a) * d, this.rest.at.z + Math.cos(a) * d); this.camera.lookAt(this.rest.at.x, this.rest.at.y + 0.3, this.rest.at.z); this.camera.updateMatrixWorld();
-        this.ring.visible = false;
+        // By day and without Foxi, who stands large in front of it on the start page
+        const glitter = this.glitter.visible;
+        this.ring.visible = this.fox.root.visible = this.glitter.visible = false; this.light('day');
         this.renderer.render(this.scene, this.camera);
+        this.fox.root.visible = true; this.glitter.visible = glitter; this.light(this.day);
         let url: string | null = null;
-        try { url = this.renderer.domElement.toDataURL('image/webp', 0.8); } catch { /* keeps the old picture */ }
+        try { url = this.renderer.domElement.toDataURL('image/webp', quality); } catch { /* keeps the old picture */ }
         this.size = old; this.rest = rest; Object.assign(this.view, keep); this.view.yaw = yaw;
         this.renderer.setPixelRatio(dpr); this.renderer.setSize(ow, oh, false);
         this.camera.aspect = ow / oh; this.camera.updateProjectionMatrix();

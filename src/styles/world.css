@@ -5,15 +5,16 @@
 .star-ic { fill: #ffc21c; color: #c98a0f; }
 
 /* ---------- Characters ---------- */
-.critter { display: block; overflow: visible; }
+.critter { position: relative; display: block; aspect-ratio: 14 / 15; }
+.critter img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.building-art, .item-art { display: block; object-fit: contain; }
+/* The drawn island for devices without 3D */
 .critter-body.is-idle, .critter-body.is-think { animation: breathe 3.2s ease-in-out infinite; transform-origin: 0 92px; }
 .critter-eyes { animation: blink 4.6s infinite; transform-origin: 0 -7px; }
 .critter-tail { animation: wag 1.8s ease-in-out infinite alternate; transform-origin: 20px 82px; }
-.is-happy .critter-head { animation: sway 0.9s ease-in-out infinite alternate; transform-origin: 0 34px; }
 @keyframes breathe { 50% { transform: scale(1.015, 0.98); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
 @keyframes wag { from { transform: rotate(-4deg); } to { transform: rotate(9deg); } }
-@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .hop { animation: hop 0.65s cubic-bezier(0.3, 0.6, 0.4, 1) 2; transform-box: fill-box; transform-origin: 50% 100%; }
 .nod { animation: nod 0.5s ease-in-out; }
 @keyframes hop { 0%, 100% { transform: none; } 15% { transform: scale(1.08, 0.88); } 50% { transform: translateY(-14%) scale(0.96, 1.05); } }
@@ -91,8 +92,6 @@ button.world-card { cursor: pointer; }
 .world-card > b { font-size: 2.25rem; animation: nudge 1.4s infinite; }
 .world-card.is-story { background: var(--wissen-soft); border-color: #cdb8f3; } .world-card.is-gift { background: #fff0c4; border-color: #efcb62; } .world-card.is-calm { background: #e2f7e8; border-color: #b4e0c2; }
 .world-thumb { flex: none; width: 72px; }
-.building-art { display: block; width: 100%; overflow: visible; }
-i.goal-bar, i.goal-bar i { display: block; } i.goal-bar i { height: 100%; border-radius: 99px; background: var(--go); }
 .world-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .world-tools button { min-height: 72px; display: grid; place-items: center; align-content: center; gap: 4px; padding: 6px 2px; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: var(--r-m); background: var(--surface); font-size: 0.9375rem; font-weight: 800; cursor: pointer; }
 .world-tools svg { width: 26px; height: 26px; color: var(--go-edge); }
@@ -122,19 +121,10 @@ i.goal-bar, i.goal-bar i { display: block; } i.goal-bar i { height: 100%; border
 .shop .critter { width: 62px; height: 60px; overflow: hidden; } .shop .critter * { animation: none; }
 .dress-fox { display: grid; place-items: center; height: 180px; margin-bottom: 10px; border-radius: var(--r-m); background: linear-gradient(#cdeefa 78%, #a3dd9c 78%); } .dress-fox .critter { height: 168px; }
 
-/* ---------- Island on the start page and in the reward ---------- */
-.isle-card { position: relative; display: flex; align-items: center; height: 148px; margin-top: 14px; overflow: hidden; border: 3px solid #fff; border-radius: var(--r-l); background: #6cc3ee; box-shadow: 0 0 0 2px var(--line); color: var(--ink); text-decoration: none; }
-.isle-card .island { position: absolute; inset: 0 0 0 auto; width: 62%; }
-.isle-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #e9f7ff 40%, #e9f7ff00 72%); }
-.isle-text { position: relative; z-index: 1; width: 53%; padding-left: 16px; display: grid; gap: 4px; justify-items: start; }
-.isle-text strong { font-size: 1.25rem; font-weight: 900; line-height: 1.15; } .isle-text > span:not(.chip) { font-size: 0.9375rem; line-height: 1.25; }
-.isle-card > svg:last-child { position: absolute; z-index: 1; right: 12px; bottom: 12px; padding: 6px; width: 36px; height: 36px; border-radius: 50%; background: #fff; }
-@media (min-width: 700px) { .isle-card { height: 210px; } .isle-text { padding-left: 28px; gap: 8px; } .isle-text strong { font-size: 1.75rem; } .isle-text > span:not(.chip) { font-size: 1.125rem; } }
+/* ---------- Island in the reward ---------- */
 .reward-critter .critter { height: 132px; margin: 0 auto 8px; }
 .reward-goal { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 14px 8px 8px; border: 2px solid var(--line); border-radius: var(--r-m); background: var(--paper); color: var(--ink); text-align: left; text-decoration: none; }
 .reward-goal .building-art { width: 64px; flex: none; } .reward-goal span { flex: 1; } .reward-goal strong { font-weight: 800; line-height: 1.25; }
-.subject { padding: 0 2px; } @media (max-width: 420px) { .subject { font-size: 0.9375rem; } }
-@media (max-width: 420px) { .tabbar { padding-inline: 4px; } .tabbar-item { font-size: 0.75rem; } }
 
 /* ---------- Quiz ---------- */
 .quiz-stage { gap: 14px; }

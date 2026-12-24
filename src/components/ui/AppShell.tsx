@@ -1,12 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { House, TreePalm, Settings, Sticker, Trophy } from 'lucide-react';
 
 const TABS = [
-    { to: '/', label: 'Start', Icon: House },
-    { to: '/insel', label: 'Insel', Icon: TreePalm },
-    { to: '/sticker-book', label: 'Sticker', Icon: Sticker },
-    { to: '/progress', label: 'Erfolge', Icon: Trophy },
-    { to: '/settings', label: 'Optionen', Icon: Settings },
+    { to: '/', label: 'Start', icon: 'start' },
+    { to: '/insel', label: 'Insel', icon: 'insel' },
+    { to: '/sticker-book', label: 'Sticker', icon: 'sticker' },
+    { to: '/progress', label: 'Erfolge', icon: 'erfolge' },
+    { to: '/settings', label: 'Optionen', icon: 'optionen' },
 ];
 
 const AppShell = () => (
@@ -15,9 +14,9 @@ const AppShell = () => (
             <Outlet />
         </main>
         <nav className="tabbar" aria-label="Hauptmenü">
-            {TABS.map(({ to, label, Icon }) => (
+            {TABS.map(({ to, label, icon }) => (
                 <NavLink key={to} to={to} end className="tabbar-item">
-                    <Icon aria-hidden />
+                    <img src={`/images/menue/menue-${icon}.webp`} alt="" width={112} height={112} draggable={false} />
                     <span>{label}</span>
                 </NavLink>
             ))}
