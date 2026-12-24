@@ -1,8 +1,8 @@
 // Renders the toy models to pictures: fur, soft shadows and smooth edges by averaging many slightly moved frames.
 // Not part of the app. Run through scripts/art/render.mjs while the dev server is up.
 import {
-    ACESFilmicToneMapping, AdditiveBlending, Color, DirectionalLight, Group, HalfFloatType, HemisphereLight, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshPhysicalMaterial,
-    MeshStandardMaterial, NoBlending, Object3D, OrthographicCamera, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RawShaderMaterial, Scene, ShaderMaterial,
+    AdditiveBlending, Color, DirectionalLight, HalfFloatType, HemisphereLight, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshPhysicalMaterial,
+    MeshStandardMaterial, NoBlending, Object3D, OrthographicCamera, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RawShaderMaterial, Scene,
     ShadowMaterial, Vector3, WebGLRenderer, WebGLRenderTarget, GLSL3,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -31,7 +31,7 @@ furMaterial.onBeforeCompile = s => {
         vec3 flow = comb - normal * dot(comb, normal);
         flow += 0.35 * vec3(n3(position * 9.0), n3(position * 9.0 + 4.0), n3(position * 9.0 + 8.0));
         float reach = vFur * uLen * (0.82 + 0.3 * n3(position * 14.0));
-        vec3 transformed = position + normal * reach * vH * (1.0 - 0.38 * vH) + flow * reach * vH * vH * 0.95;`);
+        vec3 transformed = position + normal * reach * vH * (1.0 - 0.38 * vH) + flow * reach * vH * (0.35 + vH) * 1.05;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
         varying float vH; varying float vFur; varying vec3 vRoot;
         vec3 h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }`)
@@ -68,7 +68,7 @@ function withFur(root: Object3D) {
 const renderer = new WebGLRenderer({ alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setClearColor(0, 0);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = PCFSoftShadowMap;
+renderer.shadowMap.type = PCFShadowMap;
 document.body.append(renderer.domElement);
 const environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
 
@@ -80,7 +80,8 @@ const pass = (fragment: string, uniforms: Record<string, { value: unknown }>, bl
 });
 const adding = pass('uniform sampler2D tex; uniform float k; void main() { o = texture(tex, vUv) * k; }', { tex: { value: null }, k: { value: 1 } }, AdditiveBlending);
 const finish = pass(`uniform sampler2D tex; uniform float exposure;
-    vec3 tone(vec3 x) { x *= exposure; return clamp((x * (2.2 * x + 0.10)) / (x * (2.05 * x + 0.62) + 0.13), 0.0, 1.0); }
+    vec3 tone(vec3 c) { c *= exposure; float x = min(c.r, min(c.g, c.b)), off = x < 0.08 ? x - 6.25 * x * x : 0.04; c -= off; float peak = max(c.r, max(c.g, c.b)); if (peak < 0.76) return c;
+        float top = 1.0 - 0.0576 / (peak - 0.52); c *= top / peak; return mix(c, vec3(top), 1.0 - 1.0 / (0.15 * (peak - top) + 1.0)); }
     void main() { vec4 c = texture(tex, vUv); vec3 rgb = c.a > 0.0 ? c.rgb / c.a : vec3(0.0); rgb = tone(rgb); rgb = mix(rgb * 12.92, 1.055 * pow(rgb, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, rgb)); o = vec4(rgb * c.a, c.a); }`, { tex: { value: null }, exposure: { value: 1 } }, NoBlending);
 
 export interface Shot {
@@ -94,11 +95,11 @@ export interface Shot {
 }
 
 export async function shoot(subject: Object3D, o: Shot) {
-    const { width, height, eye = [0, 1.25, 6.2], look = [0, 0.98, 0], fov = 22, ground = 0.3, frames = 28, exposure = 1, quality = 0.86, type = 'image/webp', key = [-2.6, 4.6, 4.4], keyColor = '#fff1de', keyPower = 2.5, rim = 2.6, fill = 0.75, span = 2.2 } = o;
+    const { width, height, eye = [0, 1.45, 7.1], look = [0, 1.06, 0], fov = 20, ground = 0.3, frames = 28, exposure = 1, quality = 0.86, type = 'image/webp', key = [-2.6, 4.6, 4.4], keyColor = '#fff1de', keyPower = 2.5, rim = 2.6, fill = 1.05, span = 2.2 } = o;
     renderer.setPixelRatio(1); renderer.setSize(width, height);
     const scene = new Scene();
     scene.environment = environment; scene.environmentIntensity = 0.42;
-    scene.add(subject, new HemisphereLight('#dff0ff', '#ffd9b8', fill));
+    scene.add(subject, new HemisphereLight('#e4f1ff', '#ffe4cf', fill));
     const main = new DirectionalLight(keyColor, keyPower), back = new DirectionalLight('#fff6ea', rim), back2 = new DirectionalLight('#bfe0ff', rim * 0.55);
     main.castShadow = true;
     main.shadow.mapSize.set(2048, 2048); main.shadow.bias = -0.0006; main.shadow.normalBias = 0.02;
@@ -132,7 +133,6 @@ export async function shoot(subject: Object3D, o: Shot) {
 }
 
 export { withFur, furLength };
-void ACESFilmicToneMapping; void ShaderMaterial; void Group;
 
 const jobs = import.meta.glob<Record<string, unknown>>('./jobs/*.ts');
 Object.assign(window, {
