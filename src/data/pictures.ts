@@ -1,3 +1,5 @@
+import type { SubjectId } from './catalog';
+
 /** The picture of every game, painted from the scenes in scripts/art/jobs/games.ts */
 const NAMES: Record<string, string> = {
     '/game/addition': 'spiel-plus', '/game/subtraction': 'spiel-minus', '/game/manual': 'spiel-plus-minus', '/game/multiplication': 'spiel-mal', '/quiz/teilen': 'spiel-teilen', '/quiz/verdoppeln': 'spiel-verdoppeln',
@@ -14,3 +16,5 @@ const NAMES: Record<string, string> = {
 };
 export const picture = (name: string) => `/images/spiele/${name}.webp`;
 export const gamePicture = (path: string) => picture(NAMES[path] ?? 'preis-stern');
+/** Pictures of the four subjects */
+export const FACH: Record<SubjectId, string> = { math: 'fach-mathe', deutsch: 'fach-deutsch', reading: 'fach-lesen', wissen: 'fach-wissen' };

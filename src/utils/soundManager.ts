@@ -86,3 +86,5 @@ class SoundManager {
 }
 
 export const soundManager = new SoundManager();
+
+export const answerSound = (right: boolean) => (right ? soundManager.playCorrect() : soundManager.playIncorrect());

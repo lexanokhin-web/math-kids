@@ -42,7 +42,8 @@ const defaultProfile: PlayerProfile = {
     lastPlayDate: '',
     achievements: [],
     progress: {},
-    language: 'ru',
+    // Saved profiles keep their language. New ones start in German, or in Russian where that is the language of the family.
+    language: localStorage.getItem('mathkids_lang') === 'ru' ? 'ru' : 'de',
 };
 
 /* ============ Zustand Store with Persistence ============ */

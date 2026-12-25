@@ -9,6 +9,7 @@ import { speakGerman } from '../utils/germanSpeech';
 import { stopSpeech } from '../audio/player';
 import QuizStage from './QuizStage';
 import { TEXTS, type ReadingText } from './texte';
+import { picture } from '../data/pictures';
 import { Hint, TranslateButton } from '../i18n/Translation';
 
 const doneTexts = () => (loadProgress().textsRead as string[] | undefined) ?? [];
@@ -18,12 +19,18 @@ const Library = () => {
     return (
         <div className="play" data-subject="reading">
             <GameHeader title="Geschichten mit Fragen" />
-            <p className="library-count">{done.length} von {TEXTS.length} Texten gelesen</p>
+            <div className="panel panel-link">
+                <img className="panel-pic" src={picture('lesen-geschichten')} alt="" width={384} height={256} />
+                <span>
+                    <strong>{done.length} von {TEXTS.length} Texten gelesen</strong>
+                    <i className="goal-bar" aria-hidden><i style={{ width: `${(done.length / TEXTS.length) * 100}%` }} /></i>
+                </span>
+            </div>
             {LEVELS.map(l => (
                 <section key={l.id} className="library-shelf">
                     <h2><span aria-hidden>{l.icon}</span> {l.name}</h2>
                     <ul>{TEXTS.filter(t => t.level === l.id).map(t => (
-                        <li key={t.id}><Link to={`/texte/${t.id}`} className={`book ${done.includes(t.id) ? 'is-done' : ''}`}><span className="book-cover" aria-hidden>{t.emoji}</span><strong>{t.title}<Hint of={t.title} /></strong>{done.includes(t.id) && <Check className="book-check" aria-label="Gelesen" />}</Link></li>
+                        <li key={t.id}><Link to={`/texte/${t.id}`} className={`book ${done.includes(t.id) ? 'is-done' : ''}`}><span className="book-cover" aria-hidden><span>{t.emoji}</span></span><strong>{t.title}<Hint of={t.title} /></strong>{done.includes(t.id) && <Check className="book-check" aria-label="Gelesen" />}</Link></li>
                     ))}</ul>
                 </section>
             ))}
@@ -56,7 +63,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
         setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp });
         setShowReward(true);
     };
-    const body = <div className={`story-page level-${text.level}`}><span className="story-emoji" aria-hidden>{text.emoji}</span>{text.paragraphs.map((p, i) => <p key={i}>{p}</p>)}<TranslateButton of={text.paragraphs} /></div>;
+    const body = <div className={`story-page level-${text.level}`}><span className="book-cover story-cover" aria-hidden><span>{text.emoji}</span></span>{text.paragraphs.map((p, i) => <p key={i}>{p}</p>)}<TranslateButton of={text.paragraphs} /></div>;
 
     return (
         <div className="play" data-subject="reading">

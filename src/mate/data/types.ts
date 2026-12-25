@@ -64,6 +64,12 @@ export type AnyExercise =
     | MatchPairsExercise
     | TrueFalseExercise;
 
+/** What every kind of task gets from the page */
+export interface TaskProps<E> {
+    exercise: E;
+    onAnswer: (correct: boolean) => void;
+}
+
 /* ============ Topic / Level / Grade ============ */
 
 export interface Level {

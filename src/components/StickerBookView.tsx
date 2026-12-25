@@ -1,8 +1,9 @@
 import { useState, type CSSProperties } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { Gift } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { loadProgress } from '../utils/progressManager';
 import { STICKER_COLLECTIONS, RARITY_CONFIG, type Sticker } from '../utils/stickerData';
+import { picture } from '../data/pictures';
 import { Hint } from '../i18n/Translation';
 import Modal from './ui/Modal';
 
@@ -22,20 +23,26 @@ const StickerBookView = () => {
     return (
         <div className="page page-wide">
             <h1 className="page-h1">Stickerbuch</h1>
-            <section className="panel sticker-intro">
-                <Gift aria-hidden />
-                <div>
+            <section className="panel panel-link">
+                <img className="panel-pic" src={picture('preis-geschenk')} alt="" width={384} height={256} />
+                <span>
                     <strong>{owned.size} von {TOTAL} Stickern</strong>
-                    <p>Beende drei Spiele oder lies fünf Karten, dann bekommst du einen neuen Sticker.</p>
-                </div>
+                    <small>Beende drei Spiele oder lies fünf Karten, dann bekommst du einen neuen Sticker.</small>
+                    <i className="goal-bar" aria-hidden><i style={{ width: `${(owned.size / TOTAL) * 100}%` }} /></i>
+                </span>
             </section>
 
-            {collections.map(collection => (
-                <section key={collection.id} className="panel">
-                    <div className="level-head">
-                        <h2><span aria-hidden>{collection.icon}</span> {collection.name}</h2>
-                        <span>{collection.count} von {collection.stickers.length}</span>
-                    </div>
+            {collections.map((collection, i) => (
+                // Pages that hold something are open, the others show what else there is
+                <details key={collection.id} className="panel fold album" open={collection.count > 0 || i === 0}>
+                    <summary>
+                        <span className="panel-emoji" aria-hidden>{collection.icon}</span>
+                        <span>
+                            <strong>{collection.name}</strong>
+                            <small>{collection.count} von {collection.stickers.length}</small>
+                        </span>
+                        <ChevronDown aria-hidden />
+                    </summary>
                     <p className="panel-desc">Bonus, wenn alles voll ist: {collection.bonusTitle}</p>
                     <ul className="stickers">
                         {collection.stickers.map(sticker => (
@@ -58,7 +65,7 @@ const StickerBookView = () => {
                             </li>
                         ))}
                     </ul>
-                </section>
+                </details>
             ))}
 
             <AnimatePresence>

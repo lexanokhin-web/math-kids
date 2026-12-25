@@ -133,7 +133,7 @@ button.world-card { cursor: pointer; }
 .dress-fox { display: grid; place-items: end center; height: 220px; margin-bottom: 12px; border-radius: 24px; background: linear-gradient(#c4e4ff, #eef8ff 78%, #b9e2a9 78.5%); } .dress-fox .critter { height: 212px; }
 
 /* ---------- Island in the reward ---------- */
-.reward-critter .critter { height: 170px; margin: -6px auto 4px; }
+.reward-critter .critter { display: block; height: 176px; margin: 0 auto -6px; }
 .reward-goal { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 16px 12px 8px; border-radius: 24px; background: linear-gradient(100deg, #c9ecff, #e2f8ef); box-shadow: var(--rim), inset 0 -4px 0 #a9d3ea; color: var(--ink); text-align: left; text-decoration: none; }
 .reward-goal .building-art { width: 84px; height: 84px; flex: none; } .reward-goal span { flex: 1; } .reward-goal strong { font-weight: 800; line-height: 1.25; }
 
@@ -165,13 +165,20 @@ button.world-card { cursor: pointer; }
 .place-blocks .pb-ones { width: 46px; flex-wrap: wrap; } .point-down { animation: nudge 1.2s infinite; }
 
 /* ---------- Stories with questions ---------- */
-.library-count { color: var(--ink-2); font-weight: 800; }
-.library-shelf h2 { margin: 8px 0 10px; font-size: 1.1875rem; font-weight: 900; } .library-shelf ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .library-shelf li { display: flex; }
-.book { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 10px 20px 20px 10px; background: var(--surface); color: var(--ink); text-decoration: none; }
-.book-cover { display: grid; place-items: center; height: 88px; border-left: 9px solid var(--reading); background: var(--reading-soft); font-size: 2.75rem; } .book strong { padding: 10px 12px; font-weight: 800; line-height: 1.2; hyphens: auto; }
-.library-shelf:nth-of-type(2) .book-cover { background: #ffe9c9; border-color: #e0913a; } .library-shelf:nth-of-type(3) .book-cover { background: #e8dcff; border-color: #7a59bd; }
-.book-check { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--ok); color: #fff; stroke-width: 4; }
-.story-page { flex: 1; padding: 22px 20px; border: 2px solid var(--line); border-left: 8px solid var(--reading); border-radius: var(--r-l); background: var(--surface); font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; line-height: 1.6; } .story-page.level-1 { font-size: 1.5rem; } .story-page p + p { margin-top: 0.8em; } .story-emoji { display: block; margin-bottom: 8px; font-size: 3.25rem; line-height: 1.1; text-align: center; }
+.library-shelf h2 { margin: 8px 4px 12px; font-size: 1.25rem; font-weight: 900; }
+.library-shelf ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; } .library-shelf li { display: flex; }
+@media (min-width: 640px) { .library-shelf ul { grid-template-columns: repeat(4, 1fr); } }
+/* A clay book: spine on the left, pages below, the picture is a sticker on the cover */
+.book { --cover: #35a274; --spine: #1d7a53; position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; color: var(--ink); text-decoration: none; transition: transform 0.12s; }
+.library-shelf:nth-of-type(2) .book, .story-page.level-2 { --cover: #f0a04b; --spine: #c06f1c; } .library-shelf:nth-of-type(3) .book, .story-page.level-3 { --cover: #8f6bd6; --spine: #6741ad; }
+.story-page { --cover: #35a274; --spine: #1d7a53; }
+.book:active { transform: translateY(3px); } @media (hover: hover) { .book:hover:not(:active) { transform: translateY(-4px) rotate(-1deg); } }
+.book-cover { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 4; padding: 0 0 6px 14px; border-radius: 10px 20px 20px 10px; background: linear-gradient(90deg, var(--spine) 13px, rgb(255 255 255 / 0.35) 13px 15px, transparent 15px), var(--cover); box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.3), inset 0 -4px 0 var(--spine), 0 5px 0 -1px #fffdf4, 0 6px 0 -1px #d9cfb4, 0 9px 0 -1px var(--spine), 0 16px 18px -8px rgb(38 58 118 / 0.45); }
+.book-cover > span { width: 74px; height: 74px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 3px 6px rgb(20 30 70 / 0.28); font-size: 2.75rem; line-height: 1; transform: rotate(-5deg); } .library-shelf li:nth-child(even) .book-cover > span { transform: rotate(5deg); }
+.book strong { margin-top: 18px; padding: 0 4px; font-weight: 800; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.book-check { position: absolute; top: -8px; right: -6px; width: 36px; height: 36px; padding: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px #fff, 0 4px 8px rgb(20 30 70 / 0.3); color: #fff; stroke-width: 4; }
+.story-page { flex: 1; padding: 24px 22px; border-radius: 14px 30px 30px 14px; background: linear-gradient(90deg, var(--spine) 10px, #e9eef7 10px, transparent 26px), var(--surface); box-shadow: inset 0 -5px 0 #dbe4f2, var(--lift); padding-left: 32px; font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; line-height: 1.6; } .story-page.level-1 { font-size: 1.5rem; } .story-page p + p { margin-top: 0.8em; }
+.story-cover { width: 150px; margin: 0 auto 26px; }
 .text-peek { align-self: center; }
 
 @media (prefers-reduced-motion: reduce) { .island *, .critter *, .hop, .nod, .bubble, .world-card > b, .point-down { animation: none !important; } }
@@ -180,7 +187,7 @@ button.world-card { cursor: pointer; }
 .tr-hint { display: block; margin-top: 2px; color: var(--ink-2); hyphens: auto; overflow-wrap: anywhere; font-size: max(0.72em, 0.8125rem); font-weight: 600; line-height: 1.25; }
 .hero .tr-hint { font-size: 0.9375rem; } .sky-label-ru .tr-hint { display: inline; color: inherit; font-size: inherit; }
 .tr-box { margin: 14px 0; text-align: left; }
-.tr-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 2px solid var(--line); border-radius: var(--r-m); background: var(--surface); font-size: 0.9375rem; font-weight: 800; cursor: pointer; }
+.tr-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 4px 13px; border: 0; border-radius: 18px; background: #f3f7fe; box-shadow: var(--rim), inset 0 -4px 0 #cfdaea, var(--lift); font-size: 1rem; font-weight: 800; cursor: pointer; }
 .tr-btn svg { width: 20px; height: 20px; }
 .tr-text { margin-top: 10px; padding: 12px 14px; border-radius: var(--r-m); background: #eef2ff; color: var(--ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.45; text-align: left; }
 .tr-text p + p { margin-top: 0.6em; }

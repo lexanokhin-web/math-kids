@@ -8,54 +8,5 @@ export function getAgeGroup(grade: number): AgeGroup {
     return 'senior';
 }
 
-export function getThemeForGrade(grade: number): string {
-    const group = getAgeGroup(grade);
-    if (group === 'kids') return ''; // default theme
-    return group;
-}
-
-export function applyTheme(grade: number) {
-    const theme = getThemeForGrade(grade);
-    const container = document.querySelector('.mate-app-root');
-    if (container) {
-        if (theme) {
-            container.setAttribute('data-theme', theme);
-        } else {
-            container.removeAttribute('data-theme');
-        }
-    }
-}
-
-/* ============ Theme Config Objects ============ */
-
-export interface ThemeConfig {
-    label: string;
-    emoji: string;
-    ageGroup: AgeGroup;
-    particleColor: string;
-    bgShapes: string[];
-}
-
-export const themeConfigs: Record<AgeGroup, ThemeConfig> = {
-    kids: {
-        label: 'Малыши',
-        emoji: '🌈',
-        ageGroup: 'kids',
-        particleColor: '#ff6b9d',
-        bgShapes: ['sphere', 'cube', 'cone', 'torus'],
-    },
-    teen: {
-        label: 'Подростки',
-        emoji: '🚀',
-        ageGroup: 'teen',
-        particleColor: '#00d4ff',
-        bgShapes: ['dodecahedron', 'octahedron', 'icosahedron', 'torusKnot'],
-    },
-    senior: {
-        label: 'Старшие',
-        emoji: '🧠',
-        ageGroup: 'senior',
-        particleColor: '#a78bfa',
-        bgShapes: ['icosahedron', 'torusKnot', 'dodecahedron'],
-    },
-};
+/** Every age group has its own sky above the same meadow */
+export const SKY: Record<AgeGroup, 'day' | 'evening' | 'night'> = { kids: 'day', teen: 'evening', senior: 'night' };

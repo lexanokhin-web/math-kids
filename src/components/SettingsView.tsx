@@ -114,7 +114,7 @@ const SettingsView = ({ themeId, onThemeChange }: SettingsViewProps) => {
                 <div className="swatches" role="group" aria-label="Farbe">
                     {colorSchemes.map(scheme => (
                         <button key={scheme.id} type="button" className="swatch" aria-pressed={themeId === scheme.id} onClick={() => onThemeChange(scheme.id)}>
-                            <span className="swatch-dot" style={{ background: `linear-gradient(135deg, ${scheme.buttonColors[0]} 50%, ${scheme.buttonColors[2]} 50%)` }}>
+                            <span className="swatch-dot" style={{ background: scheme.sky }}>
                                 {themeId === scheme.id && <Check aria-hidden />}
                             </span>
                             {scheme.name}

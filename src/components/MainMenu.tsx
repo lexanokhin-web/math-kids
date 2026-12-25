@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Flame, Play, Star } from 'lucide-react';
 import { DAILY_GOAL_XP, XP_PER_LEVEL, loadProgress } from '../utils/progressManager';
 import { SUBJECTS, findGame, getGameLevel, getLastGame, type SubjectId } from '../data/catalog';
-import { gamePicture, picture } from '../data/pictures';
+import { FACH, gamePicture, picture } from '../data/pictures';
 import GameArt from './ui/GameArt';
 import LevelStars from './ui/LevelStars';
 import Critter, { BuildingArt } from '../world/Critter';
@@ -12,7 +12,6 @@ import { ISLAND_PIC, loadWorld, wishReady, type World } from '../world/state';
 import { Hint } from '../i18n/Translation';
 
 const SUBJECT_KEY = 'mathkids_subject';
-const FACH: Record<SubjectId, string> = { math: 'fach-mathe', deutsch: 'fach-deutsch', reading: 'fach-lesen', wissen: 'fach-wissen' };
 
 /** The child's own island as last seen, or a ready-made one that fits */
 const islandPicture = (world: World) => {
