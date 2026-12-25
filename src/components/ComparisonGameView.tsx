@@ -6,7 +6,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
-import { Hint } from '../i18n/Translation';
+import Ask from './ui/Ask';
 
 interface ComparisonProblem {
     left: number;
@@ -148,7 +148,7 @@ const ComparisonGameView = () => {
 
             {!showLevelPicks && problem && (
                 <div className="play-stage">
-                    <h2 className="play-q">Welches Zeichen passt?<Hint of="Welches Zeichen passt?" /></h2>
+                    <Ask text="Welches Zeichen passt?"><p className="ask-says">Das Krokodil frisst immer die größere Zahl.</p></Ask>
 
                     <div className="sheet compare">
                         <span>{problem.leftLabel}</span>
@@ -157,8 +157,6 @@ const ComparisonGameView = () => {
                         </span>
                         <span>{problem.rightLabel}</span>
                     </div>
-
-                    <p className="compare-tip"><span aria-hidden>🐊</span> Das Krokodil frisst immer die größere Zahl.</p>
 
                     <div className="choices choices-3">
                         {SIGNS.map(({ sign, label }) => (

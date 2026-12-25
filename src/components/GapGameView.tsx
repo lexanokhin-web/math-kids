@@ -7,7 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
-import { Hint } from '../i18n/Translation';
+import Ask from './ui/Ask';
 
 const GapGameView = () => {
     const navigate = useNavigate();
@@ -106,7 +106,7 @@ const GapGameView = () => {
 
             {!showLevelPicks && currentItem && (
                 <div className="play-stage">
-                    <h2 className="play-q">Fülle die Lücke!<Hint of="Fülle die Lücke!" /></h2>
+                    <Ask text="Fülle die Lücke!" />
                     
                     <div className="sheet sentence">
                         <span className="gap-emoji">{currentItem.emoji}</span>

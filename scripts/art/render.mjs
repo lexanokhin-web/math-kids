@@ -24,6 +24,8 @@ for (const [kind, name] of Object.entries(FRIENDS)) for (const [end, mood, pose]
 for (const [id, name] of Object.entries(HOUSES)) for (const stage of [1, 2, 3]) add(`images/bau/bau-${name}-${stage}.webp`, 'buildings', 'place', { id, stage, shot: { width: 340, height: 340, quality: 0.74 } });
 ITEMS.forEach((item, i) => add(`images/deko/deko-${i + 1}.webp`, 'things', 'item', { item, shot: { width: 180, height: 180, quality: 0.78 } }));
 for (const [file, size, type] of [['apple-touch-icon.png', 180, 'image/png'], ['pwa-192x192.png', 192, 'image/png'], ['favicon-32x32.png', 32, 'image/png'], ['favicon-16x16.png', 16, 'image/png'], ['pwa-512x512.webp', 512, 'image/webp']]) add(file, 'figures', 'icon', { shot: { width: size, height: size, type, frames: 40, paper: size < 40 ? undefined : ['#ffd27a', '#ff8a3d'] } });
+add('images/menue/wiese.webp', 'games', 'meadow', { shot: { width: 1600, height: 440, quality: 0.72 } });
+add('images/menue/wolke.webp', 'games', 'sky', { shot: { width: 360, height: 220, quality: 0.7 } });
 
 // Foxi's island for the start page, until the child has seen the own one
 const ISLANDS = {

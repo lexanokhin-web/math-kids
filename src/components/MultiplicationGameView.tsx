@@ -6,6 +6,7 @@ import { getRandomMultiplicationExercise } from '../data/multiplication';
 import { trackMultiplicationAnswer } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import GameHeader from './ui/GameHeader';
+import Ask from './ui/Ask';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
@@ -73,6 +74,19 @@ const MultiplicationRound = ({ level }: { level: number }) => {
             <GameHeader title="Malrechnen" step={step} total={ROUND_LENGTH} onBack={() => navigate('/game/multiplication')} />
 
             <div className="play-stage">
+                <Ask>
+                    {exercise.hint && (showHint ? (
+                        <div className="hint" role="note">
+                            <Lightbulb aria-hidden />
+                            <p>{exercise.hint.de}</p>
+                        </div>
+                    ) : (
+                        <button type="button" className="btn btn-quiet" onClick={() => setShowHint(true)}>
+                            <Lightbulb aria-hidden /> Hilfe
+                        </button>
+                    ))}
+                </Ask>
+
                 <motion.div
                     key={`${step}-${exercise.id}`}
                     className="sheet"
@@ -82,17 +96,6 @@ const MultiplicationRound = ({ level }: { level: number }) => {
                 >
                     <div className="sum" aria-live="polite">{solved ? solvedQuestion : question}</div>
                 </motion.div>
-
-                {exercise.hint && (showHint ? (
-                    <div className="hint" role="note">
-                        <Lightbulb aria-hidden />
-                        <p>{exercise.hint.de}</p>
-                    </div>
-                ) : (
-                    <button type="button" className="btn btn-quiet" onClick={() => setShowHint(true)}>
-                        <Lightbulb aria-hidden /> Hilfe
-                    </button>
-                ))}
             </div>
 
             <div className="choices">

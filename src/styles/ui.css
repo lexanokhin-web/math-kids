@@ -418,6 +418,7 @@ i.goal-bar { display: block; width: 100%; } i.goal-bar > i { background: linear-
 @media (min-width: 600px) { .modal-card { padding: 30px; margin-block: auto; } }
 .modal-card h2 { font-size: 1.625rem; font-weight: 900; line-height: 1.15; }
 .modal-x { position: sticky; z-index: 3; top: 4px; float: right; margin: -8px -4px -44px 0; }
+.modal-x + h2 { padding-inline: 46px; hyphens: auto; overflow-wrap: anywhere; }
 .modal-icon { font-size: 3rem; line-height: 1.1; }
 .modal-sub { margin-top: 4px; color: var(--ink-2); }
 .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
@@ -432,20 +433,21 @@ i.goal-bar { display: block; width: 100%; } i.goal-bar > i { background: linear-
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 72px;
-  padding: 10px 16px;
-  border: 2px solid var(--line);
-  border-bottom-width: var(--edge);
-  border-radius: var(--r-m);
+  min-height: 74px;
+  padding: 10px 16px 14px;
+  border: 0;
+  border-radius: 24px;
   background: var(--surface);
+  box-shadow: var(--rim), inset 0 -5px 0 #d3deee, var(--lift);
   color: var(--ink);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 0.1s;
 }
-.level-row:active { transform: translateY(2px); }
-@media (hover: hover) { .level-row:hover { border-color: var(--subject); } }
-.level-row[aria-current='true'] { border-color: var(--subject); background: var(--subject-soft); }
+.level-row:active { transform: translateY(3px); }
+@media (hover: hover) { .level-row:hover:not(:active) { transform: translateY(-2px); } }
+.level-row[aria-current='true'] { background: var(--subject-soft); box-shadow: var(--rim), inset 0 -5px 0 var(--subject), var(--lift); }
 .level-row-icon { font-size: 2rem; line-height: 1; }
 .level-row-example { min-width: 84px; padding: 10px 8px; border-radius: var(--r-s); background: var(--subject-soft); color: var(--subject); font-size: 1.25rem; font-weight: 900; text-align: center; white-space: nowrap; }
 .level-row-text { flex: 1; min-width: 0; }
@@ -486,7 +488,6 @@ i.goal-bar { display: block; width: 100%; } i.goal-bar > i { background: linear-
 }
 
 /* The card picture comes back inside the game */
-.modal-art { margin-bottom: 14px; border-radius: var(--r-m); overflow: hidden; }
-.modal-art .game-art { width: 100%; aspect-ratio: 16 / 8; }
-.page-art { width: 100%; margin-top: 16px; border-radius: var(--r-l); overflow: hidden; }
-.page-art .game-art { width: 100%; aspect-ratio: 16 / 8; }
+.modal-art { margin-bottom: 14px; border-radius: 24px; overflow: hidden; }
+.page-art { width: 100%; margin-top: 8px; border-radius: var(--r-l); overflow: hidden; box-shadow: var(--card); }
+:is(.modal-art, .page-art) .game-art { --tint: var(--sky); } :is(.modal-art, .page-art) .game-art img { height: min(200px, 24dvh); object-fit: contain; }

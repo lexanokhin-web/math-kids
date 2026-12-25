@@ -6,7 +6,9 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
-import { Hint } from '../i18n/Translation';
+import Ask from './ui/Ask';
+import Critter from '../world/Critter';
+import { loadWorld } from '../world/state';
 
 const BridgeGameView = () => {
     const navigate = useNavigate();
@@ -126,6 +128,8 @@ const BridgeGameView = () => {
         setShowReward(false);
     };
 
+    const [outfit] = useState(() => loadWorld().outfit);
+
     return (
         <div className="play" data-subject="math">
             <GameHeader title="Rechen-Brücke" step={rounds} total={10} level={level} onLevel={() => setShowLevelPicks(true)} />
@@ -144,7 +148,7 @@ const BridgeGameView = () => {
 
             {!showLevelPicks && problem.q && (
                 <div className="play-stage">
-                    <h2 className="play-q">Baue die Brücke!<Hint of="Baue die Brücke!" /></h2>
+                    <Ask text="Baue die Brücke!" />
                     
                     <div className="sheet bridge-task">{problem.q.replace('-', '−')} = ?</div>
 
@@ -165,7 +169,7 @@ const BridgeGameView = () => {
                                 }}
                                 transition={{ type: 'spring', damping: 15 }}
                             >
-                                🏃
+                                <Critter kind="fox" mood={isStepping ? 'happy' : 'idle'} outfit={outfit} />
                             </motion.div>
                         </div>
                     </div>

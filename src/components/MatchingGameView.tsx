@@ -10,7 +10,7 @@ import GameArt from './ui/GameArt';
 import GameHeader from './ui/GameHeader';
 import { LEVELS } from '../utils/levels';
 import type { WordPair } from '../utils/antonymsData';
-import { Hint } from '../i18n/Translation';
+import Ask from './ui/Ask';
 
 /* ─── Constants ────────────────────────────────────────── */
 
@@ -178,7 +178,7 @@ const MatchingGameView = () => {
             />
 
             <div className="play-stage">
-                <h2 className="play-q">{subtitle}<Hint of={subtitle} /></h2>
+                <Ask text={subtitle} />
                 <div className="pairs">
                     {columns.map(col => (
                         <div key={col.side} className="pairs-col">

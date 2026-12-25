@@ -7,7 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
-import { Hint } from '../i18n/Translation';
+import Ask from './ui/Ask';
 
 const UnscrambleGameView = () => {
     const navigate = useNavigate();
@@ -117,7 +117,7 @@ const UnscrambleGameView = () => {
 
             {!showLevelPicks && currentWord && (
                 <div className="play-stage">
-                    <h2 className="play-q">Welches Wort ist das?<Hint of="Welches Wort ist das?" /></h2>
+                    <Ask text="Welches Wort ist das?" />
                     
                     <div className="sheet picture">
                         <span className="big-emoji">{currentWord.emoji}</span>

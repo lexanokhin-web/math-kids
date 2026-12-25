@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
-import Critter from '../world/Critter';
-import { loadWorld } from '../world/state';
+import Ask from '../components/ui/Ask';
+import { PRAISE, TRY, pick } from '../data/cheer';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
 import QuizVisual from './QuizVisual';
-import { pick, shuffle, type Question } from './core';
+import { shuffle, type Question } from './core';
 import { Hint } from '../i18n/Translation';
 
 const ASK = 'Tippe mich an, wenn du einen Tipp brauchst.';
-const PRAISE = ['Super!', 'Genau!', 'Klasse!', 'Richtig!', 'Toll gemacht!', 'Du kannst das!'];
-const TRY = ['Fast! Probier es noch einmal.', 'Schau noch mal genau hin.', 'Nicht schlimm. Noch ein Versuch!'];
+// Said until the child has asked Foxi once
+let knowsTips = false;
 
 interface Props { question: Question; /** Called once the question is solved */ onDone: (hadMistake: boolean) => void }
 
@@ -22,7 +22,6 @@ const QuizStage = ({ question, onDone }: Props) => {
     const [shake, setShake] = useState<number | null>(null);
     const [says, setSays] = useState<string | null>(null);
     const [mistakes, setMistakes] = useState(0);
-    const [outfit] = useState(() => loadWorld().outfit);
     const timers = useRef<number[]>([]);
     const { order, options } = question;
     const tiles = useMemo(() => {
@@ -61,7 +60,9 @@ const QuizStage = ({ question, onDone }: Props) => {
 
     return (
         <div className="play-stage quiz-stage">
-            <h2 className="play-q">{question.q}<Hint of={question.q} /></h2>
+            <Ask text={question.q} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; if (!solved) setSays(question.hint ?? 'Du schaffst das! Lies noch einmal in Ruhe.'); }}>
+                <p className={`ask-says ${solved ? 'is-right' : ''}`} role="status">{says ?? (!knowsTips && <>{ASK}<Hint of={ASK} /></>)}</p>
+            </Ask>
             {(question.big || question.text || question.emoji || question.visual || order) && (
                 <div className={`sheet quiz-sheet ${order ? 'is-order' : ''} ${long ? 'is-long' : ''}`}>
                     {question.emoji && <span className="quiz-emoji" aria-hidden>{question.emoji}</span>}
@@ -82,13 +83,7 @@ const QuizStage = ({ question, onDone }: Props) => {
                     {tiles.map(({ text, i }) => <button type="button" key={i} className={`key ${placed.includes(i) ? 'is-used' : ''} ${shake === i ? 'is-wrong' : ''}`} onClick={() => place(i)}>{text}</button>)}
                 </div>
             )}
-            <div className="coach">
-                <button type="button" className="coach-fox" aria-label="Foxi um einen Tipp bitten" onClick={() => { if (!solved) setSays(question.hint ?? 'Du schaffst das! Lies noch einmal in Ruhe.'); }}>
-                    <span key={`${solved}${mistakes}`} className={solved ? 'hop' : mistakes ? 'nod' : ''}><Critter kind="fox" mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} outfit={outfit} /></span>
-                </button>
-                <p className={`coach-says ${solved ? 'is-right' : ''}`} role="status">{says ?? <>{ASK}<Hint of={ASK} /></>}</p>
-                {solved && question.explain && <button type="button" className="btn btn-primary" onClick={() => onDone(mistakes > 0)}>Weiter</button>}
-            </div>
+            {solved && question.explain && <button type="button" className="btn btn-primary btn-wide quiz-next" autoFocus onClick={() => onDone(mistakes > 0)}>Weiter</button>}
         </div>
     );
 };

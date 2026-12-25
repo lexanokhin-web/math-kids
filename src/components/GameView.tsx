@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Delete, Grid2x2, Keyboard, Lightbulb, Trophy } from 'lucide-react';
+import { Grid2x2, Keyboard, Lightbulb, Trophy } from 'lucide-react';
 import type { GameMode, MathProblem } from '../utils/gameLogic';
 import { generateProblem, getModeTitle, getSymbol, isVertical } from '../utils/gameLogic';
 import { trackGeneralGame, trackMathAnswer, type Achievement } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import GameHeader from './ui/GameHeader';
 import MathHint from './MathHint';
+import Ask from './ui/Ask';
+import Numpad from './ui/Numpad';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
@@ -133,24 +135,6 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
         if (typed) handleAnswer(parseInt(typed, 10));
     };
 
-    // Physical keyboard: digits, Backspace and Enter
-    const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
-    useEffect(() => {
-        onKey.current = e => {
-            if (inputMode !== 'manual' || reward || e.ctrlKey || e.metaKey || e.altKey) return;
-            if (/^\d$/.test(e.key)) pressDigit(e.key);
-            else if (e.key === 'Backspace') erase();
-            else if (e.key === 'Enter' && typed) submit();
-            else return;
-            e.preventDefault();
-        };
-    });
-    useEffect(() => {
-        const listener = (e: KeyboardEvent) => onKey.current(e);
-        window.addEventListener('keydown', listener);
-        return () => window.removeEventListener('keydown', listener);
-    }, []);
-
     const switchInput = (mode: InputMode) => {
         setInputMode(mode);
         setTyped('');
@@ -206,6 +190,16 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
             </GameHeader>
 
             <div className="play-stage">
+                <Ask>
+                    {showHint ? (
+                        <MathHint first={problem.firstNumber} second={problem.secondNumber} operation={problem.operation ?? '+'} />
+                    ) : (
+                        <button type="button" className="btn btn-quiet" onClick={() => setShowHint(true)}>
+                            <Lightbulb aria-hidden /> Hilfe
+                        </button>
+                    )}
+                </Ask>
+
                 <motion.div
                     key={taskId}
                     className="sheet"
@@ -229,14 +223,6 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
                         </div>
                     )}
                 </motion.div>
-
-                {showHint ? (
-                    <MathHint first={problem.firstNumber} second={problem.secondNumber} operation={problem.operation ?? '+'} />
-                ) : (
-                    <button type="button" className="btn btn-quiet" onClick={() => setShowHint(true)}>
-                        <Lightbulb aria-hidden /> Hilfe
-                    </button>
-                )}
             </div>
 
             {inputMode === 'choice' ? (
@@ -258,14 +244,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
                     })}
                 </div>
             ) : (
-                <div className="numpad">
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
-                        <button key={num} type="button" className="key" onClick={() => pressDigit(String(num))}>{num}</button>
-                    ))}
-                    <button type="button" className="key key-soft" onClick={erase} aria-label="Löschen"><Delete aria-hidden /></button>
-                    <button type="button" className="key" onClick={() => pressDigit('0')}>0</button>
-                    <button type="button" className="key key-go" onClick={submit} disabled={!typed || solved} aria-label="Prüfen"><Check aria-hidden /></button>
-                </div>
+                <Numpad onDigit={pressDigit} onErase={erase} onSubmit={submit} ready={Boolean(typed) && !solved} paused={reward !== null} />
             )}
 
             <AnimatePresence>

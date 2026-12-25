@@ -5,7 +5,7 @@ import { trackGeneralGame } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameHeader from './ui/GameHeader';
-import { Hint } from '../i18n/Translation';
+import Ask from './ui/Ask';
 
 const EMOJIS = ['🍎', '🍌', '🍓', '🍇', '🍉', '🥝', '🫐', '🍒', '🍑', '🍋', '🐶', '🐱', '🐰', '🦊', '🐻', '🐼', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🦄', '🦋', '🐝', '🐞', '🦖', '🐙', '🐬', '🐳', '🚗', '🚀', '✈️', '🚂', '🚁', '🚤', '🚲', '🚜', '⚽', '🏀', '🎾', '🎸', '🎹', '🎨', '🧩', '🧸', '🍦', '🍩', '🍪', '🍭'];
 
@@ -128,11 +128,12 @@ const SequenceMemoryGameView = () => {
                 {gameState === 'setup' && (
                     <motion.div 
                         key="setup"
-                        className="sheet setup-screen"
+                        className="play-stage"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                     >
-                        <h2 className="play-q">Merk dir die Reihenfolge!<Hint of="Merk dir die Reihenfolge!" /></h2>
+                        <Ask text="Merk dir die Reihenfolge!" />
+                        <div className="sheet setup-screen">
 
                         <div className="setup-field">
                             <span id="memory-count">Wie viele Karten?</span>
@@ -150,6 +151,7 @@ const SequenceMemoryGameView = () => {
                         </div>
 
                         <button type="button" className="btn btn-primary btn-wide" onClick={generateSequence}>Los geht’s</button>
+                        </div>
                     </motion.div>
                 )}
 
@@ -160,7 +162,7 @@ const SequenceMemoryGameView = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                     >
-                        <h2 className="play-q">Gut merken! Noch {timeLeft} {timeLeft === 1 ? 'Sekunde' : 'Sekunden'}</h2>
+                        <Ask><h2 className="play-q">Gut merken! Noch {timeLeft} {timeLeft === 1 ? 'Sekunde' : 'Sekunden'}</h2></Ask>
                         <div className="sequence-display">
                             {sequence.map((item, idx) => (
                                 <motion.div 
@@ -185,7 +187,7 @@ const SequenceMemoryGameView = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                     >
-                        <h2 className="play-q">In welcher Reihenfolge waren sie?<Hint of="In welcher Reihenfolge waren sie?" /></h2>
+                        <Ask text="In welcher Reihenfolge waren sie?" />
                         
                         <div className="pick-slots">
                             {sequence.map((_, idx) => (

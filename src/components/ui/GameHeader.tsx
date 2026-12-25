@@ -21,7 +21,8 @@ const GameHeader = ({ title, onBack, step, total, level, onLevel, score, childre
     const hasProgress = step !== undefined && total !== undefined;
     const shown = hasProgress ? Math.min(step, total) : 0;
 
-    return (
+    return (<>
+        <div className="play-world" aria-hidden><i /><i /><i /></div>
         <header className="gh">
             <div className="gh-row">
                 <button type="button" className="icon-btn" onClick={onBack ?? (() => navigate('/'))} aria-label="Zurück">
@@ -41,7 +42,7 @@ const GameHeader = ({ title, onBack, step, total, level, onLevel, score, childre
                             aria-valuemax={total}
                             aria-valuenow={shown}
                         >
-                            <span style={{ width: `${(shown / total) * 100}%` }} />
+                            <span style={{ width: `${(shown / total) * 100}%` }}><img src="/images/spiele/preis-stern.webp" alt="" width={384} height={256} /></span>
                         </div>
                     )}
                 </div>
@@ -58,7 +59,7 @@ const GameHeader = ({ title, onBack, step, total, level, onLevel, score, childre
             </div>
             {children && <div className="gh-tools">{children}</div>}
         </header>
-    );
+    </>);
 };
 
 export default GameHeader;

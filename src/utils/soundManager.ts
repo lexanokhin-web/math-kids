@@ -1,3 +1,7 @@
+/** Sent with every answer, true = right. Foxi listens to it. */
+export const GAME_SOUND = 'mathkids-answer';
+const tell = (good: boolean) => window.dispatchEvent(new CustomEvent(GAME_SOUND, { detail: good }));
+
 // Simple sound manager using Web Audio API for UI sounds
 class SoundManager {
     private ctx: AudioContext | null = null;
@@ -52,6 +56,7 @@ class SoundManager {
     }
 
     playCorrect() {
+        tell(true);
         this.playSuccess();
     }
 
@@ -60,8 +65,11 @@ class SoundManager {
         setTimeout(() => this.playTone(659.25, 0.2, 'sine', 0.1), 100); // E5
     }
 
+    /** Two soft low steps, not a buzzer */
     playIncorrect() {
-        this.playTone(220, 0.3, 'sawtooth', 0.1); // A3
+        tell(false);
+        this.playTone(330, 0.16, 'sine', 0.09); // E4
+        setTimeout(() => this.playTone(262, 0.26, 'sine', 0.09), 130); // C4
     }
 
     playLevelUp() {

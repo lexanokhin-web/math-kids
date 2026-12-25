@@ -2,7 +2,7 @@
 import { Box2, Color, Group, Mesh, type Object3D, Shape, Vector2 } from 'three';
 import { Font, type FontData } from 'three/examples/jsm/loaders/FontLoader.js';
 import letters from 'three/examples/fonts/droid/droid_sans_bold.typeface.json';
-import { building } from '../../../src/world3d/buildings';
+import { building, bush, flower } from '../../../src/world3d/buildings';
 import { type CritterKind, Figure, type Mood, POSES, type PoseName } from '../../../src/world3d/figures';
 import { heartShape, Kit, type PartOptions, smooth, starShape, type Vec } from '../../../src/world3d/kit';
 import { thing } from '../../../src/world3d/things';
@@ -218,4 +218,26 @@ export function scene({ name, shot }: { name: string; shot: Shot }) {
     const root = s.done();
     withFur(root);
     return shoot(root, { eye: [0, 1.75, 7.4], look: [0, 0.86, 0], fov: name.startsWith('menue') ? 15.6 : 17.4, span: 2.4, ground: name.startsWith('menue') ? 0 : 0.2, ...shot });
+}
+
+/** Wide meadow at the foot of every exercise; the sky above stays see-through */
+export function meadow({ shot }: { shot: Shot }) {
+    const s = new Stage(), k = s.k, colors = [C.red, C.yellow, '#ff9fbd', C.white, C.violet];
+    // Three rows of soft hills, the far ones paler
+    const hill = (x: number, z: number, w: number, h: number, c: string) => k.ball(1, c, { at: [x, -0.2, z], scale: [w, h, 1.5], detail: 2, paint: (p, col) => { col.set(c).lerp(WHITE_C, 0.16 * smooth(-0.2, 1, p.y)); } });
+    for (const [x, w, h] of [[-6.4, 3.4, 1.35], [-1.6, 3.6, 1.05], [3.4, 3.5, 1.4], [7.6, 3, 1.1]]) hill(x, -3.6, w, h, '#b4e3b4');
+    for (const [x, w, h] of [[-7.6, 3, 1], [-3.7, 3.4, 0.86], [1, 3.8, 0.72], [5.6, 3.4, 1.02]]) hill(x, -1.8, w, h, '#98d894');
+    for (const [x, w, h] of [[-5.6, 4.2, 0.62], [0, 5, 0.4], [6, 4.4, 0.66]]) hill(x, 0.2, w, h, '#7fcb74');
+    k.box(20, 0.5, 3, '#7fcb74', { at: [0, -0.35, 1.2] });
+    for (const [item, x, y, z, size] of [['🌳', -6.5, 0.62, -1.4, 0.95], ['🌲', -5.4, 0.66, -1.9, 0.86], ['🌲', -7.5, 0.7, -1.7, 1], ['🌳', 6.3, 0.72, -1.5, 1], ['🌲', 5.1, 0.7, -2, 0.9], ['🌲', 7.4, 0.5, -1.2, 0.8], ['🌲', -2.9, 0.62, -3.3, 0.62], ['🌲', -2.3, 0.66, -3.4, 0.5], ['🌳', 2.6, 0.9, -3.3, 0.56], ['🍄', -4.5, 0.3, 0.7, 0.62], ['🍄', 4.6, 0.3, 0.8, 0.7]] as [string, number, number, number, number][]) s.item(item, [x, y, z], size, x * 40);
+    for (let i = 0; i < 46; i++) { const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.123, x = (a - Math.floor(a)) * 16 - 8, z = 0.6 + (b - Math.floor(b)) * 1.1; flower(k, x, z, colors[i % 5], 0.13 + (i % 4) * 0.03, 0.08 + 0.18 * smooth(2, 5, Math.abs(x)), 0.8); }
+    for (const x of [-3.4, -1.2, 1.7, 3.5]) bush(k, x, 0.3, 0.9 + Math.abs(Math.sin(x)) * 0.5, '#5dbb63');
+    const root = s.done();
+    withFur(root);
+    return shoot(root, { eye: [0, 1.9, 13], look: [0, 0.98, 0], fov: 13.4, span: 9, ground: 0, exposure: 0.74, fill: 0.7, ...shot });
+}
+export function sky({ shot }: { shot: Shot }) {
+    const s = new Stage();
+    for (const [x, y, r] of [[0, 0.8, 0.5], [0.52, 0.68, 0.36], [-0.54, 0.66, 0.38], [0.22, 1.04, 0.36], [-0.24, 1, 0.32], [0.86, 0.58, 0.22]]) s.k.ball(r, C.white, { at: [x, y, 0], detail: 1.6 });
+    return shoot(s.done(), { eye: [0, 0.8, 7.4], look: [0.05, 0.8, 0], fov: 12.6, span: 2.4, ground: 0, exposure: 1.12, fill: 1.5, ...shot });
 }

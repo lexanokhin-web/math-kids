@@ -7,7 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
-import { Hint } from '../i18n/Translation';
+import Ask from './ui/Ask';
 
 const RhymeGameView = () => {
     const navigate = useNavigate();
@@ -123,7 +123,7 @@ const RhymeGameView = () => {
 
             {!showLevelPicks && currentPair && (
                 <div className="play-stage">
-                    <h2 className="play-q">Was reimt sich?<Hint of="Was reimt sich?" /></h2>
+                    <Ask text="Was reimt sich?" />
                     
                     <motion.div 
                         className="sheet picture"

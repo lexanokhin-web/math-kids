@@ -7,6 +7,7 @@ import { soundManager } from '../utils/soundManager';
 import { hasVoice, play, prepareVoice, prepareWords, stopSpeech as stopRecording, type VoiceLang } from '../audio/player';
 import { useTranslation } from '../i18n/language';
 import GameHeader from './ui/GameHeader';
+import Ask from './ui/Ask';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 interface ReadingViewTemplateProps {
@@ -190,6 +191,10 @@ const ReadingViewTemplate = ({
                 </button>
             </GameHeader>
 
+            <Ask>
+                <p className="reading-tip" role="status">{notice ?? (locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}</p>
+            </Ask>
+
             <button type="button" className="reading-card" onClick={listen} aria-label={`${text}. Anhören`}>
                 <AnimatePresence mode="wait" initial={false}>
                     <motion.span
@@ -209,10 +214,6 @@ const ReadingViewTemplate = ({
             </button>
 
             {showTranslation && translation && <p className="tr-text" lang={lang}>{translation}</p>}
-
-            <p className="reading-tip" role="status">
-                {notice ?? (locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}
-            </p>
 
             <div className="reading-actions">
                 <button type="button" className="btn" onClick={listen} aria-disabled={locked}>
