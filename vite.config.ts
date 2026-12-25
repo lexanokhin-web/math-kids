@@ -71,6 +71,21 @@ export default defineConfig({
               expiration: { maxEntries: 12 },
               cacheableResponse: { statuses: [200] }
             }
+          },
+          {
+            // After a release the files of the old version are gone from the host. A page from before could not open another screen and stayed white: in place of the missing file it gets one that loads the app anew.
+            // This becomes part of sw.js as text, so it can only use what exists there. The key is the one of src/utils/freshStart.ts.
+            urlPattern: /\/assets\/.*\.(js|css)$/,
+            handler: async ({ request, url }) => {
+              const answer = await fetch(request)
+              if (answer.status !== 404) return answer
+              const style = url.pathname.endsWith('.css')
+              return new Response(style ? '' : `const key = 'mathkids_reloaded'
+if (Date.now() - Number(sessionStorage.getItem(key)) < 60000) throw new Error('This file is gone')
+sessionStorage.setItem(key, String(Date.now()))
+location.reload()
+export default () => null`, { headers: { 'Content-Type': style ? 'text/css' : 'text/javascript' } })
+            }
           }
         ]
       }
