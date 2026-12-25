@@ -52,6 +52,50 @@ SAY = {
     'На картинке 1 солнце . Правда или ложь?': 'На картинке одно солнце. Правда или ложь?',
     'Масштаб 1:100. Это значит, что 1 см равен...': 'Масштаб один к ста. Это значит, что один сантиметр равен…',
     'a1=1, d=2. Sum 3 = ?. что?': 'а один равно единице, дэ равно двум. Чему равна сумма первых трёх членов?',
+    # Higher maths
+    'x² × x³ = ?. x^was?': 'x hoch zwei mal x hoch drei ist gleich x hoch was?',
+    'x² × x³ = ?. x^что?': 'Икс в квадрате умножить на икс в кубе. Это икс в какой степени?',
+    'x⁸ ÷ x² = ?. x^was?': 'x hoch acht geteilt durch x hoch zwei ist gleich x hoch was?',
+    'x⁸ ÷ x² = ?. x^что?': 'Икс в восьмой степени разделить на икс в квадрате. Это икс в какой степени?',
+    '(x²)³ = ?. x^was?': 'x hoch zwei in Klammern, hoch drei, ist gleich x hoch was?',
+    '(x²)³ = ?. x^что?': 'Икс в квадрате в скобках, и всё это в кубе. Это икс в какой степени?',
+    'sin 30° = ?': {'de': 'Was ist der Sinus von 30 Grad?', 'ru': 'Чему равен синус тридцати градусов?'},
+    'cos 60° = ?': {'de': 'Was ist der Kosinus von 60 Grad?', 'ru': 'Чему равен косинус шестидесяти градусов?'},
+    'sin 90° = ?': {'de': 'Was ist der Sinus von 90 Grad?', 'ru': 'Чему равен синус девяноста градусов?'},
+    'V1(2;3) + V2(4;1) = V(?;4). was?': 'Der Vektor mit den Koordinaten 2 und 3 plus der Vektor mit den Koordinaten 4 und 1 ist gleich der Vektor mit den Koordinaten was und 4?',
+    'V1(2;3) + V2(4;1) = V(?;4). что?': 'Вектор с координатами два и три плюс вектор с координатами четыре и один. Вторая координата суммы равна четырём. Чему равна первая?',
+    'V(3;4). Length = ?. was?': 'Ein Vektor hat die Koordinaten 3 und 4. Wie lang ist er?',
+    'V(3;4). Length = ?. что?': 'Координаты вектора три и четыре. Чему равна его длина?',
+    'log₂ 8 = ?. was?': 'Was ist der Logarithmus von 8 zur Basis 2?',
+    'log₂ 8 = ?. что?': 'Чему равен логарифм восьми по основанию два?',
+    'log₃ 81 = ?. was?': 'Was ist der Logarithmus von 81 zur Basis 3?',
+    'log₃ 81 = ?. что?': 'Чему равен логарифм восьмидесяти одного по основанию три?',
+    'log₅ 1 = ?. was?': 'Was ist der Logarithmus von eins zur Basis 5?',
+    'log₅ 1 = ?. что?': 'Чему равен логарифм единицы по основанию пять?',
+    'log₂ (1/4) = ?': {'de': 'Was ist der Logarithmus von einem Viertel zur Basis 2?', 'ru': 'Чему равен логарифм одной четвёртой по основанию два?'},
+    'log₂ 4 + log₂ 2 = log₂ ?. was?': 'Der Logarithmus von 4 plus der Logarithmus von 2 ist gleich der Logarithmus von was? Die Basis ist immer 2.',
+    'log₂ 4 + log₂ 2 = log₂ ?. что?': 'Логарифм четырёх плюс логарифм двух равно логарифм какого числа? Основание везде два.',
+    'log₃ 27 - log₃ 9 = ?. was?': 'Der Logarithmus von 27 minus der Logarithmus von 9 ist gleich was? Die Basis ist immer 3.',
+    'log₃ 27 - log₃ 9 = ?. что?': 'Логарифм двадцати семи минус логарифм девяти равно сколько? Основание везде три.',
+    '3! (3 Fakultät) = ?. was?': 'Was ist drei Fakultät?',
+    '3! (3 факториал) = ?. что?': 'Чему равен факториал трёх?',
+    '4! = ?. was?': 'Was ist vier Fakultät?',
+    '4! = ?. что?': 'Чему равен факториал четырёх?',
+    '(x²)′ = ?. was?x': 'Die Ableitung von x hoch zwei ist gleich wie viel x?',
+    '(x²)′ = ?. что?x': 'Производная икс в квадрате равна сколько икс?',
+    '(x³)′ = ?. was?x²': 'Die Ableitung von x hoch drei ist gleich wie viel mal x hoch zwei?',
+    '(x³)′ = ?. что?x²': 'Производная икс в кубе равна сколько икс в квадрате?',
+    '(sin x)′ = ?': {'de': 'Was ist die Ableitung von Sinus x?', 'ru': 'Чему равна производная синуса икс?'},
+    '(cos x)′ = ?': {'de': 'Was ist die Ableitung von Kosinus x?', 'ru': 'Чему равна производная косинуса икс?'},
+    '∫ x dx = ?': {'de': 'Was ist das Integral von x, d x?', 'ru': 'Чему равен интеграл икс, дэ икс?'},
+    '∫₀¹ x dx = ?. 1/was?': 'Das Integral von x in den Grenzen von null bis eins ist gleich eins geteilt durch was?',
+    '∫₀¹ x dx = ?. 1/что?': 'Интеграл икс, дэ икс от нуля до единицы равен единице, делённой на сколько?',
+    '5! / 4! = ?. was?': 'Was ist fünf Fakultät geteilt durch vier Fakultät?',
+    '5! / 4! = ?. что?': 'Чему равен факториал пяти, делённый на факториал четырёх?',
+    'C(3,1) = ?. was?': 'Was ist drei über eins?',
+    'C(3,1) = ?. что?': 'Чему равно число сочетаний из трёх по одному?',
+    'C(4,2) = ?. was?': 'Was ist vier über zwei?',
+    'C(4,2) = ?. что?': 'Чему равно число сочетаний из четырёх по два?',
 }
 MONTHS = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
 ONES = 'null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split()
@@ -79,10 +123,16 @@ def fraction(a, b, lang):
 def spoken(text, lang):
     """Writes out numbers and signs that the voices skip or misread"""
     if text in SAY:
-        return SAY[text]
+        return SAY[text] if isinstance(SAY[text], str) else SAY[text][lang]
     if lang == 'de' and re.fullmatch(r'[a-zäöüß]*hundert[a-zäöüß]+', text):
         # In one word "sechshundertsechsundfünfzig" loses a syllable
         return text.replace('hundert', 'hundert ', 1)
+    if lang == 'de':
+        # "Zoes" sounds like "Zoos"
+        text = text.replace('Zoes Buch', 'Das Buch von Zoe')
+        text = re.sub(r'\b1 (?=Tor\b)', 'ein ', text)
+        text = re.sub(r'\bin 1 (?=Jahr\b|Meter\b)', 'in einem ', text)
+        text = re.sub(r'\bin 1 (?=Stunde\b)', 'in einer ', text)
     signs = MATH.get(lang)
     if not signs:
         return text
