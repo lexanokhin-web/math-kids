@@ -147,7 +147,8 @@ export const zahlenstrahl: Generator = level => {
 };
 
 export const zahlwoerter: Generator = level => {
-    const n = level === 1 ? rnd(0, 20) : level === 2 ? rnd(21, 99) : rnd(101, 999);
+    // The wrong answers are up to 10 higher, and there are only words for numbers below 1000
+    const n = level === 1 ? rnd(0, 20) : level === 2 ? rnd(21, 99) : rnd(101, 989);
     const flip = Math.floor(n / 100) * 100 + (n % 10) * 10 + Math.floor((n % 100) / 10);
     const options = numOptions(n, level > 1 ? [flip, n + 10] : []);
     const hint = level > 1 ? 'Beim Sprechen kommen die Einer vor den Zehnern.' : undefined;
