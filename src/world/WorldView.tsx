@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { BookOpen, Check, Hammer, Shirt, Sparkles, Star, Volume2 } from 'lucide-react';
+import { BookOpen, Check, Gift, Hammer, Star, Volume2 } from 'lucide-react';
 import Modal from '../components/ui/Modal';
 import { SUBJECTS, findGame } from '../data/catalog';
+import { picture } from '../data/pictures';
 import { addXP, loadProgress } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
 import { stopSpeech } from '../audio/player';
@@ -50,6 +51,10 @@ const WorldView = () => {
 
     useEffect(() => { saveWorld(world); }, [world]);
     useEffect(() => () => clearTimeout(timer.current), []);
+
+    const [wide] = useState(() => window.matchMedia('(min-width: 900px)').matches);
+    // The flight to a house starts at the top of the page, where the whole map is in view
+    useEffect(() => { if (place) window.scrollTo({ top: 0, behavior: 'smooth' }); }, [place]);
 
     const stars = starsLeft(xp, world);
     const goal = nextGoal(world, xp);
@@ -129,7 +134,7 @@ const WorldView = () => {
     return (
         <div className="world">
             <div className="world-map">
-                <Island world={world} stars={stars} onPlace={setPlace} foxMood={mood} celebrate={celebrate} focus={place?.id ?? null} covered={0.5}
+                <Island world={world} stars={stars} onPlace={setPlace} foxMood={mood} celebrate={celebrate} focus={place?.id ?? null} covered={wide ? 0 : 0.34}
                     onFox={() => { foxSays(FOX_LINES[Math.floor(Math.random() * FOX_LINES.length)]); soundManager.playSuccess(); }}
                     decorating={decorating} selected={picked} onSelect={setPicked}
                     onMove={(id, x, y) => setWorld(w => ({ ...w, decor: w.decor.map(d => (d.id === id ? { ...d, x, y } : d)) }))} />
@@ -151,7 +156,7 @@ const WorldView = () => {
                     </button>
                 )}
                 {wish && wishPlace && wishGame && (wishReady(world)
-                    ? <button type="button" className="world-card is-gift" onClick={() => claim(wishPlace)}><Critter kind={wishPlace.friend.kind} mood="happy" /><span><small>{wishPlace.friend.name} sagt Danke!</small><strong>Geschenk abholen</strong></span><b aria-hidden>🎁</b></button>
+                    ? <button type="button" className="world-card is-gift" onClick={() => claim(wishPlace)}><Critter kind={wishPlace.friend.kind} mood="happy" /><span><small>{wishPlace.friend.name} sagt Danke!</small><strong>Geschenk abholen</strong></span><img className="gift" src={picture('preis-geschenk')} alt="" width={384} height={256} /></button>
                     : <Link to={wish.path} className="world-card"><Critter kind={wishPlace.friend.kind} mood="think" /><span><small>{wishPlace.friend.name} wünscht sich:</small><strong>Spiel „{wishGame.title}“</strong><i className="goal-bar"><i style={{ width: `${(wish.have / WISH_GOAL) * 100}%` }} /></i></span></Link>)}
                 {!wish && world.wish && world.wish.nr >= WISHES_PER_DAY && <div className="world-card is-calm"><Critter kind="koala" mood="happy" /><span><strong>Alle Wünsche für heute erfüllt!</strong><small>Morgen haben deine Freunde neue Ideen.</small></span></div>}
                 {goal.place && (
@@ -161,22 +166,26 @@ const WorldView = () => {
                     </button>
                 )}
                 <div className="world-tools">
-                    <button type="button" onClick={() => { setSheet('decor'); }}><Sparkles aria-hidden />Schmücken</button>
-                    <button type="button" onClick={() => setSheet('clothes')}><Shirt aria-hidden />Anziehen</button>
-                    <button type="button" onClick={() => setSheet('stories')}><BookOpen aria-hidden />Geschichte</button>
+                    <button type="button" onClick={() => { setSheet('decor'); }}><ItemArt item="🌷" />Schmücken</button>
+                    <button type="button" onClick={() => setSheet('clothes')}><Critter kind="fox" outfit={{ hat: 'cap' }} />Anziehen</button>
+                    <button type="button" onClick={() => setSheet('stories')}><ItemArt item="📚" />Geschichte</button>
                 </div>
                 <Link to="/" className="btn btn-primary btn-wide"><Star aria-hidden /> Sterne sammeln</Link>
             </div>
 
             <AnimatePresence>
                 {place && (
-                    <Modal key="place" label={place.name} onClose={() => { setPlace(null); setFresh(null); }}>
-                        <div className="place-art"><BuildingArt id={place.id} stage={Math.max(1, stage)} />{stage > 0 && <Critter kind={place.friend.kind} mood={fresh === place.id || (placeWish && wishReady(world)) ? 'happy' : 'idle'} />}</div>
-                        <h2>{place.name}</h2>
-                        {stage > 0
-                            ? <div className="speech"><p><strong>{place.friend.name}:</strong> „{friendLine}“</p><Say text={friendLine} /></div>
-                            : <p className="modal-sub">Hier möchte {place.friend.name} einziehen.</p>}
-                        {placeWish && wishReady(world) && <button type="button" className="btn btn-primary btn-wide" onClick={() => claim(place)}>🎁 Geschenk abholen</button>}
+                    <Modal key="place" label={place.name} sheet onClose={() => { setPlace(null); setFresh(null); }}>
+                        <div className="place-head">
+                            {stage > 0 ? <Critter kind={place.friend.kind} mood={fresh === place.id || (placeWish && wishReady(world)) ? 'happy' : 'idle'} /> : <BuildingArt id={place.id} stage={1} />}
+                            <div>
+                                <h2>{place.name}</h2>
+                                {stage > 0
+                                    ? <div className="speech"><p><strong>{place.friend.name}:</strong> „{friendLine}“</p><Say text={friendLine} /></div>
+                                    : <p className="modal-sub">Hier möchte {place.friend.name} einziehen.</p>}
+                            </div>
+                        </div>
+                        {placeWish && wishReady(world) && <button type="button" className="btn btn-primary btn-wide" onClick={() => claim(place)}><Gift aria-hidden /> Geschenk abholen</button>}
                         {placeWish && !wishReady(world) && wishGame && <Link to={placeWish.path} className="btn btn-wide">Mit mir spielen: {wishGame.title}</Link>}
                         {stage < MAX_STAGE ? <>
                             <button type="button" className={`btn btn-wide ${placeWish && wishReady(world) ? '' : 'btn-primary'}`} disabled={stars < cost} onClick={() => build(place)}>

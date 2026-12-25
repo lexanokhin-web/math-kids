@@ -7,10 +7,12 @@ interface ModalProps {
     onClose: () => void;
     children: ReactNode;
     showClose?: boolean;
+    /** Low sheet that leaves the scene behind it in view */
+    sheet?: boolean;
 }
 
 /** Dialog with focus handling and Escape. Wrap in <AnimatePresence> for the exit animation. */
-const Modal = ({ label, onClose, children, showClose = true }: ModalProps) => {
+const Modal = ({ label, onClose, children, showClose = true, sheet = false }: ModalProps) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef(onClose);
     useEffect(() => { closeRef.current = onClose; });
@@ -39,7 +41,7 @@ const Modal = ({ label, onClose, children, showClose = true }: ModalProps) => {
 
     return (
         <motion.div
-            className="modal"
+            className={`modal ${sheet ? 'is-sheet' : ''}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -53,9 +55,9 @@ const Modal = ({ label, onClose, children, showClose = true }: ModalProps) => {
                 aria-modal="true"
                 aria-label={label}
                 tabIndex={-1}
-                initial={{ y: 40 }}
+                initial={{ y: sheet ? 160 : 40 }}
                 animate={{ y: 0 }}
-                exit={{ y: 40 }}
+                exit={{ y: sheet ? 160 : 40 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 onClick={e => e.stopPropagation()}
             >

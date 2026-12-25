@@ -29,7 +29,8 @@ const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorati
                 fox: () => calls.current.onFox?.(), pick: id => calls.current.onSelect?.(id), move: (id, x, y) => calls.current.onMove?.(id, x, y),
                 tooSlow: () => calls.current.onFail(), ready: () => setReady(true),
             });
-        } catch {
+        } catch (e) {
+            console.warn('No 3D here, the drawn island takes over:', e);
             canvas.remove();
             calls.current.onFail();
             return;
@@ -69,8 +70,8 @@ const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorati
     };
 
     return (
-        <div ref={box} className={`isle3d is-${day} ${ready ? 'is-there' : ''} ${decorating ? 'is-decorating' : ''}`} role="group" aria-label="Foxis Sterneninsel">
-            {!decorating && !focus && <>
+        <div ref={box} className={`isle3d is-${day} ${ready ? 'is-there' : ''} ${decorating ? 'is-decorating' : ''} ${focus ? 'is-near' : ''}`} role="group" aria-label="Foxis Sterneninsel">
+            {!decorating && <>
                 {PLACES.filter(p => p.chapter <= open).map(p => {
                     const stage = world.built[p.id] ?? 0, wants = wish?.friend === p.id;
                     return stage

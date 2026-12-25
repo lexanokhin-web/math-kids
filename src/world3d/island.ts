@@ -299,9 +299,11 @@ export class Island {
         if (p) {
             const top = TOP[p.id] * HOUSE, h = ground(p.x, p.y);
             tmp.set(toX(p.x), h + top * 0.46, toZ(p.y) + 0.12);
-            yaw = (p.x > 200 ? -0.2 : 0.2) + this.yaw * 0.6; pitch = 24;
+            yaw = (p.x > 200 ? -0.2 : 0.2) + this.yaw * 0.6; 
+            // From higher up when another house stands in front of this one
+            pitch = PLACES.some(o => this.houses.has(o.id) && Math.abs(o.x - p.x) < 62 && o.y > p.y + 15 && o.y < p.y + 135) ? 44 : 27;
             const aspect = this.size.w / this.size.h, free = 1 - this.covered, half = Math.tan((this.camera.fov / 2) * RAD);
-            dist = Math.max((top * 0.78 + 0.35) / (half * free), 1.5 / (half * aspect));
+            dist = Math.max((top * 0.86 + 0.55) / (half * free), 1.7 / (half * aspect));
             shift = this.covered / 2;
         }
         v.yaw = mix(v.yaw, yaw, k); v.pitch = mix(v.pitch, pitch, k); v.far = mix(v.far, dist, k); v.at.lerp(tmp, k); v.shift = mix(v.shift, shift, k);

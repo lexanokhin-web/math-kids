@@ -47,7 +47,7 @@ try {
         if (m.error || m.result.exceptionDetails) throw new Error(m.error?.message ?? m.result.exceptionDetails.exception?.description ?? 'failed');
         return m.result.result.value;
     };
-    for (let i = 0; i < 100 && !(await run('!!window.studio').catch(() => false)); i++) await wait(200);
+    for (let i = 0; i < 300 && !(await run('!!window.studio').catch(() => false)); i++) await wait(200);
     for (const name of JSON.parse(await run(`studio.run('games', 'names')`))) add(`images/${name.startsWith('menue') ? 'menue' : 'spiele'}/${name}.webp`, 'games', 'scene', { name, shot: name.startsWith('menue') ? { width: 112, height: 112, quality: 0.8 } : { width: 384, height: 256, quality: 0.76 } });
 
     const [mine, all] = part.split('/').map(Number), list = jobs.filter(([file]) => file.includes(only)).filter((_, i) => i % all === mine);
@@ -60,7 +60,9 @@ try {
         const go = JSON.stringify({ spent: 0, bag: {}, clothes: [], outfit: {}, wish: null, ...world });
         await run(`localStorage.setItem('mathkids_world', ${JSON.stringify(go)}); localStorage.setItem('mathkids_lang', 'none'); location.href = '/insel?insel=3d&hell'`);
         await wait(500);
-        for (let i = 0; i < 100 && !(await run("!!document.querySelector('.isle3d.is-there') && !!window.island").catch(() => false)); i++) await wait(200);
+        let there = false;
+        for (let i = 0; i < 300 && !there; i++) { await wait(200); there = await run("!!document.querySelector('.isle3d.is-there') && !!window.island").catch(() => false); }
+        if (!there) throw new Error('The 3D island did not start');
         await wait(1500);
         const data = Buffer.from((await run('window.island.picture(1000, 620, 0.78)')).split(',')[1], 'base64'), to = join(OUT, `images/insel/${name}.webp`);
         mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, data); sum += data.length;
