@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { CircleQuestionMark, Palette, Volume2 } from 'lucide-react';
-import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
+import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { getSmartGermanTime, type GermanTimeInfo } from '../utils/germanTime';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
 import { dayTime, formatTime, readClockPrefs, saveColored, saveUse24 } from '../utils/clock';
@@ -13,7 +15,6 @@ import ClockHelp from './ClockHelp';
 import Ask from './ui/Ask';
 import Clock from './ui/Clock';
 import GameHeader from './ui/GameHeader';
-import { getSmartGermanTime, type GermanTimeInfo } from './ClockGameView';
 
 interface ClockWordsOption {
     phrase: string;
@@ -187,7 +188,8 @@ const generateClockWordsProblem = (level: number, use24Hour: boolean): ClockWord
 
 const ClockWordsGameView = () => {
     const navigate = useNavigate();
-    const [level, setLevel] = useState<number>(() => loadProgress().clockWordsLevel || 1);
+    const { later, stop } = useLater();
+    const [level, setLevel] = useState(() => loadProgress().clockWordsLevel || 1);
     const [picking, setPicking] = useState(false);
     const [prefs, setPrefs] = useState(readClockPrefs);
     const { use24, colored } = prefs;
@@ -196,9 +198,8 @@ const ClockWordsGameView = () => {
     const [picked, setPicked] = useState<ClockWordsOption | null>(null);
     const [help, setHelp] = useState(false);
     const [reward, setReward] = useState<Reward | null>(null);
-    const timer = useRef(0);
 
-    const load = (l: number, full: boolean) => { clearTimeout(timer.current); setPicked(null); setProblem(generateClockWordsProblem(l, full)); };
+    const load = (l: number, full: boolean) => { stop(); setPicked(null); setProblem(generateClockWordsProblem(l, full)); };
     const toggle24 = () => { saveUse24(!use24); setPrefs({ ...prefs, use24: !use24 }); load(level, !use24); };
     const toggleColors = () => { saveColored(!colored); setPrefs({ ...prefs, colored: !colored }); };
     const chooseLevel = (l: number) => { setLevel(l); setGameLevel('clockWords', l); setPicking(false); setRound(1); load(l, use24); };
@@ -209,23 +210,23 @@ const ClockWordsGameView = () => {
         setPicked(option);
         if (!option.isCorrect) {
             soundManager.playIncorrect();
-            timer.current = window.setTimeout(() => setPicked(null), 750);
+            later(() => setPicked(null), 750);
             return;
         }
         soundManager.playCorrect();
         speak();
         // Only a finished round counts as a game
         if (round >= 10) {
-            const res = trackGeneralGame('clockWords', 35, true);
-            timer.current = window.setTimeout(() => setReward({ xp: 35, sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp }), 1300);
-        } else timer.current = window.setTimeout(() => { setRound(r => r + 1); load(level, use24); }, 1800);
+            const won = rewardOf(trackGeneralGame('clockWords', 35));
+            later(() => setReward(won), 1300);
+        } else later(() => { setRound(round + 1); load(level, use24); }, 1800);
     };
 
     const day = dayTime(problem.hour24), solved = picked?.isCorrect === true;
     return (
         <div className="play clock-play" data-subject="math" data-sky={day.key}>
             <GameHeader title="Uhrzeit in Worten" step={round} total={10} level={level} onLevel={() => setPicking(true)}>
-                <button type="button" className="tool-btn" onClick={toggle24} aria-pressed={use24} aria-label="24 Stunden">24 h</button>
+                <button type="button" className="tool-btn" onClick={toggle24} aria-pressed={use24} disabled={solved} aria-label="24 Stunden">24 h</button>
                 <button type="button" className="tool-btn" onClick={toggleColors} aria-pressed={colored} aria-label="Farbige Zeiger"><Palette aria-hidden /></button>
                 <button type="button" className="tool-btn" onClick={() => setHelp(true)} aria-label="Hilfe"><CircleQuestionMark aria-hidden /></button>
             </GameHeader>
@@ -236,7 +237,7 @@ const ClockWordsGameView = () => {
                         ? <p className="clock-says"><strong>{problem.germanTime.colloquialRule}</strong> {problem.germanTime.formal24} <button type="button" className="icon-btn" onClick={speak} aria-label="Nochmal auf Deutsch anhören"><Volume2 aria-hidden /></button></p>
                         : <><h2 className="play-q">Wie spät ist es?</h2><p className="ask-says"><span aria-hidden>{day.icon}</span> {day.name}<Hint of={day.name} /></p></>}
                 </Ask>
-                <Clock hour={problem.hour12} minute={problem.minute} time={day.key} colored={colored} minutes={level > 1} afternoon={use24} mark={problem.hour24 >= 12 ? problem.hour24 : undefined} />
+                <Clock hour={problem.hour12} minute={problem.minute} time={day.key} colored={colored} minutes={level > 1} afternoon={use24} mark={problem.hour24} />
                 <div className="choices choices-words">
                     {problem.options.map((o, i) => <button key={`${o.phrase}-${i}`} type="button" className={`key choice ${picked === o ? (o.isCorrect ? 'is-right' : 'is-wrong') : ''}`} onClick={() => choose(o)}>{o.phrase}</button>)}
                 </div>

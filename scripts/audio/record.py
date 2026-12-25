@@ -40,9 +40,9 @@ SAY = {
     'Winkelsumme im Dreieck beträgt.... was?': 'Wie groß ist die Winkelsumme im Dreieck?',
     'Wie viele Ecken zusammen: + ?': 'Wie viele Ecken haben beide zusammen?',
     'Auf dem Bild ist 1 Sonne . Wahr oder Falsch?': 'Auf dem Bild ist eine Sonne. Wahr oder Falsch?',
-    'Drei Pferde rannten 15 km weit. Wie viele km rannten jedes Pferd?': 'Drei Pferde rannten 15 km weit. Wie viele Kilometer rannte jedes Pferd?',
+    'Drei Pferde rannten 15 km weit. Wie viele km rannte jedes Pferd?': 'Drei Pferde rannten 15 km weit. Wie viele Kilometer rannte jedes Pferd?',
     'Maßstab 1:100. 1 cm bedeutet...': 'Maßstab 1 zu 100. Ein Zentimeter bedeutet …',
-    'a1=1, d=2. Sum 3 = ?. was?': 'a 1 ist gleich eins, d ist gleich zwei. Was ist die Summe der ersten drei Glieder?',
+    'a1=1, d=2. Summe der ersten drei Glieder = ?. was?': 'a 1 ist gleich eins, d ist gleich zwei. Was ist die Summe der ersten drei Glieder?',
     '5 + 5 + 5 = ? × 3. 5 + 5 + 5 = что? × 3': '5 плюс 5 плюс 5 равно сколько умножить на 3?',
     '2 дм = ? см. 2 дм = что? см': 'Сколько сантиметров в двух дециметрах?',
     'Периметр прямоугольника со сторонами 6 см и 4 см равен ___ см. что?': 'Сколько сантиметров составляет периметр прямоугольника со сторонами 6 см и 4 см?',
@@ -51,7 +51,7 @@ SAY = {
     'Сколько углов вместе: + ?': 'Сколько углов у них вместе?',
     'На картинке 1 солнце . Правда или ложь?': 'На картинке одно солнце. Правда или ложь?',
     'Масштаб 1:100. Это значит, что 1 см равен...': 'Масштаб один к ста. Это значит, что один сантиметр равен…',
-    'a1=1, d=2. Sum 3 = ?. что?': 'а один равно единице, дэ равно двум. Чему равна сумма первых трёх членов?',
+    'a1=1, d=2. Сумма первых трёх членов = ?. что?': 'а один равно единице, дэ равно двум. Чему равна сумма первых трёх членов?',
     # Higher maths
     'x² × x³ = ?. x^was?': 'x hoch zwei mal x hoch drei ist gleich x hoch was?',
     'x² × x³ = ?. x^что?': 'Икс в квадрате умножить на икс в кубе. Это икс в какой степени?',
@@ -64,8 +64,8 @@ SAY = {
     'sin 90° = ?': {'de': 'Was ist der Sinus von 90 Grad?', 'ru': 'Чему равен синус девяноста градусов?'},
     'V1(2;3) + V2(4;1) = V(?;4). was?': 'Der Vektor mit den Koordinaten 2 und 3 plus der Vektor mit den Koordinaten 4 und 1 ist gleich der Vektor mit den Koordinaten was und 4?',
     'V1(2;3) + V2(4;1) = V(?;4). что?': 'Вектор с координатами два и три плюс вектор с координатами четыре и один. Вторая координата суммы равна четырём. Чему равна первая?',
-    'V(3;4). Length = ?. was?': 'Ein Vektor hat die Koordinaten 3 und 4. Wie lang ist er?',
-    'V(3;4). Length = ?. что?': 'Координаты вектора три и четыре. Чему равна его длина?',
+    'V(3;4). Länge = ?. was?': 'Ein Vektor hat die Koordinaten 3 und 4. Wie lang ist er?',
+    'V(3;4). Длина = ?. что?': 'Координаты вектора три и четыре. Чему равна его длина?',
     'log₂ 8 = ?. was?': 'Was ist der Logarithmus von 8 zur Basis 2?',
     'log₂ 8 = ?. что?': 'Чему равен логарифм восьми по основанию два?',
     'log₃ 81 = ?. was?': 'Was ist der Logarithmus von 81 zur Basis 3?',
@@ -341,6 +341,12 @@ async def main():
                 done[i['lang']].append(i['id'])
         for lang, ids in done.items():
             (INDEX / f'{lang}.json').write_text(json.dumps(''.join(sorted(ids))) + '\n', 'utf8')
+        # Megabytes per language, shown before the recordings are loaded for offline use
+        sizes = {}
+        for lang in ('de', 'ru', 'uk', 'en', 'tr'):
+            ids = json.loads((INDEX / f'{lang}.json').read_text('utf8'))
+            sizes[lang] = round(sum((OUT / lang / f'{ids[k:k + 8]}.mp3').stat().st_size for k in range(0, len(ids), 8)) / 1e6)
+        (INDEX / 'sizes.json').write_text(json.dumps(sizes) + '\n', 'utf8')
 
     if '--together' in sys.argv:
         left = [i for i in todo if i['words']]

@@ -1,3 +1,5 @@
+import { getComfort } from './comfort';
+
 /** Sent with every answer, true = right. Foxi listens to it. */
 export const GAME_SOUND = 'mathkids-answer';
 const tell = (good: boolean) => window.dispatchEvent(new CustomEvent(GAME_SOUND, { detail: good }));
@@ -16,6 +18,8 @@ class SoundManager {
             const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
             this.ctx = new AudioContextClass();
         }
+        // Phones put it to sleep after a call or in the background, and it stays silent until someone wakes it
+        if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
         return this.ctx;
     }
 
@@ -29,7 +33,8 @@ class SoundManager {
     }
 
     playTone(freq: number, duration: number, type: OscillatorType = 'sine', volume: number = 0.1) {
-        if (!this.enabled) return;
+        volume *= getComfort().volume / 100;
+        if (!this.enabled || !volume) return;
         try {
             const ctx = this.getCtx();
             const osc = ctx.createOscillator();
@@ -39,7 +44,7 @@ class SoundManager {
             osc.frequency.setValueAtTime(freq, ctx.currentTime);
 
             gain.gain.setValueAtTime(volume, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+            gain.gain.exponentialRampToValueAtTime(volume / 10, ctx.currentTime + duration);
 
             osc.connect(gain);
             gain.connect(ctx.destination);

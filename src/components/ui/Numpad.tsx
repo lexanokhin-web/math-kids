@@ -7,12 +7,14 @@ interface Props {
     onSubmit: () => void;
     /** Something was typed that can be checked */
     ready: boolean;
+    /** To the next field or back, with the arrows or a colon on a real keyboard */
+    onMove?: (forward: boolean) => void;
     /** No typing on a real keyboard, for example while a dialog is open */
     paused?: boolean;
 }
 
 /** Large digit keys, a real keyboard works too */
-const Numpad = ({ onDigit, onErase, onSubmit, ready, paused }: Props) => {
+const Numpad = ({ onDigit, onErase, onSubmit, onMove, ready, paused }: Props) => {
     const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
     useEffect(() => {
         onKey.current = e => {
@@ -21,6 +23,7 @@ const Numpad = ({ onDigit, onErase, onSubmit, ready, paused }: Props) => {
             if (/^\d$/.test(e.key)) onDigit(e.key);
             else if (e.key === 'Backspace') onErase();
             else if (e.key === 'Enter' && ready && !other) onSubmit();
+            else if (onMove && (e.key === ':' || e.key.startsWith('Arrow'))) onMove(!['ArrowLeft', 'ArrowUp'].includes(e.key));
             else return;
             e.preventDefault();
         };

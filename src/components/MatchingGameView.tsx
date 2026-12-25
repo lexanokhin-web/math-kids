@@ -1,10 +1,12 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { antonymsData } from '../utils/antonymsData';
 import { synonymsData } from '../utils/synonymsData';
 import { soundManager } from '../utils/soundManager';
-import { trackMatchingGame } from '../utils/progressManager';
+import { rewardOf, trackMatchingGame } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { shuffle } from '../quiz/core';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameArt from './ui/GameArt';
 import GameHeader from './ui/GameHeader';
@@ -18,10 +20,21 @@ const PAIRS_PER_ROUND = 5;
 
 type GamePhase = 'level-select' | 'playing';
 
+/** Pairs without a common word: with neu/alt and jung/alt on the table, two answers would be right and one of them would count as wrong */
+const pickPairs = (pairs: WordPair[]) => {
+    const used = new Set<string>();
+    return shuffle(pairs).filter(({ word1, word2 }) => {
+        if (used.size === PAIRS_PER_ROUND * 2 || used.has(word1) || used.has(word2)) return false;
+        used.add(word1).add(word2);
+        return true;
+    });
+};
+
 /* ─── Component ────────────────────────────────────────── */
 
 const MatchingGameView = () => {
     const { type } = useParams<{ type: string }>();
+    const { later, stop } = useLater();
 
     const isSynonyms = type === 'synonyms';
     const allData: WordPair[] = isSynonyms ? synonymsData : antonymsData;
@@ -47,42 +60,28 @@ const MatchingGameView = () => {
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
 
-    /* ── Filtered data ─────────────────────────────── */
-    const levelData = useMemo(() => allData.filter(p => p.level === level), [allData, level]);
-
-    /* ── Init game ─────────────────────────────────── */
-    const initGame = useCallback(() => {
-        const shuffled = [...levelData].sort(() => 0.5 - Math.random());
-        const selected = shuffled.slice(0, PAIRS_PER_ROUND);
-
-        const left = selected.map((p, i) => ({ word: p.word1, pairId: i }));
-        const right = selected.map((p, i) => ({ word: p.word2, pairId: i }));
-
-        setLeftWords(left.sort(() => 0.5 - Math.random()));
-        setRightWords(right.sort(() => 0.5 - Math.random()));
+    const startRound = (l: number) => {
+        stop();
+        const pairs = pickPairs(allData.filter(p => p.level === l));
+        setLeftWords(shuffle(pairs.map((p, i) => ({ word: p.word1, pairId: i }))));
+        setRightWords(shuffle(pairs.map((p, i) => ({ word: p.word2, pairId: i }))));
         setMatchedPairs([]);
         setSelectedLeft(null);
         setSelectedRight(null);
         setWrongPair(null);
         setIsProcessing(false);
-        setReward(null);
         setShowReward(false);
-    }, [levelData]);
-
-    useEffect(() => {
-        if (phase === 'playing') {
-            initGame();
-        }
-    }, [phase, level, initGame]);
+    };
 
     /* ── Select level ──────────────────────────────── */
     const handleLevelSelect = (l: 1 | 2 | 3) => {
         setLevel(l);
+        startRound(l);
         setPhase('playing');
     };
 
     /* ── Click handlers ────────────────────────────── */
-    const tryMatch = useCallback((leftIdx: number, rightIdx: number) => {
+    const tryMatch = (leftIdx: number, rightIdx: number) => {
         if (isProcessing) return;
         setIsProcessing(true);
 
@@ -98,26 +97,21 @@ const MatchingGameView = () => {
             setIsProcessing(false);
 
             if (matchedPairs.length + 1 === PAIRS_PER_ROUND) {
-                const result = trackMatchingGame(type as 'antonyms' | 'synonyms');
-                setReward({
-                    sticker: result.unlockedSticker,
-                    achievement: result.unlockedAchievement,
-                    leveledUp: result.leveledUp,
-                });
-                setTimeout(() => setShowReward(true), 600);
+                setReward(rewardOf(trackMatchingGame(isSynonyms ? 'synonyms' : 'antonyms')));
+                later(() => setShowReward(true), 600);
             }
         } else {
             // Wrong match
             soundManager.playIncorrect();
             setWrongPair({ left: leftIdx, right: rightIdx });
-            setTimeout(() => {
+            later(() => {
                 setSelectedLeft(null);
                 setSelectedRight(null);
                 setWrongPair(null);
                 setIsProcessing(false);
             }, 700);
         }
-    }, [isProcessing, leftWords, rightWords, matchedPairs, type]);
+    };
 
     const handleLeftClick = (index: number) => {
         if (isProcessing || matchedPairs.includes(leftWords[index].pairId) || showReward) return;
@@ -208,7 +202,7 @@ const MatchingGameView = () => {
 
             <RewardCelebration
                 show={showReward}
-                onClose={initGame}
+                onClose={() => startRound(level)}
                 reward={reward}
             />
         </div>

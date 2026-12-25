@@ -10,7 +10,7 @@ const grade7: GradeConfig = {
             id: 'g7-algebra', 
             title: { ru: 'Алгебра', de: 'Algebra' }, 
             icon: '📐', 
-            description: { ru: 'Степени и выражения', de: 'Potenzen und Thermentwicklung' }, 
+            description: { ru: 'Степени и выражения', de: 'Potenzen und Terme' }, 
             color: '#3b82f6',
             levels: [
                 {
@@ -28,7 +28,7 @@ const grade7: GradeConfig = {
                 {
                     id: 'g7-alg-2', 
                     title: { ru: 'Формулы умножения', de: 'Binomische Formeln' }, 
-                    description: { ru: '(a + b)²', de: 'Quadratische Ergänzung' }, 
+                    description: { ru: '(a + b)²', de: '(a + b)²' }, 
                     difficulty: 'hard', requiredLevel: 'g7-alg-1', starThresholds: [50, 75, 95],
                     exercises: [
                         { id: 'g7a2-1', type: 'multiple-choice', difficulty: 'hard', timeLimit: 60, points: 30, question: '(a+b)² = ?', options: ['a²+b²', 'a²+2ab+b²', 'a²+ab+b²', 'a-b'], correctIndex: 1 },

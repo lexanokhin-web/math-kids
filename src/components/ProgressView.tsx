@@ -1,21 +1,18 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import { ArrowRight, BookOpen, ChevronDown, CircleCheck, Flame, Gamepad2 } from 'lucide-react';
-import { XP_PER_LEVEL, loadProgress, resetProgress } from '../utils/progressManager';
+import { levelStep, loadProgress } from '../utils/progressStore';
 import { SUBJECTS, getGameLevel } from '../data/catalog';
 import { FACH, gamePicture, picture } from '../data/pictures';
 import Critter from '../world/Critter';
 import { loadWorld } from '../world/state';
 import LevelStars from './ui/LevelStars';
-import Modal from './ui/Modal';
 
 const ProgressView = () => {
-    const [progress, setProgress] = useState(loadProgress);
-    const [confirmReset, setConfirmReset] = useState(false);
-    const { outfit } = loadWorld();
+    const [progress] = useState(loadProgress);
+    const [{ outfit }] = useState(loadWorld);
 
-    const xp = progress.xp % XP_PER_LEVEL;
+    const step = levelStep(progress);
     const unlocked = progress.achievements.filter(a => a.isUnlocked);
     const achievements = [...unlocked, ...progress.achievements.filter(a => !a.isUnlocked)];
     const stats = [
@@ -33,10 +30,10 @@ const ProgressView = () => {
                 <span className="level-fox"><Critter kind="fox" pose="wave" mood="happy" outfit={outfit} /></span>
                 <div>
                     <h2>Level {progress.level}</h2>
-                    <div className="gh-bar" role="progressbar" aria-label="Sterne bis zum nächsten Level" aria-valuemin={0} aria-valuemax={XP_PER_LEVEL} aria-valuenow={xp}>
-                        <span style={{ width: `${xp}%` }}><img src={picture('preis-stern')} alt="" width={384} height={256} /></span>
+                    <div className="gh-bar" role="progressbar" aria-label="Sterne bis zum nächsten Level" aria-valuemin={0} aria-valuemax={step.cost} aria-valuenow={step.have}>
+                        <span style={{ width: `${(step.have / step.cost) * 100}%` }}><img src={picture('preis-stern')} alt="" width={384} height={256} /></span>
                     </div>
-                    <p className="panel-desc">Noch {XP_PER_LEVEL - xp} Sterne bis Level {progress.level + 1}</p>
+                    <p className="panel-desc">Noch {step.missing} {step.missing === 1 ? 'Stern' : 'Sterne'} bis Level {progress.level + 1}</p>
                 </div>
             </section>
 
@@ -103,32 +100,6 @@ const ProgressView = () => {
                     </details>
                 );
             })}
-
-            <button type="button" className="btn btn-quiet btn-danger" onClick={() => setConfirmReset(true)}>
-                Fortschritt löschen
-            </button>
-
-            <AnimatePresence>
-                {confirmReset && (
-                    <Modal label="Fortschritt löschen" onClose={() => setConfirmReset(false)} showClose={false}>
-                        <h2>Alles löschen?</h2>
-                        <p className="modal-sub">Sterne, Insel, Sticker und Pokale sind dann weg. Das kann man nicht rückgängig machen.</p>
-                        <div className="modal-actions">
-                            <button type="button" className="btn" onClick={() => setConfirmReset(false)}>Behalten</button>
-                            <button
-                                type="button"
-                                className="btn btn-delete"
-                                onClick={() => {
-                                    setProgress(resetProgress());
-                                    setConfirmReset(false);
-                                }}
-                            >
-                                Löschen
-                            </button>
-                        </div>
-                    </Modal>
-                )}
-            </AnimatePresence>
         </div>
     );
 };

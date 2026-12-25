@@ -10,7 +10,7 @@ const grade12: GradeConfig = {
             id: 'g12-complex', 
             title: { ru: 'Комплексные числа', de: 'Komplexe Zahlen' }, 
             icon: 'i', 
-            description: { ru: 'Мнимая единица и операции над z', de: 'Imaginäre Einheiten' }, 
+            description: { ru: 'Мнимая единица и операции над z', de: 'Imaginäre Einheit' }, 
             color: '#8b5cf6',
             levels: [
                 {
@@ -31,7 +31,7 @@ const grade12: GradeConfig = {
             id: 'g12-combinatorics', 
             title: { ru: 'Комбинаторика', de: 'Kombinatorik' }, 
             icon: '📦', 
-            description: { ru: 'Формулы сочетаний и перестроений', de: 'Binomialkoeffizienten' }, 
+            description: { ru: 'Формулы сочетаний и перестановок', de: 'Binomialkoeffizienten' }, 
             color: '#f59e0b',
             levels: [
                 {
@@ -48,9 +48,9 @@ const grade12: GradeConfig = {
         },
         {
             id: 'g12-olympiad', 
-            title: { ru: 'Олимпийский вызов', de: 'Olympiade-Finale' }, 
+            title: { ru: 'Олимпиадный вызов', de: 'Olympiade-Finale' }, 
             icon: '🏆', 
-            description: { ru: 'Самые сложные задачи курса', de: 'Höchste Schwierigkeitsgrad' }, 
+            description: { ru: 'Самые сложные задачи курса', de: 'Höchster Schwierigkeitsgrad' }, 
             color: '#f43f5e',
             levels: [
                 {

@@ -26,7 +26,7 @@ const grade4: GradeConfig = {
                         },
                         { 
                             id: 'g4n1-2', type: 'fill-blank', difficulty: 'medium', timeLimit: 30, points: 15, 
-                            question: { ru: 'Сколько всего тысяч в числе 456 789?', de: 'Wie viele Tausender sind in 456.789?' }, 
+                            question: { ru: 'Сколько всего тысяч в числе 456 789?', de: 'Wie viele Tausender stecken insgesamt in 456.789?' }, 
                             template: { ru: '___ тысяч', de: '___ Tausend' }, correctAnswer: '456' 
                         },
                         { 
@@ -36,7 +36,7 @@ const grade4: GradeConfig = {
                         },
                         { 
                             id: 'g4n1-4', type: 'fill-blank', difficulty: 'medium', timeLimit: 30, points: 15, 
-                            question: { ru: 'Разряд десятков миллионов в числе 123 456 789?', de: 'Welche Ziffer steht an der Zehnmillionen-Stelle in 123.456.789?' }, 
+                            question: { ru: 'Какая цифра стоит в разряде десятков миллионов в числе 123 456 789?', de: 'Welche Ziffer steht an der Zehnmillionen-Stelle in 123.456.789?' }, 
                             template: '___', correctAnswer: '2' 
                         },
                         { 
@@ -149,14 +149,14 @@ const grade4: GradeConfig = {
                         },
                         { 
                             id: 'g4l1-2', type: 'multiple-choice', difficulty: 'hard', timeLimit: 60, points: 30, 
-                            question: { ru: 'Лифт поднимается с 1-го этажа на 3-й за 6 секунд. За сколько секунд он поднимется на 5-й этаж?', de: 'Ein Aufzug braucht von Etage 1 zu 3 sechs Sekunden. Wie lange zu Etage 5?' }, 
+                            question: { ru: 'Лифт поднимается с 1-го этажа на 3-й за 6 секунд. За сколько секунд он поднимется на 5-й этаж?', de: 'Ein Aufzug braucht von Etage 1 bis Etage 3 sechs Sekunden. Wie lange braucht er von Etage 1 bis Etage 5?' }, 
                             options: [{ ru: '10 сек', de: '10 Sek.' }, { ru: '12 сек', de: '12 Sek.' }, { ru: '15 сек', de: '15 Sek.' }, { ru: '18 сек', de: '18 Sek.' }], correctIndex: 1, 
                             hint: { ru: 'Посчитай количество промежутков между этажами', de: 'Zähle die Intervalle zwischen den Etagen' } 
                         },
                         { 
                             id: 'g4l1-3', type: 'multiple-choice', difficulty: 'hard', timeLimit: 75, points: 35, 
-                            question: { ru: 'Марина выше Светы, а Света выше Оли. Кто самый низкий?', de: 'Marina ist größer als Seta, Seta ist größer als Olya. Wer ist am kleinsten?' }, 
-                            options: [{ ru: 'Марина', de: 'Marina' }, { ru: 'Света', de: 'Seta' }, { ru: 'Оля', de: 'Olya' }, { ru: 'Все одинаковые', de: 'Alle gleich' }], correctIndex: 2 
+                            question: { ru: 'Марина выше Светы, а Света выше Оли. Кто самый низкий?', de: 'Marina ist größer als Sweta, Sweta ist größer als Olja. Wer ist am kleinsten?' }, 
+                            options: [{ ru: 'Марина', de: 'Marina' }, { ru: 'Света', de: 'Sweta' }, { ru: 'Оля', de: 'Olja' }, { ru: 'Все одинаковые', de: 'Alle gleich' }], correctIndex: 2 
                         },
                         { 
                             id: 'g4l1-4', type: 'fill-blank', difficulty: 'hard', timeLimit: 80, points: 35, 

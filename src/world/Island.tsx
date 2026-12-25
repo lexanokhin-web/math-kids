@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { isCalm } from '../utils/comfort';
 import IslandScene, { type IslandProps } from './IslandScene';
 import { islandPicture } from './plots';
 
@@ -11,7 +12,7 @@ const can3D = () => {
     const wish = new URLSearchParams(window.location.search).get('insel');
     if (wish) return wish === '3d';
     try {
-        if (sessionStorage.getItem(FLAT) || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+        if (sessionStorage.getItem(FLAT) || isCalm()) return false;
         if (((navigator as { deviceMemory?: number }).deviceMemory ?? 4) < 2 || (navigator.hardwareConcurrency ?? 4) < 3) return false;
         const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
         gl?.getExtension('WEBGL_lose_context')?.loseContext();

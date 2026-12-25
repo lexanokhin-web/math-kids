@@ -49,7 +49,6 @@ export const antonymsData: WordPair[] = [
     { word1: "Frau",    word2: "Mann",     level: 1 },
     { word1: "leer",    word2: "voll",     level: 1 },
     { word1: "wild",    word2: "zahm",     level: 1 },
-    { word1: "dünn",    word2: "breit",    level: 1 },
     { word1: "eng",     word2: "weit",     level: 1 },
 
     // ═══════════════════════════════════════════════════
@@ -76,7 +75,7 @@ export const antonymsData: WordPair[] = [
     { word1: "drinnen",   word2: "draußen",   level: 2 },
     { word1: "fröhlich",  word2: "traurig",   level: 2 },
     { word1: "schlank",   word2: "dick",      level: 2 },
-    { word1: "leer",      word2: "besetzt",   level: 2 },
+    { word1: "frei",      word2: "besetzt",   level: 2 },
     { word1: "wütend",    word2: "ruhig",     level: 2 },
     { word1: "langsam",   word2: "rasch",     level: 2 },
     { word1: "frisch",    word2: "faul",      level: 2 },

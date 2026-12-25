@@ -1,4 +1,4 @@
-import { expandedArtikelData, expandedSyllableData } from './bigDataStore';
+import { STICKER_WORDS } from './stickerWords';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
 
@@ -14,8 +14,8 @@ export interface Collection {
     id: string;
     name: string;
     description: string;
+    /** What a full page gives. The sticker book promises it, addXP in progressManager keeps it. */
     bonusTitle: string;
-    bonusDescription: string;
     icon: string;
     stickers: Sticker[];
 }
@@ -34,8 +34,7 @@ export const BASE_COLLECTIONS: Collection[] = [
         id: 'zoo',
         name: 'Wildtiere',
         description: 'Sammle Tiere aus dem Dschungel!',
-        bonusTitle: 'XP-Schub +2',
-        bonusDescription: 'Jede Karte gibt +2 extra XP',
+        bonusTitle: 'immer 2 Sterne extra',
         icon: '🦁',
         stickers: [
             { id: 'lion', emoji: '🦁', name: 'Löwe', rarity: 'rare', collectionId: 'zoo' },
@@ -50,8 +49,7 @@ export const BASE_COLLECTIONS: Collection[] = [
         id: 'farm',
         name: 'Bauernhof',
         description: 'Alle Freunde vom Lande.',
-        bonusTitle: 'Glücks-Hufeisen',
-        bonusDescription: 'Höhere Chance auf seltene Sticker',
+        bonusTitle: 'öfter seltene Sticker',
         icon: '🐮',
         stickers: [
             { id: 'cow', emoji: '🐮', name: 'Kuh', rarity: 'common', collectionId: 'farm' },
@@ -66,8 +64,7 @@ export const BASE_COLLECTIONS: Collection[] = [
         id: 'pets',
         name: 'Haustiere',
         description: 'Beste Freunde für zu Hause.',
-        bonusTitle: 'Treue-Bonus',
-        bonusDescription: 'Längere Streak-Toleranz',
+        bonusTitle: 'ein Tag Pause, und deine Tage in Folge bleiben',
         icon: '🐶',
         stickers: [
             { id: 'dog', emoji: '🐶', name: 'Hund', rarity: 'common', collectionId: 'pets' },
@@ -82,8 +79,7 @@ export const BASE_COLLECTIONS: Collection[] = [
         id: 'ocean',
         name: 'Unterwasser',
         description: 'Geheimnisse der Tiefsee.',
-        bonusTitle: 'Tiefen-Fokus',
-        bonusDescription: 'Weniger Ablenkung beim Lesen',
+        bonusTitle: 'ein paar Sterne extra',
         icon: '🐙',
         stickers: [
             { id: 'octopus', emoji: '🐙', name: 'Krake', rarity: 'uncommon', collectionId: 'ocean' },
@@ -98,8 +94,7 @@ export const BASE_COLLECTIONS: Collection[] = [
         id: 'birds',
         name: 'Vögel',
         description: 'Hoch in den Lüften.',
-        bonusTitle: 'Leichtigkeit',
-        bonusDescription: 'XP für Level-Up sinkt um 5%',
+        bonusTitle: 'du steigst schneller auf',
         icon: '🦜',
         stickers: [
             { id: 'owl', emoji: '🦉', name: 'Eule', rarity: 'rare', collectionId: 'birds' },
@@ -114,8 +109,7 @@ export const BASE_COLLECTIONS: Collection[] = [
         id: 'fruits',
         name: 'Früchte & Beeren',
         description: 'Lecker und gesund!',
-        bonusTitle: 'Vitamine',
-        bonusDescription: '+15% Extra XP',
+        bonusTitle: 'viele Sterne extra',
         icon: '🍓',
         stickers: [
             { id: 'strawberry', emoji: '🍓', name: 'Erdbeere', rarity: 'common', collectionId: 'fruits' },
@@ -128,62 +122,22 @@ export const BASE_COLLECTIONS: Collection[] = [
     }
 ];
 
-const raritiesList: Rarity[] = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+const RARITY_ORDER: Rarity[] = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
 
-// Helper to construct unique collections dynamically from bigDataStore vocabulary!
-function generateBigDataCollections(): Collection[] {
-  const allItems: { emoji: string; name: string }[] = [];
-  const seenEmoji = new Set<string>();
+const BIG_DATA_COLLECTIONS: Collection[] = STICKER_WORDS.map((page, p) => {
+    const id = `bigdata_col_${p + 1}`;
+    return {
+        id,
+        name: `Wortschatz-Sammlung ${p + 1}`,
+        description: `${page.length} Wörter und ihre Bilder.`,
+        bonusTitle: 'immer 2 Sterne extra',
+        icon: page[0][0],
+        stickers: page.map(([emoji, name], i) => ({ id: `${id}_${i + 1}`, emoji, name, rarity: RARITY_ORDER[i % 5], collectionId: id })),
+    };
+});
 
-  // Add items from expandedArtikelData
-  for (const item of expandedArtikelData) {
-    if (!seenEmoji.has(item.emoji)) {
-      seenEmoji.add(item.emoji);
-      allItems.push({ emoji: item.emoji, name: item.word });
-    }
-  }
-
-  // Add items from expandedSyllableData
-  for (const item of expandedSyllableData) {
-    if (!seenEmoji.has(item.emoji)) {
-      seenEmoji.add(item.emoji);
-      allItems.push({ emoji: item.emoji, name: item.word });
-    }
-  }
-
-  // Create chunked collections of 25 unique items each
-  const collections: Collection[] = [];
-  const chunkSize = 25;
-  let catIndex = 1;
-
-  for (let i = 0; i < allItems.length; i += chunkSize) {
-    const chunk = allItems.slice(i, i + chunkSize);
-    const colId = `bigdata_col_${catIndex}`;
-    const collectionStickers: Sticker[] = chunk.map((item, idx) => ({
-      id: `${colId}_${idx + 1}`,
-      emoji: item.emoji,
-      name: item.name,
-      rarity: raritiesList[idx % raritiesList.length],
-      collectionId: colId
-    }));
-
-    collections.push({
-      id: colId,
-      name: `Wortschatz-Sammlung ${catIndex}`,
-      description: `Entdecke 25 einzigartige Wörter und Begriffe aus der Lernwelt!`,
-      bonusTitle: 'Wortschatz-Bonus',
-      bonusDescription: '+10 Extra XP für jede gelöste Aufgabe',
-      icon: chunk[0]?.emoji || '📘',
-      stickers: collectionStickers
-    });
-
-    catIndex++;
-  }
-
-  return collections;
-}
-
-export const BIG_DATA_COLLECTIONS: Collection[] = generateBigDataCollections();
+/** The pages with words, each gives the same bonus */
+export const WORD_PAGES = BIG_DATA_COLLECTIONS.map(c => c.id);
 
 export const STICKER_COLLECTIONS: Collection[] = [
   ...BASE_COLLECTIONS,

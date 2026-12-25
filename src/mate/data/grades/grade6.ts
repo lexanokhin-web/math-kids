@@ -54,7 +54,7 @@ const grade6: GradeConfig = {
                     exercises: [
                         { id: 'g6p1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 45, points: 20, question: 'x/5 = 4/10. x = ?', template: '___', correctAnswer: '2' },
                         { id: 'g6p1-2', type: 'fill-blank', difficulty: 'hard', timeLimit: 60, points: 25, question: 'x/12 = 3/4. x = ?', template: '___', correctAnswer: '9' },
-                        { id: 'g6p1-3', type: 'multiple-choice', difficulty: 'medium', timeLimit: 50, points: 20, question: { ru: 'Масштаб 1:100. Это значит, что 1 см равен...', de: 'Maßstab 1:100. 1 cm bedeutet...' }, options: ['1 м', '10 м', '100 м', '10 см'], correctIndex: 0 }
+                        { id: 'g6p1-3', type: 'multiple-choice', difficulty: 'medium', timeLimit: 50, points: 20, question: { ru: 'Масштаб 1:100. Это значит, что 1 см равен...', de: 'Maßstab 1:100. 1 cm bedeutet...' }, options: [{ ru: '1 м', de: '1 m' }, { ru: '10 м', de: '10 m' }, { ru: '100 м', de: '100 m' }, { ru: '10 см', de: '10 cm' }], correctIndex: 0 }
                     ],
                 },
             ],
@@ -69,7 +69,7 @@ const grade6: GradeConfig = {
                 {
                     id: 'g6-eq-1', 
                     title: { ru: 'Решение простых уравнений', de: 'Einfache Gleichungen' }, 
-                    description: { ru: 'Перенос слагаемых', de: 'Therme umformen' }, 
+                    description: { ru: 'Перенос слагаемых', de: 'Terme umformen' }, 
                     difficulty: 'medium', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
                         { id: 'g6e1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 45, points: 20, question: '2x + 5 = 15. x = ?', template: '___', correctAnswer: '5' },
@@ -93,7 +93,7 @@ const grade6: GradeConfig = {
                     difficulty: 'hard', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
                         { id: 'g6l1-1', type: 'multiple-choice', difficulty: 'medium', timeLimit: 60, points: 25, question: { ru: 'Какова вероятность выпадения "орла" при броске монетки?', de: 'Wie hoch ist die Wahrscheinlichkeit für "Kopf"?' }, options: ['1/2', '1/3', '1/4', '1'], correctIndex: 0 },
-                        { id: 'g6l1-2', type: 'multiple-choice', difficulty: 'hard', timeLimit: 75, points: 35, question: { ru: 'В ящике 3 красных и 7 синих шаров. Какова вероятность достать красный?', de: '3 rote und 7 blaue Kugeln. Wahrscheinlichkeit für Rot?' }, options: ['0.3', '0.7', '1', '3/7'], correctIndex: 0 },
+                        { id: 'g6l1-2', type: 'multiple-choice', difficulty: 'hard', timeLimit: 75, points: 35, question: { ru: 'В ящике 3 красных и 7 синих шаров. Какова вероятность достать красный?', de: '3 rote und 7 blaue Kugeln. Wahrscheinlichkeit für Rot?' }, options: ['0,3', '0,7', '1', '3/7'], correctIndex: 0 },
                         { id: 'g6l1-3', type: 'fill-blank', difficulty: 'hard', timeLimit: 80, points: 40, question: { ru: 'Сколько граней у куба?', de: 'Wie viele Flächen hat ein Würfel?' }, template: '___', correctAnswer: '6' }
                     ],
                 },

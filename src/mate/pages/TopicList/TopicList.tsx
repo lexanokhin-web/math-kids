@@ -16,7 +16,7 @@ const TopicList = () => {
     const setGrade = useGameStore(s => s.setGrade);
     const progress = useGameStore(s => s.profile.progress);
     const { t, lang } = useLocalization();
-    useEffect(() => { setGrade(grade); }, [grade, setGrade]);
+    useEffect(() => { if (config) setGrade(grade); }, [config, grade, setGrade]);
 
     const back = () => navigate('/mate');
     if (!config) return <div className="play mate"><GameHeader title="Mathe-Olympiade" onBack={back} /><p>{lang === 'ru' ? 'Класс не найден' : 'Klasse nicht gefunden'}</p></div>;

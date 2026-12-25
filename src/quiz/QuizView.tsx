@@ -5,7 +5,7 @@ import GameHeader from '../components/ui/GameHeader';
 import LevelSelectionOverlay from '../components/LevelSelectionOverlay';
 import RewardCelebration, { type Reward } from '../components/RewardCelebration';
 import { findGame } from '../data/catalog';
-import { loadProgress, setGameLevel, trackGeneralGame } from '../utils/progressManager';
+import { loadProgress, rewardOf, setGameLevel, trackGeneralGame } from '../utils/progressManager';
 import QuizStage from './QuizStage';
 import { buildRound, shuffle, type Question } from './core';
 import { QUIZZES } from './registry';
@@ -40,7 +40,7 @@ const QuizGame = ({ id }: { id: string }) => {
         const list = hadMistake && first ? [...queue, comeback[comeback.length - 1]] : queue;
         if (index + 1 < list.length) { setAgain(comeback); setQueue(list); setIndex(index + 1); return; }
         const res = trackGeneralGame(gameId, XP, again.length <= 2);
-        setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp: XP });
+        setReward(rewardOf(res));
         setShowReward(true);
         setLevel(Number(res.progress[`${gameId}Level`]) || 1);
     };

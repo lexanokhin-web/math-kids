@@ -4,7 +4,7 @@ import { ArrowRight, Check, Volume2, VolumeX } from 'lucide-react';
 import GameHeader from '../components/ui/GameHeader';
 import RewardCelebration, { type Reward } from '../components/RewardCelebration';
 import { LEVELS } from '../utils/levels';
-import { loadProgress, saveProgress, trackGeneralGame } from '../utils/progressManager';
+import { loadProgress, saveProgress, rewardOf, trackGeneralGame } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
 import { stopSpeech } from '../audio/player';
 import QuizStage from './QuizStage';
@@ -48,8 +48,8 @@ const Reader = ({ text }: { text: ReadingText }) => {
 
     const listen = () => {
         if (speaking) { stopSpeech(); return; }
-        speakGerman([text.title, ...text.paragraphs], () => setSpeaking(false));
         setSpeaking(true);
+        speakGerman([text.title, ...text.paragraphs], () => setSpeaking(false));
     };
     const toQuestions = () => { stopSpeech(); setIndex(0); };
     const next = () => {
@@ -60,7 +60,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
         const xp = first ? 15 + text.level * 5 : 10;
         const res = trackGeneralGame('texte', xp, false);
         if (first) { res.progress.textsRead = [...done, text.id]; saveProgress(res.progress); }
-        setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp });
+        setReward(rewardOf(res));
         setShowReward(true);
     };
     const body = <div className={`story-page level-${text.level}`}><span className="book-cover story-cover" aria-hidden><span>{text.emoji}</span></span>{text.paragraphs.map((p, i) => <p key={i}>{p}</p>)}<TranslateButton of={text.paragraphs} /></div>;

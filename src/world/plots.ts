@@ -1,7 +1,7 @@
 /* Houses, prices and goals of both islands. The start page needs them, so everything that is only read on the island lies in places.ts and chapters.ts. */
 import type { CritterKind } from './Critter';
 import { ISLAND_PIC, loadWorld, starsLeft, storyOf, type IsleId, type World } from './state';
-import { loadProgress } from '../utils/progressManager';
+import { loadProgress } from '../utils/progressStore';
 
 export interface Plot {
     isle: IsleId; id: string; name: string; /** "bis zur Bäckerei" */ to: string;

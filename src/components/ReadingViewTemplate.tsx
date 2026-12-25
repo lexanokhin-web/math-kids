@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AArrowDown, AArrowUp, ArrowRight, Languages, Shuffle, Volume2 } from 'lucide-react';
 import { shuffleArray } from '../utils/syllablesData';
-import { addXP, trackReading } from '../utils/progressManager';
+import { addXP, rewardOf, trackReading } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import { hasVoice, play, prepareVoice, prepareWords, stopSpeech as stopRecording, type VoiceLang } from '../audio/player';
 import { useTranslation } from '../i18n/language';
@@ -101,15 +101,15 @@ const ReadingViewTemplate = ({
     const goNext = () => {
         stopSpeech();
         const sticker = countsAsReading ? trackReading().unlockedSticker : null;
-        const { leveledUp, unlockedAchievement } = addXP(xp);
+        const gain = addXP(xp);
         setReadCount(count => count + 1);
         setShowTranslation(false);
         setIndex(i => (i + 1) % cards.length);
         setLocked(readFirstSeconds > 0);
 
-        if (sticker || leveledUp || unlockedAchievement) {
+        if (sticker || gain.leveledUp || gain.unlockedAchievement) {
             soundManager.playLevelUp();
-            setReward({ xp, sticker, leveledUp, achievement: unlockedAchievement });
+            setReward(rewardOf({ ...gain, unlockedSticker: sticker }));
         } else {
             soundManager.playCorrect();
         }

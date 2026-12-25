@@ -10,7 +10,7 @@ interface Props {
     minutes?: boolean;
     /** Inner ring with 13 to 24 */
     afternoon?: boolean;
-    /** Inner number to point out */
+    /** The hour from 0 to 23, points out the inner number that belongs to it */
     mark?: number;
     /** Turns the numbers into buttons */
     onPick?: (hour: number) => void;
@@ -44,7 +44,7 @@ const Clock = ({ hour, minute, time = 'day', colored = true, minutes, afternoon,
                 {Array.from({ length: 60 }, (_, i) => { const major = i % 5 === 0, [x1, y1] = at(i / 5, 138), [x2, y2] = at(i / 5, major ? 129 : 133); return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={major ? blue : night ? '#6a73b5' : '#b7c5dd'} strokeWidth={major ? 4 : 2} strokeLinecap="round" />; })}
                 {minutes && HOURS.map(n => { const [x, y] = at(n, 117); return <text key={n} x={x} y={y + 5} textAnchor="middle" fontSize="14" fontWeight="800" fill={night ? '#a9c8ff' : '#1f59c4'}>{String((n % 12) * 5).padStart(2, '0')}</text>; })}
                 {!onPick && HOURS.map(n => { const [x, y] = at(n, big); return <text key={n} x={x} y={y + 9} textAnchor="middle" fontSize="27" fontWeight="900" fill={ink}>{n}</text>; })}
-                {afternoon && HOURS.map(n => { const h = n === 12 ? 0 : n + 12, on = mark === h && h > 0, [x, y] = at(n, minutes ? 61 : 76); return <g key={n}><circle cx={x} cy={y} r="13" fill={on ? '#c62a32' : night ? '#4b5296' : '#ffedbd'} /><text x={x} y={y + 4.8} textAnchor="middle" fontSize="13.5" fontWeight="800" fill={on ? '#fff' : night ? '#ffe9b0' : '#7a4a05'}>{String(h).padStart(2, '0')}</text></g>; })}
+                {afternoon && HOURS.map(n => { const h = n === 12 ? 0 : n + 12, on = mark === h, [x, y] = at(n, minutes ? 61 : 76); return <g key={n}><circle cx={x} cy={y} r="13" fill={on ? '#c62a32' : night ? '#4b5296' : '#ffedbd'} /><text x={x} y={y + 4.8} textAnchor="middle" fontSize="13.5" fontWeight="800" fill={on ? '#fff' : night ? '#ffe9b0' : '#7a4a05'}>{String(h).padStart(2, '0')}</text></g>; })}
                 {hour !== null && <g className="clock-hand" style={{ transform: `rotate(${(hour % 12) * 30 + minute / 2}deg)` }}><path d="M160 190V104q0-4 2-7l6-10q2-3 4 0l6 10q2 3 2 7V190q0 9-10 9t-10-9Z" fill={red} stroke={redEdge} strokeWidth="3" strokeLinejoin="round" /></g>}
                 <g className="clock-hand" style={{ transform: `rotate(${minute * 6}deg)` }}><path d="M164 196V66q0-3 2-6l3-7q1-3 2 0l3 7q2 3 2 6V196q0 6-6 6t-6-6Z" fill={blue} stroke={blueEdge} strokeWidth="2.5" strokeLinejoin="round" /></g>
                 <circle cx="170" cy="170" r="13" fill="#ffd04a" stroke="#dca01c" strokeWidth="3" /><circle cx="166" cy="166" r="3.5" fill="#fff6d6" />

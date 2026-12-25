@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { LevelProgress, PlayerProfile } from '../data/types';
+import { dayKey } from '../../utils/progressStore';
 
 /* ============ XP Level Thresholds ============ */
 const XP_PER_LEVEL = 500;
@@ -23,7 +24,6 @@ interface GameState {
     updateLevelProgress: (levelId: string, progress: Partial<LevelProgress>) => void;
     getLevelProgress: (levelId: string) => LevelProgress | undefined;
     incrementStreak: () => void;
-    resetStreak: () => void;
     addAchievement: (id: string) => void;
     getPlayerLevel: () => number;
     getXPForNext: () => number;
@@ -44,6 +44,32 @@ const defaultProfile: PlayerProfile = {
     progress: {},
     // Saved profiles keep their language. New ones start in German, or in Russian where that is the language of the family.
     language: localStorage.getItem('mathkids_lang') === 'ru' ? 'ru' : 'de',
+};
+
+const count = (value: unknown) => (typeof value === 'number' && value > 0 && Number.isFinite(value) ? Math.floor(value) : 0);
+
+/** Stored data can be damaged or come from an imported file, so only what fits is taken over */
+export const toProfile = (raw: Partial<PlayerProfile> = {}): PlayerProfile => {
+    const xp = count(raw.xp);
+    const levels = Object.values(raw.progress ?? {}).filter(p => typeof p?.levelId === 'string');
+    return {
+        ...defaultProfile,
+        currentGrade: Math.min(12, count(raw.currentGrade) || 1),
+        xp,
+        level: calcLevel(xp),
+        streak: count(raw.streak),
+        lastPlayDate: typeof raw.lastPlayDate === 'string' ? raw.lastPlayDate : '',
+        progress: Object.fromEntries(levels.map(p => [p.levelId, {
+            levelId: p.levelId,
+            completed: p.completed === true,
+            stars: Math.min(3, count(p.stars)),
+            bestScore: count(p.bestScore),
+            // JSON knows no Infinity, "no time yet" comes back as null
+            bestTime: count(p.bestTime) || Infinity,
+            attempts: count(p.attempts),
+        }])),
+        language: raw.language === 'de' || raw.language === 'ru' ? raw.language : defaultProfile.language,
+    };
 };
 
 /* ============ Zustand Store with Persistence ============ */
@@ -85,7 +111,15 @@ export const useGameStore = create<GameState>()(
                             ...state.profile,
                             progress: {
                                 ...state.profile.progress,
-                                [levelId]: { ...existing, ...progress },
+                                // A worse second try takes nothing away
+                                [levelId]: {
+                                    levelId,
+                                    completed: existing.completed || progress.completed === true,
+                                    stars: Math.max(existing.stars, progress.stars ?? 0),
+                                    bestScore: Math.max(existing.bestScore, progress.bestScore ?? 0),
+                                    bestTime: Math.min(existing.bestTime, progress.bestTime ?? Infinity),
+                                    attempts: existing.attempts + 1,
+                                },
                             },
                         },
                     };
@@ -93,19 +127,12 @@ export const useGameStore = create<GameState>()(
 
             getLevelProgress: (levelId) => get().profile.progress[levelId],
 
+            // Counts days, not finished levels
             incrementStreak: () =>
-                set((state) => ({
-                    profile: {
-                        ...state.profile,
-                        streak: state.profile.streak + 1,
-                        lastPlayDate: new Date().toISOString().slice(0, 10),
-                    },
-                })),
-
-            resetStreak: () =>
-                set((state) => ({
-                    profile: { ...state.profile, streak: 0 },
-                })),
+                set(({ profile }) => {
+                    if (profile.lastPlayDate === dayKey()) return {};
+                    return { profile: { ...profile, streak: profile.lastPlayDate === dayKey(-1) ? profile.streak + 1 : 1, lastPlayDate: dayKey() } };
+                }),
 
             addAchievement: (id) =>
                 set((state) => {
@@ -131,10 +158,11 @@ export const useGameStore = create<GameState>()(
                     profile: { ...state.profile, language: lang },
                 })),
 
-            resetProfile: () => set({ profile: { ...defaultProfile } }),
+            resetProfile: () => set({ profile: { ...defaultProfile, language: get().profile.language } }),
         }),
         {
             name: 'math-olympiad-progress',
+            merge: (saved, now) => ({ ...now, profile: toProfile((saved as Partial<GameState> | undefined)?.profile) }),
         }
     )
 );

@@ -18,5 +18,6 @@ export const speechText = (text: string) =>
         .replace(/[\u{231A}-\u{23F3}]/gu, '')     // misc technical
         .replace(/[\u{25A0}-\u{25FF}]/gu, '')     // geometric shapes
         .replace(/[\u{2B05}-\u{2B55}]/gu, '')     // misc symbols & arrows
+        .replace(/[\u{1F780}-\u{1F7FF}]/gu, '')   // coloured circles and squares
         .replace(/\s{2,}/g, ' ')                   // collapse multiple spaces
         .trim();

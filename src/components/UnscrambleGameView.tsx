@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { expandedUnscrambleData, type UnscrambleItem } from '../utils/bigDataStore';
-import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
+import { expandedUnscrambleData } from '../utils/bigDataStore';
+import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { mixed, sample } from '../quiz/core';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -10,99 +11,68 @@ import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
+const newRound = (level: number) => {
+    const [min, max] = level === 1 ? [2, 4] : level === 2 ? [5, 6] : [7, 99];
+    return sample(expandedUnscrambleData.filter(({ word }) => word.length >= min && word.length <= max), 10).map(item => ({ ...item, letters: mixed(item.word.split('')) }));
+};
+
 const UnscrambleGameView = () => {
-    const navigate = useNavigate();
-    const [currentWord, setCurrentWord] = useState<UnscrambleItem | null>(null);
-    const [activeItems, setActiveItems] = useState<UnscrambleItem[]>([]);
-    const [assembled, setAssembled] = useState<string[]>([]);
-    const [options, setOptions] = useState<string[]>([]);
+    const { later, stop } = useLater();
+    const [level, setLevel] = useState(() => loadProgress().unscrambleLevel);
+    const [items, setItems] = useState(() => newRound(level));
     const [rounds, setRounds] = useState(1);
+    /** Places of the tapped letters, in the order of the word */
+    const [picked, setPicked] = useState<number[]>([]);
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
-    
-    const [wrongPick, setWrongPick] = useState<number | null>(null);
-    // Level State
-    const [playerProgress, setPlayerProgress] = useState(loadProgress());
-    const [level, setLevel] = useState(playerProgress.unscrambleLevel || 1);
     const [showLevelPicks, setShowLevelPicks] = useState(false);
+    const currentWord = items[rounds - 1];
+    const options = currentWord.letters;
+    const assembled = picked.map(i => options[i]);
 
-    const generateRound = useCallback((index: number, currentActive: UnscrambleItem[] = activeItems) => {
-        if (index >= currentActive.length) return;
-        const next = currentActive[index];
-        setCurrentWord(next);
-        setOptions([...next.word.split('')].sort(() => 0.5 - Math.random()));
-        setAssembled([]);
+    const restart = (l: number) => {
+        stop();
+        setLevel(l);
+        setItems(newRound(l));
+        setRounds(1);
+        setPicked([]);
+        setWrongPick(null);
+    };
+
+    const handleSelectLevel = (l: number) => {
+        setGameLevel('unscramble', l);
+        restart(l);
         setShowLevelPicks(false);
-    }, [activeItems]);
+    };
 
-    const startNextRound = useCallback(() => {
-        if (rounds >= 10) {
-            const res = trackGeneralGame('unscramble', 30, true);
-            setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp: 30 });
-            setShowReward(true);
-            setPlayerProgress(res.progress);
+    const startNextRound = () => {
+        if (rounds < items.length) {
+            setRounds(rounds + 1);
+            setPicked([]);
             return;
         }
-        const nextIndex = rounds;
-        setRounds(prev => prev + 1);
-        generateRound(nextIndex);
-    }, [rounds, generateRound]);
-
-    const handleSelectLevel = useCallback((l: number) => {
-        setLevel(l);
-        setShowReward(false);
-        setRounds(1);
-        
-        // Save level to progress
-        const newProgress = setGameLevel('unscramble', l);
-        setPlayerProgress(newProgress);
-        
-        const minLen = l === 1 ? 2 : l === 2 ? 5 : 8;
-        const maxLen = l === 1 ? 4 : l === 2 ? 7 : 15;
-        
-        const filtered = expandedUnscrambleData.filter(w => 
-            w.word.length >= minLen && w.word.length <= maxLen
-        );
-        const shuffled = [...filtered].sort(() => 0.5 - Math.random());
-        const session = shuffled.slice(0, 10);
-        setActiveItems(session);
-
-        generateRound(0, session);
-    }, [generateRound]);
-
-    const hasInitialized = useRef(false);
-    useEffect(() => {
-        if (!hasInitialized.current) {
-            hasInitialized.current = true;
-            setTimeout(() => {
-                handleSelectLevel(level);
-            }, 0);
-        }
-    }, [handleSelectLevel, level]);
+        setReward(rewardOf(trackGeneralGame('unscramble', 30)));
+        setShowReward(true);
+    };
 
     const handlePick = (letter: string, idx: number) => {
-        if (!currentWord || showReward) return;
-        
-        const nextTarget = currentWord.word[assembled.length];
-        if (letter === nextTarget) {
+        if (showReward || picked.includes(idx)) return;
+
+        if (letter === currentWord.word[picked.length]) {
             soundManager.playCorrect();
-            const newAssembled = [...assembled, letter];
-            setAssembled(newAssembled);
-            setOptions(prev => prev.filter((_, i) => i !== idx));
-            
-            if (newAssembled.length === currentWord.word.length) {
-                setTimeout(() => startNextRound(), 1500);
-            }
+            setPicked([...picked, idx]);
+            if (picked.length + 1 === currentWord.word.length) later(startNextRound, 1500);
         } else {
             soundManager.playIncorrect();
             setWrongPick(idx);
-            setTimeout(() => setWrongPick(null), 600);
+            later(() => setWrongPick(null), 600);
         }
     };
 
     return (
         <div className="play" data-subject="deutsch">
-            <GameHeader title="Wort-Salat" step={rounds} total={10} level={level} onLevel={() => setShowLevelPicks(true)} />
+            <GameHeader title="Wort-Salat" step={rounds} total={items.length} level={level} onLevel={() => setShowLevelPicks(true)} />
 
             <AnimatePresence>
                 {showLevelPicks && (
@@ -110,13 +80,13 @@ const UnscrambleGameView = () => {
                         gameId="unscramble"
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
-                        onClose={() => currentWord ? setShowLevelPicks(false) : navigate('/')}
+                        onClose={() => setShowLevelPicks(false)}
                         title="Wort-Salat"
                     />
                 )}
             </AnimatePresence>
 
-            {!showLevelPicks && currentWord && (
+            {!showLevelPicks && (
                 <div className="play-stage">
                     <Ask text="Welches Wort ist das?" />
                     
@@ -135,8 +105,8 @@ const UnscrambleGameView = () => {
                     <div className="choices choices-flow">
                         {options.map((l, i) => (
                             <motion.button
-                                key={`${l}-${i}`}
-                                className={`key choice ${wrongPick === i ? 'is-wrong' : ''}`}
+                                key={i}
+                                className={`key choice ${picked.includes(i) ? 'is-used' : wrongPick === i ? 'is-wrong' : ''}`}
                                 onClick={() => handlePick(l, i)}
                             >
                                 {l}
@@ -150,6 +120,7 @@ const UnscrambleGameView = () => {
                 show={showReward}
                 onClose={() => {
                     setShowReward(false);
+                    restart(level);
                     setShowLevelPicks(true);
                 }}
                 reward={reward}

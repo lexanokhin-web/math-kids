@@ -1,10 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { applyTheme } from './utils/theme';
-import { rememberGame } from './data/catalog';
+import { findGame, rememberGame } from './data/catalog';
 import AppShell from './components/ui/AppShell';
+import ErrorBoundary from './components/ErrorBoundary';
 import MainMenu from './components/MainMenu';
 import { stopSpeech } from './audio/player';
+import { breakIsDue, breakIsOver, countActiveTime } from './utils/breaks';
 
 /** Animations are loaded with the first page that needs them, the start page does without */
 const Motion = lazy(() => import('./components/ui/Motion'));
@@ -19,6 +21,8 @@ const LolaLevel4View = lazy(() => import('./components/LolaLevel4View'));
 const ExtendedSentencesView = lazy(() => import('./components/ExtendedSentencesView'));
 const ProgressView = lazy(() => import('./components/ProgressView'));
 const SettingsView = lazy(() => import('./components/SettingsView'));
+const ParentsView = lazy(() => import('./components/ParentsView'));
+const BreakReminder = lazy(() => import('./components/BreakReminder'));
 const ElsaAnnaView = lazy(() => import('./components/ElsaAnnaView'));
 const StickerBookView = lazy(() => import('./components/StickerBookView'));
 const MatchingGameView = lazy(() => import('./components/MatchingGameView'));
@@ -43,16 +47,36 @@ const TextLibrary = lazy(() => import('./quiz/TextLibrary'));
 const WorldView = lazy(() => import('./world/WorldView'));
 const MateApp = lazy(() => import('./mate/App'));
 
-/** Remembers the last game for "Weiter lernen", starts pages at the top and stops leftover speech. */
+const APP_NAME = document.title;
+const PAGE_NAMES: Record<string, string> = { '/insel': 'Foxis Insel', '/sticker-book': 'Stickerbuch', '/progress': 'Erfolge', '/settings': 'Optionen', '/eltern': 'Für Eltern', '/mate': 'Mathe-Olympiade' };
+
+/** Remembers the last game for "Weiter lernen", names the tab, starts pages at the top and stops leftover speech. */
 const RouteEffects = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     rememberGame(pathname);
+    const name = findGame(pathname)?.game.title ?? PAGE_NAMES[pathname];
+    document.title = name ? `${name} – Math Kids` : APP_NAME;
     window.scrollTo(0, 0);
     return stopSpeech;
   }, [pathname]);
   return null;
 };
+
+/** Comes between two pages, never in the middle of a task */
+const Breaks = () => {
+  const { pathname } = useLocation();
+  const [page, setPage] = useState(pathname);
+  const [due, setDue] = useState(false);
+  useEffect(countActiveTime, []);
+  if (page !== pathname) {
+    setPage(pathname);
+    if (breakIsDue()) setDue(true);
+  }
+  return due && <Suspense fallback={null}><BreakReminder onClose={() => { breakIsOver(); setDue(false); }} /></Suspense>;
+};
+
+const Guarded = ({ children }: { children: ReactNode }) => <ErrorBoundary path={useLocation().pathname}>{children}</ErrorBoundary>;
 
 function App() {
   const [themeId, setThemeId] = useState(() =>
@@ -71,7 +95,9 @@ function App() {
   return (
       <BrowserRouter>
         <RouteEffects />
+        <Breaks />
         <div className="app-container">
+          <Guarded>
           <Suspense fallback={<div className="page-loading" role="status" aria-label="Wird geladen" />}>
             <Routes>
               <Route element={<AppShell />}>
@@ -84,6 +110,7 @@ function App() {
                   path="/settings"
                   element={<SettingsView themeId={themeId} onThemeChange={handleThemeChange} />}
                 />
+                <Route path="/eltern" element={<ParentsView />} />
                 </Route>
               </Route>
               <Route element={<Motion />}>
@@ -121,6 +148,7 @@ function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
+          </Guarded>
         </div>
       </BrowserRouter>
   );

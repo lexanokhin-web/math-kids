@@ -161,13 +161,13 @@ export const artikelKlasse2List: ArtikelKlasse2Item[] = [
     { id: 'a_banane', word: 'Banane', gender: 'die', emoji: '🍌', plural: 'die Bananen', category: 'essen', level: 1 },
     { id: 'a_brot', word: 'Brot', gender: 'das', emoji: '🍞', plural: 'die Brote', category: 'essen', level: 1 },
     { id: 'a_broetchen', word: 'Brötchen', gender: 'das', emoji: '🥖', plural: 'die Brötchen', category: 'essen', level: 2 },
-    { id: 'a_milch', word: 'Milch', gender: 'die', emoji: '🥛', plural: 'die Milch', category: 'essen', level: 1 },
-    { id: 'a_wasser', word: 'Wasser', gender: 'das', emoji: '💧', plural: 'die Wasser', category: 'essen', level: 1 },
+    { id: 'a_milch', word: 'Milch', gender: 'die', emoji: '🥛', plural: 'gibt es nicht', category: 'essen', level: 1 },
+    { id: 'a_wasser', word: 'Wasser', gender: 'das', emoji: '💧', plural: 'gibt es nicht', category: 'essen', level: 1 },
     { id: 'a_saft', word: 'Saft', gender: 'der', emoji: '🧃', plural: 'die Säfte', category: 'essen', level: 1 },
     { id: 'a_kaese', word: 'Käse', gender: 'der', emoji: '🧀', plural: 'die Käse', category: 'essen', level: 1 },
     { id: 'a_wurst', word: 'Wurst', gender: 'die', emoji: '🌭', plural: 'die Würste', category: 'essen', level: 1 },
     { id: 'a_ei', word: 'Ei', gender: 'das', emoji: '🥚', plural: 'die Eier', category: 'essen', level: 1 },
-    { id: 'a_eis', word: 'Eis', gender: 'das', emoji: '🍦', plural: 'die Eis', category: 'essen', level: 1 },
+    { id: 'a_eis', word: 'Eis', gender: 'das', emoji: '🍦', plural: 'gibt es nicht', category: 'essen', level: 1 },
     { id: 'a_kuchen', word: 'Kuchen', gender: 'der', emoji: '🍰', plural: 'die Kuchen', category: 'essen', level: 1 },
     { id: 'a_suppe', word: 'Suppe', gender: 'die', emoji: '🍲', plural: 'die Suppen', category: 'essen', level: 2 },
     { id: 'a_schoko', word: 'Schokolade', gender: 'die', emoji: '🍫', plural: 'die Schokoladen', category: 'essen', level: 2 },
@@ -180,18 +180,17 @@ export const artikelKlasse2List: ArtikelKlasse2Item[] = [
     { id: 'a_orange', word: 'Orange', gender: 'die', emoji: '🍊', plural: 'die Orangen', category: 'essen', level: 1 },
     { id: 'a_ananas', word: 'Ananas', gender: 'die', emoji: '🍍', plural: 'die Ananas', category: 'essen', level: 2 },
     { id: 'a_pfirsich', word: 'Pfirsich', gender: 'der', emoji: '🍑', plural: 'die Pfirsiche', category: 'essen', level: 2 },
-    { id: 'a_honig', word: 'Honig', gender: 'der', emoji: '🍯', plural: 'die Honige', category: 'essen', level: 1 },
+    { id: 'a_honig', word: 'Honig', gender: 'der', emoji: '🍯', plural: 'gibt es nicht', category: 'essen', level: 1 },
     { id: 'a_marmelade', word: 'Marmelade', gender: 'die', emoji: '🍓', plural: 'die Marmeladen', category: 'essen', level: 2 },
-    { id: 'a_reis', word: 'Reis', gender: 'der', emoji: '🍚', plural: 'die Reissorten', category: 'essen', level: 1 },
+    { id: 'a_reis', word: 'Reis', gender: 'der', emoji: '🍚', plural: 'gibt es nicht', category: 'essen', level: 1 },
     { id: 'a_nudel', word: 'Nudel', gender: 'die', emoji: '🍝', plural: 'die Nudeln', category: 'essen', level: 1 },
     { id: 'a_pizza', word: 'Pizza', gender: 'die', emoji: '🍕', plural: 'die Pizzen', category: 'essen', level: 1 },
-    { id: 'a_fleisch', word: 'Fleisch', gender: 'das', emoji: '🥩', plural: 'die Fleischsorten', category: 'essen', level: 2 },
-    { id: 'a_salz', word: 'Salz', gender: 'das', emoji: '🧂', plural: 'die Salze', category: 'essen', level: 1 },
-    { id: 'a_pfeffer', word: 'Pfeffer', gender: 'der', emoji: '🧂', plural: 'die Pfeffer', category: 'essen', level: 2 },
-    { id: 'a_zucker', word: 'Zucker', gender: 'der', emoji: '🍬', plural: 'die Zucker', category: 'essen', level: 1 },
+    { id: 'a_fleisch', word: 'Fleisch', gender: 'das', emoji: '🥩', plural: 'gibt es nicht', category: 'essen', level: 2 },
+    { id: 'a_salz', word: 'Salz', gender: 'das', emoji: '🧂', plural: 'gibt es nicht', category: 'essen', level: 1 },
+    { id: 'a_pfeffer', word: 'Pfeffer', gender: 'der', emoji: '🧂', plural: 'gibt es nicht', category: 'essen', level: 2 },
+    { id: 'a_zucker', word: 'Zucker', gender: 'der', emoji: '🍬', plural: 'gibt es nicht', category: 'essen', level: 1 },
     { id: 'a_kakao', word: 'Kakao', gender: 'der', emoji: '☕', plural: 'die Kakaos', category: 'essen', level: 1 },
     { id: 'a_tee', word: 'Tee', gender: 'der', emoji: '🍵', plural: 'die Tees', category: 'essen', level: 1 },
-    { id: 'a_bonbon', word: 'Bonbon', gender: 'das', emoji: '🍬', plural: 'die Bonbons', category: 'essen', level: 1 },
     { id: 'a_kartoffel', word: 'Kartoffel', gender: 'die', emoji: '🥔', plural: 'die Kartoffeln', category: 'essen', level: 1 },
     { id: 'a_karotte', word: 'Karotte', gender: 'die', emoji: '🥕', plural: 'die Karotten', category: 'essen', level: 1 },
     { id: 'a_teller', word: 'Teller', gender: 'der', emoji: '🍽️', plural: 'die Teller', category: 'essen', level: 1 },
@@ -244,8 +243,8 @@ export const artikelKlasse2List: ArtikelKlasse2Item[] = [
     { id: 'a_mond', word: 'Mond', gender: 'der', emoji: '🌙', plural: 'die Monde', category: 'natur', level: 1 },
     { id: 'a_stern', word: 'Stern', gender: 'der', emoji: '⭐', plural: 'die Sterne', category: 'natur', level: 1 },
     { id: 'a_wolke', word: 'Wolke', gender: 'die', emoji: '☁️', plural: 'die Wolken', category: 'natur', level: 1 },
-    { id: 'a_regen', word: 'Regen', gender: 'der', emoji: '🌧️', plural: 'die Regen', category: 'natur', level: 1 },
-    { id: 'a_schnee', word: 'Schnee', gender: 'der', emoji: '❄️', plural: 'die Schnee', category: 'natur', level: 1 },
+    { id: 'a_regen', word: 'Regen', gender: 'der', emoji: '🌧️', plural: 'gibt es nicht', category: 'natur', level: 1 },
+    { id: 'a_schnee', word: 'Schnee', gender: 'der', emoji: '❄️', plural: 'gibt es nicht', category: 'natur', level: 1 },
     { id: 'a_wind', word: 'Wind', gender: 'der', emoji: '💨', plural: 'die Winde', category: 'natur', level: 1 },
     { id: 'a_wald', word: 'Wald', gender: 'der', emoji: '🌲', plural: 'die Wälder', category: 'natur', level: 1 },
     { id: 'a_wiese', word: 'Wiese', gender: 'die', emoji: '🌱', plural: 'die Wiesen', category: 'natur', level: 2 },
@@ -269,7 +268,7 @@ export const artikelKlasse2List: ArtikelKlasse2Item[] = [
     { id: 'a_pflanze', word: 'Pflanze', gender: 'die', emoji: '🪴', plural: 'die Pflanzen', category: 'natur', level: 1 },
     { id: 'a_busch', word: 'Busch', gender: 'der', emoji: '🌳', plural: 'die Büsche', category: 'natur', level: 2 },
     { id: 'a_stein', word: 'Stein', gender: 'der', emoji: '🪨', plural: 'die Steine', category: 'natur', level: 1 },
-    { id: 'a_sand', word: 'Sand', gender: 'der', emoji: '🏖️', plural: 'die Sande', category: 'natur', level: 1 },
+    { id: 'a_sand', word: 'Sand', gender: 'der', emoji: '🏖️', plural: 'gibt es nicht', category: 'natur', level: 1 },
     { id: 'a_hoehle', word: 'Höhle', gender: 'die', emoji: '🦇', plural: 'die Höhlen', category: 'natur', level: 2 },
     { id: 'a_insel', word: 'Insel', gender: 'die', emoji: '🏝️', plural: 'die Inseln', category: 'natur', level: 2 },
     { id: 'a_wasserfall', word: 'Wasserfall', gender: 'der', emoji: '🏞️', plural: 'die Wasserfälle', category: 'natur', level: 2 },
@@ -876,11 +875,6 @@ export const getArtikelWords = (category: 'all' | WortKategorie, level: number =
 
 // Hilfsfunktion: Hole Wortarten nach Stufe
 export const getWortartenWords = (level: number = 1): WortartKlasse2Item[] => {
-    let pool = wortartenKlasse2List;
-    if (level === 1) {
-        pool = pool.filter(item => item.level === 1);
-    } else if (level === 2) {
-        pool = pool.filter(item => item.level <= 2);
-    }
-    return pool;
+    // Easy words, then all of them, at last only the harder ones
+    return wortartenKlasse2List.filter(item => level === 2 || (level === 1 ? item.level === 1 : item.level > 1));
 };

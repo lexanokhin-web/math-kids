@@ -64,7 +64,7 @@ const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorati
         return () => clearTimeout(t);
     }, [ready, world, isle, focus, decorating]);
 
-    const label = (id: string) => (el: HTMLElement | null) => { island.current?.label(id, el); };
+    const label = (id: string, el: HTMLElement | null) => { island.current?.label(id, el); };
     const nudge = (id: number, x: number, y: number) => (e: KeyboardEvent) => {
         const to = nudged(e.key, x, y);
         if (to) { e.preventDefault(); onSelect?.(id); onMove?.(id, ...to); }
@@ -77,15 +77,15 @@ const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorati
                 {places.filter(p => p.chapter <= open).map(p => {
                     const stage = world.built[p.id] ?? 0, wants = wish?.friend === p.id;
                     return stage
-                        ? <button key={p.id} ref={label(p.id)} type="button" className="isle-spot" onClick={() => onPlace?.(p)} aria-label={`${p.name}, ${p.friend.name}${wants && done ? ' möchte Danke sagen' : wants ? ' hat einen Wunsch' : ''}`}>
+                        ? <button key={p.id} ref={el => label(p.id, el)} type="button" className="isle-spot" onClick={() => onPlace?.(p)} aria-label={`${p.name}, ${p.friend.name}${wants && done ? ' möchte Danke sagen' : wants ? ' hat einen Wunsch' : ''}`}>
                             {wants && <span className={`isle-wish ${done ? 'is-gift' : ''} ${p.x > 290 ? 'is-left' : ''}`} aria-hidden>{done ? <Gift /> : <MessageCircleHeart />}</span>}
                         </button>
-                        : <button key={`${p.id}-plot`} ref={label(p.id)} type="button" className={`isle-sign ${stars >= p.cost ? 'is-ready' : ''}`} onClick={() => onPlace?.(p)} aria-label={`Bauplatz: ${p.name}, ${p.cost} Sterne`}><span><Star aria-hidden />{p.cost}</span></button>;
+                        : <button key={`${p.id}-plot`} ref={el => label(p.id, el)} type="button" className={`isle-sign ${stars >= p.cost ? 'is-ready' : ''}`} onClick={() => onPlace?.(p)} aria-label={`Bauplatz: ${p.name}, ${p.cost} Sterne`}><span><Star aria-hidden />{p.cost}</span></button>;
                 })}
-                <button ref={label('fox')} type="button" className="isle-spot is-fox" onClick={() => onFox?.()} aria-label="Foxi streicheln" />
-                {cloudOpen(world) && <button ref={label('balloon')} type="button" className="isle-spot is-balloon balloon-spot" onClick={() => onTravel?.()} aria-label={`Mit dem Ballon ${away.to} fliegen`} />}
+                <button ref={el => label('fox', el)} type="button" className="isle-spot is-fox" onClick={() => onFox?.()} aria-label="Foxi streicheln" />
+                {cloudOpen(world) && <button ref={el => label('balloon', el)} type="button" className="isle-spot is-balloon balloon-spot" onClick={() => onTravel?.()} aria-label={`Mit dem Ballon ${away.to} fliegen`} />}
             </>}
-            {decorating && decorOf(world, isle).map(d => <button key={d.id} ref={label(`d${d.id}`)} type="button" className="isle-spot is-thing" aria-pressed={selected === d.id} onClick={() => onSelect?.(d.id)} onKeyDown={nudge(d.id, d.x, d.y)} aria-label={`${DECOR.find(x => x.item === d.item)?.name ?? 'Geschenk'}, mit den Pfeiltasten verschieben`} />)}
+            {decorating && decorOf(world, isle).map(d => <button key={d.id} ref={el => label(`d${d.id}`, el)} type="button" className="isle-spot is-thing" aria-pressed={selected === d.id} onClick={() => onSelect?.(d.id)} onKeyDown={nudge(d.id, d.x, d.y)} aria-label={`${DECOR.find(x => x.item === d.item)?.name ?? 'Geschenk'}, mit den Pfeiltasten verschieben`} />)}
         </div>
     );
 };

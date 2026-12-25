@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Minus, Plus } from 'lucide-react';
-import { trackGeneralGame } from '../utils/progressManager';
+import { rewardOf, trackGeneralGame } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameHeader from './ui/GameHeader';
@@ -26,6 +27,7 @@ interface SequenceItem {
 }
 
 const SequenceMemoryGameView = () => {
+    const { later } = useLater();
     const [gameState, setGameState] = useState<GameState>('setup');
     const [itemCount, setItemCount] = useState(3);
     const [gameType, setGameType] = useState<GameType>('numbers');
@@ -67,7 +69,7 @@ const SequenceMemoryGameView = () => {
         setSequence(newSeq);
         setShuffledOptions([...newSeq].sort(() => Math.random() - 0.5));
         setUserPicks([]);
-        setTimeLeft(5);
+        setTimeLeft(itemCount + 2);
         setGameState('showing');
     }, [itemCount, gameType]);
 
@@ -101,23 +103,16 @@ const SequenceMemoryGameView = () => {
             if (newUserPicks.length === sequence.length) {
                 setRounds(prev => prev + 1);
                 if (rounds >= 4) { // Finish after 5 rounds
-                    const res = trackGeneralGame('sequenceMemory', 30, true);
-                    setReward({
-                        sticker: res.unlockedSticker,
-                        achievement: res.unlockedAchievement,
-                        leveledUp: res.leveledUp,
-                        xp: 30
-                    });
-                    setShowReward(true);
-                    setGameState('finished');
+                    setReward(rewardOf(trackGeneralGame('sequenceMemory', 30)));
+                    later(() => { setShowReward(true); setGameState('finished'); }, 600);
                 } else {
-                    setTimeout(() => generateSequence(), 1000);
+                    later(generateSequence, 1000);
                 }
             }
         } else {
             soundManager.playIncorrect();
             setWrongPick(item.id);
-            setTimeout(() => setWrongPick(null), 600);
+            later(() => setWrongPick(null), 600);
         }
     };
 

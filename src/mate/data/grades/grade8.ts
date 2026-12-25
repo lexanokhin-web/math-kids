@@ -52,7 +52,7 @@ const grade8: GradeConfig = {
                     exercises: [
                         { id: 'g8q1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 60, points: 25, question: { ru: 'x² - 5x + 6 = 0. Сумма корней?', de: 'x² - 5x + 6 = 0. Summe der Lösungen?' }, template: '___', correctAnswer: '5' },
                         { id: 'g8q1-2', type: 'fill-blank', difficulty: 'hard', timeLimit: 60, points: 30, question: { ru: 'x² - 5x + 6 = 0. Произведение корней?', de: 'x² - 5x + 6 = 0. Produkt der Lösungen?' }, template: '___', correctAnswer: '6' },
-                        { id: 'g8q1-3', type: 'multiple-choice', difficulty: 'hard', timeLimit: 90, points: 30, question: { ru: 'Дискриминант уравнения x² + 2x - 3 = 0 равен:', de: 'Diskriminante der Gleichung x² + 2x - 3 = 0 ist:' }, options: ['4', '12', '16', '8'], correctIndex: 2 }
+                        { id: 'g8q1-3', type: 'multiple-choice', difficulty: 'hard', timeLimit: 90, points: 30, question: { ru: 'Дискриминант уравнения x² + 2x - 3 = 0 равен:', de: 'Diskriminante der Gleichung x² + 2x - 3 = 0 ist:' }, options: ['10', '12', '16', '8'], correctIndex: 2 }
                     ],
                 },
             ],

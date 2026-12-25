@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Flame, Play, Star } from 'lucide-react';
-import { DAILY_GOAL_XP, XP_PER_LEVEL, loadProgress } from '../utils/progressManager';
+import { getDailyGoal, levelStep, loadProgress } from '../utils/progressStore';
 import { SUBJECTS, findGame, getGameLevel, getLastGame, type SubjectId } from '../data/catalog';
 import { FACH, gamePicture, picture } from '../data/pictures';
 import GameArt from './ui/GameArt';
@@ -26,8 +26,10 @@ const MainMenu = () => {
 
     const subject = SUBJECTS.find(s => s.id === subjectId) ?? SUBJECTS[0];
     const next = last ?? findGame('/game/addition')!;
-    const dailyDone = progress.dailyXp >= DAILY_GOAL_XP;
-    const dailyPart = Math.min(1, progress.dailyXp / DAILY_GOAL_XP);
+    const [dailyGoal] = useState(getDailyGoal);
+    const dailyDone = progress.dailyXp >= dailyGoal;
+    const dailyPart = Math.min(1, progress.dailyXp / dailyGoal);
+    const step = levelStep(progress);
     const gift = wishReady(world), invited = !gift && cloudOpen(world) && world.cloud.story === 0, isle = world.isle === 'cloud' ? 'Wolkeninsel' : 'Foxis Insel';
 
     const selectSubject = (id: SubjectId) => {
@@ -40,7 +42,7 @@ const MainMenu = () => {
             <header className="hero">
                 <img src={island} alt="" width={1000} height={620} className="hero-isle" fetchPriority="high" draggable={false} />
                 <div className="hero-stats">
-                    <Link to="/progress" className="chip" aria-label={`Level ${progress.level}, ${progress.xp % XP_PER_LEVEL} von ${XP_PER_LEVEL} Sternen`}>
+                    <Link to="/progress" className="chip" aria-label={`Level ${progress.level}, ${step.have} von ${step.cost} Sternen`}>
                         Level {progress.level}
                     </Link>
                     {progress.streakCount > 0 && (
@@ -60,7 +62,7 @@ const MainMenu = () => {
                         <div className="goal-text">
                             {dailyDone && <Check aria-hidden />}
                             <strong>{dailyDone ? 'Tagesziel geschafft!' : 'Tagesziel'}</strong>
-                            <span>{dailyDone ? `${progress.dailyXp} Sterne` : `${progress.dailyXp} von ${DAILY_GOAL_XP}`}</span>
+                            <span>{dailyDone ? `${progress.dailyXp} Sterne` : `${progress.dailyXp} von ${dailyGoal}`}</span>
                         </div>
                         <div className="goal-bar" aria-hidden><span style={{ width: `${dailyPart * 100}%` }} /></div>
                     </div>

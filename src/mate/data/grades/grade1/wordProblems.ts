@@ -75,7 +75,7 @@ export const wordProblemsTopic: Topic = {
                 },
                 { 
                     id: 'g1w2-05', type: 'multiple-choice', difficulty: 'hard', timeLimit: 60, points: 25, 
-                    question: { ru: 'У Коли 8 конфет. Он съел 3, а потом мама дала ему столько, сколько он съел. Сколько стало?', de: 'Koli hat 8 Bonbons. Er isst 3, und Mama gibt ihm so viele wie er aß. Wie viele jetzt?' }, 
+                    question: { ru: 'У Коли 8 конфет. Он съел 3, а потом мама дала ему столько, сколько он съел. Сколько стало?', de: 'Kolja hat 8 Bonbons. Er isst 3, dann gibt Mama ihm genauso viele, wie er gegessen hat. Wie viele hat er jetzt?' }, 
                     options: ['5', '6', '8', '11'], correctIndex: 2, 
                     hint: { ru: '8 - 3 = 5, потом 5 + 3 = 8', de: '8 - 3 = 5, dann 5 + 3 = 8' } 
                 },

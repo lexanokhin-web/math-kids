@@ -21,7 +21,7 @@ export const additionTopic: Topic = {
                 { id: 'g1a1-06', type: 'true-false', difficulty: 'easy', timeLimit: 20, points: 10, question: { ru: 'Правда?', de: 'Wahr?' }, statement: '2 + 3 = 5', isTrue: true },
                 { 
                     id: 'g1a1-07', type: 'multiple-choice', difficulty: 'easy', timeLimit: 30, points: 10, 
-                    question: { ru: 'Какое число прибавили? ___ + 1 = 4', de: 'Welche Zahl wurde addiert? ___ + 1 = 4' }, 
+                    question: { ru: 'Какого числа не хватает? ___ + 1 = 4', de: 'Welche Zahl fehlt? ___ + 1 = 4' }, 
                     options: ['2', '3', '4', '5'], correctIndex: 1, 
                     hint: { ru: 'Какое число + 1 = 4?', de: 'Welche Zahl + 1 = 4?' } 
                 },
@@ -70,7 +70,7 @@ export const additionTopic: Topic = {
                 { id: 'g1a3-07', type: 'true-false', difficulty: 'medium', timeLimit: 20, points: 10, question: { ru: 'Правда?', de: 'Wahr?' }, statement: '8 + 8 = 16', isTrue: true },
                 { 
                     id: 'g1a3-08', type: 'multiple-choice', difficulty: 'hard', timeLimit: 40, points: 20, 
-                    question: { ru: 'У Маши 7 конфет, у Пети 6. Сколько всего?', de: 'Masha hat 7 Bonbons, Peter hat 6. Wie viele insgesamt?' }, 
+                    question: { ru: 'У Маши 7 конфет, у Пети 6. Сколько всего?', de: 'Mascha hat 7 Bonbons, Peter hat 6. Wie viele insgesamt?' }, 
                     options: ['11', '12', '13', '14'], correctIndex: 2 
                 },
             ],

@@ -79,7 +79,7 @@ export const comparisonTopic: Topic = {
                 },
                 { 
                     id: 'g1cm2-04', type: 'multiple-choice', difficulty: 'medium', timeLimit: 25, points: 15, 
-                    question: { ru: 'Расставь по порядку: 17, 12, 19, 14. Какое первое?', de: 'Sortiere: 17, 12, 19, 14. Welche ist die erste?' }, 
+                    question: { ru: 'Расставь от меньшего к большему: 17, 12, 19, 14. Какое число первое?', de: 'Sortiere von klein nach groß: 17, 12, 19, 14. Welche Zahl ist die erste?' }, 
                     options: ['17', '12', '19', '14'], correctIndex: 1, 
                     hint: { ru: 'Самое маленькое число ставим первым!', de: 'Die kleinste Zahl kommt zuerst!' } 
                 },
@@ -96,7 +96,7 @@ export const comparisonTopic: Topic = {
                 { 
                     id: 'g1cm2-07', type: 'true-false', difficulty: 'medium', timeLimit: 20, points: 10, 
                     question: { ru: 'Правда?', de: 'Wahr?' }, 
-                    statement: { ru: '19 — самое большое число до 20', de: '19 ist die größte Zahl bis 20' }, isTrue: true 
+                    statement: { ru: '19 — самое большое число, которое меньше 20', de: '19 ist die größte Zahl, die kleiner als 20 ist' }, isTrue: true 
                 },
             ],
         },

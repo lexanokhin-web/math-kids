@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
+import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { numOptions, pick, rnd } from '../quiz/core';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -10,122 +11,75 @@ import Ask from './ui/Ask';
 import Critter from '../world/Critter';
 import { loadWorld } from '../world/state';
 
+type Task = [text: string, answer: number];
+const minus = (from: [number, number], take: (x: number) => [number, number]): Task => {
+    const x = rnd(...from), y = rnd(...take(x));
+    return [`${x} - ${y}`, x - y];
+};
+/** Up to 20, then times tables and up to 100, then division */
+const TASKS: (() => Task)[][] = [
+    [() => { const x = rnd(1, 10), y = rnd(1, 10); return [`${x} + ${y}`, x + y]; }, () => minus([5, 19], x => [1, x])],
+    [() => { const x = rnd(2, 10), y = rnd(2, 9); return [`${x} × ${y}`, x * y]; }, () => minus([50, 99], () => [10, 49])],
+    [() => { const x = rnd(1, 10), y = rnd(2, 10); return [`${x * y} : ${y}`, x]; }],
+];
+const newProblem = (level: number) => {
+    const [q, a] = pick(TASKS[level - 1])();
+    return { q, a, options: numOptions(a, [pick([a - 10, a + 10])], 1, 0, 3).map(Number) };
+};
+
 const BridgeGameView = () => {
-    const navigate = useNavigate();
+    const { later, stop } = useLater();
+    const [level, setLevel] = useState(() => loadProgress().bridgeLevel);
+    const [problem, setProblem] = useState(() => newProblem(level));
     const [rounds, setRounds] = useState(1);
-    const [problem, setProblem] = useState({ q: '', a: 0 });
-    const [options, setOptions] = useState<number[]>([]);
     const [isStepping, setIsStepping] = useState(false);
     const [charPos, setCharPos] = useState(0);
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
-    
-    const [wrongPick, setWrongPick] = useState<number | null>(null);
-    // Level State
-    const [playerProgress, setPlayerProgress] = useState(loadProgress());
-    const [level, setLevel] = useState(playerProgress.bridgeLevel || 1);
     const [showLevelPicks, setShowLevelPicks] = useState(false);
+    const { options } = problem;
 
-    const generateProblem = useCallback((currentLevel: number = level) => {
-        let a, b, q, ans;
-        
-        // Progression Logic
-        // Difficulty mapping
-        if (currentLevel === 1) {
-            // Tier 1: Easy (Addition/Subtraction up to 20)
-            if (Math.random() > 0.5) {
-                a = Math.floor(Math.random() * 10) + 1;
-                b = Math.floor(Math.random() * 10) + 1;
-                q = `${a} + ${b}`;
-                ans = a + b;
-            } else {
-                a = Math.floor(Math.random() * 15) + 5;
-                b = Math.floor(Math.random() * a) + 1;
-                q = `${a} - ${b}`;
-                ans = a - b;
-            }
-        } else if (currentLevel === 2) {
-            // Tier 2: Medium (Multiplication or Subtraction up to 100)
-            if (Math.random() > 0.5) {
-                a = Math.floor(Math.random() * 10) + 2;
-                b = Math.floor(Math.random() * 8) + 2;
-                q = `${a} × ${b}`;
-                ans = a * b;
-            } else {
-                a = Math.floor(Math.random() * 50) + 50;
-                b = Math.floor(Math.random() * 40) + 10;
-                q = `${a} - ${b}`;
-                ans = a - b;
-            }
-        } else {
-            // Tier 3: Hard (Division or Complex mix)
-            const res = Math.floor(Math.random() * 12) + 1;
-            const divisor = Math.floor(Math.random() * 9) + 2;
-            const dividend = res * divisor;
-            q = `${dividend} : ${divisor}`;
-            ans = res;
-        }
-
-        const dist = [ans + 1, ans - 1, ans + 2, Math.floor(ans * 1.5)].filter(v => v !== ans && v >= 0);
-        setProblem({ q, a: ans });
-        setOptions([ans, ...dist].slice(0, 3).sort(() => 0.5 - Math.random()));
-        setIsStepping(false);
-        setShowLevelPicks(false);
-    }, [level]);
-
-    const startNextRound = useCallback(() => {
-        if (rounds >= 10) {
-            const res = trackGeneralGame('bridge', 30, true);
-            setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp: 30 });
-            setShowReward(true);
-            return;
-        }
-        setRounds(prev => prev + 1);
-        generateProblem();
-    }, [rounds, generateProblem]);
-
-    const handleSelectLevel = useCallback((l: number) => {
+    const restart = (l: number) => {
+        stop();
         setLevel(l);
-        setShowReward(false);
+        setProblem(newProblem(l));
         setRounds(1);
         setCharPos(0);
-        
-        // Save level to progress
-        const newProgress = setGameLevel('bridge', l);
-        setPlayerProgress(newProgress);
-        
-        generateProblem(l);
+        setIsStepping(false);
+        setWrongPick(null);
+    };
+
+    const handleSelectLevel = (l: number) => {
+        setGameLevel('bridge', l);
+        restart(l);
         setShowLevelPicks(false);
-    }, [generateProblem]);
+    };
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            generateProblem(level);
-        }, 0);
-        return () => clearTimeout(timer);
-    }, [generateProblem, level]);
+    const startNextRound = () => {
+        if (rounds < 10) {
+            setRounds(rounds + 1);
+            setProblem(newProblem(level));
+            setIsStepping(false);
+            return;
+        }
+        setReward(rewardOf(trackGeneralGame('bridge', 30)));
+        setShowReward(true);
+    };
 
-    const handleAnswer = useCallback((val: number) => {
+    const handleAnswer = (val: number) => {
         if (isStepping || showReward) return;
 
         if (val === problem.a) {
             soundManager.playCorrect();
             setIsStepping(true);
-            setCharPos(prev => prev + 1);
-            
-            setTimeout(() => {
-                startNextRound();
-            }, 800);
+            setCharPos(charPos + 1);
+            later(startNextRound, 800);
         } else {
             soundManager.playIncorrect();
             setWrongPick(val);
-            setTimeout(() => setWrongPick(null), 600);
+            later(() => setWrongPick(null), 600);
         }
-    }, [isStepping, showReward, problem.a, startNextRound]);
-
-    const resetGame = () => {
-        setShowLevelPicks(true);
-        setShowReward(false);
     };
 
     const [outfit] = useState(() => loadWorld().outfit);
@@ -140,13 +94,13 @@ const BridgeGameView = () => {
                         gameId="bridge"
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
-                        onClose={() => charPos > 0 ? setShowLevelPicks(false) : navigate('/')}
+                        onClose={() => setShowLevelPicks(false)}
                         title="Rechen-Brücke"
                     />
                 )}
             </AnimatePresence>
 
-            {!showLevelPicks && problem.q && (
+            {!showLevelPicks && (
                 <div className="play-stage">
                     <Ask text="Baue die Brücke!" />
                     
@@ -177,8 +131,8 @@ const BridgeGameView = () => {
                     <div className="choices choices-3">
                         {options.map((opt, i) => (
                             <motion.button
-                                key={`${opt}-${i}`}
-                                className={`key choice ${wrongPick === opt ? 'is-wrong' : ''}`}
+                                key={i}
+                                className={`key choice ${isStepping && opt === problem.a ? 'is-right' : wrongPick === opt ? 'is-wrong' : ''}`}
                                 onClick={() => handleAnswer(opt)}
                             >
                                 {opt}
@@ -190,7 +144,11 @@ const BridgeGameView = () => {
 
             <RewardCelebration 
                 show={showReward}
-                onClose={resetGame}
+                onClose={() => {
+                    setShowReward(false);
+                    restart(level);
+                    setShowLevelPicks(true);
+                }}
                 reward={reward}
             />
         </div>

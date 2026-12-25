@@ -28,7 +28,6 @@ export const synonymsData: WordPair[] = [
     { word1: "essen",      word2: "speisen",    level: 1 },
     { word1: "hauen",      word2: "schlagen",   level: 1 },
     { word1: "malen",      word2: "zeichnen",   level: 1 },
-    { word1: "holen",      word2: "bringen",    level: 1 },
     { word1: "werfen",     word2: "schleudern", level: 1 },
     { word1: "putzen",     word2: "saubermachen", level: 1 },
     { word1: "gehen",      word2: "laufen",     level: 1 },
@@ -45,7 +44,6 @@ export const synonymsData: WordPair[] = [
     { word1: "kaputt",     word2: "defekt",     level: 1 },
     { word1: "toll",       word2: "super",      level: 1 },
     { word1: "leise",      word2: "still",      level: 1 },
-    { word1: "warm",       word2: "heiß",       level: 1 },
     { word1: "kühl",       word2: "kalt",       level: 1 },
     { word1: "dick",       word2: "rundlich",   level: 1 },
     { word1: "schön",      word2: "hübsch",     level: 1 },
@@ -170,5 +168,4 @@ export const synonymsData: WordPair[] = [
     { word1: "Gefahr",     word2: "Bedrohung",    level: 3 },
     { word1: "Irrtum",     word2: "Fehler",       level: 3 },
     { word1: "Streit",     word2: "Zank",         level: 3 },
-    { word1: "Märchen",    word2: "Sage",         level: 3 },
 ];

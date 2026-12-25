@@ -46,7 +46,7 @@ const grade10: GradeConfig = {
             levels: [
                 {
                     id: 'g10-st-1', 
-                    title: { ru: 'Область фигур вращения', de: 'Rotationskörper' }, 
+                    title: { ru: 'Тела вращения', de: 'Rotationskörper' }, 
                     description: { ru: 'Цилиндр и конус', de: 'Zylinder und Kegel' }, 
                     difficulty: 'hard', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
@@ -66,7 +66,7 @@ const grade10: GradeConfig = {
                 {
                     id: 'g10-pb-1', 
                     title: { ru: 'Комбинаторика', de: 'Kombinatorik' }, 
-                    description: { ru: 'Перестановки и сочетания', de: 'Permutationen und Variationen' }, 
+                    description: { ru: 'Перестановки и сочетания', de: 'Permutationen und Kombinationen' }, 
                     difficulty: 'hard', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
                         { id: 'g10p1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 60, points: 25, question: { ru: '3! (3 факториал) = ?', de: '3! (3 Fakultät) = ?' }, template: '___', correctAnswer: '6' },

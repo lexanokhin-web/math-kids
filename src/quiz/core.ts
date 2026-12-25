@@ -45,15 +45,34 @@ export const shuffle = <T,>(list: readonly T[]): T[] => {
     return a;
 };
 export const sample = <T,>(list: readonly T[], n: number): T[] => shuffle(list).slice(0, n);
+/** A new order that is never the right one */
+export const mixed = <T,>(list: readonly T[]): T[] => {
+    for (let tries = 0; tries < 30; tries++) {
+        const next = shuffle(list);
+        if (next.some((item, i) => item !== list[i])) return next;
+    }
+    return [...list];
+};
 export const lines = (text: string) => text.split('\n').map(l => l.trim()).filter(Boolean);
 
-/** Four different numbers: the answer, typical mistakes, then close neighbours */
-export const numOptions = (answer: number, mistakes: number[] = [], step = 1, min = 0): string[] => {
+/**
+ * Different numbers to choose from, four by default: the answer, typical mistakes, then close neighbours.
+ * How many of them are smaller is drawn first, else the answer would nearly always be a number in the middle.
+ */
+export const numOptions = (answer: number, mistakes: number[] = [], step = 1, min = 0, count = 4): string[] => {
     const set = new Set([answer]);
-    for (const m of mistakes) if (set.size < 4 && m >= min && Number.isInteger(m)) set.add(m);
-    for (let d = step; set.size < 4; d += step) {
-        for (const c of shuffle([answer + d, answer - d])) if (set.size < 4 && c >= min) set.add(c);
-    }
+    let smaller = rnd(0, count - 1), larger = count - 1 - smaller;
+    const add = (n: number) => {
+        if (n < min || !Number.isInteger(n) || set.has(n) || !(n < answer ? smaller : larger)) return;
+        set.add(n);
+        if (n < answer) smaller--;
+        else larger--;
+    };
+    mistakes.forEach(add);
+    for (let n = answer - step; smaller && n >= min; n -= step) add(n);
+    // Below the smallest number there was no room for them
+    larger += smaller;
+    for (let n = answer + step; larger; n += step) add(n);
     return shuffle([...set]).map(String);
 };
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { BookOpen, Check, Gift, Hammer, Star, Volume2 } from 'lucide-react';
+import { isCalm } from '../utils/comfort';
 import Modal from '../components/ui/Modal';
 import { SUBJECTS, findGame } from '../data/catalog';
 import { picture } from '../data/pictures';
@@ -68,7 +69,7 @@ const WorldView = () => {
     useEffect(() => () => clearTimeout(timer.current), []);
     useEffect(() => {
         if (!trip) return;
-        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const calm = isCalm();
         const change = setTimeout(() => { setWorld(w => withWish({ ...w, isle: trip.to })); setLanding(!calm); }, calm ? 0 : FLIGHT.change);
         const end = setTimeout(() => {
             setTrip(null); setPlace(trip.place);
@@ -106,7 +107,7 @@ const WorldView = () => {
         timer.current = window.setTimeout(() => { setMood('idle'); setLine(null); }, 3500);
     };
     const party = (big = false) => {
-        confetti({ particleCount: big ? 200 : 90, spread: big ? 120 : 75, origin: { y: 0.55 }, colors: ['#ffd04a', '#ff6f91', '#4d9bf5', '#4cc27a'], disableForReducedMotion: true });
+        if (!isCalm()) confetti({ particleCount: big ? 200 : 90, spread: big ? 120 : 75, origin: { y: 0.55 }, colors: ['#ffd04a', '#ff6f91', '#4d9bf5', '#4cc27a'] });
         soundManager.playLevelUp();
     };
 

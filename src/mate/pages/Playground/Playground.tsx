@@ -4,14 +4,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Clock, Heart } from 'lucide-react';
 import GameHeader from '../../../components/ui/GameHeader';
 import RewardCelebration, { type Reward } from '../../../components/RewardCelebration';
-import { trackGeneralGame } from '../../../utils/progressManager';
+import { shuffle } from '../../../quiz/core';
+import { rewardOf, trackGeneralGame } from '../../../utils/progressManager';
+import { useLater } from '../../../utils/useLater';
 import DragAndDrop from '../../components/exercises/DragAndDrop';
 import FillInBlank from '../../components/exercises/FillInBlank';
 import MatchPairs from '../../components/exercises/MatchPairs';
 import MultipleChoice from '../../components/exercises/MultipleChoice';
 import TrueFalse from '../../components/exercises/TrueFalse';
 import ResultScreen from '../../components/ui/ResultScreen';
-import { shuffle } from '../../data/shuffle';
 import { formatDuration } from '../../data/time';
 import { getGradeConfig } from '../../data/topics';
 import type { AnyExercise, Level } from '../../data/types';
@@ -34,6 +35,7 @@ const Task = ({ exercise, onAnswer }: { exercise: AnyExercise; onAnswer: (correc
 /** One level with its tasks. The clock only counts up: nobody runs out of time. */
 const Round = ({ level, onBack }: { level: Level; onBack: () => void }) => {
     const { lang } = useLocalization();
+    const { later } = useLater();
     const { addXP, updateLevelProgress, incrementStreak } = useGameStore.getState();
     const [exercises, setExercises] = useState(() => shuffle(level.exercises));
     const [index, setIndex] = useState(0);
@@ -54,15 +56,12 @@ const Round = ({ level, onBack }: { level: Level; onBack: () => void }) => {
 
     const finish = (correct: number, points: number) => {
         const percent = (correct / exercises.length) * 100, won = level.starThresholds.filter(limit => percent >= limit).length;
-        // Playing again never takes stars away
-        const old = useGameStore.getState().profile.progress[level.id];
-        updateLevelProgress(level.id, { completed: won > 0 || old?.completed === true, stars: Math.max(won, old?.stars ?? 0), bestScore: Math.max(points, old?.bestScore ?? 0), bestTime: Math.min(time, old?.bestTime || Infinity), attempts: (old?.attempts ?? 0) + 1 });
+        updateLevelProgress(level.id, { completed: won > 0, stars: won, bestScore: points, ...(won > 0 && { bestTime: time }) });
         if (won > 0) {
             addXP(points);
             incrementStreak();
             // Stars for Foxi's island, as in every other game
-            const xp = 10 + won * 5, res = trackGeneralGame('olympiade', xp, false);
-            setReward({ xp, sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp });
+            setReward(rewardOf(trackGeneralGame('olympiade', 10 + won * 5, false)));
             setShowReward(true);
         }
         setStars(won);
@@ -73,7 +72,7 @@ const Round = ({ level, onBack }: { level: Level; onBack: () => void }) => {
         setRight(nowRight);
         setScore(points);
         setHearts(left);
-        setTimeout(() => { if (index + 1 >= exercises.length || left <= 0) finish(nowRight, points); else setIndex(index + 1); }, 300);
+        later(() => { if (index + 1 >= exercises.length || left <= 0) finish(nowRight, points); else setIndex(index + 1); }, 300);
     };
 
     const again = () => { setExercises(shuffle(level.exercises)); setIndex(0); setScore(0); setRight(0); setHearts(HEARTS); setTime(0); setStars(null); };

@@ -75,7 +75,7 @@ const grade2: GradeConfig = {
                     description: { ru: 'Замена сложения умножением', de: 'Addition durch Multiplikation ersetzen' }, 
                     difficulty: 'easy', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
-                        { id: 'g2m1-1', type: 'multiple-choice', difficulty: 'easy', timeLimit: 30, points: 10, question: { ru: '3 × 2 — это то же самое, что...', de: '3 × 2 ist das Gleiche wie...' }, options: ['3 + 3', '2 + 2', '3 + 2', '2 + 2 + 2'], correctIndex: 0 },
+                        { id: 'g2m1-1', type: 'multiple-choice', difficulty: 'easy', timeLimit: 30, points: 10, question: { ru: '3 × 2 — это то же самое, что...', de: '3 × 2 ist das Gleiche wie...' }, options: [{ ru: '3 + 3', de: '2 + 2 + 2' }, '2 + 2', '3 + 2', '3 + 3 + 3'], correctIndex: 0 },
                         { id: 'g2m1-2', type: 'fill-blank', difficulty: 'easy', timeLimit: 30, points: 10, question: '5 + 5 + 5 = ? × 3', template: '5 + 5 + 5 = ___ × 3', correctAnswer: '5' },
                         { id: 'g2m1-3', type: 'multiple-choice', difficulty: 'medium', timeLimit: 30, points: 15, question: '2 × 8 = ?', options: ['14', '16', '18', '20'], correctIndex: 1 },
                         { id: 'g2m1-4', type: 'match-pairs', difficulty: 'medium', timeLimit: 45, points: 20, question: { ru: 'Найди пары', de: 'Finde die Paare' }, pairs: [{ left: '2 × 5', right: '10' }, { left: '3 × 4', right: '12' }, { left: '2 × 9', right: '18' }] },

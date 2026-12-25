@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import './index.css';
 
@@ -12,6 +12,7 @@ const App = () => (
             <Route index element={<GradeSelect />} />
             <Route path="grade/:gradeId" element={<TopicList />} />
             <Route path="grade/:gradeId/topic/:topicId/level/:levelId" element={<Playground />} />
+            <Route path="*" element={<Navigate to="/mate" replace />} />
         </Routes>
     </Suspense>
 );

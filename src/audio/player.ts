@@ -1,4 +1,5 @@
 import { audioId } from './id';
+import { getComfort } from '../utils/comfort';
 
 /** Languages with recordings. The app only plays these, it never uses the voice of the browser or the device. */
 export type VoiceLang = 'de' | 'ru' | 'uk' | 'en' | 'tr';
@@ -45,9 +46,15 @@ export const stopSpeech = () => {
 
 /** Browsers keep recordings for a year. Raise this after recording a text again, so that they fetch the new sound. */
 const EDITION = 1;
+const fileOf = (id: string, lang: VoiceLang) => `/audio/${lang}/${id}.mp3?${EDITION}`;
 const urlOf = (text: string, lang: VoiceLang) => {
     const id = audioId(text);
-    return known[lang]?.has(id) ? `/audio/${lang}/${id}.mp3?${EDITION}` : null;
+    return known[lang]?.has(id) ? fileOf(id, lang) : null;
+};
+/** All recordings of a language, to load them for use without internet */
+export const recordingUrls = async (lang: VoiceLang) => {
+    await prepareVoice(lang);
+    return [...known[lang] ?? []].map(id => fileOf(id, lang));
 };
 
 /** Players ask for parts of a file, which cannot be stored. Fetching it whole once makes it work offline. */
@@ -80,6 +87,10 @@ export const play = (texts: string[], lang: VoiceLang, { onEnd, onWord, onFail }
             player.onended = () => next(i + 1);
             player.onerror = fail;
             player.src = urls[i];
+            const { speed, volume } = getComfort();
+            // A new file starts with the default speed
+            player.defaultPlaybackRate = player.playbackRate = speed;
+            player.volume = volume / 100;
             player.play().then(() => keep(urls[i]), fail);
             if (!onWord || !times) return;
             let shown = -1;

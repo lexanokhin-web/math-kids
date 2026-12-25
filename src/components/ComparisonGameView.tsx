@@ -1,19 +1,13 @@
-import { useState, useCallback, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
+import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { rnd } from '../quiz/core';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
-
-interface ComparisonProblem {
-    left: number;
-    right: number;
-    leftLabel: string | number;
-    rightLabel: string | number;
-}
 
 const SIGNS = [
     { sign: '>', label: 'größer' },
@@ -21,112 +15,67 @@ const SIGNS = [
     { sign: '<', label: 'kleiner' },
 ] as const;
 
+/** Level 1: numbers up to 20, then up to 100 and 1000 with sums and differences on the left */
+const newProblem = (level: number) => {
+    const max = [20, 100, 1000][level - 1];
+    let left = rnd(1, max), leftLabel = String(left);
+    if (Math.random() < [0, 0.4, 0.8][level - 1]) {
+        const x = rnd(1, max / 2), y = rnd(1, max / 2);
+        // The larger number first, so that no result is below zero
+        [leftLabel, left] = Math.random() < 0.5 ? [`${x} + ${y}`, x + y] : [`${Math.max(x, y)} − ${Math.min(x, y)}`, Math.abs(x - y)];
+    }
+    // By chance alone both sides would hardly ever be equal
+    const right = Math.random() < 0.18 ? left : rnd(1, max);
+    return { left, right, leftLabel, rightLabel: String(right) };
+};
+
 const ComparisonGameView = () => {
-    const navigate = useNavigate();
-    const [problem, setProblem] = useState<ComparisonProblem | null>(null);
-    const [answer, setAnswer] = useState<'<' | '>' | '=' | null>(null);
-    const [result, setResult] = useState<'correct' | 'incorrect' | null>(null);
+    const { later, stop } = useLater();
+    const [level, setLevel] = useState(() => loadProgress().comparisonLevel);
+    const [problem, setProblem] = useState(() => newProblem(level));
     const [rounds, setRounds] = useState(1);
+    const [answer, setAnswer] = useState<'<' | '>' | '=' | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
-    
-    // Level State
-    const [playerProgress, setPlayerProgress] = useState(loadProgress());
-    const [level, setLevel] = useState(playerProgress.comparisonLevel || 1);
     const [showLevelPicks, setShowLevelPicks] = useState(false);
+    const rightSign = problem.left < problem.right ? '<' : problem.left > problem.right ? '>' : '=';
+    const result = answer && (answer === rightSign ? 'correct' : 'incorrect');
 
-    const generateRound = useCallback((currentLevel: number = level) => {
-        // Difficulty mapping
-        const maxNum = currentLevel === 1 ? 20 : currentLevel === 2 ? 100 : 1000;
-        const forceExpression = currentLevel >= 2;
-        const expressionChance = currentLevel === 2 ? 0.4 : 0.8;
-        
-        let lValue, rValue, lExpr, rExpr;
-        
-        if (forceExpression && Math.random() < expressionChance) {
-            // Expression comparison
-            const op = Math.random() > 0.5 ? '+' : '-';
-            const a = Math.floor(Math.random() * (maxNum / 2)) + 1;
-            const b = Math.floor(Math.random() * (maxNum / 2)) + 1;
-            lValue = op === '+' ? a + b : Math.abs(a - b);
-            lExpr = `${a} ${op} ${b}`;
-            
-            rValue = Math.floor(Math.random() * maxNum) + 1;
-            rExpr = rValue;
-        } else {
-            // Simple number comparison
-            lValue = Math.floor(Math.random() * maxNum) + 1;
-            rValue = Math.floor(Math.random() * maxNum) + 1;
-            lExpr = lValue;
-            rExpr = rValue;
-        }
-
-        setProblem({ 
-            left: lValue, 
-            right: rValue, 
-            leftLabel: lExpr, 
-            rightLabel: rExpr 
-        });
-        setAnswer(null);
-        setResult(null);
-        setShowLevelPicks(false);
-    }, [level]);
-
-    const handleSelectLevel = useCallback((l: number) => {
+    const restart = (l: number) => {
+        stop();
         setLevel(l);
+        setProblem(newProblem(l));
         setRounds(1);
-        setShowReward(false);
-        
-        // Save level to progress
-        const newProgress = setGameLevel('comparison', l);
-        setPlayerProgress(newProgress);
-        
-        generateRound(l);
-        setShowLevelPicks(false);
-    }, [generateRound]);
+        setAnswer(null);
+    };
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            generateRound(level);
-        }, 0);
-        return () => clearTimeout(timer);
-    }, [generateRound, level]);
+    const handleSelectLevel = (l: number) => {
+        setGameLevel('comparison', l);
+        restart(l);
+        setShowLevelPicks(false);
+    };
+
+    const startNextRound = () => {
+        if (rounds < 10) {
+            setRounds(rounds + 1);
+            setProblem(newProblem(level));
+            setAnswer(null);
+            return;
+        }
+        setReward(rewardOf(trackGeneralGame('comparison', 25)));
+        setShowReward(true);
+    };
 
     const handleCompare = (choice: '<' | '>' | '=') => {
-        if (!problem || answer || showReward) return;
-
+        if (answer || showReward) return;
         setAnswer(choice);
-        const isCorrect = 
-            (choice === '<' && problem.left < problem.right) ||
-            (choice === '>' && problem.left > problem.right) ||
-            (choice === '=' && problem.left === problem.right);
 
-        if (isCorrect) {
+        if (choice === rightSign) {
             soundManager.playCorrect();
-            setResult('correct');
-            if (rounds < 10) {
-                setTimeout(() => {
-                    setRounds(prev => prev + 1);
-                    generateRound();
-                }, 1000);
-            } else {
-                const res = trackGeneralGame('comparison', 25, true);
-                setReward({
-                    sticker: res.unlockedSticker,
-                    achievement: res.unlockedAchievement,
-                    leveledUp: res.leveledUp,
-                    xp: 25
-                });
-                setShowReward(true);
-                setPlayerProgress(res.progress);
-            }
+            later(startNextRound, 1000);
         } else {
             soundManager.playIncorrect();
-            setResult('incorrect');
-            setTimeout(() => {
-                setAnswer(null);
-                setResult(null);
-            }, 1000);
+            later(() => setAnswer(null), 1000);
         }
     };
 
@@ -140,13 +89,13 @@ const ComparisonGameView = () => {
                         gameId="comparison"
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
-                        onClose={() => problem ? setShowLevelPicks(false) : navigate('/')}
+                        onClose={() => setShowLevelPicks(false)}
                         title="Größer oder Kleiner?"
                     />
                 )}
             </AnimatePresence>
 
-            {!showLevelPicks && problem && (
+            {!showLevelPicks && (
                 <div className="play-stage">
                     <Ask text="Welches Zeichen passt?"><p className="ask-says">Das Krokodil frisst immer die größere Zahl.</p></Ask>
 
@@ -178,6 +127,7 @@ const ComparisonGameView = () => {
                 show={showReward}
                 onClose={() => {
                     setShowReward(false);
+                    restart(level);
                     setShowLevelPicks(true);
                 }}
                 reward={reward}

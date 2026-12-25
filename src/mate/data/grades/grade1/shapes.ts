@@ -76,7 +76,7 @@ export const shapesToopic: Topic = {
             difficulty: 'medium', requiredLevel: 'g1-shp-2', starThresholds: [50, 75, 95],
             exercises: [
                 { id: 'g1sh3-01', type: 'true-false', difficulty: 'easy', timeLimit: 25, points: 10, question: { ru: 'Правда?', de: 'Wahr?' }, statement: { ru: 'Если разрезать ⭕ круг пополам, обе части будут одинаковые', de: 'Wenn man einen Kreis ⭕ halbiert, sind beide Teile gleich' }, isTrue: true },
-                { id: 'g1sh3-02', type: 'multiple-choice', difficulty: 'medium', timeLimit: 30, points: 15, question: { ru: 'Какая буква симметричная?', de: 'Welcher Buchstabe ist symmetrisch?' }, options: ['B', 'G', 'A', 'R'], correctIndex: 2, hint: { ru: 'Если сложить букву А пополам, обе части совпадут!', de: 'Wenn man das A faltet, passen beide Hälften zusammen!' } },
+                { id: 'g1sh3-02', type: 'multiple-choice', difficulty: 'medium', timeLimit: 30, points: 15, question: { ru: 'Какая буква симметричная?', de: 'Welcher Buchstabe ist symmetrisch?' }, options: ['F', 'G', 'A', 'R'], correctIndex: 2, hint: { ru: 'Если сложить букву А пополам, обе части совпадут!', de: 'Wenn man das A faltet, passen beide Hälften zusammen!' } },
                 { id: 'g1sh3-03', type: 'true-false', difficulty: 'medium', timeLimit: 25, points: 10, question: { ru: 'Правда?', de: 'Wahr?' }, statement: { ru: '⬜ Квадрат — симметричная фигура', de: 'Ein ⬜ Quadrat ist symmetrisch' }, isTrue: true },
                 { id: 'g1sh3-04', type: 'multiple-choice', difficulty: 'medium', timeLimit: 30, points: 15, question: { ru: 'Сколько линий симметрии у ⬜ квадрата?', de: 'Wie viele Symmetrieachsen hat ein ⬜ Quadrat?' }, options: ['1', '2', '4', '8'], correctIndex: 2 },
             ],

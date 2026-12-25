@@ -1,0 +1,443 @@
+{
+ "In dieser Sprache siehst du Übersetzungen und Hilfe.": {
+  "ru": "На этом языке показываются переводы и подсказки.",
+  "uk": "Цією мовою показуються переклади й підказки.",
+  "en": "Translations and help appear in this language.",
+  "tr": "Çeviriler ve yardım bu dilde gösterilir.",
+  "hy": "Այս լեզվով կտեսնես թարգմանություններն ու հուշումները։"
+ },
+ "So viele Sterne möchtest du an einem Tag sammeln.": {
+  "ru": "Столько звёзд ты хочешь собирать за день.",
+  "uk": "Стільки зірок ти хочеш збирати за день.",
+  "en": "How many stars you want to collect in a day.",
+  "tr": "Bir günde toplamak istediğin yıldız sayısı.",
+  "hy": "Այսքան աստղ ես ուզում հավաքել մեկ օրում։"
+ },
+ "So groß werden die Zahlen bei Plus und Minus.": {
+  "ru": "До какого числа идут примеры на плюс и минус.",
+  "uk": "До якого числа йдуть приклади на плюс і мінус.",
+  "en": "How big the numbers get in plus and minus.",
+  "tr": "Toplama ve çıkarmada sayıların ne kadar büyüyeceği.",
+  "hy": "Մինչև որ թիվն են գումարման և հանման օրինակները։"
+ },
+ "Gilt für Plus und Minus.": {
+  "ru": "Как отвечать в примерах на плюс и минус.",
+  "uk": "Як відповідати у прикладах на плюс і мінус.",
+  "en": "How to answer in plus and minus.",
+  "tr": "Toplama ve çıkarmada nasıl cevap verileceği.",
+  "hy": "Ինչպես պատասխանել գումարման և հանման օրինակներում։"
+ },
+ "Ton und Stimme": {
+  "ru": "Звуки и голос",
+  "uk": "Звуки й голос",
+  "en": "Sounds and voice",
+  "tr": "Sesler ve okuma",
+  "hy": "Ձայներ և ընթերցող ձայն"
+ },
+ "Töne bei richtigen und falschen Antworten": {
+  "ru": "Звуки при верных и неверных ответах",
+  "uk": "Звуки для правильних і неправильних відповідей",
+  "en": "Sounds for right and wrong answers",
+  "tr": "Doğru ve yanlış cevaplarda sesler",
+  "hy": "Ձայներ ճիշտ և սխալ պատասխանների ժամանակ"
+ },
+ "Lautstärke": {
+  "ru": "Громкость",
+  "uk": "Гучність",
+  "en": "Volume",
+  "tr": "Ses düzeyi",
+  "hy": "Ձայնի ուժգնություն"
+ },
+ "Lautstärke der Töne": {
+  "ru": "Громкость звуков",
+  "uk": "Гучність звуків",
+  "en": "Volume of the sounds",
+  "tr": "Seslerin düzeyi",
+  "hy": "Ձայների ուժգնություն"
+ },
+ "So schnell wird vorgelesen": {
+  "ru": "Скорость чтения вслух",
+  "uk": "Швидкість читання вголос",
+  "en": "How fast texts are read aloud",
+  "tr": "Sesli okuma hızı",
+  "hy": "Բարձրաձայն կարդալու արագությունը"
+ },
+ "Anzeige": {
+  "ru": "Вид",
+  "uk": "Вигляд",
+  "en": "Display",
+  "tr": "Görünüm",
+  "hy": "Տեսք"
+ },
+ "So groß sind die Buchstaben": {
+  "ru": "Размер букв",
+  "uk": "Розмір літер",
+  "en": "Size of the letters",
+  "tr": "Harflerin boyutu",
+  "hy": "Տառերի չափը"
+ },
+ "Figuren und Karten bewegen sich": {
+  "ru": "Фигурки и карточки двигаются",
+  "uk": "Фігурки й картки рухаються",
+  "en": "Characters and cards move",
+  "tr": "Figürler ve kartlar hareket eder",
+  "hy": "Կերպարներն ու քարտերը շարժվում են"
+ },
+ "Farbe": {
+  "ru": "Цвет",
+  "uk": "Колір",
+  "en": "Colour",
+  "tr": "Renk",
+  "hy": "Գույն"
+ },
+ "Für Eltern": {
+  "ru": "Для родителей",
+  "uk": "Для батьків",
+  "en": "For parents",
+  "tr": "Ebeveynler için",
+  "hy": "Ծնողների համար"
+ },
+ "Spielstand sichern oder übertragen, Pausen, Vorlesen ohne Internet": {
+  "ru": "Сохранить или перенести прогресс, перерывы, озвучка без интернета",
+  "uk": "Зберегти або перенести прогрес, перерви, озвучення без інтернету",
+  "en": "Save or move the progress, breaks, reading aloud without internet",
+  "tr": "İlerlemeyi kaydet veya aktar, molalar, internetsiz sesli okuma",
+  "hy": "Պահպանել կամ տեղափոխել առաջընթացը, ընդմիջումներ, ընթերցում առանց ինտերնետի"
+ },
+ "Dieser Browser merkt sich nichts. Math Kids am besten in einem normalen Fenster öffnen, nicht im privaten.": {
+  "ru": "Этот браузер ничего не запоминает. Откройте Math Kids в обычном окне, не в приватном.",
+  "uk": "Цей браузер нічого не запам’ятовує. Відкрийте Math Kids у звичайному вікні, не в приватному.",
+  "en": "This browser remembers nothing. Open Math Kids in a normal window, not in a private one.",
+  "tr": "Bu tarayıcı hiçbir şeyi hatırlamıyor. Math Kids’i gizli pencerede değil, normal bir pencerede açın.",
+  "hy": "Այս դիտարկիչը ոչինչ չի հիշում։ Բացեք Math Kids-ը սովորական պատուհանում, ոչ թե գաղտնի։"
+ },
+ "Diese Seite ist für Erwachsene.": {
+  "ru": "Эта страница для взрослых.",
+  "uk": "Ця сторінка для дорослих.",
+  "en": "This page is for grown-ups.",
+  "tr": "Bu sayfa yetişkinler için.",
+  "hy": "Այս էջը մեծահասակների համար է։"
+ },
+ "Wie viel ist {n} × {n}?": {
+  "ru": "Сколько будет {n} × {n}?",
+  "uk": "Скільки буде {n} × {n}?",
+  "en": "What is {n} × {n}?",
+  "tr": "{n} × {n} kaç eder?",
+  "hy": "Որքա՞ն է {n} × {n}։"
+ },
+ "Das stimmt nicht. Hol bitte einen Erwachsenen.": {
+  "ru": "Неверно. Позови, пожалуйста, взрослого.",
+  "uk": "Неправильно. Поклич, будь ласка, дорослого.",
+  "en": "That is not right. Please ask a grown-up.",
+  "tr": "Bu doğru değil. Lütfen bir yetişkin çağır.",
+  "hy": "Սխալ է։ Խնդրում եմ, մեծահասակի կանչիր։"
+ },
+ "Weiter": {
+  "ru": "Дальше",
+  "uk": "Далі",
+  "en": "Continue",
+  "tr": "Devam",
+  "hy": "Շարունակել"
+ },
+ "Spielstand sichern": {
+  "ru": "Сохранить прогресс",
+  "uk": "Зберегти прогрес",
+  "en": "Save the progress",
+  "tr": "İlerlemeyi kaydet",
+  "hy": "Պահպանել առաջընթացը"
+ },
+ "Sterne, Insel, Sticker und Pokale liegen nur auf diesem Gerät. Am besten ab und zu als Datei sichern.": {
+  "ru": "Звёзды, остров, наклейки и кубки хранятся только на этом устройстве. Лучше время от времени сохранять их в файл.",
+  "uk": "Зірки, острів, наліпки й кубки зберігаються лише на цьому пристрої. Краще час від часу зберігати їх у файл.",
+  "en": "Stars, island, stickers and trophies are kept only on this device. It is best to save them to a file now and then.",
+  "tr": "Yıldızlar, ada, çıkartmalar ve kupalar yalnızca bu cihazda durur. Ara sıra bir dosyaya kaydetmek en iyisidir.",
+  "hy": "Աստղերը, կղզին, կպչուկներն ու գավաթները պահվում են միայն այս սարքում։ Լավ է ժամանակ առ ժամանակ դրանք պահպանել ֆայլում։"
+ },
+ "Datei speichern": {
+  "ru": "Сохранить файл",
+  "uk": "Зберегти файл",
+  "en": "Save file",
+  "tr": "Dosyayı kaydet",
+  "hy": "Պահպանել ֆայլը"
+ },
+ "Datei laden": {
+  "ru": "Загрузить файл",
+  "uk": "Завантажити файл",
+  "en": "Load file",
+  "tr": "Dosya aç",
+  "hy": "Բացել ֆայլը"
+ },
+ "Zuletzt gesichert: {n}.{n}.{n}": {
+  "ru": "Последнее сохранение: {n}.{n}.{n}",
+  "uk": "Останнє збереження: {n}.{n}.{n}",
+  "en": "Last saved: {n}.{n}.{n}",
+  "tr": "Son kayıt: {n}.{n}.{n}",
+  "hy": "Վերջին պահպանումը՝ {n}.{n}.{n}"
+ },
+ "Noch nie gesichert": {
+  "ru": "Ещё ни разу не сохраняли",
+  "uk": "Ще жодного разу не зберігали",
+  "en": "Never saved yet",
+  "tr": "Henüz hiç kaydedilmedi",
+  "hy": "Դեռ երբեք չի պահպանվել"
+ },
+ "Diese Datei gehört nicht zu Math Kids.": {
+  "ru": "Этот файл не от Math Kids.",
+  "uk": "Цей файл не від Math Kids.",
+  "en": "This file is not from Math Kids.",
+  "tr": "Bu dosya Math Kids’e ait değil.",
+  "hy": "Այս ֆայլը Math Kids-ից չէ։"
+ },
+ "Auf ein anderes Gerät übertragen": {
+  "ru": "Перенести на другое устройство",
+  "uk": "Перенести на інший пристрій",
+  "en": "Move to another device",
+  "tr": "Başka bir cihaza aktar",
+  "hy": "Տեղափոխել այլ սարք"
+ },
+ "Die Kamera des anderen Geräts auf diesen Code halten. Danach sammelt jedes Gerät für sich weiter.": {
+  "ru": "Наведите камеру другого устройства на этот код. Дальше каждое устройство копит прогресс отдельно.",
+  "uk": "Наведіть камеру іншого пристрою на цей код. Далі кожен пристрій накопичує прогрес окремо.",
+  "en": "Point the camera of the other device at this code. After that each device collects on its own.",
+  "tr": "Diğer cihazın kamerasını bu koda tutun. Sonrasında her cihaz kendi başına biriktirir.",
+  "hy": "Ուղղեք մյուս սարքի տեսախցիկը այս կոդին։ Դրանից հետո յուրաքանչյուր սարք հավաքում է առանձին։"
+ },
+ "Für einen Code ist der Spielstand schon zu groß. Hier hilft der Link oder die Datei.": {
+  "ru": "Для кода прогресс уже слишком большой. Подойдёт ссылка или файл.",
+  "uk": "Для коду прогрес уже завеликий. Підійде посилання або файл.",
+  "en": "The progress is already too big for a code. The link or the file will do.",
+  "tr": "İlerleme bir kod için artık çok büyük. Bağlantı veya dosya iş görür.",
+  "hy": "Կոդի համար առաջընթացն արդեն չափազանց մեծ է։ Կօգնի հղումը կամ ֆայլը։"
+ },
+ "Link kopieren": {
+  "ru": "Скопировать ссылку",
+  "uk": "Скопіювати посилання",
+  "en": "Copy link",
+  "tr": "Bağlantıyı kopyala",
+  "hy": "Պատճենել հղումը"
+ },
+ "Link kopiert": {
+  "ru": "Ссылка скопирована",
+  "uk": "Посилання скопійовано",
+  "en": "Link copied",
+  "tr": "Bağlantı kopyalandı",
+  "hy": "Հղումը պատճենվեց"
+ },
+ "Link teilen": {
+  "ru": "Отправить ссылку",
+  "uk": "Надіслати посилання",
+  "en": "Share link",
+  "tr": "Bağlantıyı paylaş",
+  "hy": "Ուղարկել հղումը"
+ },
+ "Im Link steckt der ganze Spielstand. Er wird an keinen Server geschickt.": {
+  "ru": "В ссылке записан весь прогресс. На сервер он не отправляется.",
+  "uk": "У посиланні записано весь прогрес. На сервер він не надсилається.",
+  "en": "The link holds the whole progress. It is not sent to any server.",
+  "tr": "Bağlantı tüm ilerlemeyi içerir. Hiçbir sunucuya gönderilmez.",
+  "hy": "Հղման մեջ ամբողջ առաջընթացն է։ Այն ոչ մի սերվեր չի ուղարկվում։"
+ },
+ "Spielstand übernehmen?": {
+  "ru": "Загрузить этот прогресс?",
+  "uk": "Завантажити цей прогрес?",
+  "en": "Use this progress?",
+  "tr": "Bu ilerleme kullanılsın mı?",
+  "hy": "Բեռնե՞լ այս առաջընթացը։"
+ },
+ "Auf diesem Gerät": {
+  "ru": "На этом устройстве",
+  "uk": "На цьому пристрої",
+  "en": "On this device",
+  "tr": "Bu cihazda",
+  "hy": "Այս սարքում"
+ },
+ "Vom {n}.{n}.{n}": {
+  "ru": "От {n}.{n}.{n}",
+  "uk": "Від {n}.{n}.{n}",
+  "en": "From {n}.{n}.{n}",
+  "tr": "{n}.{n}.{n} tarihli",
+  "hy": "{n}.{n}.{n}-ից"
+ },
+ "Neu": {
+  "ru": "Новый",
+  "uk": "Новий",
+  "en": "New",
+  "tr": "Yeni",
+  "hy": "Նոր"
+ },
+ "Der Spielstand auf diesem Gerät wird dabei ersetzt.": {
+  "ru": "Он заменит прогресс на этом устройстве.",
+  "uk": "Він замінить прогрес на цьому пристрої.",
+  "en": "It replaces the progress on this device.",
+  "tr": "Bu cihazdaki ilerlemenin yerine geçer.",
+  "hy": "Այն կփոխարինի այս սարքի առաջընթացը։"
+ },
+ "Übernehmen": {
+  "ru": "Загрузить",
+  "uk": "Завантажити",
+  "en": "Use it",
+  "tr": "Kullan",
+  "hy": "Բեռնել"
+ },
+ "Abbrechen": {
+  "ru": "Отмена",
+  "uk": "Скасувати",
+  "en": "Cancel",
+  "tr": "Vazgeç",
+  "hy": "Չեղարկել"
+ },
+ "Der Spielstand wurde geändert.": {
+  "ru": "Прогресс изменён.",
+  "uk": "Прогрес змінено.",
+  "en": "The progress was changed.",
+  "tr": "İlerleme değiştirildi.",
+  "hy": "Առաջընթացը փոխվել է։"
+ },
+ "Alten Spielstand zurückholen": {
+  "ru": "Вернуть прежний прогресс",
+  "uk": "Повернути попередній прогрес",
+  "en": "Bring back the old progress",
+  "tr": "Eski ilerlemeyi geri getir",
+  "hy": "Վերադարձնել նախկին առաջընթացը"
+ },
+ "Dieser Link ist unvollständig. Am besten noch einmal kopieren.": {
+  "ru": "Ссылка неполная. Скопируйте её ещё раз.",
+  "uk": "Посилання неповне. Скопіюйте його ще раз.",
+  "en": "This link is incomplete. Please copy it once more.",
+  "tr": "Bu bağlantı eksik. Lütfen yeniden kopyalayın.",
+  "hy": "Այս հղումը թերի է։ Պատճենեք այն ևս մեկ անգամ։"
+ },
+ "Vorlesen ohne Internet": {
+  "ru": "Озвучка без интернета",
+  "uk": "Озвучення без інтернету",
+  "en": "Reading aloud without internet",
+  "tr": "İnternetsiz sesli okuma",
+  "hy": "Ընթերցում առանց ինտերնետի"
+ },
+ "Die Stimmen auf dieses Gerät laden, am besten mit WLAN.": {
+  "ru": "Загрузить голоса на это устройство, лучше через Wi-Fi.",
+  "uk": "Завантажити голоси на цей пристрій, краще через Wi-Fi.",
+  "en": "Load the voices onto this device, best over Wi-Fi.",
+  "tr": "Sesleri bu cihaza indirin, tercihen Wi-Fi ile.",
+  "hy": "Բեռնել ձայները այս սարքում, լավ է՝ Wi-Fi-ով։"
+ },
+ "Laden": {
+  "ru": "Загрузить",
+  "uk": "Завантажити",
+  "en": "Load",
+  "tr": "İndir",
+  "hy": "Բեռնել"
+ },
+ "Anhalten": {
+  "ru": "Остановить",
+  "uk": "Зупинити",
+  "en": "Stop",
+  "tr": "Durdur",
+  "hy": "Կանգնեցնել"
+ },
+ "Löschen": {
+  "ru": "Удалить",
+  "uk": "Видалити",
+  "en": "Delete",
+  "tr": "Sil",
+  "hy": "Ջնջել"
+ },
+ "Nicht alles wurde geladen. Internet und freien Speicher prüfen.": {
+  "ru": "Загрузилось не всё. Проверьте интернет и свободное место.",
+  "uk": "Завантажилося не все. Перевірте інтернет і вільне місце.",
+  "en": "Not everything was loaded. Check the internet and the free space.",
+  "tr": "Her şey indirilemedi. İnterneti ve boş alanı kontrol edin.",
+  "hy": "Ամեն ինչ չէ, որ բեռնվեց։ Ստուգեք ինտերնետը և ազատ տեղը։"
+ },
+ "Als App installieren": {
+  "ru": "Установить как приложение",
+  "uk": "Встановити як застосунок",
+  "en": "Install as an app",
+  "tr": "Uygulama olarak yükle",
+  "hy": "Տեղադրել որպես հավելված"
+ },
+ "Math Kids bekommt ein eigenes Symbol und startet auch ohne Internet.": {
+  "ru": "У Math Kids появится свой значок, и она откроется без интернета.",
+  "uk": "Math Kids отримає власний значок і відкриватиметься без інтернету.",
+  "en": "Math Kids gets its own icon and opens without internet.",
+  "tr": "Math Kids kendi simgesine sahip olur ve internetsiz de açılır.",
+  "hy": "Math Kids-ը կունենա իր պատկերակը և կբացվի առանց ինտերնետի։"
+ },
+ "Installieren": {
+  "ru": "Установить",
+  "uk": "Встановити",
+  "en": "Install",
+  "tr": "Yükle",
+  "hy": "Տեղադրել"
+ },
+ "In Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“ tippen. Nur so bleibt der Spielstand auch nach einer langen Pause erhalten.": {
+  "ru": "В Safari нажмите «Поделиться», затем «На экран „Домой“». Только так прогресс сохранится и после долгого перерыва.",
+  "uk": "У Safari торкніться «Поширити», потім «На початковий екран». Лише так прогрес збережеться й після довгої перерви.",
+  "en": "In Safari tap “Share”, then “Add to Home Screen”. Only this way the progress stays after a long break.",
+  "tr": "Safari’de “Paylaş”, ardından “Ana Ekrana Ekle” seçeneğine dokunun. İlerleme uzun bir aradan sonra ancak böyle korunur.",
+  "hy": "Safari-ում սեղմեք «Կիսվել», ապա «Ավելացնել հիմնական էկրանին»։ Միայն այդպես առաջընթացը կպահպանվի երկար ընդմիջումից հետո։"
+ },
+ "Pause": {
+  "ru": "Перерыв",
+  "uk": "Перерва",
+  "en": "Break",
+  "tr": "Mola",
+  "hy": "Ընդմիջում"
+ },
+ "Nach so vielen Minuten schlägt Foxi zwischen zwei Spielen eine Pause vor.": {
+  "ru": "Через столько минут Фокси между играми предложит сделать перерыв.",
+  "uk": "Через стільки хвилин Фоксі між іграми запропонує зробити перерву.",
+  "en": "After this many minutes Foxi suggests a break between two games.",
+  "tr": "Bu kadar dakika sonra Foxi iki oyun arasında mola önerir.",
+  "hy": "Այսքան րոպե անց Ֆոքսին խաղերի արանքում կառաջարկի ընդմիջում։"
+ },
+ "Neu anfangen": {
+  "ru": "Начать заново",
+  "uk": "Почати спочатку",
+  "en": "Start over",
+  "tr": "Baştan başla",
+  "hy": "Սկսել նորից"
+ },
+ "Löscht Sterne, Insel, Sticker, Pokale und die Mathe-Olympiade auf diesem Gerät.": {
+  "ru": "Удаляет звёзды, остров, наклейки, кубки и прогресс олимпиады на этом устройстве.",
+  "uk": "Видаляє зірки, острів, наліпки, кубки й прогрес олімпіади на цьому пристрої.",
+  "en": "Deletes stars, island, stickers, trophies and the maths olympiad on this device.",
+  "tr": "Bu cihazdaki yıldızları, adayı, çıkartmaları, kupaları ve matematik olimpiyatını siler.",
+  "hy": "Ջնջում է աստղերը, կղզին, կպչուկները, գավաթներն ու մաթեմատիկայի օլիմպիադան այս սարքում։"
+ },
+ "Alles löschen": {
+  "ru": "Удалить всё",
+  "uk": "Видалити все",
+  "en": "Delete everything",
+  "tr": "Hepsini sil",
+  "hy": "Ջնջել ամեն ինչ"
+ },
+ "Behalten": {
+  "ru": "Оставить",
+  "uk": "Залишити",
+  "en": "Keep",
+  "tr": "Kalsın",
+  "hy": "Պահել"
+ },
+ "Wirklich löschen": {
+  "ru": "Точно удалить",
+  "uk": "Справді видалити",
+  "en": "Really delete",
+  "tr": "Gerçekten sil",
+  "hy": "Իսկապես ջնջել"
+ },
+ "Über die App": {
+  "ru": "О приложении",
+  "uk": "Про застосунок",
+  "en": "About the app",
+  "tr": "Uygulama hakkında",
+  "hy": "Հավելվածի մասին"
+ },
+ "Keine Werbung, keine Anmeldung, keine Käufe. Der Spielstand bleibt auf diesem Gerät.": {
+  "ru": "Без рекламы, регистрации и покупок. Прогресс остаётся на этом устройстве.",
+  "uk": "Без реклами, реєстрації та покупок. Прогрес залишається на цьому пристрої.",
+  "en": "No ads, no sign-up, no purchases. The progress stays on this device.",
+  "tr": "Reklam yok, kayıt yok, satın alma yok. İlerleme bu cihazda kalır.",
+  "hy": "Առանց գովազդի, գրանցման և գնումների։ Առաջընթացը մնում է այս սարքում։"
+ }
+}

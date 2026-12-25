@@ -75,14 +75,14 @@ export const patternsTopic: Topic = {
                 },
                 { 
                     id: 'g1p2-03', type: 'multiple-choice', difficulty: 'medium', timeLimit: 35, points: 15, 
-                    question: { ru: 'Какой фигуры не хватает: 🔴🔵🟢, 🔴🔵🟢, 🔴❓🟢', de: 'Welche Figur fehlt: 🔴🔵🟢, 🔴🔵🟢, 🔴❓🟢' }, 
+                    question: { ru: 'Какой фигуры не хватает? 🔴🔵🟢 🔴🔵🟢 🔴❓🟢', de: 'Welche Figur fehlt? 🔴🔵🟢 🔴🔵🟢 🔴❓🟢' }, 
                     options: ['🔴', '🔵', '🟢', '🟡'], correctIndex: 1 
                 },
                 { 
                     id: 'g1p2-04', type: 'multiple-choice', difficulty: 'medium', timeLimit: 40, points: 15, 
                     question: { ru: 'Продолжи: 20, 18, 16, 14, ?', de: 'Setze fort: 20, 18, 16, 14, ?' }, 
                     options: ['10', '11', '12', '13'], correctIndex: 2, 
-                    hint: { ru: 'Вычитаем 2', de: 'Immer -2 abziehen' } 
+                    hint: { ru: 'Вычитаем 2', de: 'Immer 2 abziehen' } 
                 },
                 { 
                     id: 'g1p2-05', type: 'multiple-choice', difficulty: 'medium', timeLimit: 35, points: 15, 

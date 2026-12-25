@@ -426,7 +426,7 @@ a.panel-link:active { transform: translateY(3px); }
 [aria-checked='true'] > .switch { background: var(--ok); }
 [aria-checked='true'] > .switch::after { transform: translateX(28px); }
 
-.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 4px; max-width: 440px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.4rem, 1fr)); gap: 4px; max-width: 440px; }
 .swatch { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0; border: 0; background: none; font-size: 0.9375rem; font-weight: 800; cursor: pointer; }
 .swatch-dot { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; box-shadow: var(--rim), inset 0 -5px 0 rgb(38 58 118 / 0.12), var(--lift); }
 .swatch[aria-pressed='true'] .swatch-dot { outline: 4px solid var(--math); outline-offset: 3px; }

@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { expandedSyllableData, type SyllableItem } from '../utils/bigDataStore';
-import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
+import { expandedSyllableData } from '../utils/bigDataStore';
+import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { mixed, sample } from '../quiz/core';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -10,103 +11,65 @@ import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
+/** Two syllables, then two or three, then three and more. Some words are in the list twice. */
+const newRound = (level: number) => {
+    const [min, max] = level === 1 ? [2, 2] : level === 2 ? [2, 3] : [3, 9];
+    const fitting = expandedSyllableData.filter(({ syllables }) => syllables.length >= min && syllables.length <= max);
+    const words = [...new Map(fitting.map(item => [item.word, item])).values()];
+    return sample(words, 10).map(item => ({ ...item, parts: mixed(item.syllables) }));
+};
+
 const SyllableTrainView = () => {
-    const navigate = useNavigate();
-    const [currentWord, setCurrentWord] = useState<SyllableItem | null>(null);
-    const [activeItems, setActiveItems] = useState<SyllableItem[]>([]);
+    const { later, stop } = useLater();
+    const [level, setLevel] = useState(() => loadProgress().syllableLevel);
+    const [items, setItems] = useState(() => newRound(level));
     const [rounds, setRounds] = useState(1);
-    const [assembled, setAssembled] = useState<string[]>([]);
-    const [options, setOptions] = useState<string[]>([]);
+    /** Places of the tapped syllables, in the order of the word */
+    const [picked, setPicked] = useState<number[]>([]);
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
-    
-    const [wrongPick, setWrongPick] = useState<number | null>(null);
-    // Level State
-    const [playerProgress, setPlayerProgress] = useState(loadProgress());
-    const [level, setLevel] = useState(playerProgress.syllableLevel || 1);
     const [showLevelPicks, setShowLevelPicks] = useState(false);
+    const currentWord = items[rounds - 1];
+    const options = currentWord.parts;
+    const assembled = picked.map(i => options[i]);
 
-    const generateRound = useCallback((index: number, currentActive: SyllableItem[] = activeItems) => {
-        if (index >= currentActive.length) return;
-        const next = currentActive[index];
-        setCurrentWord(next);
-        setAssembled([]);
-        setOptions([...next.syllables].sort(() => 0.5 - Math.random()));
+    const restart = (l: number) => {
+        stop();
+        setLevel(l);
+        setItems(newRound(l));
+        setRounds(1);
+        setPicked([]);
+        setWrongPick(null);
+    };
+
+    const handleSelectLevel = (l: number) => {
+        setGameLevel('syllable', l);
+        restart(l);
         setShowLevelPicks(false);
-    }, [activeItems]);
+    };
 
-    const startNextRound = useCallback(() => {
-        if (rounds >= 10) {
-            const result = trackGeneralGame('syllable', 25, true);
-            setReward({
-                sticker: result.unlockedSticker,
-                achievement: result.unlockedAchievement,
-                leveledUp: result.leveledUp,
-                xp: 25
-            });
-            setShowReward(true);
-            setPlayerProgress(result.progress);
+    const startNextRound = () => {
+        if (rounds < items.length) {
+            setRounds(rounds + 1);
+            setPicked([]);
             return;
         }
-
-        const nextIndex = rounds;
-        setRounds(prev => prev + 1);
-        generateRound(nextIndex);
-    }, [rounds, generateRound]);
-
-    const handleSelectLevel = useCallback((l: number) => {
-        setLevel(l);
-        setShowReward(false);
-        setRounds(1);
-        
-        // Save level to progress
-        const newProgress = setGameLevel('syllable', l);
-        setPlayerProgress(newProgress);
-        
-        // Strict syllable count range per level
-        const minS = l === 1 ? 1 : l === 2 ? 2 : 3;
-        const maxS = l === 1 ? 2 : l === 2 ? 3 : 5;
-
-        const filtered = expandedSyllableData.filter(w => 
-            w.syllables.length >= minS && w.syllables.length <= maxS
-        );
-
-        const shuffled = [...filtered].sort(() => 0.5 - Math.random());
-        const session = shuffled.slice(0, 10);
-        setActiveItems(session);
-
-        generateRound(0, session);
-        setShowLevelPicks(false);
-    }, [generateRound]);
-
-    const hasInitialized = useRef(false);
-    useEffect(() => {
-        if (!hasInitialized.current) {
-            hasInitialized.current = true;
-            setTimeout(() => {
-                handleSelectLevel(level);
-            }, 0);
-        }
-    }, [handleSelectLevel, level]);
+        setReward(rewardOf(trackGeneralGame('syllable', 25)));
+        setShowReward(true);
+    };
 
     const handleSyllableClick = (syl: string, idx: number) => {
-        if (!currentWord || showReward) return;
-        
-        const nextTarget = currentWord.syllables[assembled.length];
-        
-        if (syl === nextTarget) {
-            soundManager.playCorrect();
-            const newAssembled = [...assembled, syl];
-            setAssembled(newAssembled);
-            setOptions(prev => prev.filter((_, i) => i !== idx));
+        if (showReward || picked.includes(idx)) return;
 
-            if (newAssembled.length === currentWord.syllables.length) {
-                setTimeout(() => startNextRound(), 1500);
-            }
+        if (syl === currentWord.syllables[picked.length]) {
+            soundManager.playCorrect();
+            setPicked([...picked, idx]);
+            if (picked.length + 1 === currentWord.syllables.length) later(startNextRound, 1500);
         } else {
             soundManager.playIncorrect();
             setWrongPick(idx);
-            setTimeout(() => setWrongPick(null), 600);
+            later(() => setWrongPick(null), 600);
         }
     };
 
@@ -120,13 +83,13 @@ const SyllableTrainView = () => {
                         gameId="syllable"
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
-                        onClose={() => currentWord ? setShowLevelPicks(false) : navigate('/')}
+                        onClose={() => setShowLevelPicks(false)}
                         title="Silben-Zug"
                     />
                 )}
             </AnimatePresence>
 
-            {!showLevelPicks && currentWord && (
+            {!showLevelPicks && (
                 <div className="play-stage">
                     <Ask text="Hänge die Silben an den Zug!" />
                     <motion.div 
@@ -163,8 +126,8 @@ const SyllableTrainView = () => {
                         <div className="choices choices-flow">
                             {options.map((s, i) => (
                                 <motion.button
-                                    key={`opt-${i}-${s}`}
-                                    className={`key choice ${wrongPick === i ? 'is-wrong' : ''}`}
+                                    key={i}
+                                    className={`key choice ${picked.includes(i) ? 'is-used' : wrongPick === i ? 'is-wrong' : ''}`}
                                     onClick={() => handleSyllableClick(s, i)}
                                 >
                                     {s}
@@ -179,6 +142,7 @@ const SyllableTrainView = () => {
                 show={showReward}
                 onClose={() => {
                     setShowReward(false);
+                    restart(level);
                     setShowLevelPicks(true);
                 }}
                 reward={reward}

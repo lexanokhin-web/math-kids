@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { loadProgress } from '../utils/progressManager';
+import { loadProgress } from '../utils/progressStore';
 import { STICKER_COLLECTIONS, RARITY_CONFIG, type Sticker } from '../utils/stickerData';
 import { picture } from '../data/pictures';
 import { Hint } from '../i18n/Translation';

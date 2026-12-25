@@ -11,6 +11,9 @@ export const Hint = ({ of }: { of: string }) => {
     return text ? <span className="tr-hint" lang={lang}>{text}</span> : null;
 };
 
+/** A German text with the translation right below it */
+export const Both = ({ children }: { children: string }) => <>{children}<Hint of={children} /></>;
+
 /** For reading texts: the child reads German first and opens the translation when needed */
 export const TranslateButton = ({ of }: { of: string[] }) => {
     const { lang, t } = useTranslation();

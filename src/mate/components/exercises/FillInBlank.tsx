@@ -2,14 +2,14 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import type { FillBlankExercise, TaskProps } from '../../data/types';
 import Numpad from '../../../components/ui/Numpad';
 import { answerSound, soundManager } from '../../../utils/soundManager';
+import { useLater } from '../../../utils/useLater';
+import { isRightAnswer } from '../../data/answer';
 import { translate, useLocalization } from '../../hooks/useLocalization';
 import Question from '../ui/Question';
 
-/** "0.5" and "0,5" are the same number */
-const plain = (text: string) => text.trim().toLowerCase().replace(',', '.');
-
 const FillInBlank = ({ exercise, onAnswer }: TaskProps<FillBlankExercise>) => {
     const { t, lang } = useLocalization();
+    const { later } = useLater();
     const [value, setValue] = useState('');
     const [result, setResult] = useState<boolean | null>(null);
     const input = useRef<HTMLInputElement>(null);
@@ -20,16 +20,17 @@ const FillInBlank = ({ exercise, onAnswer }: TaskProps<FillBlankExercise>) => {
 
     const check = () => {
         if (!value.trim() || result !== null) return;
-        const right = plain(value) === plain(answer);
+        const right = isRightAnswer(value, answer, template);
         setResult(right);
         answerSound(right);
-        setTimeout(() => onAnswer(right), 1500);
+        // A tip needs time to be read
+        later(() => onAnswer(right), right || !exercise.hint ? 1500 : 4000);
     };
     const state = result === null ? (value ? 'is-typed' : '') : result ? 'is-right' : 'is-wrong';
     const parts = template.split('___');
 
     return <>
-        <Question text={question} say={question + '. ' + template.replace('___', lang === 'de' ? 'was?' : 'что?')} tip={result === false && translate(exercise.hint, lang)} />
+        <Question text={question} say={question + '. ' + template.replace('___', lang === 'de' ? 'was?' : 'что?')} result={result} tip={translate(exercise.hint, lang)} />
         <div className="sheet" lang={lang}>
             <div className={`task-line ${template.length > 26 ? 'is-long' : ''}`}>
                 {parts.map((part, i) => <Fragment key={i}>

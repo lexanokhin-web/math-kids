@@ -305,7 +305,7 @@ Do you like ice cream? Was passt?|Yes, I do.|Yes, I am.;I'm eight.;It's a cat.|A
 What's this? 🍎|It's an apple.|It's a dog.;It's a ball.;I'm an apple.|Vor a, e, i, o, u sagt man an statt a.
 Where is the cat? 🐱📦|in the box|in the car,in the tree,on the moon|In heißt in, on heißt auf.
 What day comes after Monday?|Tuesday|Sunday,Friday,Saturday|Monday, Tuesday, Wednesday …
-How many legs has a dog?|four|two,six,eight|Four heißt vier.`,
+How many legs does a dog have?|four|two,six,eight|Four heißt vier.`,
     `Was heißt „I can swim“?|Ich kann schwimmen.|Ich mag Fische.,Ich gehe heim.,Ich bin müde.|Can heißt können.
 Was heißt „There are two birds“?|Da sind zwei Vögel.|Ich habe zwei Hunde.,Zwei Vögel schlafen.,Das ist ein Vogel.|There are heißt: Da sind.
 Was heißt „I don’t like milk“?|Ich mag keine Milch.|Ich mag Milch.,Ich trinke Milch.,Ich habe Milch.|Don’t macht den Satz verneint.

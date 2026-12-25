@@ -3,14 +3,13 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Lightbulb } from 'lucide-react';
 import { getRandomMultiplicationExercise } from '../data/multiplication';
-import { trackMultiplicationAnswer } from '../utils/progressManager';
+import { rewardOf, trackMultiplicationAnswer } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
-const XP_PER_ANSWER = 10;
 
 const MultiplicationRound = ({ level }: { level: number }) => {
     const navigate = useNavigate();
@@ -19,7 +18,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
     const [wrongPicks, setWrongPicks] = useState<string[]>([]);
     const [solved, setSolved] = useState(false);
     const [showHint, setShowHint] = useState(false);
-    const [collected, setCollected] = useState<Reward>({});
+    const [collected, setCollected] = useState({ xp: 0, leveledUp: false });
     const [reward, setReward] = useState<Reward | null>(null);
     const timer = useRef<number | undefined>(undefined);
 
@@ -47,14 +46,9 @@ const MultiplicationRound = ({ level }: { level: number }) => {
 
         soundManager.playCorrect();
         setSolved(true);
-        const result = trackMultiplicationAnswer(step === ROUND_LENGTH);
+        const result = rewardOf(trackMultiplicationAnswer(step === ROUND_LENGTH));
         // Rewards are collected and shown once at the end, so nothing interrupts the round
-        const next: Reward = {
-            xp: ROUND_LENGTH * XP_PER_ANSWER,
-            leveledUp: collected.leveledUp || result.leveledUp,
-            sticker: result.unlockedSticker ?? collected.sticker,
-            achievement: result.unlockedAchievement ?? collected.achievement,
-        };
+        const next = { ...result, xp: collected.xp + result.xp, leveledUp: collected.leveledUp || result.leveledUp };
         setCollected(next);
 
         timer.current = window.setTimeout(() => {
@@ -103,7 +97,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
                     const wrong = wrongPicks.includes(option);
                     return (
                         <button
-                            key={`${step}-${i}`}
+                            key={i}
                             type="button"
                             className={`key choice ${solved && option === correct ? 'is-right' : wrong ? 'is-wrong' : ''}`}
                             disabled={wrong}
@@ -120,7 +114,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
                 reward={reward}
                 onClose={() => {
                     setReward(null);
-                    setCollected({});
+                    setCollected({ xp: 0, leveledUp: false });
                     loadTask(1);
                 }}
             />

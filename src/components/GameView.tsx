@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Grid2x2, Keyboard, Lightbulb, Trophy } from 'lucide-react';
 import type { GameMode, MathProblem } from '../utils/gameLogic';
 import { generateProblem, getModeTitle, getSymbol, isVertical } from '../utils/gameLogic';
-import { trackGeneralGame, trackMathAnswer, type Achievement } from '../utils/progressManager';
+import { rewardOf, trackGeneralGame, trackMathAnswer, type Achievement } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import GameHeader from './ui/GameHeader';
 import MathHint from './MathHint';
@@ -13,7 +13,6 @@ import Numpad from './ui/Numpad';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
-const XP_PER_ANSWER = 5;
 const XP_PER_ROUND = 10;
 
 type InputMode = 'choice' | 'manual';
@@ -32,7 +31,8 @@ const TAB_ALIAS: Record<string, string> = { manualAddition: 'addition', manualSu
 
 const readDifficulty = () => {
     const stored = parseInt(localStorage.getItem('mathkids_difficulty') ?? '', 10);
-    return Number.isNaN(stored) ? 10 : stored;
+    // Below five there are not enough different tasks
+    return Number.isNaN(stored) ? 10 : Math.min(1000, Math.max(5, stored));
 };
 
 const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
@@ -56,6 +56,8 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
     const [reward, setReward] = useState<Reward | null>(null);
     const [toast, setToast] = useState<Achievement | null>(null);
     const timers = useRef<number[]>([]);
+    /** What the answers of this round brought; the window at the end shows it */
+    const gained = useRef({ xp: 0, leveledUp: false });
 
     useEffect(() => {
         const pending = timers.current;
@@ -95,18 +97,16 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
 
         soundManager.playCorrect();
         setSolved(true);
-        const answerResult = trackMathAnswer();
+        const answerResult = trackMathAnswer(step === ROUND_LENGTH);
+        gained.current.xp += answerResult.xp;
+        gained.current.leveledUp ||= answerResult.leveledUp;
 
         if (step === ROUND_LENGTH) {
-            const round = trackGeneralGame('math', XP_PER_ROUND, false);
+            const round = rewardOf(trackGeneralGame('math', XP_PER_ROUND, false));
+            const { xp, leveledUp } = gained.current;
             later(() => {
                 soundManager.playLevelUp();
-                setReward({
-                    xp: ROUND_LENGTH * XP_PER_ANSWER + XP_PER_ROUND,
-                    leveledUp: answerResult.leveledUp || round.leveledUp,
-                    achievement: answerResult.unlockedAchievement ?? round.unlockedAchievement,
-                    sticker: round.unlockedSticker,
-                });
+                setReward({ ...round, xp: xp + round.xp, leveledUp: leveledUp || round.leveledUp });
             }, 700);
             return;
         }
@@ -142,6 +142,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
     };
 
     const restart = useCallback(() => {
+        gained.current = { xp: 0, leveledUp: false };
         setReward(null);
         setStep(1);
         setProblem(generateProblem(gameMode, difficulty));
@@ -232,7 +233,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
                         const right = solved && option === problem.correctAnswer;
                         return (
                             <button
-                                key={`${taskId}-${index}`}
+                                key={index}
                                 type="button"
                                 className={`key choice ${right ? 'is-right' : wrong ? 'is-wrong' : ''}`}
                                 disabled={wrong}

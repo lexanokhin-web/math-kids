@@ -21,7 +21,7 @@ const grade9: GradeConfig = {
                     exercises: [
                         { id: 'g9p1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 45, points: 20, question: 'a1=3, d=2. a5 = ?', template: '___', correctAnswer: '11' },
                         { id: 'g9p1-2', type: 'fill-blank', difficulty: 'hard', timeLimit: 60, points: 30, question: 'a1=5, a2=8. d = ?', template: '___', correctAnswer: '3' },
-                        { id: 'g9p1-3', type: 'fill-blank', difficulty: 'hard', timeLimit: 90, points: 40, question: 'a1=1, d=2. Sum 3 = ?', template: '___', correctAnswer: '9' }
+                        { id: 'g9p1-3', type: 'fill-blank', difficulty: 'hard', timeLimit: 90, points: 40, question: { ru: 'a1=1, d=2. Сумма первых трёх членов = ?', de: 'a1=1, d=2. Summe der ersten drei Glieder = ?' }, template: '___', correctAnswer: '9' }
                     ],
                 },
                 {
@@ -70,7 +70,7 @@ const grade9: GradeConfig = {
                     difficulty: 'medium', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
                         { id: 'g9v1-1', type: 'fill-blank', difficulty: 'medium', timeLimit: 45, points: 25, question: 'V1(2;3) + V2(4;1) = V(?;4)', template: '___', correctAnswer: '6' },
-                        { id: 'g9v1-2', type: 'fill-blank', difficulty: 'hard', timeLimit: 60, points: 35, question: 'V(3;4). Length = ?', template: '___', correctAnswer: '5' }
+                        { id: 'g9v1-2', type: 'fill-blank', difficulty: 'hard', timeLimit: 60, points: 35, question: { ru: 'V(3;4). Длина = ?', de: 'V(3;4). Länge = ?' }, template: '___', correctAnswer: '5' }
                     ],
                 },
             ],

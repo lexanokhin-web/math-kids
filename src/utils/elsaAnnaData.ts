@@ -6,7 +6,7 @@ export const elsaAnnaSentences: string[] = [
     "Anna und Elsa spielen zusammen Fangen im Schlosshof.",
     "Kristoff bringt frisches Eis vom kalten Berg.",
     "Sven rennt schnell über die weiße Wiese.",
-    "Elsa trägt ihr schönes Kleid in hellblau.",
+    "Elsa trägt ihr schönes Kleid in Hellblau.",
     "Anna backt einen leckeren Schokokuchen für ihre Schwester.",
     "Olaf träumt von einem heißen Sommer am Meer.",
     "Elsa singt ein schönes Lied im hohen Norden.",

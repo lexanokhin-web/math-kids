@@ -1,4 +1,4 @@
-import type { Progress } from '../utils/progressManager';
+import type { Progress } from '../utils/progressStore';
 
 export type SubjectId = 'math' | 'deutsch' | 'reading' | 'wissen';
 
@@ -144,7 +144,7 @@ export const SUBJECTS: Subject[] = [
                 label: 'Erste Schritte',
                 games: [
                     { to: '/syllables', icon: '🔤', title: 'Silben', example: 'Ma, Lo, Wi' },
-                    { to: '/words', icon: '🍎', title: 'Wörter', example: 'Zwei Silben' },
+                    { to: '/words', icon: '🍎', title: 'Wörter', example: 'Ball, Maus, rot' },
                     { to: '/phrases', icon: '💬', title: 'Kurze Sätze', example: 'Ein paar Wörter' },
                 ],
             },

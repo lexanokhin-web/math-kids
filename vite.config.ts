@@ -4,16 +4,21 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Shown to parents as the version
+  define: { __BUILT__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['apple-touch-icon.png'],
+      // Icons are fetched by the system when the app is installed, no page needs them offline
+      includeManifestIcons: false,
       manifest: {
+        id: '/',
         name: 'Math Kids – Mathe, Deutsch & Lesen',
         short_name: 'Math Kids',
         description: 'Mathe, Deutsch und Lesen spielerisch üben',
         lang: 'de',
+        categories: ['education', 'kids'],
         theme_color: '#F2F7FD',
         background_color: '#F2F7FD',
         display: 'standalone',
@@ -21,28 +26,16 @@ export default defineConfig({
         scope: '/',
         start_url: '/',
         icons: [
-          {
-            src: 'pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'pwa-512x512.webp',
-            sizes: '512x512',
-            type: 'image/webp'
-          },
-          {
-            src: 'pwa-512x512.webp',
-            sizes: '512x512',
-            type: 'image/webp',
-            purpose: 'any maskable'
-          }
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          // Android cuts its own shape out of this one
+          { src: 'pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
-        // Pictures of the old design, no page shows them any more, and those of the second island (see below)
-        globIgnores: ['**/node_modules/**/*', 'images/{hero_fox,banner_olympiad,mascot_fox}.webp', 'images/wolken/**'],
+        globPatterns: ['**/*.{js,css,html,svg,webp,woff2}'],
+        // One child uses one help language at most: it is kept once it was needed. The three pictures are from the old design, those of the second island follow below.
+        globIgnores: ['**/node_modules/**/*', 'assets/lang-*', 'audio/**', 'images/{hero_fox,banner_olympiad,mascot_fox}.webp', 'images/wolken/**'],
         runtimeCaching: [
           {
             // The second island opens after many weeks. WorldView fetches its pictures shortly before.
@@ -57,7 +50,16 @@ export default defineConfig({
             options: {
               cacheName: 'recordings',
               rangeRequests: true,
-              expiration: { maxEntries: 1500 },
+              // No limit: parents can load whole languages, see src/utils/offlineVoices.ts
+              cacheableResponse: { statuses: [200] }
+            }
+          },
+          {
+            urlPattern: /\/assets\/lang-/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'languages',
+              expiration: { maxEntries: 12 },
               cacheableResponse: { statuses: [200] }
             }
           }
@@ -65,4 +67,14 @@ export default defineConfig({
       }
     })
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        // The libraries change rarely: in a file of their own they stay cached when the app is updated
+        manualChunks: id => (/node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id) ? 'react' : undefined),
+        // Translations get a name of their own, so that the offline list above can leave them out
+        chunkFileNames: chunk => /[\\/]i18n[\\/]texts[\\/](?!de\.|ui\.)/.test(chunk.facadeModuleId ?? '') ? 'assets/lang-[name]-[hash].js' : 'assets/[name]-[hash].js'
+      }
+    }
+  }
 })

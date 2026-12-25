@@ -63,7 +63,7 @@ const grade3: GradeConfig = {
                         },
                         { 
                             id: 'g3n1-2', type: 'fill-blank', difficulty: 'medium', timeLimit: 30, points: 15, 
-                            question: { ru: 'Сколько всего десятков в числе 240?', de: 'Wie viele Zehner sind in 240?' }, 
+                            question: { ru: 'Сколько всего десятков в числе 240?', de: 'Wie viele Zehner stecken insgesamt in 240?' }, 
                             template: { ru: '___ десятков', de: '___ Zehner' }, correctAnswer: '24' 
                         },
                         { 
@@ -139,12 +139,12 @@ const grade3: GradeConfig = {
                         },
                         { 
                             id: 'g3l1-2', type: 'multiple-choice', difficulty: 'hard', timeLimit: 50, points: 25, 
-                            question: { ru: 'Тройка лошадей пробежала 15 км. Сколько км пробежала каждая лошадь?', de: 'Drei Pferde rannten 15 km weit. Wie viele km rannten jedes Pferd?' }, 
+                            question: { ru: 'Тройка лошадей пробежала 15 км. Сколько км пробежала каждая лошадь?', de: 'Drei Pferde rannten 15 km weit. Wie viele km rannte jedes Pferd?' }, 
                             options: ['5', '10', '15', '45'], correctIndex: 2 
                         },
                         { 
                             id: 'g3l1-3', type: 'multiple-choice', difficulty: 'hard', timeLimit: 60, points: 30, 
-                            question: { ru: 'В корзине 5 яблок. Как разделить их между 5 девочками так, чтобы каждая получила по яблоку, и одно яблоко осталось в корзине?', de: '5 Äpfel im Korb für 5 Kinder. Jeder einen Apfel, aber einer bleibt im Korb - wie?' }, 
+                            question: { ru: 'В корзине 5 яблок. Как разделить их между 5 девочками так, чтобы каждая получила по яблоку, и одно яблоко осталось в корзине?', de: 'Im Korb liegen 5 Äpfel für 5 Kinder. Jedes Kind bekommt einen Apfel, aber ein Apfel bleibt im Korb. Wie geht das?' }, 
                             options: [{ ru: 'Невозможно', de: 'Unmöglich' }, { ru: 'Дать одной яблоко вместе с корзиной', de: 'Eines kriegt den Apfel im Korb' }, { ru: 'Разрезать яблоки', de: 'Äpfel schneiden' }, { ru: 'Раздать 4 яблока', de: 'Nur 4 verteilen' }], correctIndex: 1 
                         },
                     ],

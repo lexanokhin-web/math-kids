@@ -28,10 +28,43 @@ export const WISHES_PER_DAY = 3;
 
 export const emptyWorld = (): World => ({ spent: 0, built: {}, decor: [], bag: {}, clothes: [], outfit: {}, story: 0, wish: null, isle: 'home', cloud: { decor: [], story: 0 } });
 
+type Raw = Record<string, unknown>;
+const record = (value: unknown): Raw => (typeof value === 'object' && value !== null && !Array.isArray(value) ? value as Raw : {});
+const whole = (value: unknown, max = Infinity) => (typeof value === 'number' && value > 0 ? Math.min(max, Math.round(value)) : 0);
+const text = (value: unknown) => (typeof value === 'string' ? value : undefined);
+/** Only entries with a positive whole number, up to `max` */
+const counts = (value: unknown, max?: number) => Object.fromEntries(Object.entries(record(value)).map(([key, n]) => [key, whole(n, max)]).filter(([, n]) => n));
+
+/** A backup keeps the decorations as one short list: item, x, y, item, x, y … */
+export const toList = (decor: DecorItem[]) => decor.flatMap(({ item, x, y }) => [item, x, y]);
+const decorations = (value: unknown): DecorItem[] => {
+    const list: unknown[] = Array.isArray(value) ? value : [];
+    const things = typeof list[0] === 'string' ? list.flatMap((item, i) => (i % 3 ? [] : [{ item, x: list[i + 1], y: list[i + 2] } as Raw])) : list.map(record);
+    return things.filter(d => typeof d.item === 'string' && typeof d.x === 'number' && typeof d.y === 'number')
+        .map((d, i) => ({ id: whole(d.id) || 100_000 + i, item: d.item as string, x: d.x as number, y: d.y as number }));
+};
+
+/** Turns stored data or a backup into a valid island. Whatever does not fit is left out. */
+export const toWorld = (raw: unknown): World => {
+    const data = record(raw), outfit = record(data.outfit), wish = record(data.wish), cloud = record(data.cloud), story = whole(data.story, 5);
+    return {
+        spent: whole(data.spent),
+        built: counts(data.built, 3),
+        decor: decorations(data.decor),
+        bag: counts(data.bag),
+        clothes: Array.isArray(data.clothes) ? data.clothes.filter((c): c is string => typeof c === 'string') : [],
+        outfit: { hat: text(outfit.hat), face: text(outfit.face), neck: text(outfit.neck) },
+        story,
+        wish: text(wish.date) !== undefined ? { date: text(wish.date)!, nr: whole(wish.nr), friend: text(wish.friend) ?? '', path: text(wish.path) ?? '', have: whole(wish.have) } : null,
+        // The balloon flies when the story of the first island is told to its end
+        isle: data.isle === 'cloud' && story === 5 ? 'cloud' : 'home',
+        cloud: { decor: decorations(cloud.decor), story: whole(cloud.story, 5) },
+    };
+};
+
 export const loadWorld = (): World => {
     try {
-        const empty = emptyWorld(), saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<World>;
-        return { ...empty, ...saved, cloud: { ...empty.cloud, ...saved.cloud } };
+        return toWorld(JSON.parse(localStorage.getItem(KEY) ?? '{}'));
     } catch {
         return emptyWorld();
     }
@@ -59,7 +92,9 @@ export const wishReady = (world: World) => world.wish !== null && world.wish.hav
 /** Called for every star earned: playing the wished game fills the friend's wish. */
 export const countForWish = (stars: number) => {
     const world = loadWorld();
-    if (!world.wish || world.wish.have >= WISH_GOAL || !window.location.pathname.startsWith(world.wish.path)) return;
+    const here = window.location.pathname;
+    // "/quiz/englisch" is not "/quiz/englisch-reden", but the levels of a game count
+    if (!world.wish?.path || world.wish.have >= WISH_GOAL || (here !== world.wish.path && !here.startsWith(`${world.wish.path}/`))) return;
     world.wish.have = Math.min(WISH_GOAL, world.wish.have + stars);
     saveWorld(world);
 };

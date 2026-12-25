@@ -111,13 +111,6 @@
   "tr": "Bugün ne çalışmak istersin?",
   "hy": "Ի՞նչ ես ուզում սովորել այսօր։"
  },
- "In dieser Sprache siehst du Übersetzungen und Hilfe.": {
-  "ru": "На этом языке показываются переводы и подсказки.",
-  "uk": "Цією мовою показуються переклади й підказки.",
-  "en": "Translations and help appear in this language.",
-  "tr": "Çeviriler ve yardım bu dilde gösterilir.",
-  "hy": "Այս լեզվով կտեսնես թարգմանություններն ու հուշումները։"
- },
  "Nachmittag": {
   "ru": "День",
   "uk": "День",
@@ -152,5 +145,26 @@
   "en": "Find the opposite of each word.",
   "tr": "Her kelimenin zıt anlamlısını bul.",
   "hy": "Յուրաքանչյուր բառի համար գտի՛ր հականիշը։"
+ },
+ "Zeit für eine Pause!": {
+  "ru": "Пора сделать перерыв!",
+  "uk": "Час зробити перерву!",
+  "en": "Time for a break!",
+  "tr": "Mola zamanı!",
+  "hy": "Ընդմիջման ժամանակն է։"
+ },
+ "Steh auf, streck dich und schau aus dem Fenster. Ich warte hier auf dich.": {
+  "ru": "Встань, потянись и посмотри в окно. Я подожду тебя здесь.",
+  "uk": "Встань, потягнися й подивися у вікно. Я почекаю тебе тут.",
+  "en": "Stand up, stretch and look out of the window. I will wait for you here.",
+  "tr": "Ayağa kalk, gerin ve pencereden dışarı bak. Seni burada beklerim.",
+  "hy": "Վեր կաց, ձգվիր և նայիր պատուհանից դուրս։ Ես քեզ այստեղ կսպասեմ։"
+ },
+ "Bis gleich!": {
+  "ru": "До скорого!",
+  "uk": "До зустрічі!",
+  "en": "See you soon!",
+  "tr": "Görüşürüz!",
+  "hy": "Մինչ հանդիպում։"
  }
 }

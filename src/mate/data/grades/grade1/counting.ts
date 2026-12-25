@@ -80,7 +80,7 @@ export const countingTopic: Topic = {
                 { 
                     id: 'g1c3-07', type: 'multiple-choice', difficulty: 'medium', timeLimit: 30, points: 15, 
                     question: { ru: 'Между какими числами стоит 13?', de: 'Zwischen welchen Zahlen steht 13?' }, 
-                    options: [{ ru: '11 и 14', de: '11 und 14' }, { ru: '12 и 14', de: '12 und 14' }, { ru: '12 и 15', de: '12 und 15' }, { ru: '10 и 15', de: '10 und 15' }], correctIndex: 1 
+                    options: [{ ru: '10 и 12', de: '10 und 12' }, { ru: '12 и 14', de: '12 und 14' }, { ru: '14 и 16', de: '14 und 16' }, { ru: '13 и 15', de: '13 und 15' }], correctIndex: 1 
                 },
             ],
         },

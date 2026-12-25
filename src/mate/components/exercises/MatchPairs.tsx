@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import type { MatchPairsExercise, TaskProps } from '../../data/types';
+import { shuffle } from '../../../quiz/core';
 import { answerSound, soundManager } from '../../../utils/soundManager';
-import { shuffle } from '../../data/shuffle';
+import { useLater } from '../../../utils/useLater';
 import { translate, useLocalization } from '../../hooks/useLocalization';
 import Question from '../ui/Question';
 
 const MatchPairs = ({ exercise, onAnswer }: TaskProps<MatchPairsExercise>) => {
     const { t, lang } = useLocalization();
+    const { later } = useLater();
     const [left, setLeft] = useState<number | null>(null);
     const [matched, setMatched] = useState<number[]>([]);
     const [wrong, setWrong] = useState<number | null>(null);
@@ -17,14 +19,14 @@ const MatchPairs = ({ exercise, onAnswer }: TaskProps<MatchPairsExercise>) => {
         if (left !== i) {
             setWrong(i);
             soundManager.playIncorrect();
-            setTimeout(() => { setWrong(null); setLeft(null); }, 800);
+            later(() => { setWrong(null); setLeft(null); }, 800);
             return;
         }
         const all = [...matched, i];
         setMatched(all);
         setLeft(null);
         answerSound(true);
-        if (all.length === exercise.pairs.length) setTimeout(() => onAnswer(true), 600);
+        if (all.length === exercise.pairs.length) later(() => onAnswer(true), 600);
     };
 
     return <>

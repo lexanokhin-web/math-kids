@@ -23,6 +23,13 @@ const FILES: Record<Helper, () => Promise<{ default: string[] }>> = {
     hy: () => import('./texts/hy.json'),
 };
 const loaded: Partial<Record<Helper, Map<string, string>>> = {};
+type Texts = Record<string, Record<Helper, string>>;
+const ui: Texts = { ...uiTexts };
+/** Help for pages that are loaded later, so that the start stays small */
+export const addTexts = (texts: Texts) => {
+    Object.assign(ui, texts);
+    for (const id of Object.keys(loaded) as Helper[]) for (const [text, t] of Object.entries(texts)) loaded[id]?.set(text, t[id]);
+};
 const loading = new Set<Helper>();
 const listeners = new Set<() => void>();
 
@@ -44,7 +51,6 @@ const load = async (id: Helper) => {
     loading.add(id);
     try {
         const [de, own] = await Promise.all([import('./texts/de.json'), FILES[id]()]);
-        const ui = uiTexts as Record<string, Record<string, string>>;
         loaded[id] = new Map([
             ...de.default.map((text, i): [string, string] => [text, own.default[i]]),
             ...Object.entries(ui).map(([text, t]): [string, string] => [text, t[id]]),
@@ -65,8 +71,12 @@ const find = (map: Map<string, string>, text: string) => {
     return numbers ? map.get(text.replace(/\d+/g, '{n}'))?.replace(/\{n\}/g, () => numbers.shift() ?? '') : undefined;
 };
 
+// Outside of the hook: a new function per render would sign every line of help off and on again each time
+const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
+const currentVersion = () => version;
+
 export const useTranslation = () => {
-    useSyncExternalStore(fn => { listeners.add(fn); return () => { listeners.delete(fn); }; }, () => version);
+    useSyncExternalStore(subscribe, currentVersion);
     useEffect(() => { if (lang !== 'de') void load(lang); });
     const map = lang === 'de' ? undefined : loaded[lang];
     return {

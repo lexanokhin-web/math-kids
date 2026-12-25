@@ -10,7 +10,7 @@ const grade11: GradeConfig = {
             id: 'g11-analysis', 
             title: { ru: 'Математический анализ', de: 'Analysis' }, 
             icon: '∫', 
-            description: { ru: 'Производные и пределы функций', de: 'Differentials und Integralrechnung' }, 
+            description: { ru: 'Производные и пределы функций', de: 'Differential- und Integralrechnung' }, 
             color: '#ef4444',
             levels: [
                 {
@@ -46,8 +46,8 @@ const grade11: GradeConfig = {
             levels: [
                 {
                     id: 'g11-pb-1', 
-                    title: { ru: 'Сложная вероятность', de: 'Erwartungswert' }, 
-                    description: { ru: 'Задачи на выборку', de: 'Zufallsvariablen' }, 
+                    title: { ru: 'Сложная вероятность', de: 'Kombinatorik' }, 
+                    description: { ru: 'Задачи на выборку', de: 'Auswahlaufgaben' }, 
                     difficulty: 'hard', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
                         { id: 'g11p1-1', type: 'multiple-choice', difficulty: 'hard', timeLimit: 70, points: 35, question: { ru: 'Сколько способов выбрать 2 из 3?', de: 'Wie viele Kombinationen 2 aus 3?' }, options: ['3', '6', '1', '9'], correctIndex: 0 },

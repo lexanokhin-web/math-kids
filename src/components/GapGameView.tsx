@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { expandedGapData, type GapItem } from '../utils/bigDataStore';
-import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
+import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { sample, shuffle } from '../quiz/core';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -10,82 +11,59 @@ import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
+const newRound = (level: number): GapItem[] => {
+    const [from, to] = level === 1 ? [0, 30] : level === 2 ? [18, 50] : [36, expandedGapData.length];
+    return sample(expandedGapData.slice(from, to), 10).map(item => ({ ...item, options: shuffle(item.options) }));
+};
+
 const GapGameView = () => {
-    const navigate = useNavigate();
-    const [currentItem, setCurrentItem] = useState<GapItem | null>(null);
-    const [activeItems, setActiveItems] = useState<GapItem[]>([]);
+    const { later, stop } = useLater();
+    const [level, setLevel] = useState(() => loadProgress().gapLevel);
+    const [items, setItems] = useState(() => newRound(level));
     const [rounds, setRounds] = useState(1);
+    const [answer, setAnswer] = useState<string | null>(null);
+    const [wrongPick, setWrongPick] = useState<number | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
-    const [answer, setAnswer] = useState<string | null>(null);
-    
-    const [wrongPick, setWrongPick] = useState<number | null>(null);
-    // Level State
-    const [playerProgress, setPlayerProgress] = useState(loadProgress());
-    const [level, setLevel] = useState(playerProgress.gapLevel || 1);
     const [showLevelPicks, setShowLevelPicks] = useState(false);
+    const currentItem = items[rounds - 1];
 
-    const generateRound = useCallback((index: number, currentActive: GapItem[] = activeItems) => {
-        if (index >= currentActive.length) return;
-        const next = currentActive[index];
-        setCurrentItem({ ...next, options: [...next.options].sort(() => 0.5 - Math.random()) });
+    const restart = (l: number) => {
+        stop();
+        setLevel(l);
+        setItems(newRound(l));
+        setRounds(1);
         setAnswer(null);
-        setShowLevelPicks(false);
-    }, [activeItems]);
+        setWrongPick(null);
+    };
 
-    const startNextRound = useCallback(() => {
-        if (rounds >= 10) {
-            const res = trackGeneralGame('gap', 25, true);
-            setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp: 25 });
-            setShowReward(true);
-            setPlayerProgress(res.progress);
+    const handleSelectLevel = (l: number) => {
+        setGameLevel('gap', l);
+        restart(l);
+        setShowLevelPicks(false);
+    };
+
+    const startNextRound = () => {
+        if (rounds < items.length) {
+            setRounds(rounds + 1);
+            setAnswer(null);
             return;
         }
-        const nextIndex = rounds;
-        setRounds(prev => prev + 1);
-        generateRound(nextIndex);
-    }, [rounds, generateRound]);
-
-    const handleSelectLevel = useCallback((l: number) => {
-        setLevel(l);
-        setRounds(1);
-        setShowReward(false);
-        
-        // Save level to progress
-        const newProgress = setGameLevel('gap', l);
-        setPlayerProgress(newProgress);
-        const [from, to] = l === 1 ? [0, 30] : l === 2 ? [18, 50] : [36, expandedGapData.length];
-        const pool = expandedGapData.slice(from, to);
-        const shuffled = [...pool].sort(() => 0.5 - Math.random());
-        const session = shuffled.slice(0, 10);
-        setActiveItems(session);
-        
-        generateRound(0, session);
-        setAnswer(null);
-        setShowLevelPicks(false);
-    }, [generateRound]);
-
-    const hasInitialized = useRef(false);
-    useEffect(() => {
-        if (!hasInitialized.current) {
-            hasInitialized.current = true;
-            setTimeout(() => {
-                handleSelectLevel(level);
-            }, 0);
-        }
-    }, [handleSelectLevel, level]);
+        setReward(rewardOf(trackGeneralGame('gap', 25)));
+        setShowReward(true);
+    };
 
     const handleSelect = (opt: string, idx: number) => {
-        if (answer || !currentItem || showReward) return;
+        if (answer || showReward) return;
 
         if (opt === currentItem.answer) {
             soundManager.playCorrect();
             setAnswer(opt);
-            setTimeout(() => startNextRound(), 1500);
+            later(startNextRound, 1500);
         } else {
             soundManager.playIncorrect();
             setWrongPick(idx);
-            setTimeout(() => setWrongPick(null), 600);
+            later(() => setWrongPick(null), 600);
         }
     };
 
@@ -99,13 +77,13 @@ const GapGameView = () => {
                         gameId="gap"
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
-                        onClose={() => currentItem ? setShowLevelPicks(false) : navigate('/')}
+                        onClose={() => setShowLevelPicks(false)}
                         title="Lücken-Füller"
                     />
                 )}
             </AnimatePresence>
 
-            {!showLevelPicks && currentItem && (
+            {!showLevelPicks && (
                 <div className="play-stage">
                     <Ask text="Fülle die Lücke!" />
                     
@@ -130,7 +108,7 @@ const GapGameView = () => {
                     <div className="choices choices-words">
                         {currentItem.options.map((opt: string, i: number) => (
                             <motion.button
-                                key={`${opt}-${i}`}
+                                key={i}
                                 className={`key choice ${answer === opt ? 'is-right' : wrongPick === i ? 'is-wrong' : ''}`}
                                 onClick={() => handleSelect(opt, i)}
                             >
@@ -145,6 +123,7 @@ const GapGameView = () => {
                 show={showReward}
                 onClose={() => {
                     setShowReward(false);
+                    restart(level);
                     setShowLevelPicks(true);
                 }}
                 reward={reward}

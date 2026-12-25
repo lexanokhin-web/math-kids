@@ -222,7 +222,7 @@ export const TEXTS: ReadingText[] = RAW.trim().split(/^# /m).filter(Boolean).map
 /* ---------- Wer bin ich? ---------- */
 const RIDDLES = [
     `Ich bin rund und rolle. Kinder schießen mich ins Tor.|der Ball|der Tisch;die Lampe|⚽
-Ich habe ein langes Ohr und hoppele über die Wiese.|der Hase|der Fisch;die Kuh|🐰
+Ich habe lange Ohren und hoppele über die Wiese.|der Hase|der Fisch;die Kuh|🐰
 Ich scheine am Tag und bin warm und gelb.|die Sonne|der Mond;der Regen|☀️
 Du ziehst mich an den Fuß, bevor du rausgehst.|der Schuh|der Hut;der Schal|👟
 Ich habe vier Räder und einen Motor.|das Auto|das Bett;der Ball|🚗

@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { expandedRhymeData, type RhymeItem } from '../utils/bigDataStore';
-import { trackGeneralGame, loadProgress, setGameLevel } from '../utils/progressManager';
+import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
+import { useLater } from '../utils/useLater';
+import { sample, withWrong } from '../quiz/core';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -10,99 +11,58 @@ import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
+const newRound = (level: number) => {
+    const [from, to] = level === 1 ? [0, 25] : level === 2 ? [15, 42] : [25, expandedRhymeData.length];
+    return sample(expandedRhymeData.slice(from, to), 10).map((item: RhymeItem) => ({ ...item, options: withWrong(item.rhyme, item.distractors) }));
+};
+
 const RhymeGameView = () => {
-    const navigate = useNavigate();
-    const [currentPair, setCurrentPair] = useState<RhymeItem | null>(null);
-    const [options, setOptions] = useState<string[]>([]);
+    const { later, stop } = useLater();
+    const [level, setLevel] = useState(() => loadProgress().rhymeLevel);
+    const [items, setItems] = useState(() => newRound(level));
     const [rounds, setRounds] = useState(1);
     const [selected, setSelected] = useState<string | null>(null);
-    const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
-    const [activeItems, setActiveItems] = useState<RhymeItem[]>([]);
-    
-    // Level State
-    const [playerProgress, setPlayerProgress] = useState(loadProgress());
-    const [level, setLevel] = useState(playerProgress.rhymeLevel || 1);
     const [showLevelPicks, setShowLevelPicks] = useState(false);
+    const currentPair = items[rounds - 1];
+    const { options } = currentPair;
+    const isCorrect = selected === currentPair.rhyme;
 
-    const generateRound = useCallback((index: number, currentActive: RhymeItem[] = activeItems) => {
-        if (index >= currentActive.length) return;
-        const next = currentActive[index];
-        setCurrentPair(next);
-        
-        const rhyme = next.rhyme;
-        const dist = [...next.distractors].sort(() => 0.5 - Math.random()).slice(0, 3);
-        setOptions([rhyme, ...dist].sort(() => 0.5 - Math.random()));
-        
+    const restart = (l: number) => {
+        stop();
+        setLevel(l);
+        setItems(newRound(l));
+        setRounds(1);
         setSelected(null);
-        setIsCorrect(null);
-        setShowLevelPicks(false);
-    }, [activeItems]);
+    };
 
-    const startNextRound = useCallback(() => {
-        if (rounds >= 10) {
-            const res = trackGeneralGame('rhyme', 25, true);
-            setReward({ sticker: res.unlockedSticker, achievement: res.unlockedAchievement, leveledUp: res.leveledUp, xp: 25 });
-            setShowReward(true);
-            setPlayerProgress(res.progress);
+    const handleSelectLevel = (l: number) => {
+        setGameLevel('rhyme', l);
+        restart(l);
+        setShowLevelPicks(false);
+    };
+
+    const startNextRound = () => {
+        if (rounds < items.length) {
+            setRounds(rounds + 1);
+            setSelected(null);
             return;
         }
-        const nextIndex = rounds; // index in activeItems
-        setRounds(prev => prev + 1);
-        generateRound(nextIndex);
-    }, [rounds, generateRound]);
-
-    const handleSelectLevel = useCallback((l: number) => {
-        setLevel(l);
-        setRounds(1);
-        setShowReward(false);
-        
-        // Save level to progress
-        const newProgress = setGameLevel('rhyme', l);
-        setPlayerProgress(newProgress);
-        
-        // Map 3 levels to source pool depth
-        const [from, to] = l === 1 ? [0, 25] : l === 2 ? [15, 42] : [25, expandedRhymeData.length];
-        const pool = expandedRhymeData.slice(from, to);
-        
-        // For Medium/Hard, we might want to skip the very introductory items too?
-        // But user said "nothing delete".
-        
-        const shuffled = [...pool].sort(() => 0.5 - Math.random());
-        const session = shuffled.slice(0, 10);
-        setActiveItems(session);
-        
-        generateRound(0, session);
-        setShowLevelPicks(false);
-    }, [generateRound]);
-
-    const hasInitialized = useRef(false);
-    useEffect(() => {
-        if (!hasInitialized.current) {
-            hasInitialized.current = true;
-            setTimeout(() => {
-                handleSelectLevel(level);
-            }, 0);
-        }
-    }, [handleSelectLevel, level]);
+        setReward(rewardOf(trackGeneralGame('rhyme', 25)));
+        setShowReward(true);
+    };
 
     const handleSelect = (opt: string) => {
-        if (selected || !currentPair || showReward) return;
-
-        const correct = currentPair.rhyme === opt;
+        if (selected || showReward) return;
         setSelected(opt);
-        setIsCorrect(correct);
 
-        if (correct) {
+        if (opt === currentPair.rhyme) {
             soundManager.playCorrect();
-            setTimeout(() => startNextRound(), 1500);
+            later(startNextRound, 1500);
         } else {
             soundManager.playIncorrect();
-            setTimeout(() => {
-                setSelected(null);
-                setIsCorrect(null);
-            }, 1000);
+            later(() => setSelected(null), 1000);
         }
     };
 
@@ -116,13 +76,13 @@ const RhymeGameView = () => {
                         gameId="rhyme"
                         currentLevel={level}
                         onSelectLevel={handleSelectLevel}
-                        onClose={() => currentPair ? setShowLevelPicks(false) : navigate('/')}
+                        onClose={() => setShowLevelPicks(false)}
                         title="Reim-Detektiv"
                     />
                 )}
             </AnimatePresence>
 
-            {!showLevelPicks && currentPair && (
+            {!showLevelPicks && (
                 <div className="play-stage">
                     <Ask text="Was reimt sich?" />
                     
@@ -139,7 +99,7 @@ const RhymeGameView = () => {
                     <div className="choices choices-words">
                         {options.map((opt, i) => (
                             <motion.button
-                                key={`${opt}-${i}`}
+                                key={i}
                                 className={`key choice ${selected === opt ? (isCorrect ? 'is-right' : 'is-wrong') : ''}`}
                                 onClick={() => handleSelect(opt)}
                             >
@@ -154,6 +114,7 @@ const RhymeGameView = () => {
                 show={showReward}
                 onClose={() => {
                     setShowReward(false);
+                    restart(level);
                     setShowLevelPicks(true);
                 }}
                 reward={reward}

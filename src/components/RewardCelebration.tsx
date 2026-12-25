@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { isCalm } from '../utils/comfort';
 import { Link } from 'react-router-dom';
 import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
@@ -30,8 +31,7 @@ const RewardCelebration = ({ show, onClose, reward }: RewardCelebrationProps) =>
 
     useEffect(() => {
         if (!show) return;
-        const burst = (particleCount: number) =>
-            confetti({ particleCount, spread: 80, origin: { y: 0.5 }, colors: COLORS, disableForReducedMotion: true });
+        const burst = (particleCount: number) => { if (!isCalm()) confetti({ particleCount, spread: 80, origin: { y: 0.5 }, colors: COLORS }); };
         burst(120);
         if (!leveledUp) return;
         const timer = setTimeout(() => burst(160), 600);
