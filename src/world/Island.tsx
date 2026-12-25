@@ -2,7 +2,8 @@ import { lazy, Suspense, useState } from 'react';
 import IslandScene, { type IslandProps } from './IslandScene';
 import { islandPicture } from './state';
 
-const Island3D = lazy(() => import('./Island3D'));
+/** The page appears first, then the large 3D file is read */
+const Island3D = lazy(async () => { await new Promise(r => requestAnimationFrame(() => setTimeout(r))); return import('./Island3D'); });
 const FLAT = 'mathkids_island_flat';
 
 /** Calm mode, weak devices and browsers without WebGL keep the drawn island. `?insel=2d` and `?insel=3d` choose by hand. */

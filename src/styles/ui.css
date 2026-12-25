@@ -77,7 +77,9 @@ button { touch-action: manipulation; }
 .page-loading {
   width: 44px;
   height: 44px;
-  margin: 40vh auto 0;
+  position: fixed;
+  top: 40vh;
+  left: calc(50% - 22px);
   border-radius: 50%;
   border: 5px solid var(--line);
   border-top-color: var(--math);
