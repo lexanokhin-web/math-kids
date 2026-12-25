@@ -1,18 +1,11 @@
 import type { ReactNode } from 'react';
+import { cloudHouses, cloudTop } from './cloudDrawings';
+import { Door, Flower, Win } from './drawnParts';
 
 /* Each drawing stands on y = 0, is centred on x = 0 and about 84 wide */
 const O = { stroke: '#26304f', strokeOpacity: 0.16, strokeWidth: 2 };
-const Win = ({ x, y, w = 11, h = 13 }: { x: number; y: number; w?: number; h?: number }) => (
-    <g><rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx="3" className="win" stroke="#fff" strokeWidth="2.500" /><path d={`M${x} ${y - h / 2}v${h}`} stroke="#fff" strokeWidth="1.500" /></g>
-);
-const Door = ({ x = 0, w = 14, h = 22, c = '#8a4b1c' }: { x?: number; w?: number; h?: number; c?: string }) => (
-    <g><path d={`M${x - w / 2} 0V${-h + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V0z`} fill={c} /><circle cx={x + w / 4} cy={-h / 2 + 2} r="1.500" fill="#ffd84d" /></g>
-);
-const Flower = ({ x, y, c }: { x: number; y: number; c: string }) => (
-    <g transform={`translate(${x} ${y})`}><path d="M0 0V-9" stroke="#2c9157" strokeWidth="2.500" strokeLinecap="round" /><g transform="translate(0 -12)">{[0, 72, 144, 216, 288].map(a => <circle key={a} cy="-3.500" r="3" fill={c} transform={`rotate(${a})`} />)}<circle r="2.300" fill="#fff3b0" /></g></g>
-);
-
 const DRAW: Record<string, ReactNode> = {
+    ...cloudHouses,
     house: <>
         <rect x="18" y="-66" width="10" height="20" rx="2" fill="#c98a52" />
         <rect x="-31" y="-40" width="62" height="40" rx="5" fill="#fff0d6" {...O} />
@@ -77,7 +70,7 @@ const DRAW: Record<string, ReactNode> = {
         <path transform="translate(0 -96)" className="big-star" d="M0-13 4-5 13-4 6 2 8 11 0 6-8 11-6 2-13-4-4-5z" fill="#ffd04a" stroke="#fff" strokeWidth="1.500" /><Door w={20} h={28} c="#6f4cc0" /><Win x={-33} y={-38} w={9} /><Win x={33} y={-38} w={9} /><Win x={0} y={-41} w={9} />
     </>,
 };
-const TOP: Record<string, number> = { house: -72, garden: -66, bakery: -80, pond: -40, playground: -70, library: -74, icecream: -82, treehouse: -92, windmill: -90, lighthouse: -90, observatory: -82, castle: -112 };
+const TOP: Record<string, number> = { ...cloudTop, house: -72, garden: -66, bakery: -80, pond: -40, playground: -70, library: -74, icecream: -82, treehouse: -92, windmill: -90, lighthouse: -90, observatory: -82, castle: -112 };
 
 export const BuildingShape = ({ id, stage }: { id: string; stage: number }) => (
     <g className={`building stage-${stage}`}>
@@ -89,6 +82,6 @@ export const BuildingShape = ({ id, stage }: { id: string; stage: number }) => (
             {[-36, -22, -7, 7, 22, 36].map((x, i) => <path key={x} transform={`translate(${x} ${-17 - (x * x) / 260})`} d="M-4.500-1H4.500L0 8z" fill={['#f0565b', '#ffd04a', '#4d9bf5'][i % 3]} />)}
             <Flower x={-41} y={3} c="#ff6f91" /><Flower x={41} y={3} c="#ffd04a" />
         </>}
-        {stage >= 3 && <g transform={`translate(0 ${TOP[id] - (id === 'castle' ? 4 : 0)})`}>{[[-26, 10, 0.7], [26, 8, 0.8], [38, 34, 0.55], [-40, 36, 0.6]].map(([x, y, s], i) => <path key={i} className="twinkle" style={{ animationDelay: `${i * 0.4}s` }} transform={`translate(${x} ${y}) scale(${s})`} d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3z" fill="#ffc21c" stroke="#fff" strokeWidth="1.500" />)}</g>}
+        {stage >= 3 && <g transform={`translate(0 ${TOP[id] - (id === 'castle' || id === 'palace' ? 4 : 0)})`}>{[[-26, 10, 0.7], [26, 8, 0.8], [38, 34, 0.55], [-40, 36, 0.6]].map(([x, y, s], i) => <path key={i} className="twinkle" style={{ animationDelay: `${i * 0.4}s` }} transform={`translate(${x} ${y}) scale(${s})`} d="M0-12 3-3 12 0 3 3 0 12-3 3-12 0-3-3z" fill="#ffc21c" stroke="#fff" strokeWidth="1.500" />)}</g>}
     </g>
 );

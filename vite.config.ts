@@ -41,9 +41,15 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
-        // Pictures of the old design, no page shows them any more
-        globIgnores: ['**/node_modules/**/*', 'images/{hero_fox,banner_olympiad,mascot_fox}.webp'],
+        // Pictures of the old design, no page shows them any more, and those of the second island (see below)
+        globIgnores: ['**/node_modules/**/*', 'images/{hero_fox,banner_olympiad,mascot_fox}.webp', 'images/wolken/**'],
         runtimeCaching: [
+          {
+            // The second island opens after many weeks. WorldView fetches its pictures shortly before.
+            urlPattern: /\/images\/wolken\/.*\.webp/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'wolken', cacheableResponse: { statuses: [200] } }
+          },
           {
             // Recordings are kept once they were fetched whole, see src/audio/player.ts
             urlPattern: /\/audio\/.*\.mp3/,

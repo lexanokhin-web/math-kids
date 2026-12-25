@@ -1,6 +1,6 @@
 import { SphereGeometry } from 'three';
 import type { Outfit } from '../world/Critter';
-import { Kit, smooth, starShape, type Vec } from './kit';
+import { heartShape, Kit, smooth, starShape, type Vec } from './kit';
 
 /** Hats and glasses are placed on the head joint, everything around the neck on the body */
 const HEAD: Record<string, (k: Kit) => void> = {
@@ -75,6 +75,31 @@ const HEAD: Record<string, (k: Kit) => void> = {
         }
         k.tube([[-0.04, 0.03, 0.605], [0, 0.045, 0.615], [0.04, 0.03, 0.605]], 0.02, '#ffc933');
     }),
+    // From the second island
+    beanie: k => k.group({ at: [0, 0.79, 0.02], rot: [-8, 0, -4] }, () => {
+        k.ball(1, '#5aaef5', { scale: [0.4, 0.36, 0.39], detail: 1.7, warp: p => { if (p.y < 0) p.y = 0; }, paint: (p, c) => { if (Math.sin(p.y * 13 + 0.4) > 0.35) c.set('#ffffff'); }, fur: 0.12 });
+        for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; k.ball(1, i % 2 ? '#ff7f9f' : '#ff93ae', { at: [Math.sin(a) * 0.4, 0.035, Math.cos(a) * 0.39], rot: [0, (a * 180) / Math.PI, 0], scale: [0.056, 0.095, 0.05] }); }
+        k.ball(0.125, '#ff7f9f', { at: [0, 0.42, 0], fur: 0.9, detail: 1.2 });
+    }),
+    hearts: k => k.group({ at: [0, 0.465, 0] }, () => {
+        for (const s of [-1, 1]) {
+            k.group({ at: [s * 0.215, 0, 0.56], rot: [0, s * 12, 0] }, () => { const line = heartShape(0.205).getSpacedPoints(16).slice(0, 16).map(q => [q.x * 0.98, q.y + 0.02, 0] as Vec); k.tube(line, 0.023, '#ff5f8a', { closed: true, detail: 1.5 }); });
+            k.tube([[s * 0.4, 0.07, 0.525], [s * 0.57, 0.06, 0.3], [s * 0.6, 0.06, 0.02]], 0.016, '#ff5f8a');
+        }
+        k.tube([[-0.045, 0.06, 0.605], [0, 0.08, 0.615], [0.045, 0.06, 0.605]], 0.02, '#ff5f8a');
+    }),
+    pilot: k => k.group({ at: [0, 0.79, 0.02], rot: [-8, 0, 0] }, () => {
+        k.ball(1, '#a8683c', { scale: [0.42, 0.32, 0.42], detail: 1.7, warp: p => { if (p.y < 0) p.y = 0; } }); k.tube([[0, 0.02, 0.425], [0, 0.23, 0.3], [0, 0.325, 0], [0, 0.23, -0.3]], 0.014, '#7f4a27');
+        k.ring(0.41, 0.045, '#fff0dc', { at: [0, 0.015, 0], rot: [90, 0, 0], fur: 0.35, detail: 1.3 });
+        for (const s of [-1, 1]) { k.group({ at: [s * 0.165, 0.175, 0.345], rot: [-30, s * 22, 0] }, () => { k.rod(0.125, 0.125, 0.05, '#8fd0ff', { rot: [90, 0, 0], gloss: true, detail: 1.4 }); k.ring(0.125, 0.032, '#ffc933', { at: [0, 0, 0.045], detail: 1.5 }); }); k.tube([[s * 0.28, 0.17, 0.27], [s * 0.4, 0.13, 0.05], [s * 0.36, 0.14, -0.2]], 0.026, '#6f4127'); }
+        k.tube([[-0.05, 0.19, 0.385], [0.05, 0.19, 0.385]], 0.022, '#ffc933');
+    }),
+    horn: k => {
+        k.tube([[-0.5, 0.62, 0.03], [-0.44, 0.8, 0.05], [-0.24, 0.93, 0.07], [0, 0.965, 0.08], [0.24, 0.93, 0.07], [0.44, 0.8, 0.05], [0.5, 0.62, 0.03]], 0.026, '#c9a7ff', { detail: 1.6 });
+        k.group({ at: [0, 0.95, 0.1], rot: [14, 0, 0] }, () => { k.rod(0.085, 0.008, 0.44, '#fff0b8', { gloss: true, detail: 1.5 }); for (let i = 0; i < 5; i++) k.ring(0.083 - i * 0.0155, 0.014, '#ffc933', { at: [0, 0.03 + i * 0.08, 0], rot: [82, 0, 12] }); });
+        const c = ['#ff8fb8', '#ffe07a', '#7fbcff', '#7fe0b0', '#ff8fb8'];
+        for (let i = 0; i < 5; i++) { const x = (i - 2) * 0.115; if (i === 2) continue; k.group({ at: [x * 1.25, 0.955 - Math.abs(x) * 0.22, 0.115], rot: [-18, x * 60, -x * 60], scale: 1.15 }, () => { for (let j = 0; j < 5; j++) { const b = (j / 5) * Math.PI * 2; k.ball(0.042, c[i], { at: [Math.sin(b) * 0.046, Math.cos(b) * 0.046, 0.03], scale: [1, 1, 0.55] }); } k.ball(0.026, '#ffffff', { at: [0, 0, 0.05] }); }); }
+    },
 };
 const BODY: Record<string, (k: Kit) => void> = {
     scarf: k => {
@@ -103,6 +128,19 @@ const BODY: Record<string, (k: Kit) => void> = {
         }
         k.ring(0.25, 0.045, '#e8454f', { at: [0, 0.925, 0.02], rot: [97, 0, 0], scale: [1.1, 1, 0.85] });
         k.ball(0.05, '#ffd34d', { gloss: true, at: [0, 0.885, 0.29], scale: [1, 1, 0.6] });
+    },
+    // From the second island
+    rainbow: k => {
+        const colors = ['#ff7f9f', '#ffa95c', '#ffd84d', '#63cf8d', '#5aaef5', '#a98be8'];
+        k.ring(0.255, 0.084, '#ffffff', { at: [0, 0.915, 0.02], rot: [97, 0, 0], scale: [1.1, 1, 0.85], detail: 2.2, fur: 0.16, paint: (p, c) => c.set(colors[Math.floor((Math.atan2(p.y, p.x) / Math.PI + 1) * 9) % 6]) });
+        k.group({ at: [-0.14, 0.86, 0.29], rot: [-14, -14, -10] }, () => { for (let i = 0; i < 6; i++) k.box(0.15, 0.075, 0.06, colors[i], { at: [0, -0.04 - i * 0.07, 0], round: 0.024, fur: 0.14 }); for (let i = -2; i < 3; i++) k.box(0.018, 0.07, 0.02, '#ffffff', { at: [i * 0.03, -0.47, 0], round: 0.006 }); });
+    },
+    wings: k => {
+        for (const s of [-1, 1]) k.group({ at: [s * 0.2, 0.7, -0.3], rot: [0, s * -24, s * 8] }, () => {
+            for (const [x, y, r] of [[0.16, 0.02, 0.15], [0.36, 0.12, 0.17], [0.58, 0.24, 0.165], [0.76, 0.38, 0.12], [0.34, -0.1, 0.13], [0.56, 0.03, 0.13], [0.72, 0.18, 0.11], [0.48, 0.3, 0.12]]) k.ball(r, '#ffffff', { at: [s * x, y, 0], scale: [1, 1, 0.6], detail: 1.1, fur: 0.12, paint: (p, c) => { const d = Math.max(0, Math.min(1, 0.45 - p.y / r)); c.setRGB(1 - 0.2 * d, 1 - 0.12 * d, 1); } });
+        });
+        for (const s of [-1, 1]) k.tube([[s * 0.12, 0.7, 0.335], [s * 0.2, 0.86, 0.27], [s * 0.2, 0.94, 0.05], [s * 0.18, 0.8, -0.28]], 0.026, '#ffd84d');
+        k.plate(heartShape(0.075), 0.045, '#ff7f9f', { at: [0, 0.68, 0.37], rot: [-12, 0, 0], bevel: 0.014, gloss: true }); k.tube([[-0.13, 0.7, 0.335], [0, 0.68, 0.36], [0.13, 0.7, 0.335]], 0.022, '#ffd84d');
     },
 };
 

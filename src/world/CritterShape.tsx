@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
 
-import type { CritterKind, Mood, Outfit } from './Critter';
+import { cloudBacks, cloudEars, cloudFaces, cloudGlasses, cloudHats, cloudLooks, cloudMouth, cloudNecks } from './cloudDrawings';
+import type { CloudKind, CritterKind, Mood, Outfit } from './Critter';
+
+const isCloud = (kind: CritterKind): kind is CloudKind => kind in cloudLooks;
 
 const INK = '#26304f';
 /** fur, darker fur, belly and muzzle, inner ear */
 const LOOKS: Record<CritterKind, [string, string, string, string]> = {
+    ...cloudLooks,
     fox: ['#ff9a3d', '#d9741a', '#fff3e2', '#7a3d18'], mouse: ['#b9c2d3', '#8d99b0', '#eef2f8', '#ffb3c8'], rabbit: ['#fbeee0', '#dcc3a8', '#ffffff', '#ffb3c8'],
     bear: ['#b57a4a', '#8a5730', '#f2d9bb', '#f2d9bb'], frog: ['#7ed07a', '#4aa553', '#e2f7c9', '#7ed07a'], panda: ['#ffffff', '#cfd6e4', '#ffffff', '#3a4260'],
     owl: ['#a98be0', '#7a59bd', '#efe6ff', '#7a59bd'], pig: ['#ffb6c9', '#e68aa4', '#ffdbe5', '#e68aa4'], koala: ['#a9b5c9', '#7f8ca5', '#e9eef6', '#f3c9d6'],
@@ -14,6 +18,7 @@ const LOOKS: Record<CritterKind, [string, string, string, string]> = {
 const mirror = (el: ReactNode) => <><g>{el}</g><g transform="scale(-1 1)">{el}</g></>;
 
 const Ears = ({ kind }: { kind: CritterKind }) => {
+    if (isCloud(kind)) return cloudEars[kind];
     const [c, d, , inner] = LOOKS[kind];
     switch (kind) {
         case 'fox': case 'cat': return mirror(<><path d="M-37-12Q-42-46-33-52-19-46-10-31z" fill={c} /><path d="M-32-22Q-34-40-30-44-22-39-18-31z" fill={inner} /></>);
@@ -37,6 +42,8 @@ const Muzzle = ({ kind, mood }: { kind: CritterKind; mood: Mood }) => {
         ? <path d="M-8 16Q0 18 8 16 7 27 0 27-7 27-8 16z" fill="#b8323f" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
         : mood === 'think' ? <path d="M-4 20q5-3 9 1" fill="none" stroke={INK} strokeWidth="2.500" strokeLinecap="round" />
             : <path d="M-7 17q3.500 5 7 0 3.500 5 7 0" fill="none" stroke={INK} strokeWidth="2.500" strokeLinecap="round" />;
+    const own = isCloud(kind) && cloudMouth(kind, mood === 'happy', mouth);
+    if (own) return own;
     if (kind === 'owl' || kind === 'penguin') return <path d={mood === 'happy' ? 'M-9 6H9L0 21z' : 'M-8 7H8L0 17z'} fill="#ffb23e" stroke="#d9861a" strokeWidth="2" strokeLinejoin="round" />;
     if (kind === 'frog') return <path d={mood === 'happy' ? 'M-18 6Q0 12 18 6 14 25 0 25-14 25-18 6z' : 'M-18 9q18 13 36 0'} fill={mood === 'happy' ? '#b8323f' : 'none'} stroke={INK} strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round" />;
     if (kind === 'pig') return <><ellipse cy="9" rx="12" ry="8.500" fill={d} /><ellipse cx="-4" cy="9" rx="2" ry="3" fill="#b45a76" /><ellipse cx="4" cy="9" rx="2" ry="3" fill="#b45a76" /><g transform="translate(0 4)">{mouth}</g></>;
@@ -64,6 +71,7 @@ const Eyes = ({ kind, mood }: { kind: CritterKind; mood: Mood }) => {
 };
 
 const HATS: Record<string, ReactNode> = {
+    ...cloudHats,
     party: <><path d="M-17-30 2-68 19-29Q0-22-17-30z" fill="#ff6f91" /><path d="M-11-42 12-46M-15-34 17-36" stroke="#ffd84d" strokeWidth="4" /><circle cx="2" cy="-68" r="6" fill="#ffd84d" /></>,
     crown: <><path d="M-22-29-25-53-11-42 0-59 11-42 25-53 22-29Q0-22-22-29z" fill="#ffd04a" stroke="#d99a1b" strokeWidth="2.500" strokeLinejoin="round" /><circle cy="-38" r="4" fill="#e8454f" /><circle cx="-13" cy="-36" r="3" fill="#4d9bf5" /><circle cx="13" cy="-36" r="3" fill="#4cc27a" /></>,
     cap: <><path d="M-26-27Q-24-54 0-54T26-27Q0-34-26-27z" fill="#3b82f6" /><path d="M8-31Q38-34 44-24 30-20 10-25z" fill="#1d5bc4" /><circle cy="-54" r="4" fill="#1d5bc4" /></>,
@@ -73,11 +81,13 @@ const HATS: Record<string, ReactNode> = {
     astronaut: <><circle cy="-3" r="47" fill="#bfe3ff" opacity=".35" stroke="#fff" strokeWidth="6" /><path d="M-30-24Q-20-38-6-41" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" /></>,
 };
 const FACES: Record<string, ReactNode> = {
+    ...cloudGlasses,
     glasses: <g fill="#ffffff55" stroke="#c62f3a" strokeWidth="3.500"><circle cx="-16" cy="-6" r="12" /><circle cx="16" cy="-6" r="12" /><path d="M-4-7q4-3 8 0" fill="none" /></g>,
     sunglasses: <><path d="M-30-14H-3Q-4 6-16 6T-30-14zM3-14H30Q28 6 16 6T3-14z" fill="#26304f" /><path d="M-4-13H4" stroke="#26304f" strokeWidth="4" /><path d="M-25-10-19-2M8-10 14-2" stroke="#fff" strokeWidth="2.500" opacity=".5" strokeLinecap="round" /></>,
     stars: <g fill="#ffd04a" stroke="#d99a1b" strokeWidth="2" strokeLinejoin="round">{[-16, 16].map(x => <path key={x} transform={`translate(${x} -6)`} d="M0-14 4-5 14-4 6 2 9 12 0 6-9 12-6 2-14-4-4-5z" fillOpacity=".75" />)}</g>,
 };
 const NECKS: Record<string, ReactNode> = {
+    ...cloudNecks,
     scarf: <><path d="M-24 33Q0 44 24 33L22 43Q0 53-22 43z" fill="#e8454f" /><path d="M10 42 24 66 13 70 3 46z" fill="#c5363f" /></>,
     bow: <><path d="M0 40-17 31V50zM0 40 17 31V50z" fill="#4d9bf5" stroke="#2467c4" strokeWidth="2" strokeLinejoin="round" /><circle cy="40" r="5" fill="#2467c4" /></>,
     medal: <><path d="M-16 34 0 54 16 34" fill="none" stroke="#e8454f" strokeWidth="5" /><circle cy="59" r="9" fill="#ffd04a" stroke="#d99a1b" strokeWidth="2.500" /></>,
@@ -90,11 +100,13 @@ export const CritterShape = ({ kind, mood = 'idle', outfit = {} }: { kind: Critt
     const limb = kind === 'panda' ? '#3a4260' : c;
     return (
         <g className={`critter-body is-${mood}`}>
+            {outfit.neck === 'wings' && mirror(<path d="M-16 44Q-46 14-66 26-58 32-62 40-54 42-56 51-46 50-46 58-34 58-18 60z" fill="#fff" stroke="#cfe0fb" strokeWidth="2.500" strokeLinejoin="round" />)}
+            {isCloud(kind) && cloudBacks[kind]}
             {outfit.neck === 'cape' && <path d="M-20 34Q-52 70-44 92H44Q52 70 20 34z" fill="#c5363f" />}
             {kind === 'fox' && <g className="critter-tail"><path d="M20 80Q60 84 54 44 46 34 42 50 38 66 18 68z" fill={c} /><path d="M54 44Q46 34 42 50 50 54 55 52z" fill={light} /></g>}
             {(kind === 'cat' || kind === 'mouse') && <path className="critter-tail" d="M22 82Q56 84 48 54" fill="none" stroke={kind === 'cat' ? c : d} strokeWidth={kind === 'cat' ? 10 : 5} strokeLinecap="round" />}
             {kind === 'dragon' && mirror(<path d="M-20 52Q-52 30-54 54-46 52-44 62-36 58-32 68-26 62-20 66z" fill={d} />)}
-            {mirror(<ellipse cx="-14" cy="92" rx="13" ry="7" fill={kind === 'penguin' || kind === 'owl' ? '#ffb23e' : kind === 'panda' ? limb : d} />)}
+            {mirror(<ellipse cx="-14" cy="92" rx="13" ry="7" fill={kind === 'penguin' || kind === 'owl' || kind === 'duck' ? '#ffb23e' : kind === 'panda' ? limb : d} />)}
             <ellipse cy="63" rx="29" ry="31" fill={c} />
             <ellipse cy="67" rx="19" ry="23" fill={light} />
             {kind === 'hedgehog' && mirror(<path d="M-20 38-34 42-28 50-38 56-29 62-37 71-27 76-22 60z" fill={d} />)}
@@ -105,6 +117,7 @@ export const CritterShape = ({ kind, mood = 'idle', outfit = {} }: { kind: Critt
             <g className="critter-head">
                 <Ears kind={kind} />
                 <ellipse rx="39" ry="35" fill={c} />
+                {isCloud(kind) && cloudFaces[kind]}
                 {kind === 'penguin' && <path d="M0-20C-14-34-34-20-31 2-28 28-10 33 0 33S28 28 31 2C34-20 14-34 0-20z" fill="#fff" />}
                 <Eyes kind={kind} mood={mood} />
                 <Muzzle kind={kind} mood={mood} />

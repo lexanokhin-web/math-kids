@@ -2,17 +2,18 @@ import { Bone, BufferAttribute, Group, type Material, Matrix4, Mesh, Skeleton, S
 import type { CritterKind, Mood, Outfit } from '../world/Critter';
 import { blend, clamp, Kit, type Paint, smooth, type Vec } from './kit';
 import { dress } from './clothes';
+import { CLOUD_LOOKS } from './cloudfriends';
 
 /** Joints in the figure's own space. A figure is about 2 units tall and looks towards +z. */
 const NECK: Vec = [0, 0.93, 0.02], ARM: Vec = [0.31, 0.83, 0.05], LEG: Vec = [0.17, 0.27, 0.02], TAIL: Vec = [0, 0.3, -0.24];
-const INK = '#2a1a16';
+export const INK = '#2a1a16';
 
 export type Face = 'open' | 'happy' | 'blink' | 'think';
 type Limb = 'armL' | 'armR' | 'legL' | 'legR';
 type PartName = 'body' | 'head' | 'tail' | Limb;
-type Parts = Record<PartName, Kit>;
+export type Parts = Record<PartName, Kit>;
 
-interface Look {
+export interface Look {
     fur: string; dark: string; light: string; inner: string;
     /** Length of the coat, 0 = smooth skin */
     coat: number;
@@ -76,11 +77,11 @@ const coatOf = ({ coat, eyes, head }: Look) => (p: Vector3) => {
     return coat * (0.1 + 0.9 * smooth(0.8, 1.25, eyeGap)) * (0.3 + 0.7 * smooth(0.7, 1.25, noseGap));
 };
 const away = (p: Vector3): Vec => [p.x * 1.5, p.y * 0.8 - 0.45, -0.5];
-const DOWN: Vec = [0, -1, 0];
+export const DOWN: Vec = [0, -1, 0];
 
-const blush = (p: Vector3) => smooth(0.26, 0.05, Math.hypot(Math.abs(p.x) - 0.62, (p.y + 0.16) * 1.3)) * smooth(0.2, 0.5, p.z);
+export const blush = (p: Vector3) => smooth(0.26, 0.05, Math.hypot(Math.abs(p.x) - 0.62, (p.y + 0.16) * 1.3)) * smooth(0.2, 0.5, p.z);
 
-function torso(p: Parts, look: Look) {
+export function torso(p: Parts, look: Look) {
     const { fur, light, coat, belly = 0.62 } = look;
     const pear = (q: Vector3) => { const k = 1 + 0.14 * smooth(0.5, -0.7, q.y); q.x *= k; q.z *= k; };
     p.body.ball(1, fur, {
@@ -89,7 +90,7 @@ function torso(p: Parts, look: Look) {
     });
 }
 
-function limbs(p: Parts, { fur, dark, coat, paws = fur, feet = dark }: Look, sleeve = fur, leg = fur, legCoat = coat * 0.4) {
+export function limbs(p: Parts, { fur, dark, coat, paws = fur, feet = dark }: Look, sleeve = fur, leg = fur, legCoat = coat * 0.4) {
     for (const [arm, s] of [[p.armL, 1], [p.armR, -1]] as const) {
         arm.tube([[0, 0.02, 0], [s * 0.06, -0.13, 0.01], [s * 0.08, -0.27, 0.03], [s * 0.07, -0.4, 0.06]], t => 0.106 - 0.016 * t, sleeve, { fur: coat * 0.5, comb: DOWN, detail: 1.4 });
         arm.ball(0.112, paws, { at: [s * 0.068, -0.42, 0.07], fur: coat * 0.3, comb: DOWN, detail: 1.4 });
@@ -101,21 +102,22 @@ function limbs(p: Parts, { fur, dark, coat, paws = fur, feet = dark }: Look, sle
     }
 }
 
-const skull = (p: Parts, look: Look, warp?: (q: Vector3) => void) => p.head.ball(1, look.fur, {
+export const skull = (p: Parts, look: Look, warp?: (q: Vector3) => void) => p.head.ball(1, look.fur, {
     at: [0, 0.42, 0.02], scale: look.head, detail: 1.8, warp, fur: coatOf(look), comb: away,
     paint: look.facePaint ?? ((q, c) => { if (look.brow !== 'none') blend(c, look.fur, '#ff8fa3', blush(q) * 0.5); }),
 });
-const nose = (p: Parts, color: string, y: number, z: number, w = 0.075) => p.head.ball(1, color, { gloss: true, at: [0, y, z], scale: [w, w * 0.72, w * 0.66], detail: 1.5, warp: q => { q.x *= q.y < 0 ? 1 + q.y * 0.42 : 1; } });
-const snout = (p: Parts, color: string, y: number, z: number, r: Vec, coat: number) => p.head.ball(1, color, { at: [0, y, z], scale: r, detail: 1.3, fur: q => coat * 0.42 * smooth(0.95, 0.4, q.z), comb: q => [q.x, q.y - 0.3, -0.8] });
-const whiskers = (p: Parts, color: string, y: number, z: number) => p.head.both(() => {
+export const nose = (p: Parts, color: string, y: number, z: number, w = 0.075) => p.head.ball(1, color, { gloss: true, at: [0, y, z], scale: [w, w * 0.72, w * 0.66], detail: 1.5, warp: q => { q.x *= q.y < 0 ? 1 + q.y * 0.42 : 1; } });
+export const snout = (p: Parts, color: string, y: number, z: number, r: Vec, coat: number) => p.head.ball(1, color, { at: [0, y, z], scale: r, detail: 1.3, fur: q => coat * 0.42 * smooth(0.95, 0.4, q.z), comb: q => [q.x, q.y - 0.3, -0.8] });
+export const whiskers = (p: Parts, color: string, y: number, z: number) => p.head.both(() => {
     for (const [dy, up] of [[0.02, 0.05], [-0.04, -0.02]]) p.head.tube([[0.17, y + dy, z], [0.33, y + dy + up * 0.5, z - 0.03], [0.48, y + dy + up, z - 0.12]], t => 0.0085 * (1 - 0.7 * t), color);
 });
-const roundEars = (p: Parts, look: Look, x: number, y: number, r: number, inside: string, coat = look.coat) => p.head.both(() => {
+export const roundEars = (p: Parts, look: Look, x: number, y: number, r: number, inside: string, coat = look.coat) => p.head.both(() => {
     p.head.ball(1, look.fur === '#ffffff' ? look.inner : look.fur, { at: [x, y, -0.04], scale: [r, r, r * 0.42], detail: 1.4, fur: coat * 0.55, comb: [0.4, 1, 0] });
     p.head.ball(1, inside, { at: [x * 0.99, y - r * 0.05, -0.04 + r * 0.2], scale: [r * 0.66, r * 0.66, r * 0.3], detail: 1.2, fur: coat * 0.2, comb: [0, 1, 0.2] });
 });
 
 const LOOKS: Record<CritterKind, Look> = {
+    ...CLOUD_LOOKS,
     fox: {
         fur: '#ee6d18', dark: '#54240f', light: '#fff8ef', inner: '#7a3b2c', coat: 1, head: [0.59, 0.535, 0.5], paws: '#fff8ef', brow: '#8a3c14',
         eyes: { x: 0.215, y: 0.462, z: 0.452, size: 0.152, iris: '#b45f16' }, mouth: { y: 0.165, z: 0.6, w: 0.165, on: [0, 0.225, 0.42, 0.215, 0.15, 0.215] },
@@ -364,6 +366,11 @@ function faceKit(kind: CritterKind, look: Look, face: Face, fine: number) {
         const open = face === 'happy' ? 0.055 : 0;
         k.ball(1, '#ffa52e', { at: [0, 0.325, 0.51], rot: [24, 0, 0], scale: [0.085, 0.06, 0.13], detail: 1.3, warp: q => { const n = 1 - 0.55 * smooth(0, 1, q.z); q.x *= n; if (q.z > 0) q.y -= 0.35 * q.z * q.z; } });
         k.ball(1, '#e88a17', { at: [0, 0.285 - open, 0.49], rot: [18 + open * 260, 0, 0], scale: [0.062, 0.035, 0.09], detail: 1.1 });
+    } else if (kind === 'duck') {
+        const open = face === 'happy' ? 0.05 : 0, flat = (q: Vector3) => { q.x *= 0.8 + 0.35 * smooth(-0.2, 0.7, q.z); if (q.z > 0) q.y += 0.7 * q.z * q.z; };
+        k.ball(1, '#ff9a2e', { at: [0, 0.3, 0.52], rot: [8, 0, 0], scale: [0.17, 0.045, 0.19], detail: 1.6, warp: flat });
+        k.ball(1, '#e87d17', { at: [0, 0.262 - open, 0.5], rot: [10 + open * 280, 0, 0], scale: [0.135, 0.032, 0.15], detail: 1.3 });
+        for (const s of [-1, 1]) k.ball(0.014, '#b85d0c', { at: [s * 0.045, 0.345, 0.56] });
     } else if (look.mouth) mouth(k, face, look.mouth);
     return k;
 }

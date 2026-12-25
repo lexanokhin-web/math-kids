@@ -6,7 +6,7 @@ import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
 import Modal from './ui/Modal';
 import Critter, { BuildingArt } from '../world/Critter';
-import { PLACES, nextGoal } from '../world/places';
+import { PLOTS, nextGoal } from '../world/plots';
 import { loadWorld, wishReady } from '../world/state';
 import { picture } from '../data/pictures';
 
@@ -42,7 +42,7 @@ const RewardCelebration = ({ show, onClose, reward }: RewardCelebrationProps) =>
     const { xp = 10, achievement, sticker } = reward;
     const world = loadWorld();
     const goal = nextGoal(world);
-    const thankful = wishReady(world) ? PLACES.find(p => p.id === world.wish?.friend)?.friend : undefined;
+    const thankful = wishReady(world) ? PLOTS.find(p => p.id === world.wish?.friend)?.friend : undefined;
 
     const part = (stars: number) => `${Math.max(0, Math.min(1, stars / goal.cost)) * 100}%`;
 

@@ -3,32 +3,35 @@ import {
     MeshBasicMaterial, MeshLambertMaterial, NeutralToneMapping, type Object3D, PCFShadowMap, PerspectiveCamera, Quaternion, Ray, Scene, SphereGeometry, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import type { Mood, Outfit } from '../world/Critter';
-import { PLACES } from '../world/places';
-import type { DecorItem, World } from '../world/state';
+import { cloudHint, cloudOpen } from '../world/plots';
+import { decorOf, type DecorItem, type IsleId, type World } from '../world/state';
 import { building, TOP } from './buildings';
+import { cloud as cloudLand } from './cloudland';
 import { Figure, POSES } from './figures';
+import { type Building, settle } from './houseparts';
+import { balloon, farIslet, rainbowSky, raindrops, smallCloud } from './journey';
 import { clamp, Kit, mix, smooth, starShape } from './kit';
-import { ground, makeCloud, makeLand, makePlot, makeScenery, makeSea, mistOver, toMap, toX, toZ } from './land';
+import { home as homeLand, makeCloud, makePlot, toMap, toX, toZ } from './land';
+import type { DayTime, Terrain } from './terrain';
 import { floats, swims, thing, thingSize } from './things';
 
-export type DayTime = 'day' | 'evening' | 'night';
+export type { DayTime } from './terrain';
 export interface Hooks {
     place: (id: string) => void; fox: () => void; pick: (id: number | null) => void; move: (id: number, x: number, y: number) => void;
+    /** The balloon was touched */
+    travel: () => void;
     /** The device is too slow: the drawn island takes over */
     tooSlow: () => void;
     /** Everything is standing, the first picture is there */
     ready: () => void;
 }
 interface Label { el: HTMLElement; at: Vector3 }
-interface Standing { stage: number; group: Group; base: Mesh; moving: { name: string; mesh: Mesh }[]; smoke?: Vector3; born: number; friend?: Figure; friendAt?: Vector3; tapped: number }
+interface Standing { stage: number; group: Group; base: Mesh; moving: { part: Building['moving'][number]; mesh: Mesh }[]; smoke?: Vector3; born: number; friend?: Figure; friendAt?: Vector3; tapped: number }
 
-const HOUSE = 0.8, FRIEND = 0.5, FOX = 0.68, FOX_HOME = [214, 506] as const;
-const LIGHT = {
-    day: { sun: '#fff1d6', power: 2.35, sky: '#eef7ff', soil: '#d8ecbc', fill: 2.05, top: '#58b4f2', low: '#cdeeff', shallow: '#7fe3e0', deep: '#2f9fe6', far: '#bfe6fb', night: 0 },
-    evening: { sun: '#ffb27a', power: 2.3, sky: '#ffdcc4', soil: '#c3b68c', fill: 1.35, top: '#7a78c8', low: '#ffc79c', shallow: '#8fd6cf', deep: '#4a7fc4', far: '#ffc9a4', night: 0.55 },
-    night: { sun: '#b9caff', power: 1.35, sky: '#93a5ea', soil: '#48627e', fill: 1.6, top: '#141d52', low: '#4058a8', shallow: '#4b93bd', deep: '#1f3f86', far: '#3a52a0', night: 1 },
-} as const;
+const HOUSE = 0.8, FRIEND = 0.5, FOX = 0.68, BALLOON = 0.62;
 
+/** The other island, seen from home */
+const ISLET = [-3.9, 2.6, -6.6] as const;
 const tmp = new Vector3(), tmp2 = new Vector3(), m4 = new Matrix4(), q = new Quaternion();
 const seconds = () => performance.now() / 1000;
 const back = (t: number) => { const c = 1.9, x = clamp(t) - 1; return 1 + (c + 1) * x ** 3 + c * x * x; };
@@ -39,6 +42,8 @@ export class Island {
     private readonly scene = new Scene();
     private readonly camera = new PerspectiveCamera(27, 1, 0.5, 160);
     private readonly hooks: Hooks;
+    private readonly land: Terrain;
+    private readonly isle: IsleId;
     private readonly glowing = { value: 0 };
     private readonly time = { value: 0 };
     private readonly skin: MeshLambertMaterial;
@@ -47,6 +52,9 @@ export class Island {
     private readonly houses = new Map<string, Standing>();
     private readonly plots = new Map<string, Mesh>();
     private readonly mist = new Map<number, { mesh: Mesh; leaving: number }>();
+    private readonly bridges = new Map<number, { mesh: Mesh; born: number }>();
+    /** Balloon, small rain cloud, rainbow and the glittering islet far away */
+    private readonly guests: { balloon?: Group; rain?: { mesh: Mesh; happy: boolean; drops: Mesh; tapped: number }; rainbow?: Mesh; islet?: Mesh } = {};
     private readonly decor = new Map<number, { item: DecorItem; mesh: Mesh; born: number }>();
     private readonly models = new Map<string, BufferGeometry>();
     private readonly labels = new Map<string, Label>();
@@ -89,8 +97,10 @@ export class Island {
     private picked: number | null = null;
     private readonly off: (() => void)[] = [];
 
-    constructor(canvas: HTMLCanvasElement, day: DayTime, hooks: Hooks) {
-        this.hooks = hooks;
+    /** `landing`: Foxi has just come with the balloon */
+    constructor(canvas: HTMLCanvasElement, isle: IsleId, day: DayTime, hooks: Hooks, landing = false) {
+        this.hooks = hooks; this.isle = isle;
+        const land = this.land = isle === 'cloud' ? cloudLand : homeLand;
         // A browser that would have to paint this without a graphics chip gets the drawn island instead
         this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'default', failIfMajorPerformanceCaveat: !new URLSearchParams(location.search).has('3d') });
         this.quality = Math.min(devicePixelRatio || 1, 2);
@@ -121,8 +131,7 @@ export class Island {
         Object.assign(sun.shadow.camera, { left: -7.5, right: 7.5, top: 8.5, bottom: -8.5, near: 2, far: 34 });
         this.scene.add(sun, this.air);
 
-        this.scene.add(makeSea(this.sea));
-        this.scene.add(makeLand(innerWidth * this.quality > 900 ? 1280 : 900));
+        this.scene.add(...land.build(innerWidth * this.quality > 900 ? 1280 : 900, this.sea));
         this.light(day);
         this.scene.add(new Mesh(this.sky, new MeshBasicMaterial({ vertexColors: true, side: BackSide, toneMapped: false })));
 
@@ -140,22 +149,24 @@ export class Island {
 
         this.fox = new Figure('fox', this.skin, this.fine * 1.2, true);
         this.fox.root.scale.setScalar(FOX);
-        this.foxAt.set(toX(FOX_HOME[0]), ground(...FOX_HOME), toZ(FOX_HOME[1]));
+        const [fx, fy] = land.foxHome, [bx, by, bz] = land.dock;
+        if (landing) this.foxAt.set(toX(bx), bz + 0.3, toZ(by)); else this.foxAt.set(toX(fx), land.ground(fx, fy), toZ(fy));
         this.scene.add(this.fox.root);
 
         this.tasks.push(
-            () => { const m = this.mesh(makeScenery(0.7).build()); m.receiveShadow = true; this.scene.add(m); },
-            () => { for (const [x, y2, z, s, seed] of [[-7.4, 3.2, -7, 1.5, 0], [6.8, 4, -9, 1.8, 2], [0.5, 5.2, -13, 2.1, 1], [8.6, 2.4, 1.5, 1.1, 1]]) { const w = [[[0, 0, 0, 0.8], [0.8, -0.1, 0.1, 0.55], [-0.85, -0.12, 0.1, 0.6], [0.35, 0.36, -0.1, 0.55], [-0.35, 0.3, 0, 0.5]], [[0, 0, 0, 0.7], [0.75, -0.08, 0, 0.6], [1.4, -0.18, 0, 0.4], [-0.75, -0.1, 0, 0.52], [0.3, 0.36, 0, 0.5]], [[0, 0, 0, 0.62], [0.66, -0.06, 0.1, 0.5], [-0.62, -0.1, 0, 0.44]]][seed]; const cloud = new Mesh(makeCloud(0.8, w).build(), this.skin); cloud.position.set(x, y2, z); cloud.scale.setScalar(s); cloud.userData.home = x; this.clouds.push(cloud); this.scene.add(cloud); } },
+            () => { const m = this.mesh(land.scenery(0.7).build()); m.receiveShadow = true; this.scene.add(m); },
+            () => { for (const [x, y2, z, s, seed] of land.sky) { const w = [[[0, 0, 0, 0.8], [0.8, -0.1, 0.1, 0.55], [-0.85, -0.12, 0.1, 0.6], [0.35, 0.36, -0.1, 0.55], [-0.35, 0.3, 0, 0.5]], [[0, 0, 0, 0.7], [0.75, -0.08, 0, 0.6], [1.4, -0.18, 0, 0.4], [-0.75, -0.1, 0, 0.52], [0.3, 0.36, 0, 0.5]], [[0, 0, 0, 0.62], [0.66, -0.06, 0.1, 0.5], [-0.62, -0.1, 0, 0.44]]][seed]; const cloud = new Mesh(makeCloud(0.8, w).build(), this.skin); cloud.position.set(x, y2, z); cloud.scale.setScalar(s); cloud.userData.home = x; this.clouds.push(cloud); this.scene.add(cloud); } },
         );
+        if (landing) this.tasks.push(() => this.leap(fx, fy));
         this.listen(canvas);
     }
 
     private light(day: DayTime) {
-        const l = LIGHT[day], { uShallow, uDeep, uFar, uFoam } = this.sea;
+        const l = this.land.light[day], { uShallow, uDeep, uFar, uFoam } = this.sea;
         this.glowing.value = l.night;
         this.sun.color.set(l.sun); this.sun.intensity = l.power;
         this.air.color.set(l.sky); this.air.groundColor.set(l.soil); this.air.intensity = l.fill;
-        uShallow.value.set(l.shallow); uDeep.value.set(l.deep); uFar.value.set(l.far); uFoam.value.set(day === 'night' ? '#a9c4f5' : '#ffffff');
+        uShallow.value.set(l.shallow); uDeep.value.set(l.deep); uFar.value.set(l.far); uFoam.value.set(l.foam);
         const y = this.sky.getAttribute('position'), top = new Color(l.top), low = new Color(l.low), tone = new Color(), tones = new Float32Array(y.count * 3);
         for (let i = 0; i < y.count; i++) tone.lerpColors(low, top, smooth(0, 46, y.getY(i))).toArray(tones, i * 3);
         this.sky.setAttribute('color', new BufferAttribute(tones, 3));
@@ -176,9 +187,9 @@ export class Island {
     // ---- What stands on the island ----
 
     update(world: World, open: number, wish: { friend: string; ready: boolean } | null, celebrate: string | null) {
-        const first = !this.world, old = this.world;
+        const first = !this.world, old = this.world, { places, ground } = this.land;
         this.world = world; this.open = open;
-        for (const p of PLACES) {
+        for (const p of places) {
             const stage = world.built[p.id] ?? 0, now = this.houses.get(p.id);
             if (stage && now?.stage !== stage) {
                 const fresh = !first && celebrate === p.id;
@@ -189,18 +200,39 @@ export class Island {
         }
         for (const c of [1, 2, 3]) {
             const m = this.mist.get(c);
-            if (c > open && !m) this.tasks.push(() => { if (this.mist.has(c)) return; const mesh = new Mesh(mistOver(this.fine, c).build(), this.plain); this.mist.set(c, { mesh, leaving: 0 }); this.scene.add(mesh); });
+            if (c > open && !m) this.tasks.push(() => { if (this.mist.has(c)) return; const mesh = new Mesh(this.land.mist(this.fine, c).build(), this.plain); this.mist.set(c, { mesh, leaving: 0 }); this.scene.add(mesh); });
             else if (c <= open && m && !m.leaving) m.leaving = seconds();
+            if (c <= open && this.land.bridges && !this.bridges.has(c)) { const born = first ? -9 : seconds() + 1.2; this.tasks.push(() => { if (this.bridges.has(c)) return; const mesh = this.mesh(this.land.bridges!(this.fine, c).build()); this.bridges.set(c, { mesh, born }); this.scene.add(mesh); this.shadows(first ? 0 : 2); }); }
         }
         const w = wish ? `${wish.friend}${wish.ready}` : '';
         if (w !== this.wishes) { this.wishes = w; for (const [id, h] of this.houses) this.greet(id, h); }
         if (first || JSON.stringify(old?.outfit) !== JSON.stringify(world.outfit)) this.fox.setOutfit(world.outfit as Outfit);
-        this.placeDecor(world.decor);
+        this.placeDecor(decorOf(world, this.isle));
+        this.invite(world);
         this.wake();
     }
 
+    /** Balloon, rain cloud and rainbow come with the story */
+    private invite(world: World) {
+        const g = this.guests, tale = world.cloud.story, open = cloudOpen(world);
+        if (open && !g.balloon) this.tasks.push(() => {
+            if (g.balloon) return;
+            const group = g.balloon = new Group(), m = this.mesh(balloon(this.fine).build()), [x, y, h] = this.land.dock;
+            m.scale.setScalar(BALLOON); group.add(m); group.position.set(toX(x), h, toZ(y)); this.scene.add(group); this.shadows();
+        });
+        const happy = tale >= 5;
+        if (this.isle === 'cloud' && tale >= 4 && g.rain?.happy !== happy) this.tasks.push(() => {
+            if (g.rain?.happy === happy) return;
+            if (g.rain) for (const m of [g.rain.mesh, g.rain.drops]) { this.scene.remove(m); m.geometry.dispose(); }
+            const mesh = this.mesh(smallCloud(this.fine, happy).build(), false), drops = new Mesh(raindrops(this.fine, happy).build(), this.skin);
+            g.rain = { mesh, happy, drops, tapped: -9 }; this.scene.add(mesh, drops);
+        });
+        if (happy && !g.rainbow) this.tasks.push(() => { if (!g.rainbow) this.scene.add(g.rainbow = rainbowSky(this.isle, 0.7 - 0.35 * this.glowing.value)); });
+        if (this.isle === 'home' && !g.islet && (open || cloudHint(world))) this.tasks.push(() => { if (g.islet) return; const m = g.islet = this.mesh(farIslet(this.fine).build(), false); m.position.set(...ISLET); this.scene.add(m); });
+    }
+
     private raise(id: string, stage: number, fresh: boolean) {
-        const p = PLACES.find(x => x.id === id)!, old = this.houses.get(id), b = building(id, stage, this.fine);
+        const { ground } = this.land, p = this.land.places.find(x => x.id === id)!, old = this.houses.get(id), b = building(id, stage, this.fine);
         if (old) { this.scene.remove(old.group); old.group.traverse(o => { if (o instanceof Mesh && o.parent === old.group) o.geometry.dispose(); }); }
         const plot = this.plots.get(id);
         if (plot) { this.scene.remove(plot); this.plots.delete(id); }
@@ -208,15 +240,15 @@ export class Island {
         const h = ground(p.x, p.y);
         group.position.set(toX(p.x), h, toZ(p.y)); group.scale.setScalar(HOUSE); group.rotation.y = clamp((200 - p.x) / 900, -0.16, 0.16);
         group.add(base);
-        const moving = b.moving.map(({ name, at, kit }) => {
-            const m = name === 'beam' ? new Mesh(kit.build(), new MeshBasicMaterial({ color: '#fff0a0', transparent: true, opacity: 0.24, blending: AdditiveBlending, depthWrite: false, side: BackSide })) : this.mesh(kit.build(), name === 'star');
-            m.position.set(at[0], at[1], at[2]);
+        const moving = b.moving.map(part => {
+            const { name, kit } = part, m = name === 'beam' ? new Mesh(kit.build(), new MeshBasicMaterial({ color: '#fff0a0', transparent: true, opacity: 0.24, blending: AdditiveBlending, depthWrite: false, side: BackSide })) : this.mesh(kit.build(), name === 'star' || name === 'wheel' || name === 'cabin');
+            settle(m, part, 0);
             if (name === 'beam') m.visible = this.glowing.value > 0;
             group.add(m);
-            return { name, mesh: m };
+            return { part, mesh: m };
         });
         this.scene.add(group);
-        const t = seconds(), side = p.x > 290 ? -1 : 1, fx = p.x + side * 47, fy = p.y + 13;
+        const t = seconds(), [fx, fy] = this.land.friendAt(p), side = Math.sign(fx - p.x);
         const friend = old?.friend ?? new Figure(p.friend.kind, this.skin, this.fine * 0.92, true), at = new Vector3(toX(fx), ground(fx, fy), toZ(fy));
         friend.root.scale.setScalar(FRIEND * friend.size); friend.root.position.copy(at); friend.root.rotation.y = side * -0.25;
         if (!old?.friend) this.scene.add(friend.root);
@@ -244,7 +276,7 @@ export class Island {
                 this.decor.set(item.id, d); this.scene.add(mesh);
                 this.shadows(this.busy ? 0 : 0.6);
             } else if (d.item === item) continue;
-            const wet = swims(item.item), h = ground(item.x, item.y);
+            const wet = swims(item.item), h = this.land.ground(item.x, item.y);
             d.item = item;
             d.mesh.position.set(toX(item.x), wet ? Math.max(h - 0.02, -0.03) : Math.max(h, -0.04), toZ(item.y));
             this.shadows();
@@ -265,6 +297,13 @@ export class Island {
         while (this.sparks.length > 80) this.sparks.shift();
     }
 
+    /** The small cloud waters the flowers */
+    private pour() {
+        const r = this.guests.rain;
+        if (!r) return;
+        r.tapped = seconds(); this.burst(tmp.copy(r.mesh.position).setY(r.mesh.position.y + 0.3), 12);
+    }
+
     // ---- Foxi ----
 
     setFox(mood: Mood) {
@@ -277,7 +316,7 @@ export class Island {
 
     /** One big jump over all roofs to a place on the map */
     private leap(x: number, y: number) {
-        const to = new Vector3(toX(x), ground(x, y), toZ(y)), way = to.distanceTo(this.foxAt);
+        const to = new Vector3(toX(x), this.land.ground(x, y), toZ(y)), way = to.distanceTo(this.foxAt);
         if (way < 0.4) return;
         this.foxJump = { from: this.foxAt.clone(), to, start: seconds() + 0.1, length: 0.55 + way * 0.07 };
     }
@@ -287,12 +326,12 @@ export class Island {
     /** Looks at one place from near; `covered` is the part of the picture hidden by the sheet at the bottom */
     lookAt(id: string | null, covered = 0) {
         this.focus = id; this.covered = covered;
-        if (id) { const p = PLACES.find(x => x.id === id); this.tilt = 0; if (p && p.chapter <= this.open) this.leap(p.x - (p.x > 290 ? -1 : 1) * 44, p.y + 22); }
+        if (id) { const p = this.land.places.find(x => x.id === id); this.tilt = 0; if (p && p.chapter <= this.open) this.leap(p.x - Math.sign(this.land.friendAt(p)[0] - p.x) * 44, p.y + 22); }
         this.wake();
     }
 
     private aim(dt: number) {
-        const v = this.view, p = this.focus ? PLACES.find(x => x.id === this.focus) : null, k = 1 - Math.exp(-dt * 4.2);
+        const v = this.view, { places, ground } = this.land, p = this.focus ? places.find(x => x.id === this.focus) : null, k = 1 - Math.exp(-dt * 4.2);
         if (!this.drag) { this.spin *= Math.exp(-dt * 3); this.yaw += this.spin * dt; if (Math.abs(this.yaw) > 0.95) this.yaw = mix(this.yaw, Math.sign(this.yaw) * 0.95, 1 - Math.exp(-dt * 6)); }
         let yaw = this.yaw, pitch = clamp(this.rest.pitch + this.tilt, 16, 74), dist = this.rest.dist, shift = 0;
         tmp.copy(this.rest.at);
@@ -301,7 +340,7 @@ export class Island {
             tmp.set(toX(p.x), h + top * 0.46, toZ(p.y) + 0.12);
             yaw = (p.x > 200 ? -0.2 : 0.2) + this.yaw * 0.6; 
             // From higher up when another house stands in front of this one
-            pitch = PLACES.some(o => this.houses.has(o.id) && Math.abs(o.x - p.x) < 62 && o.y > p.y + 15 && o.y < p.y + 135) ? 44 : 27;
+            pitch = places.some(o => this.houses.has(o.id) && Math.abs(o.x - p.x) < 62 && o.y > p.y + 15 && o.y < p.y + 135) ? 44 : 27;
             const aspect = this.size.w / this.size.h, free = 1 - this.covered, half = Math.tan((this.camera.fov / 2) * RAD);
             dist = Math.max((top * 0.86 + 0.55) / (half * free), 1.7 / (half * aspect));
             shift = this.covered / 2;
@@ -317,9 +356,7 @@ export class Island {
     /** Finds the nearest distance from which the whole island fits */
     private fit() {
         const { w, h } = this.size, aspect = w / h, cam = new PerspectiveCamera(this.camera.fov, aspect, 0.5, 160), pitch = mix(43, 31, smooth(0.75, 1.9, aspect)), a = pitch * RAD, at = new Vector3(0, 0.4, 0);
-        const points: Vector3[] = [];
-        for (let i = 0; i < 24; i++) { const t = (i / 24) * Math.PI * 2; points.push(new Vector3(Math.cos(t) * 4.75, 0, -0.32 + Math.sin(t) * 6.05)); }
-        points.push(new Vector3(-4.35, 0, 5.7), new Vector3(4.35, 0, 5.7), new Vector3(0.1, 1.75 + 2.7, -5.1), new Vector3(3.5, 3, -4.1), new Vector3(-3.4, 2.7, -3.5));
+        const points = this.land.frame();
         const top = 1 - 2 * Math.min(0.13, 62 / h), bottom = -0.965, side = 0.985;
         for (let j = 0; j < 4; j++) {
             let lo = 8, hi = 70, up = 0, down = 0;
@@ -350,8 +387,9 @@ export class Island {
 
     label(id: string, el: HTMLElement | null) {
         if (!el) { this.labels.delete(id); return; }
-        const at = new Vector3(), p = PLACES.find(x => x.id === id);
-        if (p) { const h = ground(p.x, p.y), built = this.world?.built[id]; at.set(toX(p.x), h + (built ? TOP[id] * HOUSE * 0.5 : 0.52), toZ(p.y)); }
+        const at = new Vector3(), p = this.land.places.find(x => x.id === id);
+        if (id === 'balloon') { const [x, y, h] = this.land.dock; at.set(toX(x), h + 0.8, toZ(y)); }
+        if (p) { const h = this.land.ground(p.x, p.y), built = this.world?.built[id]; at.set(toX(p.x), h + (built ? TOP[id] * HOUSE * 0.5 : 0.52), toZ(p.y)); }
         this.labels.set(id, { el, at });
         this.wake();
     }
@@ -404,7 +442,7 @@ export class Island {
             if (this.decorating) { const at = this.groundUnder(e); if (this.picked !== null && at) this.hooks.move(this.picked, at[0], at[1]); return; }
             if ((e.target as Element).closest?.('button')) return;
             const hit = this.hit(e);
-            if (hit === 'fox') this.hooks.fox(); else if (hit) { const h = this.houses.get(hit); if (h) h.tapped = seconds(); this.hooks.place(hit); }
+            if (hit === 'fox') this.hooks.fox(); else if (hit === 'balloon') this.hooks.travel(); else if (hit === 'rain') this.pour(); else if (hit) { const h = this.houses.get(hit); if (h) h.tapped = seconds(); this.hooks.place(hit); }
         };
         on('pointerup', e => end(e, true));
         on('pointercancel', e => end(e, false));
@@ -424,9 +462,11 @@ export class Island {
         let best: string | null = null, near = Infinity;
         const test = (id: string, at: Vector3, r: number) => { const d = ray.intersectSphere({ center: at, radius: r } as never, tmp2); if (d) { const far = d.distanceTo(ray.origin); if (far < near) { near = far; best = id; } } };
         test('fox', tmp.copy(this.foxAt).setY(this.foxAt.y + 0.55), 0.55);
-        for (const p of PLACES) {
+        if (this.guests.balloon) test('balloon', tmp.copy(this.guests.balloon.position).setY(this.guests.balloon.position.y + 0.8), 0.72);
+        if (this.guests.rain) test('rain', this.guests.rain.mesh.position, 0.6);
+        for (const p of this.land.places) {
             if (p.chapter > this.open) continue;
-            const h = ground(p.x, p.y), built = this.houses.has(p.id);
+            const h = this.land.ground(p.x, p.y), built = this.houses.has(p.id);
             tmp.set(toX(p.x), h + (built ? 0.7 : 0.25), toZ(p.y)); test(p.id, tmp, built ? 0.92 : 0.8);
             if (built && TOP[p.id] > 2.3) test(p.id, tmp.setY(h + TOP[p.id] * HOUSE - 0.6), 0.55);
             const f = this.houses.get(p.id)?.friendAt; if (f) test(p.id, tmp.copy(f).setY(f.y + 0.4), 0.42);
@@ -447,12 +487,12 @@ export class Island {
 
     private groundUnder(e: { clientX: number; clientY: number }): [number, number] | null {
         const ray = this.rayFrom(e);
-        let level = 0.4;
-        for (let i = 0; i < 8; i++) {
-            const t = (level - ray.origin.y) / ray.direction.y;
-            if (t < 0) return null;
-            tmp.copy(ray.direction).multiplyScalar(t).add(ray.origin);
-            level = mix(level, Math.max(0, ground(...toMap(tmp.x, tmp.z))), 0.7);
+        if (ray.direction.y > -0.02) return null;
+        // Walks down along the line of sight until it meets the ground or the sea
+        let far = (3 - ray.origin.y) / ray.direction.y;
+        for (let i = 0; i < 220; i++, far += 0.05) {
+            tmp.copy(ray.direction).multiplyScalar(far).add(ray.origin);
+            if (tmp.y <= Math.max(0, this.land.ground(...toMap(tmp.x, tmp.z)))) break;
         }
         const [x, y] = toMap(tmp.x, tmp.z);
         return [Math.round(clamp(x, 15, 385)), Math.round(clamp(y, 60, 560))];
@@ -497,6 +537,7 @@ export class Island {
     }
 
     private animate(t: number, dt: number) {
+        const { ground } = this.land;
         this.time.value = t % 1000;
         let shade = 0, light = 0, puff = 0;
         const blob = (at: Vector3, r: number) => { if (shade < 16) this.shades.setMatrixAt(shade++, m4.makeScale(r, 1, r).setPosition(at.x, at.y + 0.025, at.z)); };
@@ -506,12 +547,7 @@ export class Island {
             nr++;
             const age = t - h.born, s = HOUSE * (age < 0.75 ? Math.max(0.01, back(age / 0.75)) : 1), nudge = t - h.tapped, sq = nudge > 0 && nudge < 0.5 ? Math.sin(nudge * 6.28 * 2) * 0.045 * (1 - nudge * 2) : 0;
             h.group.scale.set(s * (1 + sq), s * (1 - sq), s * (1 + sq));
-            for (const { name, mesh } of h.moving) {
-                if (name === 'sails') mesh.rotation.z = -t * 0.7;
-                else if (name === 'swing') mesh.rotation.x = Math.sin(t * 1.9) * 0.42;
-                else if (name === 'beam') mesh.rotation.y = t * 0.6;
-                else { mesh.rotation.y = Math.sin(t * 0.8) * 0.5; mesh.scale.setScalar(1 + Math.sin(t * 2.2) * 0.05); }
-            }
+            for (const { part, mesh } of h.moving) settle(mesh, part, t);
             if (h.smoke) for (let i = 0; i < 3; i++) { const k = (t * 0.28 + i / 3 + nr * 0.2) % 1, r = (0.05 + k * 0.1) * (1 - smooth(0.7, 1, k)); if (puff < 12) this.smoke.setMatrixAt(puff++, m4.makeScale(r, r, r).setPosition(h.smoke.x + Math.sin(k * 4 + i) * 0.06 + k * 0.16, h.smoke.y + k * 0.75, h.smoke.z)); }
             if (h.friend && h.friendAt) this.live(h.friend, h.friendAt, t + nr * 1.7, h.tapped, this.wishes === `${id}true`, blob, FRIEND * h.friend.size * (age < 1 ? back((age - 0.25) / 0.6) : 1));
             if (h.stage >= 3) for (let i = 0; i < 4; i++) { const k = (t * 0.55 + i * 0.25 + nr * 0.13) % 1, a = i * 2.1 + nr + Math.floor(t * 0.55 + i * 0.25 + nr * 0.13) * 1.3, g = h.group.position; spark(g.x + Math.cos(a) * 0.95, g.y + 0.5 + ((i * 0.37 + a) % 1) * TOP[id] * HOUSE * 0.8, g.z + 0.35 + Math.sin(a) * 0.55, Math.sin(k * Math.PI) * 0.11, k * 1.6); }
@@ -543,6 +579,15 @@ export class Island {
             m.mesh.position.set(k * k * 5 * (c % 2 ? 1 : -1), k * 2.6, 0); this.plain.opacity = 1 - smooth(0.35, 1, k);
             if (k >= 1) { this.scene.remove(m.mesh); m.mesh.geometry.dispose(); this.mist.delete(c); this.plain.opacity = 1; }
         }
+        for (const b of this.bridges.values()) { const k = clamp((t - b.born) / 0.9); b.mesh.visible = k > 0; if (k < 1) b.mesh.position.y = (1 - back(k)) * -0.8; else b.mesh.position.y = 0; }
+        const { balloon: ball, rain, islet } = this.guests;
+        if (ball) { ball.position.y = this.land.dock[2] + Math.sin(t * 0.9) * 0.09; ball.rotation.set(Math.sin(t * 0.7) * 0.025, Math.sin(t * 0.3) * 0.35 + 0.3, Math.sin(t * 0.55) * 0.03); }
+        if (rain) {
+            const wet = t - rain.tapped < 2.4, k = (t * (wet ? 1.7 : 0.8)) % 1, hop = wet ? Math.abs(Math.sin((t - rain.tapped) * 6)) * 0.12 * (1 - (t - rain.tapped) / 2.4) : 0;
+            rain.mesh.position.set(toX(210) + Math.sin(t * 0.32) * 0.4, 1.9 + Math.sin(t * 1.1) * 0.08 + hop, toZ(350) + Math.sin(t * 0.21) * 0.3); rain.mesh.rotation.y = this.view.yaw * 0.8 + Math.sin(t * 0.5) * 0.15;
+            rain.drops.position.copy(rain.mesh.position).y -= 0.25 + k * 0.5; rain.drops.scale.setScalar(Math.sin(Math.PI * k) * (wet ? 1.35 : 0.9) + 0.001);
+        }
+        if (islet) { islet.position.y = ISLET[1] + Math.sin(t * 0.5) * 0.1; islet.rotation.y = Math.sin(t * 0.2) * 0.25; for (let i = 0; i < 6; i++) { const k = (t * 0.45 + i / 6) % 1, a = i * 2.4 + Math.floor(t * 0.45 + i / 6) * 1.7; spark(islet.position.x + Math.cos(a) * 1.25, islet.position.y + 0.5 + Math.sin(a * 1.3) * 0.75, islet.position.z + 1, Math.sin(k * Math.PI) * 0.17, k * 1.6); } }
         for (const cloud of this.clouds) cloud.position.x = cloud.userData.home + Math.sin(t * 0.05 + cloud.userData.home) * 1.4;
         for (let i = this.sparks.length - 1; i >= 0; i--) {
             const p = this.sparks[i], age = t - p.born;

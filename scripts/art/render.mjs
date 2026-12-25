@@ -15,6 +15,12 @@ const HOUSES = { house: 'haus', garden: 'garten', bakery: 'baeckerei', pond: 'te
 const ITEMS = ['🌷', '🍄', '🌲', '🌳', '🌴', '🪨', '🐚', '🦋', '🐞', '🎈', '🏮', '⛲', '🛶', '⛵', '🦢', '⛺', '🎠', '🌈', '🧀', '🌻', '🥨', '🪷', '🪁', '📚', '🍦', '🌿', '🎐', '⚓', '🔭', '🎉'];
 const CLOTHES = { scarf: 'neck', bow: 'neck', cape: 'neck', medal: 'neck', glasses: 'face', sunglasses: 'face', stars: 'face', party: 'hat', cap: 'hat', flowers: 'hat', pirate: 'hat', wizard: 'hat', astronaut: 'hat', crown: 'hat' };
 
+// The second island, all in one folder that is not part of the first download (see vite.config.ts)
+const CLOUD_FRIENDS = { sheep: 'lotte', hippo: 'hugo', duck: 'emma', elephant: 'toni', lion: 'leo', dog: 'paul', raccoon: 'klecks', turtle: 'trudi', monkey: 'coco', sloth: 'gustav', giraffe: 'greta', unicorn: 'stella' };
+const CLOUD_HOUSES = { woolhouse: 'wollstube', teahouse: 'teehaus', post: 'post', bath: 'badehaus', music: 'musik', flight: 'flugschule', atelier: 'malwerkstatt', greenhouse: 'gewaechshaus', circus: 'zirkus', clocktower: 'uhrturm', wheel: 'riesenrad', palace: 'palast' };
+const CLOUD_ITEMS = ['☁️', '🍭', '💎', '🐝', '🕊️', '🌟', '🌙', '🧸', '🚀', '🛸', '🧶', '🫖', '💌', '🪣', '🥁', '🦴', '🎨', '🌵', '🍌', '⏰', '🍿', '🪄'];
+const CLOUD_CLOTHES = { beanie: 'hat', hearts: 'face', pilot: 'hat', rainbow: 'neck', horn: 'hat', wings: 'neck' };
+
 const jobs = [];
 const add = (file, job, name, arg) => jobs.push([file, job, name, arg]);
 const fox = { width: 560, height: 600, quality: 0.8 }, friend = { width: 308, height: 330, quality: 0.76 };
@@ -23,17 +29,28 @@ for (const [id, slot] of Object.entries(CLOTHES)) add(`images/foxi/kleid-${id}.w
 for (const [kind, name] of Object.entries(FRIENDS)) for (const [end, mood, pose] of [['', 'idle', 'stand'], ['-froh', 'happy', 'cheer'], ['-denkt', 'think', 'think']]) add(`images/freunde/freund-${name}${end}.webp`, 'figures', 'figure', { kind, mood, pose, shot: friend });
 for (const [id, name] of Object.entries(HOUSES)) for (const stage of [1, 2, 3]) add(`images/bau/bau-${name}-${stage}.webp`, 'buildings', 'place', { id, stage, shot: { width: 340, height: 340, quality: 0.74 } });
 ITEMS.forEach((item, i) => add(`images/deko/deko-${i + 1}.webp`, 'things', 'item', { item, shot: { width: 180, height: 180, quality: 0.78 } }));
+for (const [id, slot] of Object.entries(CLOUD_CLOTHES)) add(`images/wolken/kleid-${id}.webp`, 'figures', 'figure', { neutral: true, outfit: { [slot]: id }, only: true, shot: fox });
+for (const [kind, name] of Object.entries(CLOUD_FRIENDS)) for (const [end, mood, pose] of [['', 'idle', 'stand'], ['-froh', 'happy', 'cheer'], ['-denkt', 'think', 'think']]) add(`images/wolken/freund-${name}${end}.webp`, 'figures', 'figure', { kind, mood, pose, shot: friend });
+for (const [id, name] of Object.entries(CLOUD_HOUSES)) for (const stage of [1, 2, 3]) add(`images/wolken/bau-${name}-${stage}.webp`, 'buildings', 'place', { id, stage, shot: { width: 340, height: 340, quality: 0.74 } });
+for (const [name, height] of [['ballon', 700], ['insel', 420], ['wolke', 420], ['wolke-froh', 420], ['regenbogen', 420]]) add(`images/wolken/${name}.webp`, 'journey', 'scene', { name, shot: { width: 560, height, quality: 0.78 } });
+CLOUD_ITEMS.forEach((item, i) => add(`images/wolken/deko-${i + 1}.webp`, 'things', 'item', { item, shot: { width: 180, height: 180, quality: 0.78 } }));
 for (const [file, size, type] of [['apple-touch-icon.png', 180, 'image/png'], ['pwa-192x192.png', 192, 'image/png'], ['favicon-32x32.png', 32, 'image/png'], ['favicon-16x16.png', 16, 'image/png'], ['pwa-512x512.webp', 512, 'image/webp']]) add(file, 'figures', 'icon', { shot: { width: size, height: size, type, frames: 40, paper: size < 40 ? undefined : ['#ffd27a', '#ff8a3d'] } });
 for (const name of ['gans', 'qualle', 'kamm', 'buerste', 'esel', 'erbse', 'bohne']) add(`images/wort/wort-${name}.webp`, 'words', 'word', { name, shot: { width: 220, height: 220, quality: 0.8 } });
 add('images/menue/wiese.webp', 'games', 'meadow', { shot: { width: 1600, height: 440, quality: 0.72 } });
 add('images/menue/wolke.webp', 'games', 'sky', { shot: { width: 360, height: 220, quality: 0.7 } });
 
-// Foxi's island for the start page, until the child has seen the own one
+// Foxi's islands for the start page, until the child has seen the own one
+const home = Object.fromEntries(Object.keys(HOUSES).map(id => [id, 2])), upTo = (n, stage) => Object.fromEntries(Object.keys(CLOUD_HOUSES).slice(0, n).map(id => [id, stage]));
 const ISLANDS = {
+    'wolken-sturm': { isle: 'cloud', built: home, decor: [], story: 5, cloud: { decor: [], story: 1 } },
+    'wolken-mitte': { isle: 'cloud', built: { ...home, ...upTo(6, 1) }, decor: [], story: 5, cloud: { decor: [{ id: 1, item: '🍭', x: 150, y: 512 }], story: 3 } },
+    'wolken-fertig': { isle: 'cloud', built: { ...home, ...upTo(12, 2) }, decor: [], story: 5, cloud: { decor: [{ id: 1, item: '🍭', x: 150, y: 512 }, { id: 2, item: '🎈', x: 262, y: 516 }, { id: 3, item: '🌟', x: 250, y: 470 }], story: 5 } },
     'insel-sturm': { built: {}, decor: [], story: 1 },
     'insel-mitte': { built: Object.fromEntries(Object.keys(HOUSES).slice(0, 6).map(id => [id, 1])), decor: [{ id: 1, item: '⛵', x: 364, y: 548 }], story: 2 },
     'insel-fertig': { built: Object.fromEntries(Object.keys(HOUSES).map(id => [id, 2])), decor: [{ id: 1, item: '⛵', x: 364, y: 548 }, { id: 2, item: '🌈', x: 118, y: 330 }, { id: 3, item: '⛲', x: 262, y: 502 }], story: 5 },
 };
+
+const fileOf = name => `images/${name.startsWith('wolken') ? 'wolken' : 'insel'}/${name}.webp`;
 
 const profile = mkdtempSync(join(tmpdir(), 'mathkids-art-')), port = 9400 + (process.pid % 200);
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--enable-gpu', '--ignore-gpu-blocklist', '--force-color-profile=srgb', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : []), 'about:blank'], { stdio: 'ignore' });
@@ -59,7 +76,7 @@ try {
         const url = await run(`studio.run(${JSON.stringify(job)}, ${JSON.stringify(name)}, ${JSON.stringify(arg)})`), data = Buffer.from(url.split(',')[1], 'base64'), to = join(OUT, file);
         mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, data); sum += data.length;
     }
-    for (const [name, world] of Object.entries(ISLANDS)) if (mine === 0 && `images/insel/${name}`.includes(only)) {
+    for (const [name, world] of Object.entries(ISLANDS)) if (mine === 0 && fileOf(name).includes(only)) {
         const go = JSON.stringify({ spent: 0, bag: {}, clothes: [], outfit: {}, wish: null, ...world });
         await run(`localStorage.setItem('mathkids_world', ${JSON.stringify(go)}); localStorage.setItem('mathkids_lang', 'none'); location.href = '/insel?insel=3d&hell'`);
         await wait(500);
@@ -67,7 +84,7 @@ try {
         for (let i = 0; i < 300 && !there; i++) { await wait(200); there = await run("!!document.querySelector('.isle3d.is-there') && !!window.island").catch(() => false); }
         if (!there) throw new Error('The 3D island did not start');
         await wait(1500);
-        const data = Buffer.from((await run('window.island.picture(1000, 620, 0.78)')).split(',')[1], 'base64'), to = join(OUT, `images/insel/${name}.webp`);
+        const data = Buffer.from((await run('window.island.picture(1000, 620, 0.78)')).split(',')[1], 'base64'), to = join(OUT, fileOf(name));
         mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, data); sum += data.length;
     }
     console.log(`${list.length} pictures, ${Math.round(sum / 1024)} KB`);

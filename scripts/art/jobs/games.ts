@@ -2,8 +2,9 @@
 import { Box2, Color, Group, Mesh, type Object3D, Shape, Vector2 } from 'three';
 import { Font, type FontData } from 'three/examples/jsm/loaders/FontLoader.js';
 import letters from 'three/examples/fonts/droid/droid_sans_bold.typeface.json';
-import { building, bush, flower } from '../../../src/world3d/buildings';
+import { building } from '../../../src/world3d/buildings';
 import { type CritterKind, Figure, type Mood, POSES, type PoseName } from '../../../src/world3d/figures';
+import { bush, flower } from '../../../src/world3d/houseparts';
 import { heartShape, Kit, type PartOptions, smooth, starShape, type Vec } from '../../../src/world3d/kit';
 import { thing } from '../../../src/world3d/things';
 import { type Shot, shoot, skin, withFur } from '../studio';

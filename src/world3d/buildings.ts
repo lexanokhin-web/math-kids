@@ -1,69 +1,10 @@
 import { Shape } from 'three';
+import { awning, type Building, bush, cone, door, type Draw, flag, FLAGS, flower, gable, GLASS, GOLD, lamp, roundWin, WHITE, win, WOOD, WOOD_D } from './houseparts';
+import { CLOUD_DRAW, CLOUD_FRONT, CLOUD_TOP } from './cloudbuildings';
 import { blend, Kit, smooth, starShape, type Vec } from './kit';
 
-/** Every building stands on y = 0, looks towards +z and is about 2.2 units wide */
-export interface Building {
-    base: Kit;
-    /** Parts that move on the live island: name, place of the joint, shapes */
-    moving: { name: 'sails' | 'swing' | 'star' | 'beam'; at: Vec; kit: Kit }[];
-    /** Where smoke comes out */
-    smoke?: Vec;
-}
-
-const GOLD = '#ffc62e', WHITE = '#ffffff', GLASS = '#a8dcf7', WOOD = '#b9784a', WOOD_D = '#8a5430';
-const FLAGS = ['#f0565b', '#ffd04a', '#4d9bf5', '#4cc27a'];
-
-const win = (k: Kit, x: number, y: number, z: number, w = 0.3, h = 0.34, turn = 0) => k.group({ at: [x, y, z], rot: [0, turn, 0] }, () => {
-    k.box(w + 0.1, h + 0.1, 0.07, WHITE, { round: 0.03 });
-    k.box(w, h, 0.05, GLASS, { at: [0, 0, 0.025], round: 0.012, gloss: true, glow: 1 });
-    k.box(0.03, h, 0.03, WHITE, { at: [0, 0, 0.045], round: 0.008 }); k.box(w, 0.03, 0.03, WHITE, { at: [0, 0, 0.045], round: 0.008 });
-    k.box(w + 0.16, 0.05, 0.12, WHITE, { at: [0, -h / 2 - 0.06, 0.03], round: 0.02 });
-});
-const roundWin = (k: Kit, x: number, y: number, z: number, r = 0.15, turn = 0) => k.group({ at: [x, y, z], rot: [0, turn, 0] }, () => {
-    k.ring(r + 0.02, 0.04, WHITE); k.rod(r, r, 0.05, GLASS, { at: [0, 0, -0.02], rot: [90, 0, 0], gloss: true, glow: 1 });
-    k.box(0.025, r * 2, 0.025, WHITE, { at: [0, 0, 0.03] }); k.box(r * 2, 0.025, 0.025, WHITE, { at: [0, 0, 0.03] });
-});
-const arch = (w: number, h: number) => { const s = new Shape(), r = w / 2; s.moveTo(-r, 0); s.lineTo(r, 0); s.lineTo(r, h - r); s.absarc(0, h - r, r, 0, Math.PI, false); s.lineTo(-r, 0); return s; };
-const door = (k: Kit, x: number, z: number, w = 0.38, h = 0.62, color = '#8a4b1c', y = 0) => k.group({ at: [x, y, z] }, () => {
-    k.plate(arch(w + 0.12, h + 0.07), 0.07, WHITE, { bevel: 0.02 });
-    k.plate(arch(w, h), 0.07, color, { at: [0, 0, 0.03], bevel: 0.015 });
-    k.ball(0.032, '#ffd84d', { at: [w * 0.28, h * 0.42, 0.085], gloss: true });
-    k.box(w + 0.24, 0.06, 0.22, '#d8cfc2', { at: [0, 0.03, 0.1], round: 0.02 });
-});
-export const flower = (k: Kit, x: number, z: number, color: string, h = 0.26, y = 0, size = 1) => k.group({ at: [x, y, z] }, () => {
-    k.rod(0.016, 0.013, h, '#3fa35c'); k.ball(0.05, '#4cc27a', { at: [0.045, h * 0.4, 0], scale: [1.2, 0.35, 0.7], rot: [0, 0, 28] });
-    k.group({ at: [0, h, 0.01], rot: [-38, 0, 0], scale: size }, () => {
-        for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; k.ball(0.052, color, { at: [Math.cos(a) * 0.062, Math.sin(a) * 0.062, 0], scale: [1, 1, 0.5] }); }
-        k.ball(0.042, '#fff3b0', { at: [0, 0, 0.02], scale: [1, 1, 0.7] });
-    });
-});
-export const bush = (k: Kit, x: number, z: number, s = 1, color = '#58bd6a') => {
-    k.ball(0.2 * s, color, { at: [x, 0.14 * s, z], scale: [1.15, 0.9, 1], fur: 0.35 }); k.ball(0.14 * s, color, { at: [x + 0.19 * s, 0.1 * s, z + 0.05 * s], fur: 0.35 }); k.ball(0.13 * s, color, { at: [x - 0.18 * s, 0.09 * s, z + 0.06 * s], fur: 0.35 });
-};
-/** Two thick slabs leaning on each other; the ridge runs from front to back */
-const gable = (k: Kit, w: number, d: number, y: number, h: number, color: string, gold: boolean, cap = color) => {
-    const half = w / 2, len = Math.hypot(half, h) + 0.08, deg = (Math.atan2(h, half) * 180) / Math.PI;
-    k.both(() => k.group({ at: [half / 2 + 0.01, y + h / 2, 0], rot: [0, 0, -deg] }, () => {
-        k.box(len, 0.13, d, color, { round: 0.05, gloss: gold });
-        for (let i = 0; i < 4; i++) k.box(0.05, 0.035, d + 0.02, cap, { at: [-len / 2 + (len * (i + 0.75)) / 4, 0.066, 0], round: 0.015, gloss: gold });
-    }));
-    k.rod(0.075, 0.075, d + 0.06, cap, { at: [0, y + h + 0.05, -d / 2 - 0.03], rot: [90, 0, 0], gloss: gold });
-};
-const awning = (k: Kit, w: number, y: number, z: number, a: string, b: string, out = 0.42, count = 6) => {
-    const step = w / count;
-    for (let i = 0; i < count; i++) k.group({ at: [-w / 2 + step * (i + 0.5), y, z], rot: [30, 0, 0] }, () => {
-        k.box(step * 1.01, 0.055, out, i % 2 ? b : a, { at: [0, 0, out / 2], round: 0.015 });
-        k.rod(step / 2, step / 2, 0.055, i % 2 ? b : a, { at: [0, -0.0275, out], detail: 0.8 });
-    });
-};
-const cone = (k: Kit, x: number, y: number, z: number, r: number, h: number, color: string, gold: boolean) => {
-    k.lathe([[0.001, 0], [r * 0.92, 0], [r, 0.03], [r * 0.96, 0.07], [r * 0.42, h * 0.55], [0.03, h], [0.001, h + 0.02]], color, { at: [x, y, z], gloss: gold, detail: 1.2 });
-    k.ball(0.055, GOLD, { at: [x, y + h + 0.03, z], gloss: true });
-};
-const flag = (k: Kit, x: number, y: number, z: number, color: string, h = 0.42) => { k.rod(0.018, 0.014, h, '#e9e3da', { at: [x, y, z] }); k.plate([[0, 0], [0.28, -0.075], [0, -0.16]], 0.03, color, { at: [x + 0.012, y + h - 0.01, z], bevel: 0.008 }); };
-const lamp = (k: Kit, x: number, z: number) => { k.rod(0.055, 0.04, 0.06, '#5b6b8f', { at: [x, 0, z] }); k.rod(0.022, 0.018, 0.62, '#5b6b8f', { at: [x, 0.04, z] }); k.ball(0.085, '#fff0b8', { at: [x, 0.74, z], glow: 1.4, gloss: true }); k.lathe([[0.001, 0.05], [0.1, 0], [0.11, 0.02], [0.03, 0.09], [0.001, 0.1]], '#5b6b8f', { at: [x, 0.78, z] }); };
-
-const DRAW: Record<string, (k: Kit, gold: boolean, b: Building) => void> = {
+const DRAW: Draw = {
+    ...CLOUD_DRAW,
     house(k, gold, b) {
         const wall = '#fff1da', roof = gold ? GOLD : '#f2703a';
         k.box(1.72, 0.14, 1.46, '#d8cfc2', { at: [0, 0.07, 0], round: 0.05 });
@@ -241,8 +182,8 @@ const DRAW: Record<string, (k: Kit, gold: boolean, b: Building) => void> = {
     },
 };
 /** Height of the top, for the bubble above the building and for the camera */
-export const TOP: Record<string, number> = { house: 2.15, garden: 1.45, bakery: 2.4, pond: 1.2, playground: 2.05, library: 2.2, icecream: 2.55, treehouse: 2.85, windmill: 2.6, lighthouse: 3, observatory: 2.1, castle: 3.6 };
-const FRONT: Record<string, number> = { treehouse: 1.0, pond: 1.12, garden: 0.98, playground: 1.02 };
+export const TOP: Record<string, number> = { house: 2.15, garden: 1.45, bakery: 2.4, pond: 1.2, playground: 2.05, library: 2.2, icecream: 2.55, treehouse: 2.85, windmill: 2.6, lighthouse: 3, observatory: 2.1, castle: 3.6, ...CLOUD_TOP };
+const FRONT: Record<string, number> = { treehouse: 1.0, pond: 1.12, garden: 0.98, playground: 1.02, ...CLOUD_FRONT };
 
 export function building(id: string, stage: number, fine = 1): Building {
     const k = new Kit(fine), out: Building = { base: k, moving: [] };

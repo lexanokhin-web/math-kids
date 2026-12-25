@@ -1,12 +1,14 @@
+import { CLOUD_THINGS } from './cloudthings';
 import { Kit, smooth, type Vec } from './kit';
 
 /** Decorations the child places on the island: standing on y = 0, about 1 unit tall */
-interface Thing { draw: (k: Kit) => void; /** Compared to 1 unit */ size?: number; /** Swims: is drawn at sea level */ swims?: boolean; /** Bobs up and down */ floats?: number }
+export interface Thing { draw: (k: Kit) => void; /** Compared to 1 unit */ size?: number; /** Swims: is drawn at sea level */ swims?: boolean; /** Bobs up and down */ floats?: number }
 
 const leaf = (k: Kit, points: Vec[], r: number, color: string) => k.tube(points, t => r * Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.88)), color, { scale: [1, 1, 1] });
 const pages = (k: Kit, w: number, h: number, d: number, color: string, at: Vec, turn = 0) => k.group({ at, rot: [0, turn, 0] }, () => { k.box(w, h, d, color, { round: 0.03 }); k.box(w - 0.06, h * 0.62, d, '#fff8e8', { at: [0.04, 0, 0.02], round: 0.015 }); });
 
 const THINGS: Record<string, Thing> = {
+    ...CLOUD_THINGS,
     '🌷': { size: 0.75, draw: k => { for (const [x, z, h, c] of [[0, 0.04, 0.62, '#ff5f7e'], [-0.2, -0.06, 0.48, '#ffc93d'], [0.2, -0.05, 0.5, '#b98cf0']] as const) { k.rod(0.026, 0.02, h, '#3fa35c', { at: [x, 0, z] }); for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; k.ball(0.09, c, { at: [x + Math.cos(a) * 0.052, h + 0.1, z + Math.sin(a) * 0.052], scale: [0.72, 1.5, 0.72] }); } leaf(k, [[x, 0, z], [x + 0.1, 0.2, z + 0.06], [x + 0.15, 0.42, z + 0.1]], 0.05, '#4cc27a'); leaf(k, [[x, 0, z], [x - 0.1, 0.18, z + 0.05], [x - 0.16, 0.34, z + 0.07]], 0.045, '#4cc27a'); } } },
     '🍄': { size: 0.8, draw: k => { for (const [x, z, s] of [[0, 0, 1], [0.36, 0.12, 0.55]]) k.group({ at: [x, 0, z], scale: s }, () => { k.lathe([[0.17, 0], [0.2, 0.06], [0.13, 0.3], [0.12, 0.42]], '#fff3e0'); k.lathe([[0.001, 0.38], [0.36, 0.36], [0.42, 0.42], [0.36, 0.6], [0.2, 0.76], [0.001, 0.8]], '#f0474f', { detail: 1.3 }); for (const [a, r, y] of [[0.4, 0.3, 0.63], [1.7, 0.33, 0.6], [2.9, 0.3, 0.64], [4.2, 0.32, 0.6], [5.4, 0.28, 0.66], [0, 0, 0.79]]) k.ball(0.066, '#ffffff', { at: [Math.sin(a) * r, y, Math.cos(a) * r], scale: [1, 0.55, 1] }); }); } },
     '🌲': { size: 1.35, draw: k => { k.rod(0.1, 0.09, 0.3, '#8a5430'); for (const [y, r, h, c] of [[0.18, 0.46, 0.5, '#2f9a5c'], [0.46, 0.37, 0.44, '#3aab68'], [0.72, 0.27, 0.42, '#48bd77']] as const) k.lathe([[0.001, y], [r * 0.92, y], [r, y + 0.04], [r * 0.5, y + h * 0.5], [0.02, y + h], [0.001, y + h + 0.01]], c, { fur: 0.3 }); } },

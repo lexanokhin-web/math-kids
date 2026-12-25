@@ -25,20 +25,24 @@
 .island .sky { fill: #bfe8f8; } .island .sea { fill: #6cc3ee; } .island .grass { fill: #8fd68a; } .island .grass-light { fill: #a9e2a0; }
 .island.is-evening .sky { fill: #ffd3b0; } .island.is-evening .sea { fill: #6fa9d9; }
 .island.is-night .sky { fill: #2b376f; } .island.is-night .sea { fill: #35579d; } .island.is-night .grass { fill: #6fb98a; } .island.is-night .grass-light { fill: #83c79a; }
+.island.on-cloud .sky { fill: #dfe6ff; } .island.on-cloud.is-evening .sky { fill: #ffd8cf; } .island.on-cloud.is-night .sky { fill: #4a4b9a; } .cloud-sea { fill: #fff; opacity: 0.75; } .is-night .cloud-sea { fill: #7f82cf; }
 .win { fill: #9fd6f7; } .is-night .win, .is-evening .win { fill: #ffe27a; }
 .tappable { cursor: pointer; }
-.tappable:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+.tappable:focus-visible, .decor:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
 .friend { animation: bob 2.2s ease-in-out infinite; transform-box: fill-box; }
 .cloud-drift { animation: drift 40s linear infinite alternate; }
 .waves { animation: drift 5s ease-in-out infinite alternate; --far: 14px; }
 .fog { animation: fog 6s ease-in-out infinite alternate; }
 .spin { animation: spin 9s linear infinite; }
+.spin.is-slow { animation-duration: 40s; } .hover { animation: hover 5s ease-in-out infinite; } .tick { animation: swing 1.1s ease-in-out infinite alternate; transform-origin: 0 -36px; } .drop { animation: drop 1.5s ease-in infinite; }
 .swing { animation: swing 1.6s ease-in-out infinite alternate; transform-origin: -9px -46px; }
 .beam { animation: beam 5s ease-in-out infinite; transform-origin: 0 -68px; }
 .smoke { animation: smoke 3s ease-out infinite; }
 .twinkle { animation: twinkle 1.8s ease-in-out infinite; }
 .bubble, .plot.is-ready .sign { animation: nudge 1.4s ease-in-out infinite; transform-box: fill-box; }
 .pop-in { animation: pop-in 0.7s cubic-bezier(0.2, 1.6, 0.4, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes hover { 50% { translate: 0 -5px; } }
+@keyframes drop { from { opacity: 1; } to { opacity: 0; translate: 0 18px; } }
 @keyframes bob { 50% { translate: 0 -10px; } }
 @keyframes drift { to { transform: translateX(var(--far, 36px)); } }
 @keyframes fog { to { translate: 8px -3px; } }
@@ -57,6 +61,7 @@
 .isle3d:active { cursor: grabbing; }
 .isle3d.is-decorating { touch-action: none; }
 .isle3d.is-evening { background: linear-gradient(#ffc79c, #4a7fc4 60%); } .isle3d.is-night { background: linear-gradient(#141d52, #1f3f86 60%); }
+.isle3d.on-cloud { background: linear-gradient(#e6dcfb, #fbeffa); } .isle3d.on-cloud.is-evening { background: linear-gradient(#f3a58e, #ffdccb); } .isle3d.on-cloud.is-night { background: linear-gradient(#2b2c70, #6a6dbd); }
 .isle3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.5s; }
 .isle3d.is-there canvas { opacity: 1; }
 /* The island as last seen, out of focus, until the real one is ready */
@@ -67,6 +72,7 @@
 .isle3d.is-near button { opacity: 0; pointer-events: none; transition-delay: 0s; }
 .isle-spot { width: max(44px, calc(var(--u, 30) * 1.75px)); height: max(44px, calc(var(--u, 30) * 1.75px)); border-radius: 24px; pointer-events: none; }
 .isle-spot.is-fox { width: max(44px, calc(var(--u, 30) * 0.95px)); height: max(44px, calc(var(--u, 30) * 1.25px)); }
+.isle-spot.is-balloon { width: max(44px, calc(var(--u, 30) * 1.1px)); height: max(56px, calc(var(--u, 30) * 1.6px)); }
 .isle-spot.is-thing { width: 48px; height: 48px; }
 .isle3d button:focus-visible { outline: 4px solid #fff; box-shadow: 0 0 0 8px var(--ink); }
 .isle-sign { display: grid; place-items: center; min-width: 56px; min-height: 48px; cursor: pointer; }
@@ -78,7 +84,16 @@
 
 .world { max-width: 720px; margin: 0 auto; }
 .world-map { position: relative; height: min(145vw, 74dvh, 860px); min-height: 440px; background: #6cc3ee; overflow: hidden; border-radius: 0 0 36px 36px; }
-.world-map:has(.island) { height: auto; min-height: 0; aspect-ratio: 400 / 580; }
+.world-map:has(.island) { height: auto; min-height: 0; aspect-ratio: 400 / 580; } .world-map:has(.on-cloud.island) { aspect-ratio: 400 / 620; background: #dfe6ff; }
+/* The balloon flies: clouds cover the map while the island changes */
+.trip { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; overflow: hidden; background: linear-gradient(#8fa2f7, #d8d3fb 55%, #ffe3ef); animation: trip 2.6s ease both; }
+.trip img { grid-area: 1 / 1; width: min(52%, 270px); height: auto; animation: rise 2.6s cubic-bezier(0.35, 0.1, 0.4, 1) both; } .trip.to-home img { animation-name: sink; }
+.trip p { position: absolute; bottom: 12%; padding: 12px 22px; border-radius: 99px; background: #fff; box-shadow: var(--lift); font-size: 1.1875rem; font-weight: 900; text-align: center; }
+.trip i { position: absolute; width: 150%; height: 34%; left: -25%; top: -40%; border-radius: 50%; background: radial-gradient(closest-side, #fff 45%, rgb(255 255 255 / 0)); animation: pass 2.6s linear both; } .trip i + i { left: 10%; animation-delay: -0.7s; } .trip.to-home i { animation-direction: reverse; }
+@keyframes trip { 0%, 100% { opacity: 0; } 22%, 78% { opacity: 1; } }
+@keyframes rise { from { transform: translateY(70%) rotate(-5deg) scale(0.8); } 55% { transform: rotate(4deg); } to { transform: translateY(-60%) rotate(-3deg) scale(1.05); } }
+@keyframes sink { from { transform: translateY(-70%) rotate(5deg) scale(1.05); } 55% { transform: rotate(-4deg); } to { transform: translateY(60%) rotate(3deg) scale(0.8); } }
+@keyframes pass { to { transform: translateY(420%); } }
 .world-top { position: absolute; inset: calc(12px + env(safe-area-inset-top)) 12px auto; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .world-top h1, .world-stars { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 18px; border-radius: 99px; background: rgb(255 255 255 / 0.95); box-shadow: var(--lift); font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .fox-line { position: absolute; left: 50%; bottom: 25%; transform: translateX(-50%); width: max-content; max-width: 78%; padding: 12px 18px; border-radius: 24px; background: #fff; box-shadow: var(--lift); font-size: 1.0625rem; font-weight: 800; text-align: center; animation: pop-in 0.35s; pointer-events: none; }
@@ -87,7 +102,7 @@
 .decor-bar .btn { min-height: 52px; padding: 0 16px 5px; }
 .world-side { display: grid; gap: 12px; padding: 14px 14px 8px; }
 .world-card { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 16px 14px 10px; border: 0; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--card); color: var(--ink); text-align: left; text-decoration: none; }
-button.world-card { cursor: pointer; }
+button.world-card { cursor: pointer; } .world-pic { flex: none; width: 104px; height: auto; margin: -4px 0; }
 .world-card > .critter, .world-thumb { flex: none; width: 84px; } .world-thumb .building-art { width: 100%; height: auto; }
 .world-card > span:last-child, .world-card > .critter + span, .world-card > .world-thumb + span { flex: 1; min-width: 0; }
 .world-card small, .world-card strong { display: block; line-height: 1.25; }
@@ -95,8 +110,8 @@ button.world-card { cursor: pointer; }
 .world-card strong { font-size: 1.1875rem; font-weight: 900; }
 .world-card > svg { flex: none; } .world-card .gift { flex: none; width: 92px; height: auto; margin: -8px -10px -8px 0; animation: nudge 1.4s ease-in-out infinite; }
 .world-card.is-story { background: var(--wissen-soft); box-shadow: var(--rim), inset 0 -4px 0 #cdb8f3, var(--lift); } .world-card.is-gift { background: #fff0c4; box-shadow: var(--rim), inset 0 -4px 0 #ecc766, var(--lift); } .world-card.is-calm { background: #def6e5; box-shadow: var(--rim), inset 0 -4px 0 #b0dfbf, var(--lift); }
-.world-card.is-gift small { color: #6b5312; } .world-card.is-calm small { color: #3e6350; }
-.world-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.world-card.is-gift small { color: #6b5312; } .world-card.is-calm small { color: #3e6350; } .world-card.is-sky { background: #e4e6ff; box-shadow: var(--rim), inset 0 -4px 0 #bfc4f3, var(--lift); } .world-card.is-sky small { color: #4a4f86; }
+.world-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .world-tools.has-four { grid-template-columns: repeat(2, 1fr); }
 .world-tools button { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 2px 13px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: var(--card); font-size: 1rem; font-weight: 900; cursor: pointer; transition: transform 0.1s; }
 .world-tools button:active { transform: translateY(2px); }
 .world-tools .item-art, .world-tools .critter { width: 60px; height: 60px; } .world-tools .critter { width: 56px; }
@@ -104,7 +119,7 @@ button.world-card { cursor: pointer; }
 @media (min-width: 900px) {
   .world { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); align-items: start; gap: 20px; padding: 20px 24px; }
   .world-map { height: calc(100dvh - 40px); min-height: 520px; margin: 0; }
-  .world-map:has(.island) { height: calc(100dvh - 40px); aspect-ratio: auto; }
+  .world-map:has(.island), .world-map:has(.on-cloud.island) { height: calc(100dvh - 40px); aspect-ratio: auto; }
   .world-side { padding: 0; }
 }
 
@@ -118,6 +133,7 @@ button.world-card { cursor: pointer; }
 .modal-card .btn-wide { margin-top: 12px; } .price { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; } .price svg { width: 22px; height: 22px; fill: #fff3c4; color: #8a4a00; }
 .modal-card .modal-sub a { color: var(--math); font-weight: 800; }
 .story-art { height: 210px; display: grid; place-items: end center; margin-bottom: 14px; border-radius: 24px; background: linear-gradient(#c9ddff, #ffe6ee 70%, #d6efc9 70.5%); font-size: 5.5rem; overflow: hidden; }
+.story-art.in-cloud { background: linear-gradient(#a9b8fb, #ffe3ef 70%, #fff 70.5%); } .story-art img:not(.critter img) { width: 100%; height: 210px; object-fit: contain; place-self: center; }
 .story-art > span:not(.critter) { place-self: center; }
 .story-art .critter { height: 200px; }
 .story-text { margin: 10px 0 18px; font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; line-height: 1.5; text-align: left; }
@@ -184,7 +200,7 @@ button.world-card { cursor: pointer; }
 .story-cover { width: 150px; margin: 0 auto 26px; }
 .text-peek { align-self: center; }
 
-@media (prefers-reduced-motion: reduce) { .island *, .critter *, .hop, .nod, .bubble, .world-card > b, .point-down { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .island *, .critter *, .hop, .nod, .bubble, .trip, .trip *, .world-card > b, .point-down { animation: none !important; } }
 
 /* Translations below the German text */
 .tr-hint { display: block; margin-top: 2px; color: var(--ink-2); hyphens: auto; overflow-wrap: anywhere; font-size: max(0.72em, 0.8125rem); font-weight: 600; line-height: 1.25; }

@@ -7,8 +7,8 @@ import { FACH, gamePicture, picture } from '../data/pictures';
 import GameArt from './ui/GameArt';
 import LevelStars from './ui/LevelStars';
 import Critter, { BuildingArt } from '../world/Critter';
-import { nextGoal } from '../world/places';
-import { islandPicture, loadWorld, wishReady } from '../world/state';
+import { cloudOpen, islandPicture, nextGoal } from '../world/plots';
+import { loadWorld, wishReady } from '../world/state';
 import { Hint } from '../i18n/Translation';
 
 const SUBJECT_KEY = 'mathkids_subject';
@@ -28,7 +28,7 @@ const MainMenu = () => {
     const next = last ?? findGame('/game/addition')!;
     const dailyDone = progress.dailyXp >= DAILY_GOAL_XP;
     const dailyPart = Math.min(1, progress.dailyXp / DAILY_GOAL_XP);
-    const gift = wishReady(world);
+    const gift = wishReady(world), invited = !gift && cloudOpen(world) && world.cloud.story === 0, isle = world.isle === 'cloud' ? 'Wolkeninsel' : 'Foxis Insel';
 
     const selectSubject = (id: SubjectId) => {
         setSubjectId(id);
@@ -73,12 +73,13 @@ const MainMenu = () => {
 
                 <Link to="/insel" className={`isle-card ${gift ? 'is-gift' : ''}`}>
                     {gift ? <img className="building-art" src={picture('preis-geschenk')} alt="" width={384} height={256} />
+                        : invited ? <img className="building-art" src="/images/wolken/insel.webp" alt="" width={560} height={420} />
                         : goal.place ? <BuildingArt id={goal.place.id} stage={(world.built[goal.place.id] ?? 0) + 1} />
-                            : <BuildingArt id="castle" stage={3} />}
+                            : <BuildingArt id={world.isle === 'cloud' ? 'palace' : 'castle'} stage={3} />}
                     <span className="isle-text">
-                        <strong>Foxis Insel<Hint of="Foxis Insel" /></strong>
-                        <span>{world.story === 0 ? 'Foxi braucht deine Hilfe!' : gift ? 'Ein Geschenk wartet auf dich!' : !goal.place ? 'Alles gebaut. Wunderschön!' : goal.missing ? `Noch ${goal.missing} Sterne ${goal.place.to}` : `${goal.place.name}: Jetzt ${world.built[goal.place.id] ? 'verschönern' : 'bauen'}!`}</span>
-                        {goal.place && !gift && <i className="goal-bar" aria-hidden><i style={{ width: `${Math.min(1, goal.stars / goal.cost) * 100}%` }} /></i>}
+                        <strong>{isle}<Hint of={isle} /></strong>
+                        <span>{world.story === 0 ? 'Foxi braucht deine Hilfe!' : gift ? 'Ein Geschenk wartet auf dich!' : invited ? 'Schau mal, eine neue Insel!' : !goal.place ? 'Alles gebaut. Wunderschön!' : goal.missing ? `Noch ${goal.missing} Sterne ${goal.place.to}` : `${goal.place.name}: Jetzt ${world.built[goal.place.id] ? 'verschönern' : 'bauen'}!`}</span>
+                        {goal.place && !gift && !invited && <i className="goal-bar" aria-hidden><i style={{ width: `${Math.min(1, goal.stars / goal.cost) * 100}%` }} /></i>}
                     </span>
                     <ArrowRight aria-hidden />
                 </Link>

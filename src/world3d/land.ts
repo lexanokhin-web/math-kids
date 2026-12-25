@@ -1,8 +1,9 @@
 import {
-    BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, DoubleSide, Mesh, MeshLambertMaterial, ShaderMaterial, SRGBColorSpace, type IUniform,
+    BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, DoubleSide, Mesh, MeshLambertMaterial, ShaderMaterial, SRGBColorSpace, Vector3, type IUniform,
 } from 'three';
 import { Kit, smooth } from './kit';
-import { PLACES } from '../world/places';
+import { placesOf, type Plot } from '../world/plots';
+import type { Terrain } from './terrain';
 import { thing } from './things';
 
 /** The map is 400 x 580 as in the drawn island; 40 map pixels are one unit in space */
@@ -13,7 +14,7 @@ export const toMap = (x: number, z: number) => [x * UNIT + 200, z * UNIT + 320] 
 
 const SHORE = { x: 200, y: 307, a: 186, b: 241, n: 2.9 };
 /** 1 in the middle of the island, 0 at the waterline, below 0 in the sea */
-export function inland(x: number, y: number) {
+function inland(x: number, y: number) {
     const dx = (x - SHORE.x) / SHORE.a, dy = (y - SHORE.y) / SHORE.b, a = Math.atan2(dy, dx);
     const wave = 1 + 0.02 * Math.sin(3 * a + 0.6) + 0.016 * Math.sin(5 * a + 2) + 0.01 * Math.sin(9 * a);
     return 1 - Math.pow(Math.pow(Math.abs(dx), SHORE.n) + Math.pow(Math.abs(dy), SHORE.n), 1 / SHORE.n) / wave;
@@ -25,7 +26,7 @@ const INLAND_GLSL = `float inland(vec2 m) { vec2 d = (m - vec2(${SHORE.x}.0, ${S
 /** x, y, height, flat top, foot */
 const HILLS = [[205, 116, 1.75, 50, 118], [200, 215, 0.85, 42, 88], [66, 180, 0.8, 42, 88], [342, 155, 0.5, 36, 78], [318, 250, 0.42, 42, 84], [88, 285, 0.3, 42, 78]];
 /** Height of the ground at a place on the map; the sea is at 0 */
-export function ground(x: number, y: number) {
+function ground(x: number, y: number) {
     const d = inland(x, y);
     if (d < 0) return Math.max(-1, d * 7);
     let hills = 0;
@@ -33,9 +34,9 @@ export function ground(x: number, y: number) {
     return 0.14 * smooth(0, 0.05, d) + 0.24 * smooth(0.045, 0.1, d) + Math.cbrt(hills) * smooth(0.02, 0.16, d);
 }
 
-const random = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+export const random = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const PATHS = 'M205 126C214 170 186 190 200 224S214 290 200 318 226 370 212 410 214 470 215 535M200 232Q140 236 92 288M200 238Q260 244 316 254M202 324Q130 336 70 372M206 330Q262 340 322 354M212 414Q160 440 108 480M214 424Q268 436 316 456M204 150Q130 160 70 182M206 150Q270 160 338 158';
-const EDGE = { x: -20, y: 40, w: 440, h: 544 };
+export const EDGE = { x: -20, y: 40, w: 440, h: 544 };
 
 /** Sand, meadow and paths are painted once on a picture that lies on the ground */
 function paintGround(size: number) {
@@ -83,7 +84,7 @@ function paintGround(size: number) {
     return canvas;
 }
 
-export function makeLand(size: number) {
+function makeLand(size: number) {
     const step = 8, cols = EDGE.w / step, rows = EDGE.h / step, pos: number[] = [], uv: number[] = [], idx: number[] = [], keep: boolean[] = [];
     for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
         const x = EDGE.x + i * step, y = EDGE.y + j * step;
@@ -115,7 +116,7 @@ const SCENERY: [string, number, number, number][] = [
     ['🌳', 372, 300, 0.72], ['🌳', 136, 368, 0.6], ['🌲', 374, 398, 0.68], ['🌳', 262, 372, 0.52], ['🌳', 34, 428, 0.72], ['🌲', 52, 452, 0.62], ['🌴', 168, 536, 0.8], ['🌴', 272, 528, 0.72], ['🌴', 362, 480, 0.62],
     ['🪨', 24, 268, 0.7], ['🪨', 386, 346, 0.62], ['🪨', 250, 542, 0.7], ['🪨', 92, 530, 0.62], ['🐚', 196, 546, 0.5], ['🐚', 328, 512, 0.44], ['🍄', 118, 246, 0.42], ['🍄', 268, 318, 0.4], ['🌷', 158, 446, 0.46], ['🌷', 262, 470, 0.46], ['🌷', 142, 318, 0.42], ['🌷', 270, 226, 0.4],
 ];
-export function makeScenery(fine: number) {
+function makeScenery(fine: number) {
     const k = new Kit(fine), rnd = random(5);
     for (const [item, x, y, s] of SCENERY) {
         const part = thing(item, fine).build();
@@ -137,23 +138,23 @@ export function makePlot(fine: number) {
     return k;
 }
 
-export function makeCloud(fine: number, puffs: number[][]) {
+export function makeCloud(fine: number, puffs: number[][], low = BELOW, high = WHITE) {
     const k = new Kit(fine);
-    for (const [x, y, z, r] of puffs) k.ball(r, '#ffffff', { at: [x, y, z], paint: (p, c) => c.lerpColors(BELOW, WHITE, smooth(-0.9, 0.35, p.y / r)) });
+    for (const [x, y, z, r] of puffs) k.ball(r, '#ffffff', { at: [x, y, z], paint: (p, c) => c.lerpColors(low, high, smooth(-0.9, 0.35, p.y / r)) });
     return k;
 }
 const WHITE = new Color('#ffffff'), BELOW = new Color('#c9dcf5');
 /** Mist over the plots that the story has not opened yet */
-export const mistOver = (fine: number, chapter: number) => {
+export const mistOver = (places: Plot[], ground: Terrain['ground'], fine: number, chapter: number, low?: Color, high?: Color) => {
     const puffs: number[][] = [];
-    for (const p of PLACES.filter(q => q.chapter === chapter)) {
+    for (const p of places.filter(q => q.chapter === chapter)) {
         const at = [toX(p.x), ground(p.x, p.y), toZ(p.y)];
         for (const [x, y, z, r] of [[0, 0.62, 0, 0.92], [-0.86, 0.42, 0.18, 0.66], [0.88, 0.44, 0.14, 0.68], [-0.42, 0.95, -0.24, 0.62], [0.46, 0.86, -0.2, 0.62], [0.1, 0.3, 0.62, 0.6], [-1.3, 0.22, 0.05, 0.42], [1.32, 0.24, 0, 0.42]]) puffs.push([at[0] + x, at[1] + y, at[2] + z, r]);
     }
-    return makeCloud(fine, puffs);
+    return makeCloud(fine, puffs, low, high);
 };
 
-export function makeSea(uniforms: Record<string, IUniform>) {
+function makeSea(uniforms: Record<string, IUniform>) {
     const mesh = new Mesh(new CircleGeometry(70, 48), new ShaderMaterial({
         uniforms, side: DoubleSide,
         vertexShader: 'varying vec3 vAt; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vAt = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
@@ -178,3 +179,25 @@ export function makeSea(uniforms: Record<string, IUniform>) {
     mesh.rotation.x = -Math.PI / 2;
     return mesh;
 }
+
+const places = placesOf('home');
+/** Where a friend stands: beside the house, on the side with more room */
+export const beside = (p: Plot) => [p.x + (p.x > 290 ? -47 : 47), p.y + 13] as const;
+/** The island in the sea, where Foxi lives */
+export const home: Terrain = {
+    places, ground, foxHome: [214, 506], dock: [56, 572, 0.42], friendAt: beside,
+    light: {
+        day: { sun: '#fff1d6', power: 2.35, sky: '#eef7ff', soil: '#d8ecbc', fill: 2.05, top: '#58b4f2', low: '#cdeeff', shallow: '#7fe3e0', deep: '#2f9fe6', far: '#bfe6fb', foam: '#ffffff', night: 0 },
+        evening: { sun: '#ffb27a', power: 2.3, sky: '#ffdcc4', soil: '#c3b68c', fill: 1.35, top: '#7a78c8', low: '#ffc79c', shallow: '#8fd6cf', deep: '#4a7fc4', far: '#ffc9a4', foam: '#ffffff', night: 0.55 },
+        night: { sun: '#b9caff', power: 1.35, sky: '#93a5ea', soil: '#48627e', fill: 1.6, top: '#141d52', low: '#4058a8', shallow: '#4b93bd', deep: '#1f3f86', far: '#3a52a0', foam: '#a9c4f5', night: 1 },
+    },
+    frame: () => {
+        const points: Vector3[] = [];
+        for (let i = 0; i < 24; i++) { const t = (i / 24) * Math.PI * 2; points.push(new Vector3(Math.cos(t) * 4.75, 0, -0.32 + Math.sin(t) * 6.05)); }
+        return [...points, new Vector3(-4.35, 0, 5.7), new Vector3(4.35, 0, 5.7), new Vector3(0.1, 1.75 + 2.7, -5.1), new Vector3(3.5, 3, -4.1), new Vector3(-3.4, 2.7, -3.5)];
+    },
+    build: (size, sea) => [makeSea(sea), makeLand(size)],
+    scenery: makeScenery,
+    sky: [[-7.4, 3.2, -7, 1.5, 0], [6.8, 4, -9, 1.8, 2], [0.5, 5.2, -13, 2.1, 1], [8.6, 2.4, 1.5, 1.1, 1]],
+    mist: (fine, chapter) => mistOver(places, ground, fine, chapter),
+};
