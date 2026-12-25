@@ -1,6 +1,6 @@
 import { audioId } from './id';
 
-/** Languages with recordings. Everything else falls back to the voice of the device. */
+/** Languages with recordings. The app only plays these, it never uses the voice of the browser or the device. */
 export type VoiceLang = 'de' | 'ru' | 'uk' | 'en' | 'tr';
 const VOICES: readonly string[] = ['de', 'ru', 'uk', 'en', 'tr'];
 export const hasVoice = (lang: string): lang is VoiceLang => VOICES.includes(lang);
@@ -22,7 +22,7 @@ export const prepareVoice = async (lang: string) => {
     try {
         const ids = (await FILES[lang]()).default;
         known[lang] = new Set(ids.match(/.{8}/g));
-    } catch { /* offline: the device voice reads */ }
+    } catch { /* offline: tried again at the next tap */ }
 };
 export const prepareWords = async () => {
     try { words ??= (await import('./index/words.json')).default as Record<string, number[]>; } catch { /* no highlighting */ }
@@ -38,7 +38,6 @@ export const stopSpeech = () => {
     run += 1;
     cancelAnimationFrame(frame);
     audio?.pause();
-    window.speechSynthesis?.cancel();
     const ended = waiting;
     waiting = undefined;
     ended?.();
@@ -58,28 +57,30 @@ interface Options {
     onEnd?: () => void;
     /** Index of the word being read, for texts with word times */
     onWord?: (index: number) => void;
-    /** Reads with the voice of the device when there is no recording or it cannot be played */
-    fallback: () => void;
+    /** There is no recording or it cannot be played. Comes after onEnd. */
+    onFail?: () => void;
 }
 
 /** Reads the texts one after the other. Stops whatever was being read before. */
-export const play = (texts: string[], lang: VoiceLang, { onEnd, onWord, fallback }: Options) => {
+export const play = (texts: string[], lang: VoiceLang, { onEnd, onWord, onFail }: Options = {}) => {
     stopSpeech();
     const mine = run;
     waiting = onEnd;
     const start = () => {
-        const urls = texts.map(t => urlOf(t, lang));
-        if (urls.some(u => u === null)) { waiting = undefined; fallback(); return; }
+        const fail = () => { if (mine === run) { stopSpeech(); onFail?.(); } };
+        const parts = texts.filter(t => urlOf(t, lang));
+        if (import.meta.env.DEV && parts.length < texts.length) console.warn(`No ${lang} recording:`, texts.filter(t => !parts.includes(t)));
+        if (parts.length === 0) { fail(); return; }
+        const urls = parts.map(t => urlOf(t, lang)!);
         const player = (audio ??= new Audio());
-        const fail = () => { if (mine === run) { waiting = undefined; stopSpeech(); fallback(); } };
         const next = (i: number) => {
             if (mine !== run) return;
             if (i === urls.length) { stopSpeech(); return; }
-            const times = onWord && words?.[audioId(texts[i])];
+            const times = onWord && words?.[audioId(parts[i])];
             player.onended = () => next(i + 1);
             player.onerror = fail;
-            player.src = urls[i]!;
-            player.play().then(() => keep(urls[i]!), fail);
+            player.src = urls[i];
+            player.play().then(() => keep(urls[i]), fail);
             if (!onWord || !times) return;
             let shown = -1;
             const follow = () => {
