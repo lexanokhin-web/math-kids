@@ -62,7 +62,7 @@ const grade6: GradeConfig = {
         {
             id: 'g6-equations', 
             title: { ru: 'Уравнения', de: 'Gleichungen' }, 
-            icon: '🟰', 
+            icon: '⚖️', 
             description: { ru: 'Линейные уравнения с одним неизвестным', de: 'Lineare Gleichungen lösen' }, 
             color: '#8b5cf6',
             levels: [

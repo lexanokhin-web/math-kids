@@ -8,6 +8,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
+import Emoji from './ui/Emoji';
 
 const UnscrambleGameView = () => {
     const navigate = useNavigate();
@@ -120,7 +121,7 @@ const UnscrambleGameView = () => {
                     <Ask text="Welches Wort ist das?" />
                     
                     <div className="sheet picture">
-                        <span className="big-emoji">{currentWord.emoji}</span>
+                        <span className="big-emoji"><Emoji of={currentWord.emoji} /></span>
                     </div>
 
                     <div className="assembled-slots">

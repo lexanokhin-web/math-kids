@@ -54,6 +54,9 @@
   .gh-row { gap: 8px; } .gh-row > .icon-btn { width: 46px; min-height: 46px; }
   .gh-title { font-size: 0.9375rem; hyphens: auto; overflow-wrap: anywhere; }
   .gh-level { padding: 0 6px 0 11px; gap: 2px; font-size: 0.875rem; }
+  .gh-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .clock-play .gh-tools .segmented button { padding-inline: 7px; font-size: 0.875rem; }
+  .sort-boxes { gap: 6px !important; } .sort-box .key { font-size: 1.0625rem !important; padding-inline: 2px !important; } .sort-box .key small { font-size: 0.8125rem !important; }
 }
 .tool-group { display: flex; gap: 6px; }
 
@@ -80,7 +83,7 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 .ask-cheer.is-happy { background: #d2f5df; box-shadow: var(--rim), inset 0 -3px 0 #8fd4ab, var(--lift); color: #0f5c34; }
 .ask-bubble .ask-cheer { left: 10px; bottom: calc(100% - 15px); max-width: calc(100% + 10px); }
 .ask-cheer:empty { display: none; }
-@media (max-height: 640px) { .ask-foxi, .ask-foxi .critter { width: 84px; } .ask-bubble { margin-bottom: 38px; padding: 9px 14px 10px; } .play-q { font-size: 1.1875rem; } }
+@media (max-height: 640px) { .ask-says .tr-hint { display: none; } .quiz-stage { gap: 10px; } .quiz-stage .choice { min-height: 54px; } .ask-foxi, .ask-foxi .critter { width: 84px; } .ask-bubble { margin-bottom: 38px; padding: 9px 14px 10px; } .play-q { font-size: 1.1875rem; } }
 
 /* ---------- Stage ---------- */
 .play-stage { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
@@ -190,6 +193,10 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 .choices-flow .choice { min-width: 64px; min-height: 64px; padding: 6px 16px 11px; }
 @media (min-width: 700px) and (min-height: 700px) { .choices-words .choice { min-height: 88px; font-size: 1.625rem; } .math-play .choice { min-height: 104px; } }
 
+/* Tablets and computers: task and keys stay together in the middle */
+@media (min-width: 700px) and (min-height: 700px) { .play:has(> .choices, > .numpad) .play-stage { flex: none; margin-top: auto; } .play > :is(.choices, .numpad) { margin-bottom: auto; } .play > .numpad { margin-inline: auto; } }
+.emoji-pic { display: inline-block; width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -0.22em; }
+
 /* ---------- Single games ---------- */
 .picture { flex-direction: column; gap: 6px; padding: 18px 28px 22px; }
 .picture .big-emoji { font-size: 5rem; line-height: 1.15; margin: 0; }
@@ -290,10 +297,9 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 .assembled-slots .slot { min-width: 44px; padding-inline: 6px; font-size: 1.75rem; }
 
 /* ---------- Der, die, das ---------- */
-.topics { display: flex; gap: 8px; margin: 0 -14px; padding: 4px 14px 8px; overflow-x: auto; scrollbar-width: none; }
-.topics::-webkit-scrollbar { display: none; }
-.topic { flex: none; min-height: 44px; padding: 0 16px 3px 12px; border: 0; border-radius: 99px; background: var(--surface); box-shadow: var(--rim), inset 0 -3px 0 #dbe4f2, 0 2px 5px rgb(38 58 118 / 0.12); font-size: 1rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
-.topic[aria-pressed='true'] { background: var(--subject); box-shadow: inset 0 -3px 0 var(--subject-edge); color: #fff; }
+.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.topics .topic { font-size: 1.0625rem; } .topics .topic span { font-size: 2.25rem; } .topics .topic:first-child { grid-column: 1 / -1; }
+.topic[aria-pressed='true'] { --face: var(--subject-soft); --edge-color: var(--subject); }
 .picture { position: relative; }
 .picture:has(.sheet-tag) { padding-top: 54px; }
 .sheet-tag { position: absolute; top: 14px; left: 14px; padding: 5px 13px; border-radius: 99px; background: #edf2fa; color: #46517a; font-size: 0.9375rem; font-weight: 800; }

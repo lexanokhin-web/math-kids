@@ -13,7 +13,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import Ask from './ui/Ask';
 import GameHeader from './ui/GameHeader';
 import Modal from './ui/Modal';
-import { Flame, Lightbulb, Volume2 } from 'lucide-react';
+import { ChevronDown, Flame, Lightbulb, Volume2 } from 'lucide-react';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 
 type GameMode = 'quiz' | 'baskets';
@@ -35,6 +35,7 @@ const ArtikelGameView = () => {
     // Player Progress & Level
     const [level, setLevel] = useState<number>(() => loadProgress().artikelLevel || 1);
     const [showLevelPicks, setShowLevelPicks] = useState(false);
+    const [showTopics, setShowTopics] = useState(false);
     const [showTipsModal, setShowTipsModal] = useState(false);
 
     // Filter & Mode
@@ -173,7 +174,8 @@ const ArtikelGameView = () => {
 
     const currentItem = currentItems[currentIndex];
 
-    const category = CATEGORIES.find(c => c.id === currentItem?.category);
+    const category = CATEGORIES.find(c => c.id === currentItem?.category), topic = CATEGORIES.find(c => c.id === selectedCategory) ?? CATEGORIES[0];
+    const chooseTopic = (id: typeof selectedCategory) => { setShowTopics(false); handleCategoryChange(id); };
 
     return (
         <div className="play" data-subject="deutsch">
@@ -182,14 +184,10 @@ const ArtikelGameView = () => {
                     <button type="button" aria-pressed={mode === 'quiz'} onClick={() => setMode('quiz')}>Quiz</button>
                     <button type="button" aria-pressed={mode === 'baskets'} onClick={() => setMode('baskets')}>Körbe</button>
                 </div>
+                <button type="button" className="tool-btn" onClick={() => setShowTopics(true)} aria-haspopup="dialog"><span aria-hidden>{topic.icon}</span> {topic.label} <ChevronDown aria-hidden /></button>
                 <button type="button" className="tool-btn" onClick={() => setShowTipsModal(true)}><Lightbulb aria-hidden /> Tipps</button>
                 {streak > 1 && <span className="chip chip-streak"><Flame aria-hidden /> {streak} am Stück</span>}
             </GameHeader>
-            <div className="topics" role="group" aria-label="Themen">
-                {CATEGORIES.map(cat => (
-                    <button key={cat.id} type="button" className="topic" aria-pressed={selectedCategory === cat.id} onClick={() => handleCategoryChange(cat.id)}><span aria-hidden>{cat.icon}</span> {cat.label}</button>
-                ))}
-            </div>
 
             {!showLevelPicks && currentItem && (
                 <div className="play-stage">
@@ -216,6 +214,16 @@ const ArtikelGameView = () => {
 
             <AnimatePresence>
                 {showLevelPicks && <LevelSelectionOverlay gameId="artikel" currentLevel={level} onSelectLevel={handleSelectLevel} onClose={() => setShowLevelPicks(false)} title="Artikel-König (Klasse 2)" />}
+                {showTopics && (
+                    <Modal label="Themen" onClose={() => setShowTopics(false)}>
+                        <h2>Themen</h2>
+                        <div className="topics">
+                            {CATEGORIES.map(cat => (
+                                <button key={cat.id} type="button" className="key topic" aria-pressed={selectedCategory === cat.id} onClick={() => chooseTopic(cat.id)}><span aria-hidden>{cat.icon}</span> {cat.label}</button>
+                            ))}
+                        </div>
+                    </Modal>
+                )}
                 {showTipsModal && (
                     <Modal label="Artikel-Geheimtipps" onClose={() => setShowTipsModal(false)}>
                         <h2>Artikel-Geheimtipps für die 2. Klasse</h2>

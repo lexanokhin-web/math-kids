@@ -8,6 +8,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
+import Emoji from './ui/Emoji';
 
 interface Card {
     id: string; // "img-id" or "word-id"
@@ -127,7 +128,7 @@ const ImageWordMatchView = () => {
                                 className={`match-card ${selected.includes(idx) ? 'selected' : ''} ${matched.includes(card.matchId) ? 'matched' : ''}`}
                                 onClick={() => handleCardClick(idx)}
                             >
-                                <span className={`card-content ${card.type === 'img' ? 'emoji' : 'word'}`}>{card.content}</span>
+                                <span className={`card-content ${card.type === 'img' ? 'emoji' : 'word'}`}>{card.type === 'img' ? <Emoji of={card.content} /> : card.content}</span>
                             </motion.button>
                         ))}
                     </div>

@@ -8,6 +8,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
+import Emoji from './ui/Emoji';
 
 const SyllableTrainView = () => {
     const navigate = useNavigate();
@@ -132,7 +133,7 @@ const SyllableTrainView = () => {
                         className="sheet picture"
                         animate={assembled.length === currentWord.syllables.length ? { scale: [1, 1.06, 1] } : {}}
                     >
-                        <span className="big-emoji">{currentWord.emoji}</span>
+                        <span className="big-emoji"><Emoji of={currentWord.emoji} /></span>
                         <span className="word-hint">{assembled.length === currentWord.syllables.length ? currentWord.word : 'Welches Wort ist das?'}</span>
                     </motion.div>
 

@@ -8,6 +8,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
+import Emoji from './ui/Emoji';
 
 const RhymeGameView = () => {
     const navigate = useNavigate();
@@ -131,7 +132,7 @@ const RhymeGameView = () => {
                         initial={{ scale: 0.9, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                     >
-                        <span className="big-emoji">{currentPair.emoji}</span>
+                        <span className="big-emoji"><Emoji of={currentPair.emoji} /></span>
                         <span className="word-hint">{currentPair.word}</span>
                     </motion.div>
 

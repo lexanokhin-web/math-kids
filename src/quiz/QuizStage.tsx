@@ -7,6 +7,7 @@ import { speakGerman } from '../utils/germanSpeech';
 import QuizVisual from './QuizVisual';
 import { shuffle, type Question } from './core';
 import { Hint } from '../i18n/Translation';
+import Emoji from '../components/ui/Emoji';
 
 const ASK = 'Tippe mich an, wenn du einen Tipp brauchst.';
 // Said until the child has asked Foxi once
@@ -65,7 +66,7 @@ const QuizStage = ({ question, onDone }: Props) => {
             </Ask>
             {(question.big || question.text || question.emoji || question.visual || order) && (
                 <div className={`sheet quiz-sheet ${order ? 'is-order' : ''} ${long ? 'is-long' : ''}`}>
-                    {question.emoji && <span className="quiz-emoji" aria-hidden>{question.emoji}</span>}
+                    {question.emoji && <span className="quiz-emoji" aria-hidden><Emoji of={question.emoji} /></span>}
                     {question.visual && <QuizVisual v={question.visual} />}
                     {question.big && <p className={`quiz-big ${question.big.length > 13 ? 'is-small' : ''}`}>{solved && question.answer && question.big.includes('?') && !question.big.includes('→') ? question.big.replace('?', question.answer) : question.big.includes('__') && !question.big.includes('___') ? gap(question.big) : question.big}</p>}
                     {question.text && <p className="quiz-text">{question.text.includes('__') && !question.text.includes('___') ? gap(question.text) : question.text}</p>}

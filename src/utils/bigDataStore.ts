@@ -309,7 +309,7 @@ export const expandedSyllableData: SyllableItem[] = [
     { word: 'Kerze', syllables: ['Ker', 'ze'], emoji: '🕯️' },
     { word: 'Seife', syllables: ['Sei', 'fe'], emoji: '🧼' },
     { word: 'Kamm', syllables: ['Kamm'], emoji: '🪮' },
-    { word: 'Bürste', syllables: ['Bür', 'ste'], emoji: '🪮' },
+    { word: 'Bürste', syllables: ['Bür', 'ste'], emoji: 'buerste' },
     { word: 'Tasse', syllables: ['Tas', 'se'], emoji: '☕' },
     { word: 'Teller', syllables: ['Tel', 'ler'], emoji: '🍽️' },
     { word: 'Löffel', syllables: ['Löf', 'fel'], emoji: '🥄' },

@@ -8,6 +8,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
+import Emoji from './ui/Emoji';
 
 const GapGameView = () => {
     const navigate = useNavigate();
@@ -109,7 +110,7 @@ const GapGameView = () => {
                     <Ask text="Fülle die Lücke!" />
                     
                     <div className="sheet sentence">
-                        <span className="gap-emoji">{currentItem.emoji}</span>
+                        <span className="gap-emoji"><Emoji of={currentItem.emoji} /></span>
                         <div className="words-wrap">
                             {currentItem.sentence.map((w: string, i: number) => {
                                 const isGap = w === currentItem.answer;
