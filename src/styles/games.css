@@ -298,7 +298,7 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 button.reading-card { cursor: pointer; }
 .reading-play { gap: 14px; }
 .reading-text { max-width: 100%; font-family: var(--font-read); font-weight: 400; line-height: 1.45; text-align: center; overflow-wrap: break-word; }
-.reading-text .is-read { background: #cdf0db; box-shadow: 0 0 0 0.14em #cdf0db; color: #0f5c34; }
+.reading-text .is-read { background: #cdf0db; box-shadow: 0 0 0 0.16em #cdf0db; color: #0f5c34; }
 .reading-text .is-spoken { background: #ffe3a3; box-shadow: 0 0 0 4px #ffe3a3; border-radius: 4px; }
 /* A word goes to the next line as a whole. Only a word that is wider than the card is split. The gap is as wide as a space */
 .reading-text { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.268em; }
