@@ -4,8 +4,8 @@ import MODEL from './model.json';
 import workletUrl from './microphone.worklet.ts?worker&url';
 import workerUrl from './worker.ts?worker&url';
 
-/** Answers with the voice are off until a grown-up switches them on */
-const KEY = 'mathkids_voice_answers';
+/** Answers with the voice are off until a grown-up switches them on. The menu is a second step: there the microphone goes on together with the app. */
+const KEY = 'mathkids_voice_answers', MENU_KEY = 'mathkids_voice_menu';
 /** Same name as in vite.config.ts: the service worker answers from here */
 const CACHE = 'speech';
 const SMALL = [wasmUrl, workletUrl, workerUrl];
@@ -16,6 +16,8 @@ export const MEGABYTES = Math.ceil((MODEL.size + 1e6) / 1e6);
 
 interface State {
     on: boolean;
+    /** Games are chosen with the voice too */
+    menu: boolean;
     /** Everything is on this device, null = not looked yet */
     ready: boolean | null;
     /** It works, but there is a newer model with the words of new texts */
@@ -24,11 +26,12 @@ interface State {
     percent: number | null;
     failed: boolean;
 }
-let state: State = { on: localStorage.getItem(KEY) === 'true', ready: null, old: false, percent: null, failed: false };
+let state: State = { on: localStorage.getItem(KEY) === 'true', menu: localStorage.getItem(MENU_KEY) === 'true', ready: null, old: false, percent: null, failed: false };
 const listeners = new Set<() => void>();
 const update = (change: Partial<State>) => { state = { ...state, ...change }; listeners.forEach(fn => fn()); };
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export const useSpeechStore = () => useSyncExternalStore(subscribe, () => state);
+export const hearsMenu = () => state.on && state.menu;
 
 /** A microphone, a thread for the recogniser and a place to keep it without internet */
 export const canHear = () => 'caches' in window && !!navigator.serviceWorker?.controller && !!navigator.mediaDevices?.getUserMedia
@@ -87,9 +90,15 @@ export const loadSpeech = async () => {
     }
 };
 
+export const setVoiceMenu = (menu: boolean) => {
+    localStorage.setItem(MENU_KEY, String(menu));
+    update({ menu });
+};
 export const setVoiceAnswers = (on: boolean) => {
     localStorage.setItem(KEY, String(on));
     update({ on });
+    // A microphone that goes on by itself is chosen anew every time
+    if (!on) setVoiceMenu(false);
 };
 export const deleteSpeech = async () => {
     setVoiceAnswers(false);

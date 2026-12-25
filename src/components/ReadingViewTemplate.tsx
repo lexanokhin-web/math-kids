@@ -147,6 +147,8 @@ const ReadingViewTemplate = ({
         task: reward ? null : allRead ? NEXT : { kind: 'reading', words: readingWords(text) },
         round: `${readCount} ${index}`,
         onAnswer: (_, sure) => { if (sure) goNext(); },
+        // One word that is not understood must not hold the child up
+        extras: { next: locked || allRead ? undefined : goNext },
         onRead: count => {
             setReadTo(count);
             if (count < words.length) return;
@@ -178,9 +180,8 @@ const ReadingViewTemplate = ({
                 </button>
             </GameHeader>
 
-            <Ask>
+            <Ask voice={aloud ? <VoiceKey voice={voice} start="Tippe hier und lies vor." ask={allRead ? 'Sag „Weiter“.' : 'Lies laut vor. Ich höre zu.'} /> : undefined}>
                 {(notice || !voice) && <p className="reading-tip" role="status">{notice ?? (recorded === false ? 'Lies laut vor.' : locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}</p>}
-                <VoiceKey voice={voice} start="Tippe hier und lies vor." ask={allRead ? 'Sag „Weiter“.' : 'Lies laut vor. Ich höre zu.'} />
             </Ask>
 
             <Card className="reading-card" {...(recorded !== false && { type: 'button', onClick: listen, 'aria-label': `${text}. Anhören` })}>

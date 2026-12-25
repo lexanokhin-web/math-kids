@@ -130,7 +130,7 @@ button.world-card { cursor: pointer; } .world-pic { flex: none; width: 104px; he
 .speech { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; padding: 10px 12px; border-radius: var(--r-m); background: #edf3fd; text-align: left; font-size: 1.0625rem; line-height: 1.3; }
 .speech p { flex: 1; min-width: 0; overflow-wrap: anywhere; } .speech .icon-btn, .story-row .icon-btn { flex: none; }
 @media (max-width: 420px) { .place-head { gap: 8px; } .place-head > .critter { width: 84px; } .place-head > .building-art { width: 100px; height: 100px; } .speech { gap: 6px; padding: 8px 8px 8px 12px; } .speech .icon-btn { width: 44px; min-height: 44px; } }
-.modal-card .btn-wide { margin-top: 12px; } .price { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; } .price svg { width: 22px; height: 22px; fill: #fff3c4; color: #8a4a00; }
+.modal-card .btn-wide { margin-top: 12px; } .modal-card .btn-wide:has(.tr-hint) { padding-block: 8px 12px; } .price { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; } .price svg { width: 22px; height: 22px; fill: #fff3c4; color: #8a4a00; }
 .modal-card .modal-sub a { color: var(--math); font-weight: 800; }
 .story-art { height: 210px; display: grid; place-items: end center; margin-bottom: 14px; border-radius: 24px; background: linear-gradient(#c9ddff, #ffe6ee 70%, #d6efc9 70.5%); font-size: 5.5rem; overflow: hidden; }
 .story-art.in-cloud { background: linear-gradient(#a9b8fb, #ffe3ef 70%, #fff 70.5%); } .story-art img:not(.critter img) { width: 100%; height: 210px; object-fit: contain; place-self: center; }

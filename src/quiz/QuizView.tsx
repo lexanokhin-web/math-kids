@@ -4,7 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import GameHeader from '../components/ui/GameHeader';
 import LevelSelectionOverlay from '../components/LevelSelectionOverlay';
 import RewardCelebration, { type Reward } from '../components/RewardCelebration';
-import { findGame } from '../data/catalog';
+import { canSpeak, findGame } from '../data/catalog';
 import { loadProgress, rewardOf, setGameLevel, trackGeneralGame } from '../utils/progressManager';
 import QuizStage from './QuizStage';
 import { buildRound, shuffle, type Question } from './core';
@@ -12,8 +12,6 @@ import { QUIZZES } from './registry';
 
 const ROUND = 10;
 const XP = 20;
-/** No microphone here: letters, pictures, answers that sound alike, invented words and English */
-const SILENT = ['muster', 'mehrzahl', 'gross-klein', 'rechtschreiben', 'fehlende-laute', 'verben', 'vergangenheit', 'steigern', 'abc', 'anlaute', 'englisch', 'englisch-reden'];
 
 const QuizGame = ({ id }: { id: string }) => {
     const navigate = useNavigate();
@@ -47,7 +45,7 @@ const QuizGame = ({ id }: { id: string }) => {
         setLevel(Number(res.progress[`${gameId}Level`]) || 1);
     };
 
-    const question = queue[index], voice = !SILENT.includes(id);
+    const question = queue[index], voice = canSpeak(found.game.to);
     return (
         <div className="play" data-subject={found.subject.id}>
             <GameHeader title={found.game.title} step={index + 1} total={queue.length || ROUND} level={level} onLevel={() => setPicking(true)} />

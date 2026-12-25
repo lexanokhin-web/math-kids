@@ -2,11 +2,11 @@ import { useEffect, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { isCalm } from '../utils/comfort';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
 import { NEXT } from '../speech/messages';
-import { useVoice } from '../speech/useVoice';
+import { useMenuVoice, useVoice } from '../speech/useVoice';
 import Modal from './ui/Modal';
 import VoiceKey from './ui/VoiceKey';
 import Critter, { BuildingArt } from '../world/Critter';
@@ -25,15 +25,18 @@ interface RewardCelebrationProps {
     show: boolean;
     onClose: () => void;
     reward: Reward | null;
-    /** In games that listen, the child can also say "Weiter" */
+    /** In games that listen, the child can also say "Weiter". In all games, if they are chosen with the voice. */
     voice?: boolean;
+    /** Where "Zurück" leads, if not to the menu */
+    onBack?: () => void;
 }
 
 const COLORS = ['#2563D9', '#D8404A', '#FF9A3D', '#1F9D57'];
 
-const RewardCelebration = ({ show, onClose, reward, voice: listens = false }: RewardCelebrationProps) => {
+const RewardCelebration = ({ show, onClose, reward, voice: listens = false, onBack }: RewardCelebrationProps) => {
     const leveledUp = Boolean(reward?.leveledUp);
-    const voice = useVoice({ use: listens, task: show ? NEXT : null, onAnswer: onClose });
+    const navigate = useNavigate(), menu = useMenuVoice();
+    const voice = useVoice({ use: listens || menu, task: show ? NEXT : null, onAnswer: onClose });
 
     useEffect(() => {
         if (!show) return;
@@ -55,7 +58,7 @@ const RewardCelebration = ({ show, onClose, reward, voice: listens = false }: Re
     return (
         <AnimatePresence>
             {show && (
-                <Modal label="Geschafft" onClose={onClose} showClose={false}>
+                <Modal label="Geschafft" onClose={onClose} onBack={onBack ?? (() => navigate('/'))} showClose={false}>
                     <div className="reward-top">
                         {sticker ? (
                             <motion.div
@@ -89,7 +92,7 @@ const RewardCelebration = ({ show, onClose, reward, voice: listens = false }: Re
                             </Link>
                         </>}
                     </div>
-                    {voice && voice.phase !== 'off' && <VoiceKey voice={voice} ask="Sag „Weiter“." />}
+                    {voice && voice.phase !== 'off' && <VoiceKey voice={voice} ask={menu ? 'Sag „Weiter“ oder „Zurück“.' : 'Sag „Weiter“.'} />}
                     <button type="button" className="btn btn-primary btn-wide" onClick={onClose}>Weiter</button>
                 </Modal>
             )}

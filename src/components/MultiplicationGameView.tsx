@@ -69,7 +69,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
         task: solved || reward ? null : spoken,
         round: step,
         onAnswer: (answer, sure) => { if (sure && options && !wrongPicks.includes(options[answer])) handleAnswer(options[answer]); },
-        onHelp: () => setShowHint(true),
+        extras: { help: () => setShowHint(true) },
         nameOf: answer => options?.[answer] ?? '',
     });
 
@@ -80,7 +80,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
             <GameHeader title="Malrechnen" step={step} total={ROUND_LENGTH} onBack={() => navigate('/game/multiplication')} />
 
             <div className="play-stage">
-                <Ask>
+                <Ask voice={<VoiceKey voice={voice} />}>
                     {exercise.hint && (showHint ? (
                         <div className="hint" role="note">
                             <Lightbulb aria-hidden />
@@ -91,7 +91,6 @@ const MultiplicationRound = ({ level }: { level: number }) => {
                             <Lightbulb aria-hidden /> Hilfe
                         </button>
                     ))}
-                    <VoiceKey voice={voice} />
                 </Ask>
 
                 <motion.div
@@ -124,6 +123,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
 
             <RewardCelebration
                 voice
+                onBack={() => navigate('/game/multiplication')}
                 show={reward !== null}
                 reward={reward}
                 onClose={() => {

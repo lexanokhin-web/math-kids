@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Flame, Play, Star } from 'lucide-react';
+import { lazy, Suspense, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Check, Flame, Mic, Play, Star } from 'lucide-react';
 import { getDailyGoal, levelStep, loadProgress } from '../utils/progressStore';
-import { SUBJECTS, findGame, getGameLevel, getLastGame, type SubjectId } from '../data/catalog';
+import { SUBJECTS, canSpeak, findGame, getGameLevel, getLastGame, type SubjectId } from '../data/catalog';
 import { FACH, gamePicture, picture } from '../data/pictures';
 import GameArt from './ui/GameArt';
 import LevelStars from './ui/LevelStars';
@@ -10,7 +10,11 @@ import Critter, { BuildingArt } from '../world/Critter';
 import { cloudOpen, islandPicture, nextGoal } from '../world/plots';
 import { loadWorld, wishReady } from '../world/state';
 import { Hint } from '../i18n/Translation';
+import { isCalm } from '../utils/comfort';
+import { hearsMenu } from '../speech/store';
 
+/** Only for those who choose with the voice */
+const VoiceMenu = lazy(() => import('./ui/VoiceMenu'));
 const SUBJECT_KEY = 'mathkids_subject';
 
 const MainMenu = () => {
@@ -36,6 +40,17 @@ const MainMenu = () => {
         setSubjectId(id);
         localStorage.setItem(SUBJECT_KEY, id);
     };
+
+    const navigate = useNavigate();
+    const [hears] = useState(hearsMenu);
+    const [maybe, setMaybe] = useState<string | null>(null);
+    const mark = (name: string) => (maybe === name ? 'is-maybe' : ''), go = last ? 'Weiter' : 'Los geht’s';
+    const choices = () => [
+        ...SUBJECTS.map(s => ({ name: s.title, go: () => { selectSubject(s.id); document.querySelector('.subjects')?.scrollIntoView({ behavior: isCalm() ? 'auto' : 'smooth' }); } })),
+        { name: go, say: last ? ['weiter spielen'] : ['los', 'los gehts', 'los geht es'], go: () => navigate(next.game.to) },
+        ...subject.groups.flatMap(g => g.games.map(game => ({ name: game.title, go: () => navigate(game.to) }))),
+        ...(subject.id === 'math' ? [{ name: 'Mathe-Olympiade', say: ['olympiade'], go: () => navigate('/mate') }] : []),
+    ];
 
     return (
         <div className="home" data-subject={subject.id}>
@@ -66,9 +81,9 @@ const MainMenu = () => {
                         </div>
                         <div className="goal-bar" aria-hidden><span style={{ width: `${dailyPart * 100}%` }} /></div>
                     </div>
-                    <Link to={next.game.to} className="btn btn-primary hero-go">
+                    <Link to={next.game.to} className={`btn btn-primary hero-go ${mark(go)}`}>
                         <img src={gamePicture(next.game.to)} alt="" width={384} height={256} draggable={false} />
-                        <span>{last ? 'Weiter' : 'Los geht’s'}: {next.game.title.startsWith('Stufe') ? `Lesen, ${next.game.title}` : next.game.title}</span>
+                        <span>{go}: {next.game.title.startsWith('Stufe') ? `Lesen, ${next.game.title}` : next.game.title}</span>
                         <Play aria-hidden />
                     </Link>
                 </section>
@@ -92,7 +107,7 @@ const MainMenu = () => {
                     <button
                         key={s.id}
                         type="button"
-                        className="subject"
+                        className={`subject ${mark(s.title)}`}
                         data-subject={s.id}
                         aria-pressed={s.id === subject.id}
                         onClick={() => selectSubject(s.id)}
@@ -112,8 +127,9 @@ const MainMenu = () => {
                                 const level = getGameLevel(progress, game);
                                 return (
                                     <li key={game.to}>
-                                        <Link to={game.to} className="tile">
+                                        <Link to={game.to} className={`tile ${mark(game.title)}`}>
                                             <GameArt id={game.to} />
+                                            {hears && canSpeak(game.to) && <Mic className="tile-mic" aria-label="Geht mit der Stimme" />}
                                             <span className="tile-text">
                                                 <span className="tile-title">{game.title}<Hint of={game.title} /></span>
                                                 <span className="tile-example">{game.example}</span>
@@ -128,7 +144,7 @@ const MainMenu = () => {
                 ))}
 
                 {subject.id === 'math' && (
-                    <Link to="/mate" className="olympiad">
+                    <Link to="/mate" className={`olympiad ${mark('Mathe-Olympiade')}`}>
                         <img src={picture('olympiade')} alt="" width={384} height={256} loading="lazy" draggable={false} />
                         <span>
                             <strong>Mathe-Olympiade</strong>
@@ -138,6 +154,7 @@ const MainMenu = () => {
                     </Link>
                 )}
             </div>
+            {hears && <Suspense fallback={null}><VoiceMenu ask="Sag den Namen oder „Runter“." choices={choices()} onMaybe={setMaybe} /></Suspense>}
         </div>
     );
 };

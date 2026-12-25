@@ -6,6 +6,10 @@ export const EXTRAS: Record<Extra, string[]> = {
     yes: ['ja', 'ja genau', 'genau', 'richtig', 'stimmt', 'ja stimmt'],
     no: ['nein', 'falsch', 'nein falsch', 'stimmt nicht'],
     help: ['hilfe', 'hilf mir', 'ich brauche hilfe', 'tipp', 'einen tipp', 'einen tipp bitte'],
+    next: ['weiter', 'nächster satz'],
+    back: ['zurück', 'geh zurück', 'zurück bitte'],
+    up: ['hoch', 'nach oben', 'wieder hoch', 'rauf'],
+    down: ['runter', 'nach unten', 'weiter runter', 'weiter nach unten'],
 };
 
 /** What the three levels are called, see utils/levels.ts */
@@ -66,6 +70,12 @@ export const spokenForms = (answer: string): string[] => {
     if (soundsOf(words.replace(/ /g, '')).length < 2 || /[^\p{L}\p{N}\p{P}\s€°]/u.test(text)) return [];
     const noun = words.replace(/^(der|die|das|ein|eine|einen) (?=\S+$)/, '');
     return noun === words ? [words] : [words, noun];
+};
+
+/** What may be said for the names in a menu. The others still work where nothing can be said for one of them. */
+export const menuForms = (names: string[]): string[][] => {
+    const all = names.map(name => spokenForms(name.replace(/&/g, ' und ').replace(/\bABC\b/g, 'a b c')));
+    return all.map((forms, i) => forms.filter(form => !all.some((other, j) => j < i && other.includes(form))));
 };
 
 const isNumber = (answer: string) => /^\d+$/.test(answer.trim());

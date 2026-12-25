@@ -6,7 +6,7 @@ import { LEVELS } from '../utils/levels';
 import { Hint } from '../i18n/Translation';
 import type { Task } from '../speech/messages';
 import { LEVEL_FORMS } from '../speech/phrases';
-import { useVoice } from '../speech/useVoice';
+import { useMenuVoice, useVoice } from '../speech/useVoice';
 
 const SPOKEN: Task = { kind: 'answers', forms: LEVEL_FORMS, right: null };
 
@@ -16,14 +16,15 @@ interface LevelSelectionOverlayProps {
     onSelectLevel: (level: number) => void;
     onClose: () => void;
     title: string;
-    /** In games that listen, the level can be said too */
+    /** In games that listen, the level can be said too. In all games, if they are chosen with the voice. */
     voice?: boolean;
 }
 
 const LevelSelectionOverlay = ({ currentLevel, onSelectLevel, onClose, title, voice: listens = false }: LevelSelectionOverlayProps) => {
     const { pathname } = useLocation();
+    const menu = useMenuVoice();
     const voice = useVoice({
-        use: listens,
+        use: listens || menu,
         task: SPOKEN,
         onAnswer: (answer, sure) => { if (sure) onSelectLevel(LEVELS[answer].id); },
         nameOf: answer => LEVELS[answer].name,

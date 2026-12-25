@@ -3,9 +3,11 @@ import { TEXTS } from '../../src/quiz/texte';
 import { QUIZZES } from '../../src/quiz/registry';
 import { PLACES, STORIES } from '../../src/world/places';
 import * as reading from '../../src/utils/syllablesData';
+import { SUBJECTS } from '../../src/data/catalog';
 import { artikelKlasse2List, wortartenKlasse2List } from '../../src/data/grundwortschatzKlasse2';
-import { EXTRAS, LEVEL_FORMS, spokenForms } from '../../src/speech/phrases';
-import { NOISE, wordList } from '../../src/speech/hearing';
+import { TIMES_LEVELS } from '../../src/utils/levels';
+import { EXTRAS, LEVEL_FORMS, menuForms, spokenForms } from '../../src/speech/phrases';
+import { NOISE, wishList, wordList } from '../../src/speech/hearing';
 import { NEXT_FORMS } from '../../src/speech/messages';
 
 const words = new Set<string>();
@@ -26,7 +28,9 @@ for (const p of PLACES) [p.friend.name, p.friend.hello, ...p.friend.lines].forEa
 for (const w of artikelKlasse2List) [w.word, w.gender, w.plural].forEach(add);
 for (const w of wortartenKlasse2List) add(w.word);
 for (let n = 0; n <= 1000; n++) spokenForms(String(n)).forEach(add);
-wordList([]).filter(t => t !== NOISE).forEach(add);
+[...wordList([]), ...wishList([], [])].filter(t => t !== NOISE).forEach(add);
+// The names of everything that can be opened
+menuForms([...SUBJECTS.flatMap(s => [s.title, ...s.groups.flatMap(g => g.games.map(game => game.title))]), ...TIMES_LEVELS.map(l => l.title), 'Mathe-Olympiade']).flat().forEach(add);
 [...Object.values(EXTRAS), ...LEVEL_FORMS, NEXT_FORMS].flat().forEach(add);
 
 export default [...words];

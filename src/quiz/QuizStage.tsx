@@ -66,14 +66,15 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
     };
 
     const spoken = useMemo(() => (options && question.answer ? choiceTask(options, question.answer) : 'no'), [options, question.answer]);
+    const listens = canSay && !order;
     const voice = useVoice({
-        use: canSay && !order,
+        use: listens,
         task: !solved ? spoken : question.explain ? NEXT : null,
         onAnswer: (answer, sure) => {
             if (!sure || !options) return;
             if (solved) onDone(mistakes > 0); else choose(options[answer]);
         },
-        onHelp: solved ? undefined : giveTip,
+        extras: { help: solved ? undefined : giveTip },
         nameOf: answer => options?.[answer] ?? '',
     });
 
@@ -83,9 +84,8 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
 
     return (
         <div className="play-stage quiz-stage">
-            <Ask text={question.q} onSay={() => speakGerman(question.q)} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; giveTip(); }}>
+            <Ask text={question.q} onSay={() => speakGerman(question.q)} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; giveTip(); }} voice={listens ? <VoiceKey voice={voice} ask={solved && question.explain ? 'Sag „Weiter“.' : undefined} /> : undefined}>
                 <p className={`ask-says ${solved ? 'is-right' : says ? '' : 'is-invite'}`} role="status">{says ?? (!knowsTips && <>{ASK}<Hint of={ASK} /></>)}</p>
-                <VoiceKey voice={voice} ask={solved ? 'Sag „Weiter“.' : undefined} />
             </Ask>
             {(question.big || question.text || question.emoji || question.visual || order) && (
                 <div className={`sheet quiz-sheet ${order ? 'is-order' : ''} ${long ? 'is-long' : ''}`}>

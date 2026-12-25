@@ -1,7 +1,7 @@
 import { Mic } from 'lucide-react';
 import { Hint } from '../../i18n/Translation';
 import type { Problem } from '../../speech/listener';
-import type { Voice } from '../../speech/useVoice';
+import { useSign, type Voice } from '../../speech/useVoice';
 
 const PROBLEMS: Record<Problem, string> = {
     blocked: 'Das Mikrofon ist gesperrt. Frag bitte einen Erwachsenen.',
@@ -20,20 +20,21 @@ interface Props {
 }
 
 /** Switches the microphone on and off and shows what Foxi hears. Nothing here is ever a mistake. */
-const VoiceKey = ({ voice, start = 'Tippe hier und sprich.', ask = 'Ich höre zu.', confirm = 'Sag „Ja“ oder tippe darauf.' }: Props) => {
+const VoiceKey = ({ voice, start = 'Tippe hier und sprich.', ask, confirm = 'Sag „Ja“ oder tippe darauf.' }: Props) => {
+    useSign(voice !== null);
     if (!voice) return null;
-    const { phase, problem, hearing, paused, able, says, toggle } = voice;
+    const { phase, problem, hearing, paused, able, says, toggle, menu } = voice;
     const on = phase === 'on', maybe = on && able && says?.maybe;
     const text = problem ? PROBLEMS[problem]
         : phase === 'starting' ? 'Einen Moment …'
         : !on ? start
-        : !able ? 'Hier bitte tippen.'
+        : !able ? menu ? 'Hier tippen oder „Zurück“ sagen.' : 'Hier bitte tippen.'
         : maybe ? confirm
         : says ? 'Wie bitte? Sag es noch einmal.'
         : paused ? 'Ich lese gerade vor.'
-        : ask;
+        : ask ?? (menu ? 'Sag die Antwort oder „Zurück“.' : 'Ich höre zu.');
     return (
-        <div className={`voice ${on && able && !paused ? 'is-on' : ''} ${hearing ? 'is-hearing' : ''}`}>
+        <div className={`voice ${on && (able || menu) && !paused ? 'is-on' : ''} ${hearing ? 'is-hearing' : ''} ${able || problem ? '' : 'is-hand'}`}>
             <button type="button" className="icon-btn voice-key" aria-pressed={phase !== 'off'} aria-label="Mit der Stimme antworten" onClick={toggle}><Mic aria-hidden /></button>
             <p className="voice-says" role="status">{maybe && <strong>„{maybe}“? </strong>}{text}<Hint of={text} /></p>
         </div>

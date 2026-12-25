@@ -271,5 +271,75 @@
   "en": "Read aloud. I'm listening.",
   "tr": "Sesli oku. Seni dinliyorum.",
   "hy": "Բարձրաձայն կարդա։ Ես լսում եմ։"
+ },
+ "Hier tippen oder „Zurück“ sagen.": {
+  "ru": "Нажимай здесь или скажи «Zurück».",
+  "uk": "Натискай тут або скажи «Zurück».",
+  "en": "Tap here or say “Zurück”.",
+  "tr": "Burada dokun ya da “Zurück” de.",
+  "hy": "Սեղմիր այստեղ կամ ասա «Zurück»։"
+ },
+ "Sag die Antwort oder „Zurück“.": {
+  "ru": "Скажи ответ или «Zurück».",
+  "uk": "Скажи відповідь або «Zurück».",
+  "en": "Say the answer or “Zurück”.",
+  "tr": "Cevabı söyle ya da “Zurück” de.",
+  "hy": "Ասա պատասխանը կամ «Zurück»։"
+ },
+ "Sag „Weiter“ oder „Zurück“.": {
+  "ru": "Скажи «Weiter» или «Zurück».",
+  "uk": "Скажи «Weiter» або «Zurück».",
+  "en": "Say “Weiter” or “Zurück”.",
+  "tr": "“Weiter” veya “Zurück” de.",
+  "hy": "Ասա «Weiter» կամ «Zurück»։"
+ },
+ "Möchtest du aufhören?": {
+  "ru": "Хочешь закончить?",
+  "uk": "Хочеш закінчити?",
+  "en": "Do you want to stop?",
+  "tr": "Bırakmak istiyor musun?",
+  "hy": "Ուզո՞ւմ ես վերջացնել։"
+ },
+ "Sag „Ja“ oder „Nein“.": {
+  "ru": "Скажи «Ja» или «Nein».",
+  "uk": "Скажи «Ja» або «Nein».",
+  "en": "Say “Ja” or “Nein”.",
+  "tr": "“Ja” veya “Nein” de.",
+  "hy": "Ասա «Ja» կամ «Nein»։"
+ },
+ "Nein, weiterspielen": {
+  "ru": "Нет, играть дальше",
+  "uk": "Ні, грати далі",
+  "en": "No, keep playing",
+  "tr": "Hayır, oynamaya devam",
+  "hy": "Ոչ, շարունակել խաղալ"
+ },
+ "Ja, zurück": {
+  "ru": "Да, выйти",
+  "uk": "Так, вийти",
+  "en": "Yes, go back",
+  "tr": "Evet, geri dön",
+  "hy": "Այո, հետ գնալ"
+ },
+ "Sag den Namen oder „Runter“.": {
+  "ru": "Скажи название или «Runter» (вниз).",
+  "uk": "Скажи назву або «Runter» (униз).",
+  "en": "Say the name or “Runter” (down).",
+  "tr": "Adını söyle ya da “Runter” (aşağı) de.",
+  "hy": "Ասա անունը կամ «Runter» (ներքև)։"
+ },
+ "Sag „Vorlesen“ oder „Fragen“.": {
+  "ru": "Скажи «Vorlesen» или «Fragen».",
+  "uk": "Скажи «Vorlesen» або «Fragen».",
+  "en": "Say “Vorlesen” or “Fragen”.",
+  "tr": "“Vorlesen” veya “Fragen” de.",
+  "hy": "Ասա «Vorlesen» կամ «Fragen»։"
+ },
+ "Sag „Bis gleich“.": {
+  "ru": "Скажи «Bis gleich».",
+  "uk": "Скажи «Bis gleich».",
+  "en": "Say “Bis gleich”.",
+  "tr": "“Bis gleich” de.",
+  "hy": "Ասա «Bis gleich»։"
  }
 }

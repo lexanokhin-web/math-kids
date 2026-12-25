@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { useBack } from '../../speech/useVoice';
 
 interface ModalProps {
     label: string;
@@ -9,13 +10,18 @@ interface ModalProps {
     showClose?: boolean;
     /** Low sheet that leaves the scene behind it in view */
     sheet?: boolean;
+    /** What "Zurück" does when it is said, if not the same */
+    onBack?: () => void;
+    /** Stays in front of a page that opens later */
+    front?: boolean;
 }
 
 /** Dialog with focus handling and Escape. Wrap in <AnimatePresence> for the exit animation. */
-const Modal = ({ label, onClose, children, showClose = true, sheet = false }: ModalProps) => {
+const Modal = ({ label, onClose, children, showClose = true, sheet = false, onBack = onClose, front }: ModalProps) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef(onClose);
     useEffect(() => { closeRef.current = onClose; });
+    useBack(onBack, front);
 
     useEffect(() => {
         const previous = document.activeElement as HTMLElement | null;

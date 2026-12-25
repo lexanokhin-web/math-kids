@@ -139,9 +139,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
             setTyped(String(answer));
             if (sure) handleAnswer(answer);
         },
-        onYes: inputMode === 'manual' ? submit : undefined,
-        onNo: () => setTyped(''),
-        onHelp: () => setShowHint(true),
+        extras: { yes: inputMode === 'manual' ? submit : undefined, no: () => setTyped(''), help: () => setShowHint(true) },
         nameOf: answer => String(inputMode === 'choice' ? problem.options[answer] : answer),
     });
 
@@ -214,7 +212,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
             </GameHeader>
 
             <div className="play-stage">
-                <Ask>
+                <Ask voice={<VoiceKey voice={voice} confirm={inputMode === 'manual' ? 'Sag „Ja“ oder tippe auf den Haken.' : undefined} />}>
                     {showHint ? (
                         <MathHint first={problem.firstNumber} second={problem.secondNumber} operation={problem.operation ?? '+'} />
                     ) : (
@@ -222,7 +220,6 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
                             <Lightbulb aria-hidden /> Hilfe
                         </button>
                     )}
-                    <VoiceKey voice={voice} confirm={inputMode === 'manual' ? 'Sag „Ja“ oder tippe auf den Haken.' : undefined} />
                 </Ask>
 
                 <motion.div

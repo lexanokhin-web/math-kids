@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Volume2, VolumeX } from 'lucide-react';
 import GameHeader from '../components/ui/GameHeader';
 import RewardCelebration, { type Reward } from '../components/RewardCelebration';
+import VoiceMenu from '../components/ui/VoiceMenu';
 import { LEVELS } from '../utils/levels';
 import { loadProgress, saveProgress, rewardOf, trackGeneralGame } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
@@ -15,7 +16,9 @@ import { Hint, TranslateButton } from '../i18n/Translation';
 const doneTexts = () => (loadProgress().textsRead as string[] | undefined) ?? [];
 
 const Library = () => {
+    const navigate = useNavigate();
     const [done] = useState(doneTexts);
+    const [maybe, setMaybe] = useState<string | null>(null);
     return (
         <div className="play is-long" data-subject="reading">
             <GameHeader title="Geschichten mit Fragen" />
@@ -30,10 +33,11 @@ const Library = () => {
                 <section key={l.id} className="library-shelf">
                     <h2><span aria-hidden>{l.icon}</span> {l.name}</h2>
                     <ul>{TEXTS.filter(t => t.level === l.id).map(t => (
-                        <li key={t.id}><Link to={`/texte/${t.id}`} className={`book ${done.includes(t.id) ? 'is-done' : ''}`}><span className="book-cover" aria-hidden><span>{t.emoji}</span></span><strong>{t.title}<Hint of={t.title} /></strong>{done.includes(t.id) && <Check className="book-check" aria-label="Gelesen" />}</Link></li>
+                        <li key={t.id}><Link to={`/texte/${t.id}`} className={`book ${done.includes(t.id) ? 'is-done' : ''} ${maybe === t.title ? 'is-maybe' : ''}`}><span className="book-cover" aria-hidden><span>{t.emoji}</span></span><strong>{t.title}<Hint of={t.title} /></strong>{done.includes(t.id) && <Check className="book-check" aria-label="Gelesen" />}</Link></li>
                     ))}</ul>
                 </section>
             ))}
+            <VoiceMenu ask="Sag den Namen oder „Runter“." onMaybe={setMaybe} choices={TEXTS.map(t => ({ name: t.title, go: () => navigate(`/texte/${t.id}`) }))} />
         </div>
     );
 };
@@ -69,6 +73,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
         <div className="play" data-subject="reading">
             <GameHeader title={text.title} onBack={() => navigate('/texte')} {...(index >= 0 ? { step: index + 1, total: text.questions.length } : {})} />
             {index < 0 ? <>
+                <VoiceMenu top ask="Sag „Vorlesen“ oder „Fragen“." choices={[{ name: 'Zu den Fragen', say: ['fragen', 'weiter'], go: toQuestions }, { name: 'Vorlesen', say: ['lies vor', 'lies mir vor', 'bitte vorlesen'], go: listen }]} />
                 {body}
                 <div className="reading-actions">
                     <button type="button" className="btn" onClick={listen} aria-label={speaking ? 'Vorlesen stoppen' : 'Vorlesen'}>{speaking ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}</button>
@@ -79,7 +84,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
                 {peek && body}
                 <QuizStage key={index} question={text.questions[index]} onDone={next} />
             </>}
-            <RewardCelebration voice show={showReward} reward={reward} onClose={() => navigate('/texte')} />
+            <RewardCelebration voice show={showReward} reward={reward} onClose={() => navigate('/texte')} onBack={() => navigate('/texte')} />
         </div>
     );
 };

@@ -1,4 +1,6 @@
 import { ArrowLeft, RotateCcw } from 'lucide-react';
+import VoiceKey from '../../../components/ui/VoiceKey';
+import { useBackKey } from '../../../speech/useVoice';
 import Critter from '../../../world/Critter';
 import { loadWorld } from '../../../world/state';
 import { picture } from '../../../data/pictures';
@@ -19,6 +21,7 @@ const WORDS = [['keepTrying', 'tryAgain'], ['goodJob', 'canBeBetter'], ['awesome
 
 const ResultScreen = ({ score, correctCount, totalExercises, time, stars, onRetry, onBack }: Props) => {
     const { t, lang } = useLocalization();
+    const voice = useBackKey(true);
     const stats = [
         [String(score), 'points'],
         [`${correctCount}/${totalExercises}`, 'correct'],
@@ -38,6 +41,7 @@ const ResultScreen = ({ score, correctCount, totalExercises, time, stars, onRetr
                 <button type="button" className="btn btn-primary" onClick={onRetry}><RotateCcw aria-hidden /> {t('retry')}</button>
                 <button type="button" className="btn" onClick={onBack}><ArrowLeft aria-hidden /> {t('toTopics')}</button>
             </div>
+            {voice && <VoiceKey voice={voice} />}
         </div>
     );
 };

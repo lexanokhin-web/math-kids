@@ -18,5 +18,10 @@ export const makeVocabulary = (words: string[]) => {
             const all = text.split(' ').map(word => parts(word, 3));
             return all.some(p => !p) ? null : all.flat().join(' ');
         },
+        /** With `gap` for the words it does not know, and without them: "Foxis Winter" as "[unk] winter" and "winter" */
+        spellAround: (text: string, gap: string) => {
+            const all = text.split(' ').map(word => parts(word, 3)), rest = all.flatMap(p => p ?? []).join(' ');
+            return rest.length > 3 ? [all.map(p => p?.join(' ') ?? gap).join(' '), rest] : [];
+        },
     };
 };

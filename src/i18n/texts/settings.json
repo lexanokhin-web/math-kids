@@ -495,5 +495,26 @@
   "en": "No microphone found.",
   "tr": "Mikrofon bulunamadı.",
   "hy": "Խոսափող չի գտնվել։"
+ },
+ "Mikrofon auch im Menü": {
+  "ru": "Микрофон и в меню",
+  "uk": "Мікрофон і в меню",
+  "en": "Microphone in the menu too",
+  "tr": "Menüde de mikrofon",
+  "hy": "Խոսափողը նաև մենյուում"
+ },
+ "Das Kind sagt, was es spielen möchte, und kommt mit „Zurück“ wieder ins Menü. Mit „Runter“ und „Hoch“ bewegt sich die Seite. Spiele mit dem Mikrofon-Zeichen gehen ganz ohne Tippen.": {
+  "ru": "Ребёнок говорит, во что хочет играть, а словом «Zurück» возвращается в меню. «Runter» и «Hoch» двигают страницу вниз и вверх. Игры со значком микрофона проходят совсем без нажатий.",
+  "uk": "Дитина каже, у що хоче грати, а словом «Zurück» повертається в меню. «Runter» і «Hoch» рухають сторінку вниз і вгору. Ігри зі значком мікрофона проходять зовсім без натискань.",
+  "en": "The child says what to play and gets back to the menu with “Zurück”. “Runter” and “Hoch” move the page down and up. Games with the microphone sign work without any tapping.",
+  "tr": "Çocuk ne oynamak istediğini söyler, “Zurück” diyerek menüye döner. “Runter” ve “Hoch” sayfayı aşağı ve yukarı kaydırır. Mikrofon işaretli oyunlar hiç dokunmadan oynanır.",
+  "hy": "Երեխան ասում է, թե ինչ է ուզում խաղալ, և «Zurück» բառով վերադառնում է մենյու։ «Runter» և «Hoch» բառերը էջը տեղափոխում են ներքև և վերև։ Խոսափողի նշանով խաղերը կարելի է խաղալ ամբողջովին առանց սեղմելու։"
+ },
+ "Das Mikrofon geht dafür von selbst an, sobald die App offen ist. Fragt der Browser danach, bitte dauerhaft erlauben, nicht nur für dieses Mal.": {
+  "ru": "Для этого микрофон включается сам, как только приложение открыто. Если браузер спросит, разрешите его постоянно, а не только на этот раз.",
+  "uk": "Для цього мікрофон вмикається сам, щойно застосунок відкрито. Якщо браузер запитає, дозвольте його постійно, а не лише цього разу.",
+  "en": "For this the microphone goes on by itself as soon as the app is open. If the browser asks, please allow it permanently, not just this time.",
+  "tr": "Bunun için uygulama açılır açılmaz mikrofon kendiliğinden açılır. Tarayıcı sorarsa, yalnızca bu seferlik değil, sürekli izin verin.",
+  "hy": "Դրա համար խոսափողն ինքն է միանում, հենց որ հավելվածը բացվում է։ Եթե դիտարկիչը հարցնի, թույլատրեք մշտապես, ոչ թե միայն այս անգամ։"
  }
 }

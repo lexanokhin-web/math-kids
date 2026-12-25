@@ -10,6 +10,8 @@ import { shuffle } from '../quiz/core';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameArt from './ui/GameArt';
 import GameHeader from './ui/GameHeader';
+import VoiceMenu from './ui/VoiceMenu';
+import { LEVEL_FORMS } from '../speech/phrases';
 import { LEVELS } from '../utils/levels';
 import type { WordPair } from '../utils/antonymsData';
 import Ask from './ui/Ask';
@@ -156,6 +158,7 @@ const MatchingGameView = () => {
                         </button>
                     ))}
                 </div>
+                <VoiceMenu ask="Sag „Einfach“, „Mittel“ oder „Schwer“." choices={LEVELS.map((l, i) => ({ name: l.name, say: LEVEL_FORMS[i], go: () => handleLevelSelect(l.id as 1 | 2 | 3) }))} />
             </div>
         );
     }

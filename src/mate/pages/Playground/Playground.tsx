@@ -80,7 +80,7 @@ const Round = ({ level, onBack }: { level: Level; onBack: () => void }) => {
     if (stars !== null) return <>
         <GameHeader title={translate(level.title, lang)} onBack={onBack} />
         <ResultScreen score={score} correctCount={right} totalExercises={exercises.length} time={time} stars={stars} onRetry={again} onBack={onBack} />
-        <RewardCelebration show={showReward} reward={reward} onClose={() => setShowReward(false)} />
+        <RewardCelebration show={showReward} reward={reward} onClose={() => setShowReward(false)} onBack={onBack} />
     </>;
 
     return <>

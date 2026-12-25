@@ -217,6 +217,15 @@ export const findGame = (path: string | null): { game: Game; subject: Subject } 
     return null;
 };
 
+/** Played with the hands: pictures, letters, pairs, putting in order, a clock to set, answers that sound alike, invented words and English */
+const SILENT = new Set([
+    '/clock', '/clock-words', '/clock-dual', '/comparison', '/sequence', '/bridge', '/sequence-memory', '/artikel', '/wortarten', '/matching/antonyms', '/matching/synonyms',
+    '/rhyme', '/gap', '/unscramble', '/image-match', '/syllables-train', '/syllables',
+    ...['zahlen-ordnen', 'muster', 'mehrzahl', 'verben', 'vergangenheit', 'steigern', 'satzbau', 'gross-klein', 'rechtschreiben', 'fehlende-laute', 'anlaute', 'abc', 'geschichten', 'englisch', 'englisch-reden'].map(id => `/quiz/${id}`),
+]);
+/** Can the answers of this game be spoken? */
+export const canSpeak = (path: string) => !SILENT.has(path);
+
 export const getGameLevel = (progress: Progress, game: Game): number | undefined =>
     game.levelId ? Math.min(3, Number(progress[`${game.levelId}Level`]) || 1) : undefined;
 

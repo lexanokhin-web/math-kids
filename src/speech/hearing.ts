@@ -32,12 +32,28 @@ export const wordList = (answers: string[][], { weight = 12, others = NUMBERS }:
     ];
 };
 
+/** What may be said around a wish: "ich möchte bitte Plus spielen" */
+const WISH = 'ich möchte will mag nehme wir wollen gern gerne bitte und dann jetzt heute auch mal noch nochmal das den die zu zur zum spiel spielen üben machen lernen öffne öffnen'.split(' ');
+/** More of what is said at home all day. Without "muss" the words "ich muss" opened "Minus". */
+const HOME = 'muss musst müssen darf darfst willst soll sollst hast habe hatte bist sind mach machst macht machten gehst kommt kommst kommen gib gibt geben nimm nimmst nehmen sag sagst sagt sagen sieh siehst sehen hör hörst hören hol holen lauf laufen schlaf schlafen denn warum wann wohin mein meine meinen dein deine mir dir mich dich uns euch ihr ihm ihn alle alles etwas nichts niemand einer keine schön lieb müde laut leise schnell langsam groß große klein kleine alt neu kalt warm gestern gleich immer nie wieder zusammen allein alleine draußen drinnen oben unten raus rein weg hin her halt moment genau richtig falsch klar super toll vielleicht bisschen wenig erste letzte guten abend nacht hause zimmer bett tisch stuhl tür fenster hund katze ball auto wasser milch saft brot apfel buch handy telefon fernseher film musik lied kinder junge mädchen baby opa frau mann tschüss am im an um bei nach vor über unter bis von aus wegen'.split(' ');
+/**
+ * The list for a menu. Here nobody waits for an answer, and whatever is taken for a name opens a page.
+ * So the words of a room stay in it, also those that sound like a name.
+ */
+export const wishList = (names: string[][], extras: string[][]): string[] => {
+    const said = [...names, ...extras].flat();
+    return [...said.flatMap(form => times(form, 4)), ...new Set([...TALK, ...WISH, ...HOME].filter(word => !said.includes(word))), ...times(NOISE, 4)];
+};
+
 export interface Word { word: string; conf: number }
 export interface Heard { /** Position of the answer, null when nothing fits */ answer: number | null; /** 0 to 1 */ sure: number }
 const NOTHING: Heard = { answer: null, sure: 0 };
 
-/** Which answer was said? Only one that stands alone or behind "das ist" counts, everything else was not meant for the app. */
-export const understand = (words: Word[], answers: string[][]): Heard => {
+/**
+ * Which answer was said? Only one that stands alone or behind "das ist" counts, everything else was not meant for the app.
+ * Behind the first `count` come the other words, like "zurück". They count alone only: "ich komme gleich zurück" is just talk.
+ */
+export const understand = (words: Word[], answers: string[][], count = answers.length): Heard => {
     const clear = words.filter(w => w.word !== NOISE);
     if (!clear.length) return NOTHING;
     const text = clear.map(w => w.word).join(' ');
@@ -50,15 +66,36 @@ export const understand = (words: Word[], answers: string[][]): Heard => {
     let start = clear.length;
     while (start && !/^(ist|sind|gleich|macht|glaube|ja|nein)$/.test(clear[start - 1].word)) start--;
     const rest = clear.slice(start).map(w => w.word).join(' ');
-    const last = start ? answers.findIndex(forms => forms.includes(rest)) : -1;
+    const last = start ? answers.slice(0, count).findIndex(forms => forms.includes(rest)) : -1;
     if (last >= 0) return { answer: last, sure: sureOf(start) };
-    // Long answers may be read with small mistakes
+    return nearly(clear, answers);
+};
+
+/** Long answers may be said with small mistakes */
+const nearly = (words: Word[], answers: string[][]): Heard => {
     const score = answers.map(forms => Math.max(0, ...forms.map(form => {
         const target = form.split(' ');
-        return target.length < 3 ? 0 : (2 * inOrder(clear.map(w => w.word), target)) / (clear.length + target.length);
+        return target.length < 3 ? 0 : (2 * inOrder(words.map(w => w.word), target)) / (words.length + target.length);
     })));
-    const most = Math.max(...score), best = score.indexOf(most), second = Math.max(0, ...score.filter((_, i) => i !== best));
+    const most = Math.max(0, ...score), best = score.indexOf(most), second = Math.max(0, ...score.filter((_, i) => i !== best));
     return most >= 0.65 && most - second >= 0.2 ? { answer: best, sure: most } : NOTHING;
+};
+
+/** Which name of a menu was said, alone or as a wish? The longest one counts: "Plus und Minus", not "Plus". */
+export const understandWish = (words: Word[], names: string[][]): Heard => {
+    const text = (part: Word[]) => part.map(w => w.word).join(' ');
+    for (let size = words.length; size; size--) for (let from = 0; from + size <= words.length; from++) {
+        const name = words.slice(from, from + size), rest = [...words.slice(0, from), ...words.slice(from + size)];
+        const answer = names.findIndex(forms => forms.includes(text(name)));
+        if (answer < 0 || !rest.every(w => w.word === NOISE || WISH.includes(w.word))) continue;
+        return { answer, sure: name.reduce((low, w) => Math.min(low, w.conf), rest.some(w => w.word === NOISE) ? 0.5 : 1) };
+    }
+    return nearly(words.filter(w => w.word !== NOISE), names);
+};
+/** Could it still become another name? "Plus" may go on with "und Minus". */
+export const mayGoOn = (text: string, names: string[][], answer: number) => {
+    const words = text.split(' ');
+    return names.some((forms, other) => other !== answer && forms.some(form => words.some((_, i) => form.startsWith(`${words.slice(i).join(' ')} `))));
 };
 
 /** Length of the longest row of words both texts have in the same order */

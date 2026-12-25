@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { Check, Download, Trash2, X } from 'lucide-react';
 import { Both } from '../../i18n/Translation';
 import { askForMicrophone, type Problem } from '../../speech/listener';
-import { canHear, checkSpeech, deleteSpeech, loadSpeech, MEGABYTES, setVoiceAnswers, stopSpeechLoad, useSpeechStore } from '../../speech/store';
+import { canHear, checkSpeech, deleteSpeech, loadSpeech, MEGABYTES, setVoiceAnswers, setVoiceMenu, stopSpeechLoad, useSpeechStore } from '../../speech/store';
 import Setting from '../settings/Setting';
 
 const NAME = 'Spracherkennung';
 
 /** Off until a grown-up wants it: it needs the microphone and a download */
 export const VoiceAnswersPanel = () => {
-    const { on, ready, old, percent, failed } = useSpeechStore();
+    const { on, menu, ready, old, percent, failed } = useSpeechStore();
     const [problem, setProblem] = useState<Problem | null>(null);
     useEffect(() => { void checkSpeech(); }, []);
     if (!canHear()) return null;
@@ -20,6 +20,11 @@ export const VoiceAnswersPanel = () => {
         if (on) { stopSpeechLoad(); return; }
         if (!ready) void loadSpeech();
         void askForMicrophone().then(setProblem);
+    };
+    const toggleMenu = () => {
+        setVoiceMenu(!menu);
+        setProblem(null);
+        if (!menu) void askForMicrophone().then(setProblem);
     };
     return (
         <Setting both title="Antworten mit der Stimme" desc="Das Kind spricht die Antwort, die Tasten bleiben. Für Rechnen, Quiz und lautes Lesen. Mit „Ja“, „Hilfe“ und „Weiter“ geht eine ganze Runde ohne Tippen.">
@@ -42,6 +47,14 @@ export const VoiceAnswersPanel = () => {
                     </li>
                 </ul>
             )}
+            {on && <>
+                <button type="button" className="switch-row" role="switch" aria-checked={menu} onClick={toggleMenu}>
+                    <span><Both>Mikrofon auch im Menü</Both></span>
+                    <span className="switch" aria-hidden />
+                </button>
+                <p className="panel-note"><Both>Das Kind sagt, was es spielen möchte, und kommt mit „Zurück“ wieder ins Menü. Mit „Runter“ und „Hoch“ bewegt sich die Seite. Spiele mit dem Mikrofon-Zeichen gehen ganz ohne Tippen.</Both></p>
+                <p className="panel-note"><Both>Das Mikrofon geht dafür von selbst an, sobald die App offen ist. Fragt der Browser danach, bitte dauerhaft erlauben, nicht nur für dieses Mal.</Both></p>
+            </>}
             {failed && <p className="panel-note" role="status"><Both>Nicht alles wurde geladen. Internet und freien Speicher prüfen.</Both></p>}
             {on && problem && <p className="panel-note" role="status"><Both>{problem === 'blocked' ? 'Das Mikrofon ist gesperrt. In den Einstellungen des Browsers kann man es für diese Seite erlauben.' : 'Kein Mikrofon gefunden.'}</Both></p>}
         </Setting>

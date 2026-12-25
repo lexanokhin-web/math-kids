@@ -1,14 +1,17 @@
-/** Words that are no answer but do something: "ja" and "nein" when Foxi is not sure, "Hilfe" asks for help. See EXTRAS in phrases.ts */
-export type Extra = 'yes' | 'no' | 'help';
+/**
+ * Words that are no answer but do something, see EXTRAS in phrases.ts: "ja" and "nein" when Foxi is not sure, "Hilfe" asks for help,
+ * "weiter" leaves out a sentence while reading, "zurück" leaves the page, "hoch" and "runter" move a long menu.
+ */
+export type Extra = 'yes' | 'no' | 'help' | 'next' | 'back' | 'up' | 'down';
 
 /** What the app wants to hear */
 export type Task =
-    /** One of the visible answers. For each of them everything that may be said, see phrases.ts. `right` is null where all of them are fine. */
+    /** One of the visible answers. For each of them everything that may be said, see phrases.ts. `right` is null where all of them are fine, like in a menu. */
     | { kind: 'answers'; forms: string[][]; right: number | null; extras?: Extra[] }
     /** Any number, for games where it is typed */
     | { kind: 'number'; upTo: number; right: number; extras?: Extra[] }
     /** The words of a text in their order */
-    | { kind: 'reading'; words: string[] };
+    | { kind: 'reading'; words: string[]; extras?: Extra[] };
 
 /** Where the child may go on: a word instead of the button */
 export const NEXT_FORMS = ['weiter', 'fertig', 'okay'];

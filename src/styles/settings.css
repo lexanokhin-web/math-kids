@@ -58,6 +58,11 @@ html { font-size: calc(100% * var(--text-size, 1)); }
 
 .break-fox { display: grid; place-items: center; }
 .break-fox .critter { width: 150px; height: auto; }
+/* A phone held sideways: Foxi sits beside his question, so that every button is in view */
+@media (min-width: 640px) and (max-height: 480px) {
+    .modal-card:has(> .break-fox) { display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 20px; max-width: 580px; padding: 16px 24px 18px; }
+    .modal-card > .break-fox { grid-row: 1 / span 6; } .modal-card > .break-fox ~ * { grid-column: 2; } .break-fox .critter { width: 130px; }
+}
 
 /* "Figuren und Karten bewegen sich" is off: the same as when the device asks for less motion */
 .calm *, .calm *::before, .calm *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
