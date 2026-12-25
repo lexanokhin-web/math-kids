@@ -12,6 +12,8 @@ import { QUIZZES } from './registry';
 
 const ROUND = 10;
 const XP = 20;
+/** No microphone here: letters, pictures, answers that sound alike, invented words and English */
+const SILENT = ['muster', 'mehrzahl', 'gross-klein', 'rechtschreiben', 'fehlende-laute', 'verben', 'vergangenheit', 'steigern', 'abc', 'anlaute', 'englisch', 'englisch-reden'];
 
 const QuizGame = ({ id }: { id: string }) => {
     const navigate = useNavigate();
@@ -45,15 +47,15 @@ const QuizGame = ({ id }: { id: string }) => {
         setLevel(Number(res.progress[`${gameId}Level`]) || 1);
     };
 
-    const question = queue[index];
+    const question = queue[index], voice = !SILENT.includes(id);
     return (
         <div className="play" data-subject={found.subject.id}>
             <GameHeader title={found.game.title} step={index + 1} total={queue.length || ROUND} level={level} onLevel={() => setPicking(true)} />
-            {question && !picking && <QuizStage key={index} question={question} onDone={next} />}
+            {question && !picking && <QuizStage key={index} question={question} onDone={next} voice={voice} />}
             <AnimatePresence>
-                {picking && <LevelSelectionOverlay gameId={gameId} currentLevel={level} onSelectLevel={start} onClose={() => (question ? setPicking(false) : navigate('/'))} title={found.game.title} />}
+                {picking && <LevelSelectionOverlay gameId={gameId} currentLevel={level} onSelectLevel={start} onClose={() => (question ? setPicking(false) : navigate('/'))} title={found.game.title} voice={voice} />}
             </AnimatePresence>
-            <RewardCelebration show={showReward} reward={reward} onClose={() => { setShowReward(false); setQueue([]); setPicking(true); }} />
+            <RewardCelebration voice={voice} show={showReward} reward={reward} onClose={() => { setShowReward(false); setQueue([]); setPicking(true); }} />
         </div>
     );
 };

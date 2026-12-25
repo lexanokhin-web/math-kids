@@ -2,7 +2,8 @@
 import { audioId } from '../../src/audio/id';
 import { TEXTS } from '../../src/quiz/texte';
 import { QUIZZES } from '../../src/quiz/registry';
-import { inWords, storyTexts } from '../../src/quiz/math';
+import { storyTexts } from '../../src/quiz/math';
+import { inWords } from '../../src/utils/numberWords';
 import { PLACES, STORIES } from '../../src/world/places';
 import * as s from '../../src/utils/syllablesData';
 import { artikelKlasse2List, wortartenKlasse2List } from '../../src/data/grundwortschatzKlasse2';

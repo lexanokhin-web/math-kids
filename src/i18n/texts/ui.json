@@ -166,5 +166,110 @@
   "en": "See you soon!",
   "tr": "Görüşürüz!",
   "hy": "Մինչ հանդիպում։"
+ },
+ "Tippe hier und sprich.": {
+  "ru": "Нажми на микрофон и говори.",
+  "uk": "Натисни на мікрофон і говори.",
+  "en": "Tap the microphone and speak.",
+  "tr": "Mikrofona dokun ve konuş.",
+  "hy": "Սեղմիր խոսափողին և խոսիր։"
+ },
+ "Tippe hier und lies vor.": {
+  "ru": "Нажми на микрофон и читай вслух.",
+  "uk": "Натисни на мікрофон і читай уголос.",
+  "en": "Tap the microphone and read aloud.",
+  "tr": "Mikrofona dokun ve sesli oku.",
+  "hy": "Սեղմիր խոսափողին և բարձրաձայն կարդա։"
+ },
+ "Ich höre zu.": {
+  "ru": "Я слушаю.",
+  "uk": "Я слухаю.",
+  "en": "I'm listening.",
+  "tr": "Dinliyorum.",
+  "hy": "Ես լսում եմ։"
+ },
+ "Einen Moment …": {
+  "ru": "Подожди немного…",
+  "uk": "Зачекай трохи…",
+  "en": "One moment …",
+  "tr": "Bir dakika …",
+  "hy": "Մի պահ սպասիր…"
+ },
+ "Ich lese gerade vor.": {
+  "ru": "Сейчас я читаю вслух.",
+  "uk": "Зараз я читаю вголос.",
+  "en": "I'm reading aloud right now.",
+  "tr": "Şu anda sesli okuyorum.",
+  "hy": "Հիմա ես բարձրաձայն կարդում եմ։"
+ },
+ "Wie bitte? Sag es noch einmal.": {
+  "ru": "Я не расслышал. Скажи ещё раз.",
+  "uk": "Я не розчув. Скажи ще раз.",
+  "en": "I didn't catch that. Say it again.",
+  "tr": "Anlayamadım. Bir daha söyle.",
+  "hy": "Չհասկացա։ Մի անգամ էլ ասա։"
+ },
+ "Sag „Ja“ oder tippe darauf.": {
+  "ru": "Скажи «Ja» или нажми на этот ответ.",
+  "uk": "Скажи «Ja» або натисни на цю відповідь.",
+  "en": "Say “Ja” or tap on it.",
+  "tr": "“Ja” de veya ona dokun.",
+  "hy": "Ասա «Ja» կամ սեղմիր դրան։"
+ },
+ "Sag „Ja“ oder tippe auf den Haken.": {
+  "ru": "Скажи «Ja» или нажми на галочку.",
+  "uk": "Скажи «Ja» або натисни на галочку.",
+  "en": "Say “Ja” or tap the tick.",
+  "tr": "“Ja” de veya onay işaretine dokun.",
+  "hy": "Ասա «Ja» կամ սեղմիր ✓ նշանին։"
+ },
+ "Hier bitte tippen.": {
+  "ru": "Здесь нужно нажать на ответ.",
+  "uk": "Тут потрібно натиснути на відповідь.",
+  "en": "Please tap the answer here.",
+  "tr": "Burada cevaba dokun.",
+  "hy": "Այստեղ սեղմիր պատասխանին։"
+ },
+ "Sag „Weiter“.": {
+  "ru": "Скажи «Weiter».",
+  "uk": "Скажи «Weiter».",
+  "en": "Say “Weiter”.",
+  "tr": "“Weiter” de.",
+  "hy": "Ասա «Weiter»։"
+ },
+ "Sag „Einfach“, „Mittel“ oder „Schwer“.": {
+  "ru": "Скажи «Einfach», «Mittel» или «Schwer».",
+  "uk": "Скажи «Einfach», «Mittel» або «Schwer».",
+  "en": "Say “Einfach”, “Mittel” or “Schwer”.",
+  "tr": "“Einfach”, “Mittel” veya “Schwer” de.",
+  "hy": "Ասա «Einfach», «Mittel» կամ «Schwer»։"
+ },
+ "Das Mikrofon ist gesperrt. Frag bitte einen Erwachsenen.": {
+  "ru": "Микрофон запрещён. Попроси взрослого помочь.",
+  "uk": "Мікрофон заборонено. Попроси дорослого допомогти.",
+  "en": "The microphone is blocked. Please ask a grown-up.",
+  "tr": "Mikrofona izin verilmemiş. Bir büyüğünden yardım iste.",
+  "hy": "Խոսափողն արգելված է։ Խնդրիր մեծահասակին օգնել։"
+ },
+ "Ich finde kein Mikrofon.": {
+  "ru": "Я не нахожу микрофон.",
+  "uk": "Я не знаходжу мікрофон.",
+  "en": "I can't find a microphone.",
+  "tr": "Mikrofon bulamıyorum.",
+  "hy": "Խոսափող չեմ գտնում։"
+ },
+ "Das Mikrofon geht gerade nicht.": {
+  "ru": "Микрофон сейчас не работает.",
+  "uk": "Мікрофон зараз не працює.",
+  "en": "The microphone isn't working right now.",
+  "tr": "Mikrofon şu anda çalışmıyor.",
+  "hy": "Խոսափողը հիմա չի աշխատում։"
+ },
+ "Lies laut vor. Ich höre zu.": {
+  "ru": "Читай вслух. Я слушаю.",
+  "uk": "Читай уголос. Я слухаю.",
+  "en": "Read aloud. I'm listening.",
+  "tr": "Sesli oku. Seni dinliyorum.",
+  "hy": "Բարձրաձայն կարդա։ Ես լսում եմ։"
  }
 }

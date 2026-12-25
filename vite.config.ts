@@ -1,11 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { voskEngine } from './scripts/speech/vosk-plugin'
 
 // https://vite.dev/config/
 export default defineConfig({
   // Shown to parents as the version
   define: { __BUILT__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
+  // Both workers belong to the voice answers, see src/speech
+  worker: { format: 'es', plugins: () => [voskEngine()], rollupOptions: { output: { entryFileNames: 'assets/speech-[name]-[hash].js' } } },
   plugins: [
     react(),
     VitePWA({
@@ -34,8 +37,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,webp,woff2}'],
-        // One child uses one help language at most: it is kept once it was needed. The three pictures are from the old design, those of the second island follow below.
-        globIgnores: ['**/node_modules/**/*', 'assets/lang-*', 'audio/**', 'images/{hero_fox,banner_olympiad,mascot_fox}.webp', 'images/wolken/**'],
+        // One child uses one help language at most: it is kept once it was needed. The three pictures are from the old design, those of the second island follow below. Few use the voice answers.
+        globIgnores: ['**/node_modules/**/*', 'assets/lang-*', 'assets/speech-*', 'audio/**', 'images/{hero_fox,banner_olympiad,mascot_fox}.webp', 'images/wolken/**'],
         runtimeCaching: [
           {
             // The second island opens after many weeks. WorldView fetches its pictures shortly before.
@@ -53,6 +56,12 @@ export default defineConfig({
               // No limit: parents can load whole languages, see src/utils/offlineVoices.ts
               cacheableResponse: { statuses: [200] }
             }
+          },
+          {
+            // Voice answers: src/speech/store.ts loads all parts when a grown-up switches them on
+            urlPattern: /\/(assets\/(speech|vosk)-[^?]*|speech\/[^?]*\.bin)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'speech', cacheableResponse: { statuses: [200] } }
           },
           {
             urlPattern: /\/assets\/lang-/,

@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
     "@fontsource/andika": "^5.3.1",
+    "@lichess-org/vosk-browser": "0.0.3",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^12.23.26",
     "lucide-react": "^1.7.0",

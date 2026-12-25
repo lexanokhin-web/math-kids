@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Lightbulb } from 'lucide-react';
 import { getRandomMultiplicationExercise } from '../data/multiplication';
 import { rewardOf, trackMultiplicationAnswer } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
+import { choiceTask, useVoice } from '../speech/useVoice';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
+import VoiceKey from './ui/VoiceKey';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
@@ -61,6 +63,16 @@ const MultiplicationRound = ({ level }: { level: number }) => {
         }, 700);
     };
 
+    const options = exercise.options;
+    const spoken = useMemo(() => (options && correct ? choiceTask(options, correct) : 'no'), [options, correct]);
+    const voice = useVoice({
+        task: solved || reward ? null : spoken,
+        round: step,
+        onAnswer: (answer, sure) => { if (sure && options && !wrongPicks.includes(options[answer])) handleAnswer(options[answer]); },
+        onHelp: () => setShowHint(true),
+        nameOf: answer => options?.[answer] ?? '',
+    });
+
     const [question, solvedQuestion] = [exercise.question.de, exercise.question.de.replace('?', correct ?? '?')];
 
     return (
@@ -79,6 +91,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
                             <Lightbulb aria-hidden /> Hilfe
                         </button>
                     ))}
+                    <VoiceKey voice={voice} />
                 </Ask>
 
                 <motion.div
@@ -93,7 +106,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
             </div>
 
             <div className="choices">
-                {exercise.options?.map((option, i) => {
+                {options?.map((option, i) => {
                     const wrong = wrongPicks.includes(option);
                     return (
                         <button
@@ -110,6 +123,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
             </div>
 
             <RewardCelebration
+                voice
                 show={reward !== null}
                 reward={reward}
                 onClose={() => {

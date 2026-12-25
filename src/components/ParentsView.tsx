@@ -9,6 +9,7 @@ import { Both } from '../i18n/Translation';
 import Gate from './parents/Gate';
 import { AboutPanel, BreakPanel, InstallPanel, VoicesPanel } from './parents/DevicePanels';
 import { ResetPanel, SavePanel, TakeOver, TransferPanel } from './parents/SavePanels';
+import { VoiceAnswersPanel } from './parents/VoiceAnswersPanel';
 
 const OPEN_UNTIL = 'mathkids_parents';
 const MINUTES = 10;
@@ -63,6 +64,7 @@ const ParentsView = () => {
                     <SavePanel key={`save-${edition}`} onFile={setIncoming} />
                     <TransferPanel key={`move-${edition}`} />
                     <VoicesPanel />
+                    <VoiceAnswersPanel />
                     <InstallPanel />
                     <BreakPanel />
                     <ResetPanel onReset={() => { setEdition(n => n + 1); window.scrollTo({ top: 0 }); }} />

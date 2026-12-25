@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import Ask from '../components/ui/Ask';
+import VoiceKey from '../components/ui/VoiceKey';
 import { PRAISE, TRY, pick } from '../data/cheer';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
+import { NEXT } from '../speech/messages';
+import { choiceTask, useVoice } from '../speech/useVoice';
 import QuizVisual from './QuizVisual';
 import { shuffle, type Question } from './core';
 import { Hint } from '../i18n/Translation';
@@ -13,10 +16,16 @@ const ASK = 'Tippe mich an, wenn du einen Tipp brauchst.';
 // Said until the child has asked Foxi once
 let knowsTips = false;
 
-interface Props { question: Question; /** Called once the question is solved */ onDone: (hadMistake: boolean) => void }
+interface Props {
+    question: Question;
+    /** Called once the question is solved */
+    onDone: (hadMistake: boolean) => void;
+    /** Can the answers be spoken? Not where they sound alike, like the endings of verbs. */
+    voice?: boolean;
+}
 
 /** One question with its answers and Foxi, who reacts to every tap. Give it a new `key` for each question. */
-const QuizStage = ({ question, onDone }: Props) => {
+const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
     const [wrong, setWrong] = useState<string[]>([]);
     const [solved, setSolved] = useState(false);
     const [placed, setPlaced] = useState<number[]>([]);
@@ -33,6 +42,7 @@ const QuizStage = ({ question, onDone }: Props) => {
     }, [order]);
     useEffect(() => { const list = timers.current; return () => list.forEach(clearTimeout); }, []);
 
+    const giveTip = () => { if (!solved) setSays(question.hint ?? 'Du schaffst das! Lies noch einmal in Ruhe.'); };
     const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
     const finish = () => {
         setSolved(true); soundManager.playCorrect(); setSays(question.explain ?? pick(PRAISE));
@@ -55,14 +65,27 @@ const QuizStage = ({ question, onDone }: Props) => {
         if (now.length === order!.length) finish(); else soundManager.playClick();
     };
 
+    const spoken = useMemo(() => (options && question.answer ? choiceTask(options, question.answer) : 'no'), [options, question.answer]);
+    const voice = useVoice({
+        use: canSay && !order,
+        task: !solved ? spoken : question.explain ? NEXT : null,
+        onAnswer: (answer, sure) => {
+            if (!sure || !options) return;
+            if (solved) onDone(mistakes > 0); else choose(options[answer]);
+        },
+        onHelp: solved ? undefined : giveTip,
+        nameOf: answer => options?.[answer] ?? '',
+    });
+
     const long = Boolean(order?.some(o => o.length > 14)) || Boolean(options?.some(o => o.length > 13));
     const signs = options?.every(o => o.length <= 3) ?? false;
     const gap = (text: string) => text.split('__').flatMap((part, i) => (i ? [<span key={i} className={`gap ${solved ? 'is-right' : ''}`}>{solved ? question.answer : '\u00a0'}</span>, part] : [part]));
 
     return (
         <div className="play-stage quiz-stage">
-            <Ask text={question.q} onSay={() => speakGerman(question.q)} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; if (!solved) setSays(question.hint ?? 'Du schaffst das! Lies noch einmal in Ruhe.'); }}>
+            <Ask text={question.q} onSay={() => speakGerman(question.q)} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; giveTip(); }}>
                 <p className={`ask-says ${solved ? 'is-right' : says ? '' : 'is-invite'}`} role="status">{says ?? (!knowsTips && <>{ASK}<Hint of={ASK} /></>)}</p>
+                <VoiceKey voice={voice} ask={solved ? 'Sag „Weiter“.' : undefined} />
             </Ask>
             {(question.big || question.text || question.emoji || question.visual || order) && (
                 <div className={`sheet quiz-sheet ${order ? 'is-order' : ''} ${long ? 'is-long' : ''}`}>

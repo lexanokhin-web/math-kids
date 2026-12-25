@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Grid2x2, Keyboard, Lightbulb, Trophy } from 'lucide-react';
@@ -6,10 +6,12 @@ import type { GameMode, MathProblem } from '../utils/gameLogic';
 import { generateProblem, getModeTitle, getSymbol, isVertical } from '../utils/gameLogic';
 import { rewardOf, trackGeneralGame, trackMathAnswer, type Achievement } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
+import { choiceTask, useVoice } from '../speech/useVoice';
 import GameHeader from './ui/GameHeader';
 import MathHint from './MathHint';
 import Ask from './ui/Ask';
 import Numpad from './ui/Numpad';
+import VoiceKey from './ui/VoiceKey';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
@@ -121,18 +123,39 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
         }, 700);
     };
 
+    const submit = () => {
+        if (typed) handleAnswer(parseInt(typed, 10));
+    };
+
+    const spoken = useMemo(() => (inputMode === 'choice'
+        ? choiceTask(problem.options.map(String), String(problem.correctAnswer))
+        : { kind: 'number' as const, upTo: Math.max(20, difficulty), right: problem.correctAnswer }), [problem, inputMode, difficulty]);
+    const voice = useVoice({
+        task: solved || shake || reward ? null : spoken,
+        round: taskId,
+        onAnswer: (answer, sure) => {
+            if (inputMode === 'choice') { if (sure && !wrongPicks.includes(problem.options[answer])) handleAnswer(problem.options[answer]); return; }
+            // Another number is only written down: the child sees it and decides
+            setTyped(String(answer));
+            if (sure) handleAnswer(answer);
+        },
+        onYes: inputMode === 'manual' ? submit : undefined,
+        onNo: () => setTyped(''),
+        onHelp: () => setShowHint(true),
+        nameOf: answer => String(inputMode === 'choice' ? problem.options[answer] : answer),
+    });
+
     const pressDigit = (digit: string) => {
         if (solved || shake) return;
         soundManager.playClick();
+        voice?.forget();
         setTyped(value => (value.length >= 4 ? value : value + digit));
     };
 
     const erase = () => {
-        if (!solved && !shake) setTyped(value => value.slice(0, -1));
-    };
-
-    const submit = () => {
-        if (typed) handleAnswer(parseInt(typed, 10));
+        if (solved || shake) return;
+        voice?.forget();
+        setTyped(value => value.slice(0, -1));
     };
 
     const switchInput = (mode: InputMode) => {
@@ -199,6 +222,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
                             <Lightbulb aria-hidden /> Hilfe
                         </button>
                     )}
+                    <VoiceKey voice={voice} confirm={inputMode === 'manual' ? 'Sag „Ja“ oder tippe auf den Haken.' : undefined} />
                 </Ask>
 
                 <motion.div
@@ -262,7 +286,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
                 )}
             </AnimatePresence>
 
-            <RewardCelebration show={reward !== null} reward={reward} onClose={restart} />
+            <RewardCelebration show={reward !== null} reward={reward} onClose={restart} voice />
         </div>
     );
 };

@@ -1,4 +1,5 @@
 import { numOptions, pick, rnd, sample, shuffle, withWrong, type Generator, type Question } from './core';
+import { inWords } from '../utils/numberWords';
 
 const task = (q: string, big: string, answer: number, mistakes: number[] = [], extra: Partial<Question> = {}, step = 1): Question => ({
     key: big, q, big, answer: String(answer), options: numOptions(answer, mistakes, step), ...extra,
@@ -145,15 +146,6 @@ export const zahlenstrahl: Generator = level => {
     return { key: `${min}-${max}@${at}`, q: 'Auf welche Zahl zeigt der Pfeil?', visual: { kind: 'line', min, max, tick, label, at }, answer: String(at), options: numOptions(at, [], tick), hint: `Von Strich zu Strich sind es immer ${tick}.` };
 };
 
-const ONES = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
-const TENS = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
-export const inWords = (n: number): string => {
-    if (n === 0) return 'null';
-    if (n >= 100) return ONES[Math.floor(n / 100)] + 'hundert' + (n % 100 ? inWords(n % 100) : '');
-    if (n === 1) return 'eins';
-    if (n < 20) return ONES[n];
-    return (n % 10 ? ONES[n % 10] + 'und' : '') + TENS[Math.floor(n / 10)];
-};
 export const zahlwoerter: Generator = level => {
     const n = level === 1 ? rnd(0, 20) : level === 2 ? rnd(21, 99) : rnd(101, 999);
     const flip = Math.floor(n / 100) * 100 + (n % 10) * 10 + Math.floor((n % 100) / 10);

@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'react';
+import { Check, Download, Trash2, X } from 'lucide-react';
+import { Both } from '../../i18n/Translation';
+import { askForMicrophone, type Problem } from '../../speech/listener';
+import { canHear, checkSpeech, deleteSpeech, loadSpeech, MEGABYTES, setVoiceAnswers, stopSpeechLoad, useSpeechStore } from '../../speech/store';
+import Setting from '../settings/Setting';
+
+const NAME = 'Spracherkennung';
+
+/** Off until a grown-up wants it: it needs the microphone and a download */
+export const VoiceAnswersPanel = () => {
+    const { on, ready, old, percent, failed } = useSpeechStore();
+    const [problem, setProblem] = useState<Problem | null>(null);
+    useEffect(() => { void checkSpeech(); }, []);
+    if (!canHear()) return null;
+    const loading = percent !== null;
+    const toggle = () => {
+        setVoiceAnswers(!on);
+        setProblem(null);
+        if (on) { stopSpeechLoad(); return; }
+        if (!ready) void loadSpeech();
+        void askForMicrophone().then(setProblem);
+    };
+    return (
+        <Setting both title="Antworten mit der Stimme" desc="Das Kind spricht die Antwort, die Tasten bleiben. Für Rechnen, Quiz und lautes Lesen. Mit „Ja“, „Hilfe“ und „Weiter“ geht eine ganze Runde ohne Tippen.">
+            <button type="button" className="switch-row" role="switch" aria-checked={on} onClick={toggle}>
+                <span><Both>Mikrofon in den Spielen</Both></span>
+                <span className="switch" aria-hidden />
+            </button>
+            <p className="panel-note"><Both>Dafür braucht die App das Mikrofon und lädt einmal die Spracherkennung. Danach geht es auch ohne Internet. Was gesprochen wird, bleibt auf diesem Gerät und wird nicht gespeichert.</Both></p>
+            {(on || ready) && (
+                <ul className="voice-list">
+                    <li>
+                        <span><strong>{loading ? `${percent} %` : `${MEGABYTES} MB`}</strong><small><Both>{NAME}</Both></small></span>
+                        {loading
+                            ? <button type="button" className="btn" onClick={stopSpeechLoad}><X aria-hidden /><span><Both>Anhalten</Both></span></button>
+                            : ready
+                                ? <><Check className="voice-ready" aria-label="Geladen" /><button type="button" className="btn" onClick={() => { void deleteSpeech(); }}><Trash2 aria-hidden /><span><Both>Löschen</Both></span></button></>
+                                : <button type="button" className="btn" onClick={() => { void loadSpeech(); }}><Download aria-hidden /><span><Both>Laden</Both></span></button>}
+                        {old && !loading && <button type="button" className="btn btn-wide" onClick={() => { void loadSpeech(); }}><Download aria-hidden /><span><Both>Neue Wörter laden</Both></span></button>}
+                        {loading && <span className="gh-bar" role="progressbar" aria-label={`${NAME} laden`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${percent}%` }} /></span>}
+                    </li>
+                </ul>
+            )}
+            {failed && <p className="panel-note" role="status"><Both>Nicht alles wurde geladen. Internet und freien Speicher prüfen.</Both></p>}
+            {on && problem && <p className="panel-note" role="status"><Both>{problem === 'blocked' ? 'Das Mikrofon ist gesperrt. In den Einstellungen des Browsers kann man es für diese Seite erlauben.' : 'Kein Mikrofon gefunden.'}</Both></p>}
+        </Setting>
+    );
+};

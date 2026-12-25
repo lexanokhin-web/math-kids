@@ -439,5 +439,61 @@
   "en": "No ads, no sign-up, no purchases. The progress stays on this device.",
   "tr": "Reklam yok, kayıt yok, satın alma yok. İlerleme bu cihazda kalır.",
   "hy": "Առանց գովազդի, գրանցման և գնումների։ Առաջընթացը մնում է այս սարքում։"
+ },
+ "Antworten mit der Stimme": {
+  "ru": "Ответы голосом",
+  "uk": "Відповіді голосом",
+  "en": "Answers by voice",
+  "tr": "Sesle cevaplama",
+  "hy": "Պատասխաններ ձայնով"
+ },
+ "Das Kind spricht die Antwort, die Tasten bleiben. Für Rechnen, Quiz und lautes Lesen. Mit „Ja“, „Hilfe“ und „Weiter“ geht eine ganze Runde ohne Tippen.": {
+  "ru": "Ребёнок произносит ответ, кнопки остаются. Для счёта, викторин и чтения вслух. «Ja», «Hilfe» и «Weiter» помогут пройти весь раунд без нажатий.",
+  "uk": "Дитина вимовляє відповідь, кнопки залишаються. Для лічби, вікторин і читання вголос. «Ja», «Hilfe» і «Weiter» допоможуть пройти весь раунд без натискань.",
+  "en": "The child says the answer, the buttons stay. For maths, quizzes and reading aloud. With “Ja”, “Hilfe” and “Weiter” a whole round works without tapping.",
+  "tr": "Çocuk cevabı söyler, düğmeler kalır. Matematik, bilgi yarışması ve sesli okuma için. “Ja”, “Hilfe” ve “Weiter” ile bütün tur dokunmadan oynanır.",
+  "hy": "Երեխան ասում է պատասխանը, կոճակները մնում են։ Հաշվելու, վիկտորինաների և բարձրաձայն կարդալու համար։ «Ja», «Hilfe» և «Weiter» բառերով ամբողջ խաղափուլը կարելի է անցնել առանց սեղմելու։"
+ },
+ "Neue Wörter laden": {
+  "ru": "Загрузить новые слова",
+  "uk": "Завантажити нові слова",
+  "en": "Load new words",
+  "tr": "Yeni kelimeleri indir",
+  "hy": "Ներբեռնել նոր բառերը"
+ },
+ "Mikrofon in den Spielen": {
+  "ru": "Микрофон в играх",
+  "uk": "Мікрофон в іграх",
+  "en": "Microphone in the games",
+  "tr": "Oyunlarda mikrofon",
+  "hy": "Խոսափողը խաղերում"
+ },
+ "Dafür braucht die App das Mikrofon und lädt einmal die Spracherkennung. Danach geht es auch ohne Internet. Was gesprochen wird, bleibt auf diesem Gerät und wird nicht gespeichert.": {
+  "ru": "Для этого приложению нужен микрофон, и один раз загрузится распознавание речи. Потом всё работает и без интернета. Сказанное остаётся на этом устройстве и не сохраняется.",
+  "uk": "Для цього застосунку потрібен мікрофон, і один раз завантажиться розпізнавання мовлення. Потім усе працює й без інтернету. Сказане залишається на цьому пристрої й не зберігається.",
+  "en": "For this the app needs the microphone and loads the speech recognition once. After that it also works without internet. What is said stays on this device and is not saved.",
+  "tr": "Bunun için uygulamanın mikrofona ihtiyacı var ve konuşma tanıma bir kez indirilir. Sonra internetsiz de çalışır. Söylenenler bu cihazda kalır ve kaydedilmez.",
+  "hy": "Դրա համար հավելվածին խոսափող է պետք, և խոսքի ճանաչումը մեկ անգամ կբեռնվի։ Հետո այն աշխատում է նաև առանց ինտերնետի։ Ասվածը մնում է այս սարքում և չի պահպանվում։"
+ },
+ "Spracherkennung": {
+  "ru": "Распознавание речи",
+  "uk": "Розпізнавання мовлення",
+  "en": "Speech recognition",
+  "tr": "Konuşma tanıma",
+  "hy": "Խոսքի ճանաչում"
+ },
+ "Das Mikrofon ist gesperrt. In den Einstellungen des Browsers kann man es für diese Seite erlauben.": {
+  "ru": "Микрофон запрещён. Его можно разрешить для этой страницы в настройках браузера.",
+  "uk": "Мікрофон заборонено. Його можна дозволити для цієї сторінки в налаштуваннях браузера.",
+  "en": "The microphone is blocked. It can be allowed for this page in the browser settings.",
+  "tr": "Mikrofona izin verilmemiş. Tarayıcı ayarlarında bu sayfa için izin verilebilir.",
+  "hy": "Խոսափողն արգելված է։ Դիտարկիչի կարգավորումներում այն կարելի է թույլատրել այս էջի համար։"
+ },
+ "Kein Mikrofon gefunden.": {
+  "ru": "Микрофон не найден.",
+  "uk": "Мікрофон не знайдено.",
+  "en": "No microphone found.",
+  "tr": "Mikrofon bulunamadı.",
+  "hy": "Խոսափող չի գտնվել։"
  }
 }

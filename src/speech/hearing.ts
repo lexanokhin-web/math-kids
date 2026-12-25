@@ -1,0 +1,82 @@
+import { inWords } from '../utils/numberWords';
+import { numberForms } from './phrases';
+import { soundDistance, soundsLikePart } from './sounds';
+
+/**
+ * Words that turn up in every room. Without them the recogniser presses whatever it hears into one of the answers:
+ * "Milch" became "null" and "sagen" became "siebzehn", both without any doubt.
+ */
+const TALK = 'ja nein ich du er sie es wir das die der den ist sind war was wo wie wer und oder nicht auch noch mal nochmal mama papa oma komm warte weiß weißt gut so hier da bitte danke hallo kann kannst haben hat geht gehen mit von auf in zu für dann aber jetzt schon ein eine kein mehr viel weil wenn doch guck schau heute morgen spielen fertig stopp essen trinken haus kind schule lass mach los oh ach okay'.split(' ');
+export const NUMBERS = [...Array.from({ length: 21 }, (_, n) => n), 30, 40, 50, 60, 70, 80, 90, 100].map(inWords);
+/** What comes before an answer: "das ist sieben", "drei plus vier gleich sieben" */
+const BEFORE = ['das ist', 'es ist', 'es sind', 'das sind', 'ich glaube', 'gleich', 'ist gleich', 'plus', 'minus', 'mal', 'macht'];
+/** The recogniser's own word for any other sound */
+export const NOISE = '[unk]';
+
+const times = (text: string, n: number) => Array<string>(n).fill(text);
+
+/**
+ * The list for the recogniser. The more often a text is in it, the likelier it is: the answers count `weight` times.
+ * Words that sound like an answer are left out, they would only steal it.
+ */
+export const wordList = (answers: string[][], { weight = 12, others = NUMBERS }: { weight?: number; others?: string[] } = {}): string[] => {
+    const said = [...new Set(answers.flat().flatMap(form => form.split(' ')))];
+    const steals = (word: string) => said.some(s => soundDistance(word, s) <= 1.5 || soundsLikePart(word, s));
+    return [
+        ...answers.flatMap(forms => forms.flatMap((form, i) => times(form, i ? Math.ceil(weight / 2) : weight))),
+        ...(others === NUMBERS ? NUMBERS.filter(word => !said.some(s => soundDistance(word, s) <= 1.5)) : others),
+        ...[...BEFORE, ...TALK].filter(text => !text.split(' ').some(steals)),
+        // Whoever can say "ja" can say "nein", it must not become "neun"
+        ...(said.includes('ja') && !said.includes('nein') ? times('nein', 4) : []),
+        ...times(NOISE, 4),
+    ];
+};
+
+export interface Word { word: string; conf: number }
+export interface Heard { /** Position of the answer, null when nothing fits */ answer: number | null; /** 0 to 1 */ sure: number }
+const NOTHING: Heard = { answer: null, sure: 0 };
+
+/** Which answer was said? Only one that stands alone or behind "das ist" counts, everything else was not meant for the app. */
+export const understand = (words: Word[], answers: string[][]): Heard => {
+    const clear = words.filter(w => w.word !== NOISE);
+    if (!clear.length) return NOTHING;
+    const text = clear.map(w => w.word).join(' ');
+    // Something unknown before or after it: perhaps this was not meant as an answer
+    const doubt = clear.length < words.length ? 0.5 : 1;
+    const sureOf = (from: number) => doubt * clear.slice(from).reduce((low, w) => Math.min(low, w.conf), 1);
+    const exact = answers.findIndex(forms => forms.includes(text));
+    if (exact >= 0) return { answer: exact, sure: sureOf(0) };
+    // "drei plus vier ist gleich sieben", "nein, acht": what counts comes last
+    let start = clear.length;
+    while (start && !/^(ist|sind|gleich|macht|glaube|ja|nein)$/.test(clear[start - 1].word)) start--;
+    const rest = clear.slice(start).map(w => w.word).join(' ');
+    const last = start ? answers.findIndex(forms => forms.includes(rest)) : -1;
+    if (last >= 0) return { answer: last, sure: sureOf(start) };
+    // Long answers may be read with small mistakes
+    const score = answers.map(forms => Math.max(0, ...forms.map(form => {
+        const target = form.split(' ');
+        return target.length < 3 ? 0 : (2 * inOrder(clear.map(w => w.word), target)) / (clear.length + target.length);
+    })));
+    const most = Math.max(...score), best = score.indexOf(most), second = Math.max(0, ...score.filter((_, i) => i !== best));
+    return most >= 0.65 && most - second >= 0.2 ? { answer: best, sure: most } : NOTHING;
+};
+
+/** Length of the longest row of words both texts have in the same order */
+const inOrder = (a: string[], b: string[]) => {
+    let row = Array<number>(b.length + 1).fill(0);
+    for (const x of a) row = b.reduce<number[]>((next, y, j) => { next.push(x === y ? row[j] + 1 : Math.max(row[j + 1], next[j])); return next; }, [0]);
+    return row[b.length];
+};
+
+/** The list for any number up to `upTo`. What children usually say instead of the right one counts more: a little beside it, ten off, digits swapped. */
+export const numberList = (right: number, upTo: number, extras: string[][] = []) => {
+    const near = new Set([0, 1, -1, 2, -2, 3, -3, 10, -10].map(d => right + d));
+    if (right > 9 && right < 100) near.add((right % 10) * 10 + Math.floor(right / 10));
+    const others = [
+        ...Array.from({ length: Math.min(upTo, 99) + 1 }, (_, n) => inWords(n)),
+        ...Array.from({ length: Math.min(9, Math.floor(upTo / 100)) }, (_, i) => inWords((i + 1) * 100)),
+        ...(upTo >= 100 ? ['hundert'] : []), ...(upTo >= 1000 ? ['tausend'] : []),
+        // Among so many numbers "null" is heard as "neun"
+    ].filter(word => right || word !== 'neun');
+    return wordList([...[...near].filter(n => n >= 0 && n <= upTo).map(numberForms), ...extras], { weight: 4, others });
+};

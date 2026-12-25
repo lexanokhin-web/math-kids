@@ -5,7 +5,10 @@ import { isCalm } from '../utils/comfort';
 import { Link } from 'react-router-dom';
 import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
+import { NEXT } from '../speech/messages';
+import { useVoice } from '../speech/useVoice';
 import Modal from './ui/Modal';
+import VoiceKey from './ui/VoiceKey';
 import Critter, { BuildingArt } from '../world/Critter';
 import { PLOTS, nextGoal } from '../world/plots';
 import { loadWorld, wishReady } from '../world/state';
@@ -22,12 +25,15 @@ interface RewardCelebrationProps {
     show: boolean;
     onClose: () => void;
     reward: Reward | null;
+    /** In games that listen, the child can also say "Weiter" */
+    voice?: boolean;
 }
 
 const COLORS = ['#2563D9', '#D8404A', '#FF9A3D', '#1F9D57'];
 
-const RewardCelebration = ({ show, onClose, reward }: RewardCelebrationProps) => {
+const RewardCelebration = ({ show, onClose, reward, voice: listens = false }: RewardCelebrationProps) => {
     const leveledUp = Boolean(reward?.leveledUp);
+    const voice = useVoice({ use: listens, task: show ? NEXT : null, onAnswer: onClose });
 
     useEffect(() => {
         if (!show) return;
@@ -83,6 +89,7 @@ const RewardCelebration = ({ show, onClose, reward }: RewardCelebrationProps) =>
                             </Link>
                         </>}
                     </div>
+                    {voice && voice.phase !== 'off' && <VoiceKey voice={voice} ask="Sag „Weiter“." />}
                     <button type="button" className="btn btn-primary btn-wide" onClick={onClose}>Weiter</button>
                 </Modal>
             )}

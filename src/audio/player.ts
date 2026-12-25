@@ -34,9 +34,17 @@ let run = 0;
 let frame = 0;
 let waiting: (() => void) | undefined;
 
+let speaking = false;
+const watchers = new Set<() => void>();
+const setSpeaking = (now: boolean) => { if (now !== speaking) { speaking = now; watchers.forEach(fn => fn()); } };
+export const isSpeaking = () => speaking;
+/** The microphone does not listen while the app itself speaks, see src/speech/listener.ts */
+export const watchSpeaking = (fn: () => void) => { watchers.add(fn); return () => { watchers.delete(fn); }; };
+
 /** Also tells whoever was listening that the reading is over */
 export const stopSpeech = () => {
     run += 1;
+    setSpeaking(false);
     cancelAnimationFrame(frame);
     audio?.pause();
     const ended = waiting;
@@ -80,6 +88,7 @@ export const play = (texts: string[], lang: VoiceLang, { onEnd, onWord, onFail }
         if (parts.length === 0) { fail(); return; }
         const urls = parts.map(t => urlOf(t, lang)!);
         const player = (audio ??= new Audio());
+        setSpeaking(true);
         const next = (i: number) => {
             if (mine !== run) return;
             if (i === urls.length) { stopSpeech(); return; }

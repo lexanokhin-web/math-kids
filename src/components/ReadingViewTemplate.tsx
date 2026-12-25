@@ -7,8 +7,12 @@ import { soundManager } from '../utils/soundManager';
 import { hasVoice, play, prepareVoice, prepareWords, stopSpeech as stopRecording, type VoiceLang } from '../audio/player';
 import { useRecorded } from '../i18n/recorded';
 import { useTranslation } from '../i18n/language';
+import { NEXT } from '../speech/messages';
+import { readingWords } from '../speech/reading';
+import { useVoice } from '../speech/useVoice';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
+import VoiceKey from './ui/VoiceKey';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 interface ReadingViewTemplateProps {
@@ -23,6 +27,8 @@ interface ReadingViewTemplateProps {
     xp?: number;
     /** Count the card towards reading stickers and achievements */
     countsAsReading?: boolean;
+    /** Foxi can listen while the child reads. Not for syllables, they are no words. */
+    aloud?: boolean;
 }
 
 const MIN_FONT = 1.5;
@@ -37,6 +43,7 @@ const ReadingViewTemplate = ({
     translate = true,
     xp = 10,
     countsAsReading = true,
+    aloud = true,
 }: ReadingViewTemplateProps) => {
     const [fontSize, setFontSize] = useState(() => parseFloat(localStorage.getItem(storageKey) ?? '') || defaultFontSize);
     const [cards, setCards] = useState(() => shuffleArray([...data]));
@@ -45,6 +52,8 @@ const ReadingViewTemplate = ({
     const [locked, setLocked] = useState(readFirstSeconds > 0);
     const [speaking, setSpeaking] = useState(false);
     const [highlight, setHighlight] = useState(-1);
+    /** So many words the child has read aloud */
+    const [readTo, setReadTo] = useState(0);
     const [showTranslation, setShowTranslation] = useState(false);
     const [notice, setNotice] = useState<string | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
@@ -82,6 +91,7 @@ const ReadingViewTemplate = ({
     const read = (words: string, lang: VoiceLang) => {
         stopSpeech();
         setSpeaking(true);
+        setReadTo(0);
         play([words], lang, {
             onEnd: () => { setSpeaking(false); setHighlight(-1); },
             onWord: lang === 'de' ? setHighlight : undefined,
@@ -109,6 +119,7 @@ const ReadingViewTemplate = ({
         const gain = addXP(xp);
         setReadCount(count => count + 1);
         setShowTranslation(false);
+        setReadTo(0);
         setIndex(i => (i + 1) % cards.length);
         setLocked(readFirstSeconds > 0);
 
@@ -124,9 +135,26 @@ const ReadingViewTemplate = ({
         stopSpeech();
         setCards(shuffleArray([...data]));
         setShowTranslation(false);
+        setReadTo(0);
         setIndex(0);
         setLocked(readFirstSeconds > 0);
     };
+
+    const words = text.split(/\s+/);
+    const allRead = readTo === words.length;
+    const voice = useVoice({
+        use: aloud,
+        task: reward ? null : allRead ? NEXT : { kind: 'reading', words: readingWords(text) },
+        round: `${readCount} ${index}`,
+        onAnswer: (_, sure) => { if (sure) goNext(); },
+        onRead: count => {
+            setReadTo(count);
+            if (count < words.length) return;
+            // Read to the end: no need to wait any longer
+            setLocked(false);
+            soundManager.playCorrect();
+        },
+    });
 
     const changeFont = (delta: number) => {
         const size = Math.min(MAX_FONT, Math.max(MIN_FONT, fontSize + delta));
@@ -151,7 +179,8 @@ const ReadingViewTemplate = ({
             </GameHeader>
 
             <Ask>
-                <p className="reading-tip" role="status">{notice ?? (recorded === false ? 'Lies laut vor.' : locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}</p>
+                {(notice || !voice) && <p className="reading-tip" role="status">{notice ?? (recorded === false ? 'Lies laut vor.' : locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}</p>}
+                <VoiceKey voice={voice} start="Tippe hier und lies vor." ask={allRead ? 'Sag „Weiter“.' : 'Lies laut vor. Ich höre zu.'} />
             </Ask>
 
             <Card className="reading-card" {...(recorded !== false && { type: 'button', onClick: listen, 'aria-label': `${text}. Anhören` })}>
@@ -165,8 +194,8 @@ const ReadingViewTemplate = ({
                         exit={{ opacity: 0, x: -30 }}
                         transition={{ duration: 0.16 }}
                     >
-                        {text.split(/\s+/).map((word, i) => (
-                            <span key={i} className={i === highlight ? 'is-spoken' : ''}>{word} </span>
+                        {words.map((word, i) => (
+                            <span key={i} className={i === highlight ? 'is-spoken' : i < readTo ? 'is-read' : ''}>{word} </span>
                         ))}
                     </motion.span>
                 </AnimatePresence>
@@ -191,7 +220,7 @@ const ReadingViewTemplate = ({
                 </button>
             </div>
 
-            <RewardCelebration show={reward !== null} reward={reward} onClose={() => setReward(null)} />
+            <RewardCelebration voice={aloud} show={reward !== null} reward={reward} onClose={() => setReward(null)} />
         </div>
     );
 };

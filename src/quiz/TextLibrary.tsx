@@ -79,7 +79,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
                 {peek && body}
                 <QuizStage key={index} question={text.questions[index]} onDone={next} />
             </>}
-            <RewardCelebration show={showReward} reward={reward} onClose={() => navigate('/texte')} />
+            <RewardCelebration voice show={showReward} reward={reward} onClose={() => navigate('/texte')} />
         </div>
     );
 };

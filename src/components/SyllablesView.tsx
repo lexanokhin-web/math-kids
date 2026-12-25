@@ -13,6 +13,7 @@ const SyllablesView = () => (
         translate={false}
         xp={2}
         countsAsReading={false}
+        aloud={false}
     />
 );
 

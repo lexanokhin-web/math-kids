@@ -91,6 +91,23 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 .ask-cheer:empty { display: none; }
 @media (max-height: 640px) { .ask-says.is-invite { display: none; } .quiz-stage { gap: 10px; } .quiz-stage .choice { min-height: 54px; } .ask-foxi, .ask-foxi .critter { width: 84px; } .ask-bubble { margin-bottom: 38px; padding: 9px 14px 10px; } .play-q { font-size: 1.1875rem; } }
 
+/* The microphone: filled and with a ring while it listens, the ring moves while someone speaks */
+/* As high as two lines and a translation, so that the task below does not jump */
+.voice { min-height: 3.75rem; display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.voice:first-child { margin-top: 0; } .modal-card .voice { justify-content: center; margin-top: 12px; text-align: left; }
+.voice-key { position: relative; width: 46px; min-height: 46px; }
+.voice-key[aria-pressed='true'] { --face: var(--subject-soft); --edge-color: var(--subject); color: var(--subject); }
+.voice.is-on .voice-key { --face: var(--subject); --edge-color: var(--subject-edge); color: #fff; }
+.voice.is-on .voice-key::after { content: ''; position: absolute; inset: -5px; border: 3px solid var(--subject); border-radius: calc(var(--r-m) + 5px); opacity: 0.45; pointer-events: none; }
+.voice.is-hearing .voice-key::after { opacity: 1; animation: hearing 0.5s infinite alternate ease-in-out; }
+@keyframes hearing { to { inset: -9px; border-radius: calc(var(--r-m) + 9px); } }
+.voice-says { min-width: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; } .voice-says strong { font-weight: 900; }
+/* A low phone: the whole number pad stays in view, the tick is needed for an answer Foxi is not sure about */
+@media (max-width: 639px) and (max-height: 720px) {
+    .play:has(.voice):has(.numpad) { gap: 10px; } .play:has(.numpad) .voice { min-height: 46px; margin-top: 2px; } .play:has(.numpad) .voice-says .hint { display: none; }
+    .play:has(.voice) .numpad { gap: 7px; } .play:has(.voice) .numpad .key { min-height: 48px; padding-block: 4px 9px; font-size: 1.5rem; }
+}
+
 /* ---------- Stage ---------- */
 .play-stage { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
 .sheet {
@@ -281,6 +298,7 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 button.reading-card { cursor: pointer; }
 .reading-play { gap: 14px; }
 .reading-text { max-width: 100%; font-family: var(--font-read); font-weight: 400; line-height: 1.45; text-align: center; overflow-wrap: break-word; }
+.reading-text .is-read { background: #cdf0db; box-shadow: 0 0 0 0.14em #cdf0db; color: #0f5c34; }
 .reading-text .is-spoken { background: #ffe3a3; box-shadow: 0 0 0 4px #ffe3a3; border-radius: 4px; }
 /* A word goes to the next line as a whole. Only a word that is wider than the card is split. The gap is as wide as a space */
 .reading-text { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.268em; }
