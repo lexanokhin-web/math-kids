@@ -56,7 +56,7 @@ const SettingsView = ({ themeId, onThemeChange }: SettingsViewProps) => {
     };
 
     return (
-        <div className="page">
+        <div className="page page-cols">
             <h1 className="page-h1">Optionen</h1>
 
             <Setting title="Sprache" desc={<>{LANG_DESC}<Hint of={LANG_DESC} /></>}>

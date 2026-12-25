@@ -6,6 +6,7 @@ import './index.css'
 import './styles/ui.css'
 import './styles/games.css'
 import './styles/world.css'
+import './styles/wide.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(

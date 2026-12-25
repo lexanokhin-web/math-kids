@@ -26,7 +26,7 @@ const ProgressView = () => {
     ];
 
     return (
-        <div className="page">
+        <div className="page page-wide">
             <h1 className="page-h1">Erfolge</h1>
 
             <section className="panel level-panel">

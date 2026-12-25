@@ -191,10 +191,9 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 .choices-words:not(.choices-3, .choices-long) > .choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .choices-flow { display: flex; flex-wrap: wrap; justify-content: center; }
 .choices-flow .choice { min-width: 64px; min-height: 64px; padding: 6px 16px 11px; }
-@media (min-width: 700px) and (min-height: 700px) { .choices-words .choice { min-height: 88px; font-size: 1.625rem; } .math-play .choice { min-height: 104px; } }
 
-/* Tablets and computers: task and keys stay together in the middle */
-@media (min-width: 700px) and (min-height: 700px) { .play:has(> .choices, > .numpad) .play-stage { flex: none; margin-top: auto; } .play > :is(.choices, .numpad) { margin-bottom: auto; } .play > .numpad { margin-inline: auto; } }
+/* Upright tablets: task and keys stay together in the middle */
+@media (min-width: 700px) and (min-height: 700px) and (max-aspect-ratio: 5/4) { .play:has(> .choices, > .numpad) .play-stage { flex: none; margin-top: auto; } .play > :is(.choices, .numpad) { margin-bottom: auto; } .play > .numpad { margin-inline: auto; } }
 .emoji-pic { display: inline-block; width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -0.22em; }
 
 /* ---------- Single games ---------- */

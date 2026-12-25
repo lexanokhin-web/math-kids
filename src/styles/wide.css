@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Tablets, computers and phones held sideways. Two shapes:
+   - upright tablet: one column like on the phone, everything larger
+   - wider than high: the task on the left, the answers on the right
+   ========================================================================== */
+
+/* All text grows with the screen, so nobody has to lean forward */
+@media (min-width: 700px) and (min-height: 600px) { html:has(.play) { font-size: 112.5%; } }
+@media (min-width: 760px) and (min-height: 940px), (min-width: 1180px) and (min-height: 740px) { html:has(.play) { font-size: 125%; } }
+
+@media (min-width: 700px) and (min-height: 600px) {
+  .play { max-width: 900px; gap: 20px; padding-inline: 28px; padding-top: 20px; }
+  .play .gh-bar { height: 20px; } .play .gh-bar img { width: 54px; height: 36px; margin-top: -19px; }
+  .play .gh-tools { gap: 12px; }
+  .play .icon-btn { min-width: 56px; min-height: 56px; }
+  .play .ask { gap: 18px; }
+  .play .ask-foxi, .play .ask-foxi .critter { width: 144px; }
+  .play .ask-bubble { margin-bottom: 58px; padding: 16px 24px 18px; border-radius: 30px; }
+  .play .ask + :is(.sheet, .reading-card, .story-page) { margin-top: -50px; }
+  .play button.ask-foxi::after { width: 40px; height: 40px; }
+  .play .sheet { padding: 40px 32px 44px; } .play .sheet:has(.quiz-say) { padding-inline: 78px; }
+  .play .quiz-sheet { min-height: 210px; gap: 16px; }
+  .play :is(.choices, .order-tiles, .match-grid, .pairs) { gap: 16px; } .play .pairs-col { gap: 14px; }
+  .play .key { border-radius: 28px; }
+  .play .choice { min-height: 104px; } .play .choices-long .choice { min-height: 84px; font-size: 1.3125rem; }
+  .play .choices-words:not(.choices-long) .choice { font-size: 1.625rem; }
+  .play.math-play .choice { min-height: 124px; font-size: 3rem; }
+  .play .choices-3:not(.choices-words, .is-baskets) .choice:not(.article-key) { font-size: 2.5rem; } .play .choices-3 .choice small { font-size: 1rem; }
+  .clock-play.play .choices-words .choice { min-height: 88px; font-size: 1.5rem; }
+  .play .choices-flow .choice { min-width: 84px; min-height: 84px; font-size: 1.875rem; }
+  .play .order-tiles .key { min-width: 84px; min-height: 80px; font-size: 1.5rem; } .play .slot { min-width: 72px; min-height: 68px; font-size: 1.4375rem; }
+  .play .numpad { max-width: 560px; gap: 14px; } .play .numpad .key { min-height: 76px; font-size: 2rem; }
+  .play .picture .big-emoji { font-size: 7rem; } .play .picture .word-hint { font-size: 2.375rem; }
+  .play .gap-emoji { font-size: 5.5rem; } .play .quiz-emoji { font-size: 5.25rem; } .play .quiz-text { font-size: 1.5rem; }
+  .play .seq-step { max-width: 124px; height: 104px; font-size: 2.125rem; }
+  .play .bridge-scene { height: 210px; } .play .bridge-scene .character { width: 78px; } .play .bridge-path { left: 70px; right: 70px; } .play .plank { height: 18px; }
+  .play .assembled-slots { gap: 12px; } .play .assembled-slots .slot { min-width: 66px; font-size: 2.125rem; }
+  .play .wagon { min-width: 84px; min-height: 74px; font-size: 1.625rem; }
+  .play .match-card { min-height: 148px; border-radius: 30px; } .play .match-card .emoji { font-size: 4.25rem; } .play .match-card .word { font-size: 1.4375rem; }
+  .play .pair { min-height: 80px; font-size: 1.4375rem; }
+  .play .sort-box .key { min-height: 160px; font-size: 1.4375rem; } .play .sort-box li button { min-height: 52px; font-size: 1.0625rem; }
+  .play .clock:is(.clock) { width: min(100%, 440px, 42dvh); margin-top: -44px; }
+  /* Clock, time and digit pad have to fit on one screen */
+  .play.clock-play:has(> .numpad) .clock { width: min(100%, 400px, 31dvh); } .play.clock-play > .numpad { gap: 10px; } .play.clock-play .numpad .key { min-height: clamp(48px, 6dvh, 76px); }
+  .play .time-slot { min-width: 124px; padding: 8px 18px 10px; font-size: 2.25rem; } .play .time-line { min-height: 84px; padding: 10px 18px; border-radius: 26px; }
+  .play .setup-screen { gap: 30px; } .play .sequence-item, .play .pick-slot { width: 104px; height: 116px; font-size: 2.75rem; } .play .pick-slot { height: 104px; font-size: 1.875rem; }
+  .play .pb-h { width: 120px; height: 120px; background-size: 12px 12px; } .play .pb-z { width: 12px; height: 120px; background-size: 12px 12px; } .play .pb-e { width: 18px; height: 18px; } .play .pb-ones { width: 66px; }
+}
+
+/* ---------- Wider than high: task on the left, answers on the right ---------- */
+@media (min-width: 640px) and (min-aspect-ratio: 5/4) {
+  .play:has(> :is(.choices, .numpad), .play-stage > :is(.choices, .order-tiles, .pairs, .sort-boxes, .numpad)) { max-width: min(1240px, 94vw); }
+  .play:has(> :is(.choices, .numpad)), .play-stage:has(> :is(.choices, .order-tiles, .pairs, .sort-boxes, .numpad)) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(20px, 3.4vw, 48px); }
+  .play:has(> :is(.choices, .numpad)) { grid-template-rows: auto 1fr; } .play > .gh { grid-column: 1 / -1; }
+  .play > .play-stage { width: 100%; }
+  .play > :is(.choices, .numpad) { grid-column: 2; align-self: center; margin-block: 0; }
+
+  /* The free space goes above and below, so Foxi, the sheet and the rest stay together */
+  .play-stage:has(> :is(.choices, .order-tiles, .pairs, .sort-boxes, .numpad)) { grid-template-rows: 1fr repeat(4, auto) 1fr; row-gap: 0; justify-items: center; }
+  .play-stage:has(> :is(.choices, .order-tiles, .pairs, .sort-boxes, .numpad)) > * { grid-column: 1; }
+  .play-stage > .ask { grid-row: 2; } .play-stage > :nth-child(2) { grid-row: 3; } .play-stage > :nth-child(3) { grid-row: 4; margin-top: 16px; } .play-stage > :nth-child(4) { grid-row: 5; margin-top: 16px; }
+  .play-stage.play-stage > :is(.choices, .order-tiles, .pairs, .sort-boxes, .numpad, .quiz-next) { grid-column: 2; grid-row: 1 / -1; align-self: center; margin-block: 0; }
+  .play-stage.play-stage > .quiz-next { align-self: end; }
+  .play-stage.play-stage > .sort-boxes { grid-row: 2 / -1; align-self: start; margin-top: 10px; }
+  .play .choices-3:not(.is-baskets) { grid-template-columns: 1fr; }
+  .play .choices-3:not(.is-baskets) .choice { min-height: clamp(60px, 15dvh, 124px); }
+  .play .numpad { max-width: 470px; margin-inline: auto; }
+
+  /* Without a sheet Foxi has the left half for himself */
+  .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) { justify-content: center; }
+}
+@media (min-width: 1000px) and (min-height: 600px) and (min-aspect-ratio: 5/4) {
+  .play .choice { min-height: clamp(96px, 17dvh, 150px); } .play .choices-long .choice { min-height: clamp(76px, 12dvh, 100px); }
+  .play.math-play .choice { min-height: clamp(110px, 19dvh, 170px); font-size: 3.25rem; }
+  .play .numpad .key { min-height: clamp(66px, 11.5dvh, 104px); font-size: 2.25rem; }
+  .play[data-subject='math'] .quiz-stage .choices-words:not(.choices-long) .choice { font-size: 2.125rem; }
+  .play .order-tiles:not(.is-long) .key { min-width: 104px; min-height: 100px; font-size: 1.875rem; }
+  .play .choices-flow { gap: 20px; } .play .choices-flow .choice { min-width: 116px; min-height: 116px; font-size: 2.5rem; }
+  .play .sort-box .key { min-height: clamp(160px, 27dvh, 230px); font-size: 1.5rem; } .clock-play.play .choices-words .choice { min-height: clamp(96px, 16dvh, 140px); }
+  .play .sheet { min-height: 230px; } .play :is(.bridge-task, .picture:has(+ .train-track, + .assembled-slots), .setup-screen) { min-height: 0; }
+  .play .sum { font-size: clamp(3.5rem, 6.4vw, 5rem); } .play .compare { font-size: 4rem; }
+  .play .clock:is(.clock) { width: min(100%, 480px, 48dvh); } .play.clock-play:has(> .numpad) .clock { width: min(100%, 480px, 100dvh - 400px); }
+  .play.clock-play > .numpad { gap: 14px; } .play.clock-play .numpad .key { min-height: clamp(66px, 11.5dvh, 104px); }
+  .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) { flex-direction: column; align-items: center; gap: 22px; }
+  .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) :is(.ask-foxi, .critter) { width: min(270px, 34dvh); }
+  .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .ask-foxi { order: 2; } .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .ask-foxi::after { width: 52px; height: 52px; font-size: 1.5rem; right: 4px; top: 12px; }
+  .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .ask-bubble { margin: 0; padding: 22px 30px 24px; text-align: center; } .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .ask-bubble::before { left: calc(50% - 12px); bottom: -9px; width: 24px; height: 24px; transform: rotate(-45deg); }
+  .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .play-q { font-size: 1.75rem; }
+}
+/* A phone held sideways has little height: smaller header and Foxi */
+@media (min-width: 640px) and (max-height: 480px) {
+  .play { gap: 8px; padding-top: 8px; padding-bottom: 10px; } .gh-tools { margin-top: 4px; }
+  .play .sheet { min-height: 0; padding-block: 14px 18px; } .play .picture .big-emoji, .play .quiz-emoji, .play .gap-emoji { font-size: 2.75rem; }
+  .play .choice, .play.math-play .choice { min-height: 60px; } .play .numpad .key { min-height: 46px; }
+  .play .clock:is(.clock) { width: min(100%, 60dvh); min-width: 170px; margin-top: -30px; }
+}
+@media (min-width: 640px) and (max-height: 480px) { .play.clock-play:has(.clock) .clock { width: 190px; min-width: 0; } .clock-play .ask-says { display: none; } }
+/* Large monitors */
+@media (min-width: 1600px) and (min-height: 880px) {
+  html:has(.play) { font-size: 143.75%; }
+  .play { max-width: 1120px; } .play:has(> :is(.choices, .numpad), .play-stage > :is(.choices, .order-tiles, .pairs, .sort-boxes, .numpad)) { max-width: 1500px; }
+  .play .ask-foxi, .play .ask-foxi .critter { width: 178px; } .play .ask-bubble { margin-bottom: 74px; } .play .ask + :is(.sheet, .reading-card, .story-page) { margin-top: -64px; }
+  .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) :is(.ask-foxi, .critter) { width: 340px; }
+  .play .sheet { min-height: 310px; } .play .choice { min-height: 170px; } .play .choices-long .choice { min-height: 116px; } .play.math-play .choice { min-height: 200px; } .play .choices-3:not(.is-baskets) .choice { min-height: 150px; }
+  .play .clock:is(.clock), .play.clock-play:has(> .numpad) .clock { width: min(100%, 580px, 48dvh); }
+  .play .numpad, .play.clock-play .numpad { max-width: 560px; } .play .numpad .key, .play.clock-play .numpad .key { min-height: 122px; }
+  .play .match-card { min-height: 190px; } .play .pair { min-height: 100px; } .play .bridge-scene { height: 270px; }
+}
+
+/* ---------- Lists: books, classes, levels ---------- */
+@media (min-width: 900px) {
+  .play:has(.library-shelf, .grade-group) { max-width: min(1180px, 94vw); }
+  .library-shelf ul { grid-template-columns: repeat(5, 1fr); gap: 24px 22px; } .play .book-cover > span { width: 92px; height: 92px; font-size: 3.25rem; }
+  .play .grade-group ul { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .play:has(> .topic-box) { max-width: min(1180px, 94vw); } .play .topic-box { padding: 24px 22px; } .play .topic-box .level-list { grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+/* Settings and trophies use the width next to the menu */
+@media (min-width: 1100px) {
+  .page-cols { display: block; max-width: 1060px; columns: 2; column-gap: 20px; } .page-cols > .page-h1 { column-span: all; margin-bottom: 16px; } .page-cols > .panel { break-inside: avoid; margin-bottom: 20px; }
+  .page-wide { max-width: 1060px; }
+}
