@@ -93,6 +93,8 @@ export interface Shot {
     frames?: number; exposure?: number; quality?: number; type?: 'image/webp' | 'image/png';
     /** Two colours behind the picture, from top to bottom */
     paper?: [string, string];
+    /** Round corners, as a part of the width */
+    round?: number;
     key?: [number, number, number]; keyColor?: string; keyPower?: number; rim?: number; fill?: number; span?: number;
 }
 
@@ -134,7 +136,8 @@ export async function shoot(subject: Object3D, o: Shot) {
     if (o.paper) {
         canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
         const c = canvas.getContext('2d')!, g = c.createLinearGradient(0, 0, 0, height);
-        g.addColorStop(0, o.paper[0]); g.addColorStop(1, o.paper[1]); c.fillStyle = g; c.fillRect(0, 0, width, height); c.drawImage(renderer.domElement, 0, 0);
+        g.addColorStop(0, o.paper[0]); g.addColorStop(1, o.paper[1]); c.fillStyle = g;
+        c.beginPath(); c.roundRect(0, 0, width, height, width * (o.round ?? 0)); c.clip(); c.fill(); c.drawImage(renderer.domElement, 0, 0);
     }
     const blob = await new Promise<Blob>((ok, no) => canvas.toBlob(b => (b ? ok(b) : no(new Error('no picture'))), type, quality));
     return new Promise<string>(ok => { const reader = new FileReader(); reader.onload = () => ok(String(reader.result)); reader.readAsDataURL(blob); });

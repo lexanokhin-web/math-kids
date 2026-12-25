@@ -3,28 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    
+
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#F2F7FD" />
     <meta name="description" content="Mathe, Deutsch und Lesen spielerisch üben – für Grundschulkinder" />
-    
+
     <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    
+
     <!-- Apple PWA -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Math Kids" />
-    
+
     <!-- Android PWA -->
     <meta name="mobile-web-app-capable" content="yes" />
-    
-    <title>Math Kids – Mathe, Deutsch & Lesen</title>
+
+    <!-- Shown when someone sends the link -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Math Kids" />
+    <meta property="og:title" content="Math Kids – Mathe, Deutsch &amp; Lesen" />
+    <meta property="og:description" content="Rechnen, lesen und rätseln mit Foxi, dem kleinen Fuchs. Für die Grundschule." />
+    <meta property="og:url" content="https://math-kids-nine.vercel.app/" />
+    <meta property="og:image" content="https://math-kids-nine.vercel.app/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="de_DE" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>Math Kids – Mathe, Deutsch &amp; Lesen</title>
+    <!-- Seen until the app has loaded, so that slow connections do not show an empty page -->
+    <style>
+      .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #f2f7fd; }
+      .boot img { width: 112px; height: 112px; animation: boot 1.1s ease-in-out infinite alternate; }
+      @keyframes boot { to { transform: translateY(-10px); } }
+      @media (prefers-reduced-motion: reduce) { .boot img { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot"><img src="/favicon.svg" alt="Math Kids wird geladen" /></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
