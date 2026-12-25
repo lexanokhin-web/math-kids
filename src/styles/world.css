@@ -172,3 +172,6 @@ i.goal-bar, i.goal-bar i { display: block; } i.goal-bar i { height: 100%; border
 /* The app fonts have no Armenian letters */
 :lang(hy) { font-family: 'Nunito Variable', 'Noto Sans Armenian', 'Mshtakan', 'Segoe UI', Roboto, system-ui, sans-serif; }
 .tr-say { margin-left: 8px; }
+/* The question and its speaker stay together, the text stays in the middle */
+.quiz-q { display: flex; align-items: center; justify-content: center; gap: 10px; padding-left: 54px; }
+.quiz-q .icon-btn { flex: none; width: 44px; height: 44px; }

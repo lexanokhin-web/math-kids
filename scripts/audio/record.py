@@ -3,11 +3,14 @@
     python scripts/audio/record.py            record what is missing and write src/audio/index/
     python scripts/audio/record.py --list     only count
     python scripts/audio/record.py ru en      only these languages (can run beside a run for others)
+    python scripts/audio/record.py ru --together   ten texts per request, for days when the service
+                                              turns down most requests for a voice
 
 Recordings of texts that no longer exist are listed, not deleted.
+To record a text again: delete its file, run this script and raise EDITION in src/audio/player.ts.
 Needs: pip install edge-tts, and ffmpeg on the PATH
 """
-import asyncio, collections, json, pathlib, re, subprocess, sys, tempfile
+import asyncio, collections, itertools, json, pathlib, re, subprocess, sys, tempfile
 import edge_tts
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -19,25 +22,107 @@ VOICES = {
     'en': ('en-GB-HollieNeural', -8), 'tr': ('tr-TR-EmelNeural', -5),
 }
 PARALLEL = 8
+# The voices end with a full second of silence. A third of it is enough and keeps the files small.
+TRIM = 'areverse,silenceremove=start_periods=1:start_silence=0.3:start_threshold=-50dB,areverse'
+LEAD = 'silenceremove=start_periods=1:start_silence=0.2:start_threshold=-50dB'
 MATH = {
-    'de': {'×': ' mal ', '·': ' mal ', '÷': ' geteilt durch ', '+': ' plus ', '-': ' minus ', '=': ' ist gleich ', '²': ' hoch zwei ', '³': ' hoch drei ', '√': ' Wurzel aus ', '<': ' kleiner als ', '>': ' größer als ', '_': ' was '},
-    'ru': {'×': ' умножить на ', '·': ' умножить на ', '÷': ' разделить на ', '+': ' плюс ', '-': ' минус ', '=': ' равно ', '²': ' в квадрате ', '³': ' в кубе ', '√': ' корень из ', '<': ' меньше ', '>': ' больше ', '_': ' сколько '},
+    'de': {'×': ' mal ', '·': ' mal ', '÷': ' geteilt durch ', '+': ' plus ', '-': ' minus ', '=': ' ist gleich ', '²': ' hoch zwei ', '³': ' hoch drei ', '⁴': ' hoch vier ', '√': ' Wurzel aus ', '<': ' kleiner als ', '>': ' größer als ', '_': ' was ',
+           'over': ' durch ', 'gap': 'Fragezeichen', 'next': 'und dann?'},
+    'ru': {'×': ' умножить на ', '·': ' умножить на ', '÷': ' разделить на ', '+': ' плюс ', '-': ' минус ', '=': ' равно ', '²': ' в квадрате ', '³': ' в кубе ', '⁴': ' в четвёртой степени ', '√': ' корень из ', '<': ' меньше ', '>': ' больше ', '_': ' сколько ',
+           'over': ' разделить на ', 'gap': 'пропуск', 'next': 'а дальше?'},
 }
+# Texts that need words of their own
+SAY = {
+    '5 + 5 + 5 = ? × 3. 5 + 5 + 5 = was? × 3': '5 plus 5 plus 5 ist gleich wie viel mal 3?',
+    '2 dm = ? cm. 2 dm = was? cm': '2 Dezimeter sind wie viele Zentimeter?',
+    'Umfang eines Rechtecks mit 6 cm und 4 cm ist ___ cm. was?': 'Wie viele Zentimeter ist der Umfang eines Rechtecks mit 6 cm und 4 cm?',
+    'Berechne: (x+2)². x² + was?x + 4': 'Berechne: x plus zwei in Klammern, hoch zwei. x hoch zwei plus wie viel x plus vier?',
+    'Winkelsumme im Dreieck beträgt.... was?': 'Wie groß ist die Winkelsumme im Dreieck?',
+    'Wie viele Ecken zusammen: + ?': 'Wie viele Ecken haben beide zusammen?',
+    'Auf dem Bild ist 1 Sonne . Wahr oder Falsch?': 'Auf dem Bild ist eine Sonne. Wahr oder Falsch?',
+    'Drei Pferde rannten 15 km weit. Wie viele km rannten jedes Pferd?': 'Drei Pferde rannten 15 km weit. Wie viele Kilometer rannte jedes Pferd?',
+    'Maßstab 1:100. 1 cm bedeutet...': 'Maßstab 1 zu 100. Ein Zentimeter bedeutet …',
+    'a1=1, d=2. Sum 3 = ?. was?': 'a 1 ist gleich eins, d ist gleich zwei. Was ist die Summe der ersten drei Glieder?',
+    '5 + 5 + 5 = ? × 3. 5 + 5 + 5 = что? × 3': '5 плюс 5 плюс 5 равно сколько умножить на 3?',
+    '2 дм = ? см. 2 дм = что? см': 'Сколько сантиметров в двух дециметрах?',
+    'Периметр прямоугольника со сторонами 6 см и 4 см равен ___ см. что?': 'Сколько сантиметров составляет периметр прямоугольника со сторонами 6 см и 4 см?',
+    'Раскрой: (x+2)². x² + что?x + 4': 'Раскрой: икс плюс два в скобках, в квадрате. Икс в квадрате плюс сколько икс плюс четыре?',
+    'Сумма углов в треугольнике равна... градусов. что?': 'Сколько градусов составляет сумма углов в треугольнике?',
+    'Сколько углов вместе: + ?': 'Сколько углов у них вместе?',
+    'На картинке 1 солнце . Правда или ложь?': 'На картинке одно солнце. Правда или ложь?',
+    'Масштаб 1:100. Это значит, что 1 см равен...': 'Масштаб один к ста. Это значит, что один сантиметр равен…',
+    'a1=1, d=2. Sum 3 = ?. что?': 'а один равно единице, дэ равно двум. Чему равна сумма первых трёх членов?',
+}
+MONTHS = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
+ONES = 'null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split()
+TENS = 'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split()
+PARTS = {'de': {2: 'Halbe', 3: 'Drittel', 7: 'Siebtel', 8: 'Achtel'},
+         'ru': {4: 'четвёрт', 5: 'пят', 7: 'седьм', 8: 'восьм', 10: 'десят', 12: 'двенадцат', 15: 'пятнадцат'}}
+
+
+def german(n, last=True):
+    """The number in words"""
+    if n < 20:
+        return 'eins' if n == 1 and last else ONES[n]
+    if n < 100:
+        return (ONES[n % 10] + 'und' if n % 10 else '') + TENS[n // 10 - 2]
+    big, name = (1000, 'tausend') if n >= 1000 else (100, 'hundert')
+    return german(n // big, False) + name + (german(n % big, last) if n % big else '')
+
+
+def fraction(a, b, lang):
+    if lang == 'de':
+        return f"{german(a, False)} {PARTS['de'].get(b) or german(b, False).capitalize() + ('tel' if b < 20 else 'stel')}"
+    return f"{ {1: 'одна', 2: 'две'}.get(a, a)} {PARTS['ru'][b]}{'ая' if a == 1 else 'ых'}" if b in PARTS['ru'] else f'{a}/{b}'
 
 
 def spoken(text, lang):
-    """Writes out the signs in sums, so that the voice does not skip or misread them"""
+    """Writes out numbers and signs that the voices skip or misread"""
+    if text in SAY:
+        return SAY[text]
+    if lang == 'de' and re.fullmatch(r'[a-zäöüß]*hundert[a-zäöüß]+', text):
+        # In one word "sechshundertsechsundfünfzig" loses a syllable
+        return text.replace('hundert', 'hundert ', 1)
     signs = MATH.get(lang)
-    if not signs or not re.search(r'[×·÷+=²³√_<>]|\d\s*[-−–]\s*\d', text):
+    if not signs:
         return text
-    text = re.sub(r'=\s*\?(\.?\s*(was|что)\?)?$', '= ' + signs['_'].strip() + '?', text)
-    text = re.sub(r'(?<=[\dxya)?²³])\s*[-−–]\s*(?=[\dxya(?])|(?<![\w-])[-−–](?=\d)', signs['-'], text)
-    text = re.sub(r'_+', signs['_'], text)
-    for sign, word in signs.items():
-        if sign not in '-_':
-            text = text.replace(sign, word)
-    text = re.sub(r'\?(?=\s*[a-zа-я])', signs['_'], text)
-    return re.sub(r'\s+', ' ', text).strip()
+    # The gap of a fill-in task was read as a question of its own
+    text = re.sub(r'\?\.\s*(was|что)\?\s*\S*$', '?', text)
+    text = re.sub(r'\.\s*(was|что)\?$', '.', text)
+    text = re.sub(r'=\s*(was|что)?\?$', '= ' + signs['_'].strip() + '?', text)
+    text = re.sub(r'(?<=\d),\s*\?(?=,)', ', ' + signs['gap'], text)
+    text = re.sub(r'(?<=\d),\s*\?$', ', ' + signs['next'], text)
+    text = re.sub(r'(?<![\d.,])(\d+)\.(?=\d{1,2}(?![\d.]))', r'\1,', text)
+    if re.search(r'[×·÷+=²³⁴√<>]|\d\s*[-−–]\s*\d', text):
+        text = re.sub(r'(?<=[\dxya)?²³])\s*[-−–]\s*(?=[\dxya(?])|(?<![\w-])[-−–](?=\d)|(?<=\b[a-z])-(?=[a-z]\b)', signs['-'], text)
+        text = re.sub(r'_+', signs['_'], text)
+        for sign in '×·÷+=²³⁴√<>':
+            text = text.replace(sign, signs[sign])
+        text = re.sub(r'(?<!\w)\?(?=\s*[a-zа-я])', signs['_'], text)
+        text = re.sub(r'(?<=[\d)])\(', signs['·'] + '(', text)
+    text = re.sub(r'(?<![\d/])(\d+)/(\d+)(?![\d/])', lambda m: fraction(int(m[1]), int(m[2]), lang), text)
+    text = re.sub(r'\b([a-z])/(?=\d)', r'\1' + signs['over'], text)
+    if lang == 'de':
+        text = re.sub(r'\b1(?= +(?:plus|minus|ist gleich|geteilt))', 'eins', text)
+        # "ist gleich 8. Wahr oder falsch?" was read as "der achte"
+        text = re.sub(rf'(?<![\d.,])(\d+)\.(?=\s|$)(?!\s+(?:{MONTHS}))', lambda m: german(int(m[1])) + '.', text)
+    text = re.sub(r'_+', '…', text)
+    return re.sub(r'\s+(?=[.,?!])|(?<=\()\s+', '', re.sub(r'\s+', ' ', text)).strip()
+
+
+ENGLISH = re.compile(r"\b(what|how|where|does|the|are|is|you|your|can|like|don’t|day|dog|they|she|mouse|big|yesterday)\b", re.I)
+
+
+def voices_for(item):
+    """Pairs of voice and text. Questions about English change the voice, so that every word is said by a native speaker"""
+    text = spoken(item['text'], item['lang'])
+    if not item.get('english'):
+        return [('story' if item['story'] else item['lang'], text)]
+    pieces = [p.strip(' ?') if k % 2 else p for k, p in enumerate(re.split(r'„(.+?)“\??', text))]
+    pieces = [q.strip() for p in pieces for q in re.findall(r'[^.?!]+[.?!]*', p) if re.search(r'\w', q)]
+    out = [('en' if ENGLISH.search(p) else 'de', p) for p in pieces]
+    out = [(voice, p if p[-1] in '.?!' else p + (':' if voice == 'de' else '.')) for voice, p in out]
+    return out if any(voice == 'en' for voice, _ in out) else [('de', text)]
 
 
 def texts():
@@ -67,30 +152,69 @@ def word_starts(text, marks):
     return starts
 
 
+async def say(text, voice, rate):
+    """Sound as mp3 and the words with their start and end in ms"""
+    sound, marks = bytearray(), []
+    async for part in edge_tts.Communicate(text, voice, rate=f'{rate:+d}%', boundary='WordBoundary').stream():
+        if part['type'] == 'audio':
+            sound.extend(part['data'])
+        elif part['type'] == 'WordBoundary':
+            marks.append((part['offset'] // 10000, (part['offset'] + part['duration']) // 10000, part['text']))
+    if not sound:
+        raise RuntimeError('no audio')
+    return bytes(sound), marks
+
+
+async def encode(sound, jobs):
+    """jobs: pairs of an audio filter and the file it makes"""
+    files = [(target.with_suffix('.part'), target) for _, target in jobs]
+    graph = f'[0:a]asplit={len(jobs)}' + ''.join(f'[a{k}]' for k in range(len(jobs)))
+    graph += ''.join(f';[a{k}]{chain}[b{k}]' for k, (chain, _) in enumerate(jobs))
+    outputs = [x for k, (part, _) in enumerate(files) for x in ('-map', f'[b{k}]', '-ac', '1', '-b:a', '32k', '-f', 'mp3', str(part))]
+    run = await asyncio.create_subprocess_exec('ffmpeg', '-v', 'error', '-y', '-f', 'mp3', '-i', 'pipe:0', '-filter_complex', graph, *outputs, stdin=asyncio.subprocess.PIPE)
+    await run.communicate(sound)
+    for part, target in files:
+        if run.returncode:
+            part.unlink(missing_ok=True)
+        else:
+            part.replace(target)
+    if run.returncode:
+        raise RuntimeError('ffmpeg')
+
+
+async def join(sounds, target):
+    """One file from several recordings"""
+    with tempfile.TemporaryDirectory() as tmp:
+        inputs = []
+        for k, sound in enumerate(sounds):
+            (pathlib.Path(tmp) / f'{k}.mp3').write_bytes(sound)
+            inputs += ['-i', str(pathlib.Path(tmp) / f'{k}.mp3')]
+        graph = ''.join(f'[{k}:a]{LEAD},{TRIM}[s{k}];' for k in range(len(sounds))) + ''.join(f'[s{k}]' for k in range(len(sounds))) + f'concat=n={len(sounds)}:v=0:a=1'
+        part = target.with_suffix('.part')
+        run = await asyncio.create_subprocess_exec('ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-ac', '1', '-b:a', '32k', '-f', 'mp3', str(part))
+        await run.communicate()
+        if run.returncode:
+            part.unlink(missing_ok=True)
+            raise RuntimeError('ffmpeg')
+        part.replace(target)
+
+
+def path(item):
+    return OUT / item['lang'] / f"{item['id']}.mp3"
+
+
 async def record(item, gate, words, failed):
-    voice, rate = VOICES['story' if item['story'] else item['lang']]
+    parts = [(text, *VOICES[voice]) for voice, text in voices_for(item)]
     async with gate:
         last = ''
+        # The service now and then returns nothing; a slightly different rate helps
         for attempt, nudge in enumerate([0, 0, 1, -1, 2]):
             try:
-                sound, marks = bytearray(), []
-                # The service now and then returns nothing; a slightly different rate helps
-                speech = edge_tts.Communicate(spoken(item['text'], item['lang']), voice, rate=f'{rate + nudge:+d}%', boundary='WordBoundary')
-                async for part in speech.stream():
-                    if part['type'] == 'audio':
-                        sound.extend(part['data'])
-                    elif part['type'] == 'WordBoundary':
-                        marks.append((part['offset'] // 10000, part['text']))
-                if not sound:
-                    raise RuntimeError('no audio')
-                target = OUT / item['lang'] / f"{item['id']}.mp3"
-                small = await asyncio.create_subprocess_exec('ffmpeg', '-v', 'error', '-y', '-f', 'mp3', '-i', 'pipe:0', '-ac', '1', '-b:a', '32k', '-write_xing', '1', str(target), stdin=asyncio.subprocess.PIPE)
-                await small.communicate(bytes(sound))
-                if small.returncode:
-                    target.unlink(missing_ok=True)
-                    raise RuntimeError('ffmpeg')
+                sounds = [await say(text, voice, rate + nudge) for text, voice, rate in parts]
+                sound, marks = sounds[0]
+                await (encode(sound, [(TRIM, path(item))]) if len(sounds) == 1 else join([x for x, _ in sounds], path(item)))
                 if item['words']:
-                    words[item['id']] = word_starts(item['text'], marks)
+                    words[item['id']] = word_starts(item['text'], [(start, word) for start, _, word in marks])
                 return
             except Exception as error:
                 last = f'{type(error).__name__} {error}'
@@ -98,12 +222,56 @@ async def record(item, gate, words, failed):
         failed.append((item['lang'], item['id'], last[:80]))
 
 
+def groups(items, texts=10, chars=1400):
+    """Texts for one voice that fit into one request"""
+    group = []
+    for item in sorted(items, key=lambda i: (i['lang'], i['story'])):
+        if group and (len(group) == texts or sum(len(i['text']) for i in group) + len(item['text']) > chars or (item['lang'], item['story']) != (group[0]['lang'], group[0]['story'])):
+            yield group
+            group = []
+        group.append(item)
+    if group:
+        yield group
+
+
+async def record_together(items, gate, left):
+    """Records several texts with one request and cuts the sound in the pauses between them"""
+    voice, rate = VOICES['story' if items[0]['story'] else items[0]['lang']]
+    parts = [spoken(i['text'], i['lang']).replace('\n', ' ') for i in items]
+    parts = [p if p[-1] in '.!?…' else p + '.' for p in parts]
+    text = '\n\n'.join(parts)
+    begins = list(itertools.accumulate(len(p) + 2 for p in parts))
+    async with gate:
+        for attempt in range(12):
+            try:
+                sound, marks = await say(text, voice, rate + attempt % 2)
+                first, last, pos = {}, {}, 0
+                for start, end, word in marks:
+                    at = text.find(word, pos)
+                    if at < 0:
+                        continue
+                    pos = at + len(word)
+                    k = sum(at >= b for b in begins)
+                    first.setdefault(k, start)
+                    last[k] = end
+                pauses = [first[k + 1] - last[k] for k in range(len(items) - 1)]
+                if len(first) < len(items) or min(pauses, default=999) < 250:
+                    raise RuntimeError('cannot tell the texts apart')
+                cuts = [0, *((first[k + 1] + last[k]) / 2000 for k in range(len(items) - 1)), 9999]
+                await encode(sound, [(f'atrim={cuts[k]}:{cuts[k + 1]},asetpts=PTS-STARTPTS,{LEAD},{TRIM}', path(i)) for k, i in enumerate(items)])
+                return
+            except Exception as error:
+                problem = f'{type(error).__name__} {error}'
+                await asyncio.sleep(1 + attempt % 3)
+        print('left for single requests:', len(items), problem[:80], flush=True)
+        left.extend(items)
+
+
 async def main():
     only = [a for a in sys.argv[1:] if a in VOICES]
     items = [i for i in texts() if not only or i['lang'] in only]
     words_file = INDEX / 'words.json'
     words = json.loads(words_file.read_text('utf8')) if words_file.exists() else {}
-    path = lambda i: OUT / i['lang'] / f"{i['id']}.mp3"
     todo = [i for i in items if not path(i).exists() or (i['words'] and i['id'] not in words)]
     print(len(items), 'texts,', len(todo), 'to record', flush=True)
     if '--list' in sys.argv:
@@ -124,6 +292,14 @@ async def main():
         for lang, ids in done.items():
             (INDEX / f'{lang}.json').write_text(json.dumps(''.join(sorted(ids))) + '\n', 'utf8')
 
+    if '--together' in sys.argv:
+        left = [i for i in todo if i['words']]
+        jobs = [record_together(g, gate, left) for g in groups([i for i in todo if not i['words']])]
+        for k, job in enumerate(asyncio.as_completed(jobs), 1):
+            await job
+            save()
+            print(k, 'of', len(jobs), 'groups done', flush=True)
+        todo = left
     for k in range(0, len(todo), 200):
         await asyncio.gather(*(record(i, gate, words, failed) for i in todo[k:k + 200]))
         save()

@@ -61,7 +61,10 @@ const QuizStage = ({ question, onDone }: Props) => {
 
     return (
         <div className="play-stage quiz-stage">
-            <h2 className="play-q">{question.q}<Hint of={question.q} /></h2>
+            <div className="quiz-q">
+                <h2 className="play-q">{question.q}<Hint of={question.q} /></h2>
+                <button type="button" className="icon-btn" aria-label="Frage vorlesen" onClick={() => speakGerman(question.q)}><Volume2 aria-hidden /></button>
+            </div>
             {(question.big || question.text || question.emoji || question.visual || order) && (
                 <div className={`sheet quiz-sheet ${order ? 'is-order' : ''} ${long ? 'is-long' : ''}`}>
                     {question.emoji && <span className="quiz-emoji" aria-hidden>{question.emoji}</span>}
@@ -69,7 +72,7 @@ const QuizStage = ({ question, onDone }: Props) => {
                     {question.big && <p className={`quiz-big ${question.big.length > 13 ? 'is-small' : ''}`}>{solved && question.answer && question.big.includes('?') && !question.big.includes('→') ? question.big.replace('?', question.answer) : question.big.includes('__') && !question.big.includes('___') ? gap(question.big) : question.big}</p>}
                     {question.text && <p className="quiz-text">{question.text.includes('__') && !question.text.includes('___') ? gap(question.text) : question.text}</p>}
                     {order && order.map((_, i) => <span key={i} className={`slot ${placed[i] !== undefined ? 'is-full' : ''} ${solved ? 'is-right' : ''}`}>{placed[i] !== undefined ? order[placed[i]] : '\u00a0'}</span>)}
-                    {question.say && (solved || !order) && <button type="button" className="icon-btn quiz-say" aria-label="Vorlesen" onClick={() => speakGerman(question.say!, undefined, question.lang)}><Volume2 aria-hidden /></button>}
+                    {question.say && question.say !== question.q && (solved || !order) && <button type="button" className="icon-btn quiz-say" aria-label="Vorlesen" onClick={() => speakGerman(question.say!, undefined, question.lang)}><Volume2 aria-hidden /></button>}
                 </div>
             )}
             {options && (

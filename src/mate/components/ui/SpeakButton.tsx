@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Volume2 } from 'lucide-react';
+import { useGameStore } from '../../store/useGameStore';
 
 interface Props {
     onClick: () => void;
@@ -14,6 +15,7 @@ export default function SpeakButton({ onClick, size = 'md' }: Props) {
     };
 
     const s = sizes[size];
+    const german = useGameStore((state) => state.profile.language === 'de');
 
     return (
         <motion.button
@@ -28,7 +30,7 @@ export default function SpeakButton({ onClick, size = 'md' }: Props) {
                 background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
             }}
             whileTap={{ scale: 0.95 }}
-            title="Прослушать задание"
+            title={german ? 'Aufgabe vorlesen' : 'Прослушать задание'}
             style={{
                 width: s.btn,
                 height: s.btn,

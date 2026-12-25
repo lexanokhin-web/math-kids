@@ -44,9 +44,11 @@ export const stopSpeech = () => {
     ended?.();
 };
 
+/** Browsers keep recordings for a year. Raise this after recording a text again, so that they fetch the new sound. */
+const EDITION = 1;
 const urlOf = (text: string, lang: VoiceLang) => {
     const id = audioId(text);
-    return known[lang]?.has(id) ? `/audio/${lang}/${id}.mp3` : null;
+    return known[lang]?.has(id) ? `/audio/${lang}/${id}.mp3?${EDITION}` : null;
 };
 
 /** Players ask for parts of a file, which cannot be stored. Fetching it whole once makes it work offline. */
