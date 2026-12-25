@@ -3,7 +3,7 @@ import { Gift, MessageCircleHeart, Star } from 'lucide-react';
 import { Island, type DayTime } from '../world3d/island';
 import type { IslandProps } from './IslandScene';
 import { DECOR, PLACES, openChapter } from './places';
-import { ISLAND_PIC, wishReady } from './state';
+import { ISLAND_PIC, islandPicture, wishReady } from './state';
 
 const phase = (): DayTime => { const h = import.meta.env.DEV && location.search.includes('hell') ? 12 : new Date().getHours(); return h >= 20 || h < 6 ? 'night' : h >= 18 ? 'evening' : 'day'; };
 
@@ -12,7 +12,7 @@ const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorati
     const box = useRef<HTMLDivElement>(null), island = useRef<Island | null>(null);
     const calls = useRef({ onPlace, onFox, onSelect, onMove, onFail });
     const [day] = useState(phase);
-    const [ready, setReady] = useState(false);
+    const [ready, setReady] = useState(false), [waiting] = useState(() => islandPicture(world));
     const open = openChapter(world);
     const wish = world.wish?.friend ? world.wish : null, done = wishReady(world);
 
@@ -71,6 +71,7 @@ const Island3D = ({ world, stars = 0, onPlace, onFox, foxMood = 'idle', decorati
 
     return (
         <div ref={box} className={`isle3d is-${day} ${ready ? 'is-there' : ''} ${decorating ? 'is-decorating' : ''} ${focus ? 'is-near' : ''}`} role="group" aria-label="Foxis Sterneninsel">
+            <img className="isle-wait" src={waiting} alt="" />
             {!decorating && <>
                 {PLACES.filter(p => p.chapter <= open).map(p => {
                     const stage = world.built[p.id] ?? 0, wants = wish?.friend === p.id;

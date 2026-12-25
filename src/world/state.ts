@@ -29,6 +29,11 @@ export const loadWorld = (): World => {
         return emptyWorld();
     }
 };
+/** The child's own island as last seen, or a ready-made one that fits */
+export const islandPicture = (world: World) => {
+    const own = localStorage.getItem(ISLAND_PIC), houses = Object.keys(world.built).length;
+    return own ?? `/images/insel/insel-${houses < 3 ? 'sturm' : houses < 10 ? 'mitte' : 'fertig'}.webp`;
+};
 export const saveWorld = (world: World) => {
     try { localStorage.setItem(KEY, JSON.stringify(world)); } catch (e) { console.error('Failed to save world', e); }
 };

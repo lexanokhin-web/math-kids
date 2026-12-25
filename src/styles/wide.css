@@ -46,6 +46,7 @@
   .play.clock-play:has(> .numpad) .clock { width: min(100%, 400px, 31dvh); } .play.clock-play > .numpad { gap: 10px; } .play.clock-play .numpad .key { min-height: clamp(48px, 6dvh, 76px); }
   .play .time-slot { min-width: 124px; padding: 8px 18px 10px; font-size: 2.25rem; } .play .time-line { min-height: 84px; padding: 10px 18px; border-radius: 26px; }
   .play .setup-screen { gap: 30px; } .play .sequence-item, .play .pick-slot { width: 104px; height: 116px; font-size: 2.75rem; } .play .pick-slot { height: 104px; font-size: 1.875rem; }
+  .play .coins { zoom: 1.45; }
   .play .pb-h { width: 120px; height: 120px; background-size: 12px 12px; } .play .pb-z { width: 12px; height: 120px; background-size: 12px 12px; } .play .pb-e { width: 18px; height: 18px; } .play .pb-ones { width: 66px; }
 }
 
@@ -121,3 +122,4 @@
   .page-cols { display: block; max-width: 1060px; columns: 2; column-gap: 20px; } .page-cols > .page-h1 { column-span: all; margin-bottom: 16px; } .page-cols > .panel { break-inside: avoid; margin-bottom: 20px; }
   .page-wide { max-width: 1060px; }
 }
+@media (min-width: 700px) and (max-width: 899px) { .isle-card { gap: 6px; } .isle-card .building-art { width: 96px; height: 96px; } .isle-card > svg { display: none; } .isle-text strong { font-size: 1.25rem; } }

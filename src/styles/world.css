@@ -59,6 +59,8 @@
 .isle3d.is-evening { background: linear-gradient(#ffc79c, #4a7fc4 60%); } .isle3d.is-night { background: linear-gradient(#141d52, #1f3f86 60%); }
 .isle3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.5s; }
 .isle3d.is-there canvas { opacity: 1; }
+/* The island as last seen, out of focus, until the real one is ready */
+.isle-wait { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(9px) saturate(1.1); transition: opacity 0.5s 0.2s; pointer-events: none; } .isle3d.is-there .isle-wait { opacity: 0; }
 .isle3d button { position: absolute; top: 0; left: 0; translate: -50% -50%; padding: 0; border: 0; background: none; font: inherit; opacity: 0; transition: opacity 0.4s 0.3s; }
 .isle3d.is-there button { opacity: 1; }
 /* Close to a house the other buttons step aside, but keep the focus for the way back */

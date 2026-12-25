@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import IslandScene, { type IslandProps } from './IslandScene';
+import { islandPicture } from './state';
 
 const Island3D = lazy(() => import('./Island3D'));
 const FLAT = 'mathkids_island_flat';
@@ -23,7 +24,7 @@ const Island = (props: IslandProps) => {
     const [deep, setDeep] = useState(can3D);
     if (!deep) return <IslandScene {...props} />;
     return (
-        <Suspense fallback={<div className="isle3d" />}>
+        <Suspense fallback={<div className="isle3d"><img className="isle-wait" src={islandPicture(props.world)} alt="" /></div>}>
             <Island3D {...props} onFail={() => { try { sessionStorage.setItem(FLAT, '1'); } catch { /* only for this visit */ } setDeep(false); }} />
         </Suspense>
     );

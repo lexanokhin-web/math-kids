@@ -8,16 +8,10 @@ import GameArt from './ui/GameArt';
 import LevelStars from './ui/LevelStars';
 import Critter, { BuildingArt } from '../world/Critter';
 import { nextGoal } from '../world/places';
-import { ISLAND_PIC, loadWorld, wishReady, type World } from '../world/state';
+import { islandPicture, loadWorld, wishReady } from '../world/state';
 import { Hint } from '../i18n/Translation';
 
 const SUBJECT_KEY = 'mathkids_subject';
-
-/** The child's own island as last seen, or a ready-made one that fits */
-const islandPicture = (world: World) => {
-    const own = localStorage.getItem(ISLAND_PIC), houses = Object.keys(world.built).length;
-    return own ?? `/images/insel/insel-${houses < 3 ? 'sturm' : houses < 10 ? 'mitte' : 'fertig'}.webp`;
-};
 
 const MainMenu = () => {
     const [progress] = useState(loadProgress);
