@@ -484,14 +484,17 @@ export class Island {
     };
 
     private slowest = 0;
+    private waited = 0;
     /** Fewer pixels when the device cannot keep up; the drawn island when that does not help */
     private watchSpeed(gap: number) {
-        if (gap > 400) return;
-        this.slow.push(gap);
-        if (this.slow.length < 45) return;
-        const mid = this.slow.sort((a, b) => a - b)[22];
-        this.slow = [];
+        if (gap > 1500) return;
+        this.slow.push(gap); this.waited += gap;
+        // About a second of pictures, or two seconds when they come so rarely
+        if (this.slow.length < 45 && (this.waited < 2000 || this.slow.length < 4)) return;
+        const mid = this.slow.sort((a, b) => a - b)[this.slow.length >> 1];
+        this.slow = []; this.waited = 0;
         if (mid < 24) { this.slowest = 0; return; }
+        if (mid > 90 && ++this.slowest > 2) { this.hooks.tooSlow(); return; }
         if (this.quality > 0.8) { this.quality = Math.max(0.75, this.quality * 0.78); this.resize(this.size.w, this.size.h); return; }
         if (mid > 45 && ++this.slowest > 3) this.hooks.tooSlow();
     }
