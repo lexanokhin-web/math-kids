@@ -73,6 +73,7 @@ button.ask-foxi::after { content: '?'; position: absolute; right: -8px; top: 2px
 .ask-bubble > .btn-quiet { min-height: 44px; margin: -6px -10px; padding: 0 12px; color: var(--ink); }
 .ask-bubble > * { position: relative; }
 .play-q { font-size: 1.3125rem; font-weight: 900; line-height: 1.2; text-wrap: balance; }
+.ask-q { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .ask-q .icon-btn { flex: none; width: 46px; min-height: 46px; margin-block: -3px; }
 .ask-says { margin-top: 4px; color: var(--ink-2); font-size: 1rem; line-height: 1.3; } .ask-says:empty { display: none; }
 .ask-says.is-right { color: var(--ok); font-weight: 800; }
 /* The paper lies in front of Foxi's feet */

@@ -1,8 +1,8 @@
 // Lists every text the app reads aloud, as JSON on stdout. Run by record.py.
-// Not listed: word problems with random numbers and German words for numbers above 100. The device voice reads those.
 import { audioId } from '../../src/audio/id';
 import { TEXTS } from '../../src/quiz/texte';
 import { QUIZZES } from '../../src/quiz/registry';
+import { inWords, storyTexts } from '../../src/quiz/math';
 import { CHAPTERS, PLACES } from '../../src/world/places';
 import * as s from '../../src/utils/syllablesData';
 import { artikelKlasse2List, wortartenKlasse2List } from '../../src/data/grundwortschatzKlasse2';
@@ -16,14 +16,11 @@ import uk from '../../src/i18n/texts/uk.json';
 import en from '../../src/i18n/texts/en.json';
 import tr from '../../src/i18n/texts/tr.json';
 
-const out: Record<string, Map<string, { lang: string; id: string; text: string; words: boolean; story: boolean }>> = {};
+const out: Record<string, Map<string, { lang: string; id: string; text: string; words: boolean; story: boolean; english: boolean }>> = {};
 const stats: Record<string, number> = {};
-// Higher maths (logarithms, factorials, derivatives ...) is never read well, so it gets no recording
-const HIGHER = /log|lim|sin|cos|tan|[₀-₉!^′∫∑∞πΔ]|\b[A-Z]\(|\bf\(/;
-const addMath = (lang: string, text: string) => { if (!HIGHER.test(text.replace(/!(\s|$)/g, '$1').replace(/\d!/g, '^'))) add('olympiad', lang, [text]); };
-const add = (part: string, lang: string, texts: string[], timed = false, story = false) => {
+const add = (part: string, lang: string, texts: string[], timed = false, story = false, english = false) => {
     const map = (out[lang] ??= new Map());
-    for (const text of texts) if (text && !map.has(text)) { map.set(text, { lang, id: audioId(text), text, words: timed, story }); stats[`${lang} ${part}`] = (stats[`${lang} ${part}`] ?? 0) + 1; }
+    for (const text of texts) if (text && !map.has(text)) { map.set(text, { lang, id: audioId(text), text, words: timed, story, english }); stats[`${lang} ${part}`] = (stats[`${lang} ${part}`] ?? 0) + 1; }
 };
 
 const sentences = [...s.extendedSentences, ...s.lolaSentences, ...s.lolaSentencesLvl2, ...s.elsaAnnaSentences, ...s.lolaStoriesLvl3, ...s.lolaStoriesLvl4];
@@ -46,19 +43,20 @@ for (let h = 0; h < 24; h++) {
 add('clock', 'de', ['Stelle die Uhr auf 24 Uhr', 'Super! 24 Uhr zeigt auf die 12.']);
 for (let h = 1; h <= 12; h++) add('clock', 'de', [`Richtig! ${h} Uhr und ${h + 12} Uhr.`]);
 
-for (const [id, make] of Object.entries(QUIZZES)) {
-    if (id === 'sachaufgaben') continue;
-    for (const level of id === 'zahlwoerter' ? [1, 2] : [1, 2, 3]) for (let i = 0; i < 12000; i++) {
-        const q = make(level);
-        if (q.say) add(`quiz ${id}`, q.lang === 'en-GB' ? 'en' : 'de', [q.say]);
-    }
+for (const [id, make] of Object.entries(QUIZZES)) for (const level of [1, 2, 3]) for (let i = 0; i < 12000; i++) {
+    const q = make(level);
+    add('questions', 'de', [q.q], false, false, id === 'englisch-reden');
+    if (q.say) add(`quiz ${id}`, q.lang === 'en-GB' ? 'en' : 'de', [q.say]);
 }
+add('questions', 'de', TEXTS.flatMap(t => t.questions.map(q => q.q)));
+add('quiz sachaufgaben', 'de', storyTexts());
+add('quiz zahlwoerter', 'de', Array.from({ length: 1000 }, (_, n) => inWords(n)));
 
 for (const lang of ['ru', 'de'] as const) for (const g of allGrades) for (const t of g.topics) for (const l of t.levels) for (const e of l.exercises) {
     const q = translate(e.question, lang);
-    if (e.type === 'fill-blank') addMath(lang, speechText(q + '. ' + translate(e.template, lang).replace('___', lang === 'de' ? 'was?' : 'что?')));
-    else if (e.type === 'true-false') addMath(lang, speechText(translate(e.statement, lang) + '. ' + translate('isTrueOrFalse', lang)));
-    else addMath(lang, speechText(q));
+    if (e.type === 'fill-blank') add('olympiad', lang, [speechText(q + '. ' + translate(e.template, lang).replace('___', lang === 'de' ? 'was?' : 'что?'))]);
+    else if (e.type === 'true-false') add('olympiad', lang, [speechText(translate(e.statement, lang) + '. ' + translate('isTrueOrFalse', lang))]);
+    else add('olympiad', lang, [speechText(q)]);
 }
 
 const at = new Map(de.map((text, i) => [text, i]));

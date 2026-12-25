@@ -46,7 +46,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Recordings are kept once they were fetched whole, see src/audio/player.ts
-            urlPattern: /\/audio\/.*\.mp3$/,
+            urlPattern: /\/audio\/.*\.mp3/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'recordings',

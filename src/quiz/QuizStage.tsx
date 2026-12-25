@@ -61,7 +61,7 @@ const QuizStage = ({ question, onDone }: Props) => {
 
     return (
         <div className="play-stage quiz-stage">
-            <Ask text={question.q} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; if (!solved) setSays(question.hint ?? 'Du schaffst das! Lies noch einmal in Ruhe.'); }}>
+            <Ask text={question.q} onSay={() => speakGerman(question.q)} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; if (!solved) setSays(question.hint ?? 'Du schaffst das! Lies noch einmal in Ruhe.'); }}>
                 <p className={`ask-says ${solved ? 'is-right' : ''}`} role="status">{says ?? (!knowsTips && <>{ASK}<Hint of={ASK} /></>)}</p>
             </Ask>
             {(question.big || question.text || question.emoji || question.visual || order) && (
@@ -71,7 +71,7 @@ const QuizStage = ({ question, onDone }: Props) => {
                     {question.big && <p className={`quiz-big ${question.big.length > 13 ? 'is-small' : ''}`}>{solved && question.answer && question.big.includes('?') && !question.big.includes('→') ? question.big.replace('?', question.answer) : question.big.includes('__') && !question.big.includes('___') ? gap(question.big) : question.big}</p>}
                     {question.text && <p className="quiz-text">{question.text.includes('__') && !question.text.includes('___') ? gap(question.text) : question.text}</p>}
                     {order && order.map((_, i) => <span key={i} className={`slot ${placed[i] !== undefined ? 'is-full' : ''} ${solved ? 'is-right' : ''}`}>{placed[i] !== undefined ? order[placed[i]] : '\u00a0'}</span>)}
-                    {question.say && (solved || !order) && <button type="button" className="icon-btn quiz-say" aria-label="Vorlesen" onClick={() => speakGerman(question.say!, undefined, question.lang)}><Volume2 aria-hidden /></button>}
+                    {question.say && question.say !== question.q && (solved || !order) && <button type="button" className="icon-btn quiz-say" aria-label="Vorlesen" onClick={() => speakGerman(question.say!, undefined, question.lang)}><Volume2 aria-hidden /></button>}
                 </div>
             )}
             {options && (

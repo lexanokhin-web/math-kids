@@ -11,7 +11,7 @@ const Question = ({ text, say = text, tip }: { text: string; say?: string; tip?:
     useEffect(() => { if (autoSpeak) speak(say); }, [say, autoSpeak, speak]);
     return (
         <Ask>
-            <div className="mate-q">
+            <div className="ask-q">
                 <h2 className="play-q" lang={lang}>{text}</h2>
                 <button type="button" className="icon-btn" onClick={() => speak(say)} aria-label={lang === 'ru' ? 'Прослушать задание' : 'Aufgabe vorlesen'}><Volume2 aria-hidden /></button>
             </div>

@@ -26,7 +26,6 @@
 .topic-box .level-stars svg { width: 24px; height: 24px; }
 
 /* ---------- Tasks ---------- */
-.mate-q { display: flex; align-items: center; gap: 10px; } .mate-q .icon-btn { width: 46px; min-height: 46px; }
 .mate-hint { margin-top: 8px; padding: 8px 12px; border-radius: 16px; background: #fff0c4; font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .hearts { display: inline-flex; gap: 4px; padding: 7px 12px; border-radius: 99px; background: rgb(255 255 255 / 0.85); }
 .hearts svg { width: 26px; height: 26px; fill: #cdd7e8; stroke: #a9b6cf; stroke-width: 1.5; } .hearts .on { fill: #ef4b52; stroke: #a51d26; }

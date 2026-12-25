@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Volume2 } from 'lucide-react';
 import { loadWorld } from '../../world/state';
 import Critter, { type CritterKind, type Mood } from '../../world/Critter';
 import { Hint } from '../../i18n/Translation';
@@ -8,6 +9,8 @@ import { GAME_SOUND } from '../../utils/soundManager';
 interface Props {
     /** What Foxi asks */
     text?: string;
+    /** Reads the question aloud */
+    onSay?: () => void;
     /** Anything else for the speech bubble, below the question */
     children?: ReactNode;
     /** Tap on Foxi, for example to ask for a tip */
@@ -19,7 +22,7 @@ interface Props {
 }
 
 /** Foxi stands behind the sheet of paper and asks the question. He hears whether an answer was right. */
-const Ask = ({ text, children, onFoxi, foxiLabel, mood, kind = 'fox' }: Props) => {
+const Ask = ({ text, onSay, children, onFoxi, foxiLabel, mood, kind = 'fox' }: Props) => {
     const [heard, setHeard] = useState<{ mood: Mood; says: string; nr: number }>({ mood: 'idle', says: '', nr: 0 });
     const [outfit] = useState(() => loadWorld().outfit);
     const timer = useRef(0);
@@ -42,7 +45,10 @@ const Ask = ({ text, children, onFoxi, foxiLabel, mood, kind = 'fox' }: Props) =
         <div className={`ask ${text || children ? '' : 'is-quiet'}`}>
             {onFoxi ? <button type="button" className="ask-foxi" onClick={onFoxi} aria-label={foxiLabel}>{foxi}</button> : <span className="ask-foxi">{foxi}</span>}
             {text || children ? <div className="ask-bubble">
-                {text && <h2 className="play-q">{text}<Hint of={text} /></h2>}
+                {text && <div className="ask-q">
+                    <h2 className="play-q">{text}<Hint of={text} /></h2>
+                    {onSay && <button type="button" className="icon-btn" onClick={onSay} aria-label="Frage vorlesen"><Volume2 aria-hidden /></button>}
+                </div>}
                 {children}
                 {cheer}
             </div> : cheer}

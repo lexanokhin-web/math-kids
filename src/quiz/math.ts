@@ -295,55 +295,75 @@ export const kalender: Generator = level => {
 };
 
 /* ---------- Sachaufgaben ---------- */
-type Story = [string, () => [string, number, string?, number[]?]];
+interface Dice { rnd: (min: number, max: number) => number; pick: <T>(list: readonly T[]) => T; two: () => string[] }
+type Story = [string, (dice: Dice) => [string, number, string?, number[]?]];
 const KIDS = ['Mia', 'Ben', 'Lina', 'Emil', 'Zoe', 'Paul', 'Ella', 'Noah', 'Aylin', 'Tom', 'Mila', 'Leo'];
-const two = () => sample(KIDS, 2);
 const STORIES: Story[][] = [
     [
-        ['🍎', () => { const [k] = two(), a = rnd(2, 9), b = rnd(2, 9); return [`${k} hat ${a} Äpfel. Von Oma kommen noch ${b} Äpfel dazu. Wie viele Äpfel sind es jetzt?`, a + b, `${a} + ${b}`]; }],
-        ['🎈', () => { const [k] = two(), a = rnd(6, 15), b = rnd(2, 5); return [`${k} hat ${a} Luftballons. ${b} Ballons platzen. Wie viele Ballons sind noch da?`, a - b, `${a} − ${b}`]; }],
-        ['🚌', () => { const a = rnd(5, 12), b = rnd(2, 7); return [`Im Bus sitzen ${a} Kinder. An der Haltestelle steigen ${b} Kinder ein. Wie viele Kinder sind jetzt im Bus?`, a + b, `${a} + ${b}`]; }],
-        ['🐦', () => { const a = rnd(6, 14), b = rnd(2, 5); return [`Auf dem Dach sitzen ${a} Vögel. ${b} fliegen weg. Wie viele Vögel bleiben sitzen?`, a - b, `${a} − ${b}`]; }],
-        ['🍪', () => { const [k, m] = two(), a = rnd(3, 9), b = rnd(2, 8); return [`${k} backt ${a} Kekse. ${m} backt ${b} Kekse. Wie viele Kekse sind es zusammen?`, a + b, `${a} + ${b}`]; }],
-        ['🚗', () => { const a = rnd(7, 16), b = rnd(2, 6); return [`Auf dem Parkplatz stehen ${a} Autos. ${b} Autos fahren los. Wie viele Autos stehen noch da?`, a - b, `${a} − ${b}`]; }],
-        ['🌷', () => { const a = rnd(2, 9), b = rnd(2, 9); return [`Im Beet blühen ${a} rote und ${b} gelbe Tulpen. Wie viele Tulpen blühen im Beet?`, a + b, `${a} + ${b}`]; }],
-        ['📚', () => { const [k] = two(), a = rnd(8, 18), b = rnd(3, 7); return [`Ein Buch hat ${a} Seiten. ${k} hat schon ${b} Seiten gelesen. Wie viele Seiten fehlen noch?`, a - b, `${a} − ${b}`]; }],
-        ['🎂', () => { const [k] = two(), a = rnd(5, 9), b = rnd(1, 5); return [`${k} wird heute ${a} Jahre alt. Wie alt ist ${k} in ${b} ${b === 1 ? 'Jahr' : 'Jahren'}?`, a + b, `${a} + ${b}`]; }],
-        ['⚽', () => { const [k, m] = two(), b = rnd(2, 8), d = rnd(1, 6); return [`${m} schießt ${b} Tore. ${k} schießt ${d} ${d === 1 ? 'Tor' : 'Tore'} mehr. Wie viele Tore schießt ${k}?`, b + d, `${b} + ${d}`, [Math.abs(b - d)]]; }],
-        ['🐟', () => { const a = rnd(3, 8), b = rnd(2, 7); return [`Im Aquarium schwimmen ${a} große und ${b} kleine Fische. Wie viele Fische sind es?`, a + b, `${a} + ${b}`]; }],
-        ['🍬', () => { const [k, m] = two(), a = rnd(8, 15), b = rnd(2, 6); return [`${k} hat ${a} Bonbons und gibt ${m} davon ${b}. Wie viele Bonbons behält ${k}?`, a - b, `${a} − ${b}`]; }],
+        ['🍎', ({ rnd, two }) => { const [k] = two(), a = rnd(2, 9), b = rnd(2, 9); return [`${k} hat ${a} Äpfel. Von Oma kommen noch ${b} Äpfel dazu. Wie viele Äpfel sind es jetzt?`, a + b, `${a} + ${b}`]; }],
+        ['🎈', ({ rnd, two }) => { const [k] = two(), a = rnd(6, 15), b = rnd(2, 5); return [`${k} hat ${a} Luftballons. ${b} Ballons platzen. Wie viele Ballons sind noch da?`, a - b, `${a} − ${b}`]; }],
+        ['🚌', ({ rnd }) => { const a = rnd(5, 12), b = rnd(2, 7); return [`Im Bus sitzen ${a} Kinder. An der Haltestelle steigen ${b} Kinder ein. Wie viele Kinder sind jetzt im Bus?`, a + b, `${a} + ${b}`]; }],
+        ['🐦', ({ rnd }) => { const a = rnd(6, 14), b = rnd(2, 5); return [`Auf dem Dach sitzen ${a} Vögel. ${b} fliegen weg. Wie viele Vögel bleiben sitzen?`, a - b, `${a} − ${b}`]; }],
+        ['🍪', ({ rnd, two }) => { const [k, m] = two(), a = rnd(3, 9), b = rnd(2, 8); return [`${k} backt ${a} Kekse. ${m} backt ${b} Kekse. Wie viele Kekse sind es zusammen?`, a + b, `${a} + ${b}`]; }],
+        ['🚗', ({ rnd }) => { const a = rnd(7, 16), b = rnd(2, 6); return [`Auf dem Parkplatz stehen ${a} Autos. ${b} Autos fahren los. Wie viele Autos stehen noch da?`, a - b, `${a} − ${b}`]; }],
+        ['🌷', ({ rnd }) => { const a = rnd(2, 9), b = rnd(2, 9); return [`Im Beet blühen ${a} rote und ${b} gelbe Tulpen. Wie viele Tulpen blühen im Beet?`, a + b, `${a} + ${b}`]; }],
+        ['📚', ({ rnd, two }) => { const [k] = two(), a = rnd(8, 18), b = rnd(3, 7); return [`Ein Buch hat ${a} Seiten. ${k} hat schon ${b} Seiten gelesen. Wie viele Seiten fehlen noch?`, a - b, `${a} − ${b}`]; }],
+        ['🎂', ({ rnd, two }) => { const [k] = two(), a = rnd(5, 9), b = rnd(1, 5); return [`${k} wird heute ${a} Jahre alt. Wie alt ist ${k} in ${b} ${b === 1 ? 'Jahr' : 'Jahren'}?`, a + b, `${a} + ${b}`]; }],
+        ['⚽', ({ rnd, two }) => { const [k, m] = two(), b = rnd(2, 8), d = rnd(1, 6); return [`${m} schießt ${b} Tore. ${k} schießt ${d} ${d === 1 ? 'Tor' : 'Tore'} mehr. Wie viele Tore schießt ${k}?`, b + d, `${b} + ${d}`, [Math.abs(b - d)]]; }],
+        ['🐟', ({ rnd }) => { const a = rnd(3, 8), b = rnd(2, 7); return [`Im Aquarium schwimmen ${a} große und ${b} kleine Fische. Wie viele Fische sind es?`, a + b, `${a} + ${b}`]; }],
+        ['🍬', ({ rnd, two }) => { const [k, m] = two(), a = rnd(8, 15), b = rnd(2, 6); return [`${k} hat ${a} Bonbons und gibt ${m} davon ${b}. Wie viele Bonbons behält ${k}?`, a - b, `${a} − ${b}`]; }],
     ],
     [
-        ['🥚', () => { const n = rnd(2, 6), a = pick([6, 10]); return [`In einer Schachtel sind ${a} Eier. Mama kauft ${n} Schachteln. Wie viele Eier sind das?`, n * a, `${n} × ${a}`, [n + a]]; }],
-        ['🍓', () => { const n = rnd(2, 5), e = rnd(2, 9); return [`${n} Kinder teilen sich ${n * e} Erdbeeren gerecht. Wie viele Erdbeeren bekommt jedes Kind?`, e, `${n * e} : ${n}`]; }],
-        ['🎫', () => { const a = rnd(20, 60), b = rnd(11, 35); return [`Am Vormittag kommen ${a} Besucher in den Zoo, am Nachmittag ${b}. Wie viele Besucher sind es insgesamt?`, a + b, `${a} + ${b}`, [a + b + 10, a + b - 10]]; }],
-        ['📖', () => { const [k] = two(), a = rnd(50, 99), b = rnd(12, 40); return [`${k}s Buch hat ${a} Seiten. ${b} Seiten sind schon gelesen. Wie viele Seiten fehlen noch?`, a - b, `${a} − ${b}`, [a - b + 10, a - b - 10]]; }],
-        ['🚲', () => { const n = rnd(3, 10); return [`Im Hof stehen ${n} Fahrräder. Wie viele Räder haben sie zusammen?`, n * 2, `${n} × 2`, [n + 2, n * 4]]; }],
-        ['🐴', () => { const n = rnd(2, 9); return [`Auf der Weide stehen ${n} Pferde. Wie viele Beine haben sie zusammen?`, n * 4, `${n} × 4`, [n * 2, n + 4]]; }],
-        ['💰', () => { const [k] = two(), a = rnd(15, 50), b = rnd(5, 14); return [`${k} hat ${a} € gespart und kauft ein Spiel für ${b} €. Wie viel Euro sind noch da?`, a - b, `${a} − ${b}`, [a + b]]; }],
-        ['🪑', () => { const n = rnd(3, 6), a = rnd(4, 9); return [`Im Saal stehen ${n} Reihen mit je ${a} Stühlen. Wie viele Stühle sind das?`, n * a, `${n} × ${a}`, [n + a]]; }],
-        ['✋', () => { const n = rnd(2, 9); return [`${n} Kinder heben je eine Hand mit allen Fingern hoch. Wie viele Finger sind das?`, n * 5, `${n} × 5`, [n * 10, n + 5]]; }],
-        ['🍕', () => { const n = rnd(2, 4), rest = rnd(2, 5), all = n * 8; return [`Mama backt ${n} Pizzen. Jede hat 8 Stücke. ${rest} Stücke bleiben übrig. Wie viele Stücke wurden gegessen?`, all - rest, `Zuerst ${n} × 8 = ${all}, dann − ${rest}`, [all, all + rest]]; }],
-        ['🌳', () => { const a = rnd(2, 9) * 10, b = rnd(2, 9); return [`Eine Tanne ist ${a} cm hoch. In einem Jahr wächst sie ${b} cm. Wie hoch ist sie dann?`, a + b, `${a} + ${b}`, [a - b, a + b * 10]]; }],
-        ['👟', () => { const n = rnd(4, 12); return [`Vor der Tür stehen ${n * 2} Schuhe. Wie viele Paare sind das?`, n, `${n * 2} : 2`, [n * 2, n * 4]]; }],
+        ['🥚', ({ rnd, pick }) => { const n = rnd(2, 6), a = pick([6, 10]); return [`In einer Schachtel sind ${a} Eier. Mama kauft ${n} Schachteln. Wie viele Eier sind das?`, n * a, `${n} × ${a}`, [n + a]]; }],
+        ['🍓', ({ rnd }) => { const n = rnd(2, 5), e = rnd(2, 9); return [`${n} Kinder teilen sich ${n * e} Erdbeeren gerecht. Wie viele Erdbeeren bekommt jedes Kind?`, e, `${n * e} : ${n}`]; }],
+        ['🎫', ({ rnd }) => { const a = rnd(20, 60), b = rnd(11, 35); return [`Am Vormittag kommen ${a} Besucher in den Zoo, am Nachmittag ${b}. Wie viele Besucher sind es insgesamt?`, a + b, `${a} + ${b}`, [a + b + 10, a + b - 10]]; }],
+        ['📖', ({ rnd, two }) => { const [k] = two(), a = rnd(50, 99), b = rnd(12, 40); return [`${k}s Buch hat ${a} Seiten. ${b} Seiten sind schon gelesen. Wie viele Seiten fehlen noch?`, a - b, `${a} − ${b}`, [a - b + 10, a - b - 10]]; }],
+        ['🚲', ({ rnd }) => { const n = rnd(3, 10); return [`Im Hof stehen ${n} Fahrräder. Wie viele Räder haben sie zusammen?`, n * 2, `${n} × 2`, [n + 2, n * 4]]; }],
+        ['🐴', ({ rnd }) => { const n = rnd(2, 9); return [`Auf der Weide stehen ${n} Pferde. Wie viele Beine haben sie zusammen?`, n * 4, `${n} × 4`, [n * 2, n + 4]]; }],
+        ['💰', ({ rnd, two }) => { const [k] = two(), a = rnd(15, 50), b = rnd(5, 14); return [`${k} hat ${a} € gespart und kauft ein Spiel für ${b} €. Wie viel Euro sind noch da?`, a - b, `${a} − ${b}`, [a + b]]; }],
+        ['🪑', ({ rnd }) => { const n = rnd(3, 6), a = rnd(4, 9); return [`Im Saal stehen ${n} Reihen mit je ${a} Stühlen. Wie viele Stühle sind das?`, n * a, `${n} × ${a}`, [n + a]]; }],
+        ['✋', ({ rnd }) => { const n = rnd(2, 9); return [`${n} Kinder heben je eine Hand mit allen Fingern hoch. Wie viele Finger sind das?`, n * 5, `${n} × 5`, [n * 10, n + 5]]; }],
+        ['🍕', ({ rnd }) => { const n = rnd(2, 4), rest = rnd(2, 5), all = n * 8; return [`Mama backt ${n} Pizzen. Jede hat 8 Stücke. ${rest} Stücke bleiben übrig. Wie viele Stücke wurden gegessen?`, all - rest, `Zuerst ${n} × 8 = ${all}, dann − ${rest}`, [all, all + rest]]; }],
+        ['🌳', ({ rnd }) => { const a = rnd(2, 9) * 10, b = rnd(2, 9); return [`Eine Tanne ist ${a} cm hoch. In einem Jahr wächst sie ${b} cm. Wie hoch ist sie dann?`, a + b, `${a} + ${b}`, [a - b, a + b * 10]]; }],
+        ['👟', ({ rnd }) => { const n = rnd(4, 12); return [`Vor der Tür stehen ${n * 2} Schuhe. Wie viele Paare sind das?`, n, `${n * 2} : 2`, [n * 2, n * 4]]; }],
     ],
     [
-        ['🚆', () => { const a = rnd(12, 40) * 10, b = rnd(5, 11) * 10; return [`Ein Zug fährt ${a} km. Nach ${b} km macht er eine Pause. Wie viele Kilometer sind es noch?`, a - b, `${a} − ${b}`, [a + b, a - b + 100]]; }],
-        ['🏫', () => { const n = rnd(4, 9), a = rnd(20, 28); return [`Eine Schule hat ${n} Klassen mit je ${a} Kindern. Wie viele Kinder sind das?`, n * a, `${n} × 20 und ${n} × ${a - 20}`, [n * a + 10, n * a - 10, n + a]]; }],
-        ['🥛', () => { const n = rnd(3, 9), p = rnd(2, 6), paid = 100; return [`${n} Eintrittskarten kosten je ${p} €. Papa bezahlt mit ${paid} €. Wie viel Euro bekommt er zurück?`, paid - n * p, `Zuerst ${n} × ${p} = ${n * p}`, [n * p, paid - n * p + 10]]; }],
-        ['🎒', () => { const n = rnd(3, 9), e = rnd(4, 9), r = rnd(1, n - 1); return [`${n * e + r} Sticker werden gerecht an ${n} Kinder verteilt. Wie viele Sticker bleiben übrig?`, r, `${n} × ${e} = ${n * e}`, [e, n]]; }],
-        ['⏰', () => { const h = rnd(14, 17), d = pick([30, 45, 60, 90]), end = h * 60 + d; return [`Der Film beginnt um ${h}:00 Uhr und dauert ${d} Minuten. Wie viele Minuten nach 14:00 Uhr ist er zu Ende?`, end - 840, `Von 14:00 bis ${h}:00 sind es ${(h - 14) * 60} Minuten`, [d, end - 840 + 60, end - 840 + 30]]; }],
-        ['🏊', () => { const b = pick([25, 50]), n = rnd(4, 12); return [`Eine Bahn im Schwimmbad ist ${b} m lang. Lina schwimmt ${n} Bahnen. Wie viele Meter sind das?`, b * n, `${n} × ${b}`, [b * n + b, b * n - b, b + n]]; }],
-        ['📦', () => { const n = rnd(3, 8), kg = rnd(4, 9), leer = rnd(10, 30); return [`Ein Wagen wiegt leer ${leer} kg. Es kommen ${n} Kisten mit je ${kg} kg darauf. Wie viel wiegt der volle Wagen?`, leer + n * kg, `Zuerst ${n} × ${kg} = ${n * kg}`, [n * kg, leer + n + kg]]; }],
-        ['🎡', () => { const n = rnd(12, 24), s = 4, all = n * s; return [`Ein Riesenrad hat ${n} Gondeln mit je ${s} Plätzen. ${n} Plätze sind frei. Wie viele Plätze sind besetzt?`, all - n, `Zuerst ${n} × 4 = ${all}`, [all, all + n]]; }],
-        ['🐄', () => { const n = rnd(5, 9), l = rnd(20, 30); return [`Eine Kuh gibt am Tag ${l} Liter Milch. Wie viele Liter geben ${n} Kühe?`, n * l, `${n} × ${l}`, [n * l + 10, n * l - 10, n + l]]; }],
-        ['🧱', () => { const a = rnd(20, 60) * 10, b = rnd(10, 19) * 10; return [`Für eine Mauer braucht man ${a} Steine. ${b} liegen schon da. Wie viele Steine fehlen?`, a - b, `${a} − ${b}`, [a + b, a - b + 100]]; }],
-        ['🍫', () => { const n = rnd(6, 12), p = rnd(2, 5); return [`Eine Schokolade kostet ${p} €. Wie viele Tafeln bekommst du für ${n * p} €?`, n, `${n * p} : ${p}`, [n * p, n + p]]; }],
-        ['👵', () => { const kind = rnd(8, 10), mal = rnd(6, 8); return [`Emil ist ${kind} Jahre alt. Sein Opa ist ${mal}-mal so alt. Wie viele Jahre ist Opa älter als Emil?`, kind * mal - kind, `Opa ist ${kind * mal} Jahre alt`, [kind * mal, kind + mal]]; }],
+        ['🚆', ({ rnd }) => { const a = rnd(12, 40) * 10, b = rnd(5, 11) * 10; return [`Ein Zug fährt ${a} km. Nach ${b} km macht er eine Pause. Wie viele Kilometer sind es noch?`, a - b, `${a} − ${b}`, [a + b, a - b + 100]]; }],
+        ['🏫', ({ rnd }) => { const n = rnd(4, 9), a = rnd(20, 28); return [`Eine Schule hat ${n} Klassen mit je ${a} Kindern. Wie viele Kinder sind das?`, n * a, `${n} × 20 und ${n} × ${a - 20}`, [n * a + 10, n * a - 10, n + a]]; }],
+        ['🥛', ({ rnd }) => { const n = rnd(3, 9), p = rnd(2, 6), paid = 100; return [`${n} Eintrittskarten kosten je ${p} €. Papa bezahlt mit ${paid} €. Wie viel Euro bekommt er zurück?`, paid - n * p, `Zuerst ${n} × ${p} = ${n * p}`, [n * p, paid - n * p + 10]]; }],
+        ['🎒', ({ rnd }) => { const n = rnd(3, 9), e = rnd(4, 9), r = rnd(1, n - 1); return [`${n * e + r} Sticker werden gerecht an ${n} Kinder verteilt. Wie viele Sticker bleiben übrig?`, r, `${n} × ${e} = ${n * e}`, [e, n]]; }],
+        ['⏰', ({ rnd, pick }) => { const h = rnd(14, 17), d = pick([30, 45, 60, 90]), end = h * 60 + d; return [`Der Film beginnt um ${h}:00 Uhr und dauert ${d} Minuten. Wie viele Minuten nach 14:00 Uhr ist er zu Ende?`, end - 840, `Von 14:00 bis ${h}:00 sind es ${(h - 14) * 60} Minuten`, [d, end - 840 + 60, end - 840 + 30]]; }],
+        ['🏊', ({ rnd, pick }) => { const b = pick([25, 50]), n = rnd(4, 12); return [`Eine Bahn im Schwimmbad ist ${b} m lang. Lina schwimmt ${n} Bahnen. Wie viele Meter sind das?`, b * n, `${n} × ${b}`, [b * n + b, b * n - b, b + n]]; }],
+        ['📦', ({ rnd }) => { const n = rnd(3, 8), kg = rnd(4, 9), leer = rnd(10, 30); return [`Ein Wagen wiegt leer ${leer} kg. Es kommen ${n} Kisten mit je ${kg} kg darauf. Wie viel wiegt der volle Wagen?`, leer + n * kg, `Zuerst ${n} × ${kg} = ${n * kg}`, [n * kg, leer + n + kg]]; }],
+        ['🎡', ({ rnd }) => { const n = rnd(12, 24), s = 4, all = n * s; return [`Ein Riesenrad hat ${n} Gondeln mit je ${s} Plätzen. ${n} Plätze sind frei. Wie viele Plätze sind besetzt?`, all - n, `Zuerst ${n} × 4 = ${all}`, [all, all + n]]; }],
+        ['🐄', ({ rnd }) => { const n = rnd(5, 9), l = rnd(20, 30); return [`Eine Kuh gibt am Tag ${l} Liter Milch. Wie viele Liter geben ${n} Kühe?`, n * l, `${n} × ${l}`, [n * l + 10, n * l - 10, n + l]]; }],
+        ['🧱', ({ rnd }) => { const a = rnd(20, 60) * 10, b = rnd(10, 19) * 10; return [`Für eine Mauer braucht man ${a} Steine. ${b} liegen schon da. Wie viele Steine fehlen?`, a - b, `${a} − ${b}`, [a + b, a - b + 100]]; }],
+        ['🍫', ({ rnd }) => { const n = rnd(6, 12), p = rnd(2, 5); return [`Eine Schokolade kostet ${p} €. Wie viele Tafeln bekommst du für ${n * p} €?`, n, `${n * p} : ${p}`, [n * p, n + p]]; }],
+        ['👵', ({ rnd }) => { const kind = rnd(8, 10), mal = rnd(6, 8); return [`Emil ist ${kind} Jahre alt. Sein Opa ist ${mal}-mal so alt. Wie viele Jahre ist Opa älter als Emil?`, kind * mal - kind, `Opa ist ${kind * mal} Jahre alt`, [kind * mal, kind + mal]]; }],
     ],
 ];
+/** Every story comes with this many fixed sets of names and numbers, so that all of them could be recorded */
+const VARIANTS = 60;
+const diceFor = (seed: number): Dice => {
+    let state = seed;
+    const random = () => { // mulberry32
+        state = (state + 0x6d2b79f5) | 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const rnd = (min: number, max: number) => Math.floor(random() * (max - min + 1)) + min;
+    return {
+        rnd, pick: list => list[rnd(0, list.length - 1)],
+        two: () => { const a = rnd(0, KIDS.length - 1); return [KIDS[a], KIDS[(a + rnd(1, KIDS.length - 1)) % KIDS.length]]; },
+    };
+};
+const tell = (level: number, story: number, variant: number) => STORIES[level][story][1](diceFor(level * 1e6 + story * 1e4 + variant));
+/** For scripts/audio. Changing a story or its numbers means recording it again */
+export const storyTexts = () => STORIES.flatMap((list, level) => list.flatMap((_, story) => Array.from({ length: VARIANTS }, (_, v) => tell(level, story, v)[0])));
 export const sachaufgaben: Generator = level => {
-    const [emoji, make] = pick(STORIES[level - 1]);
-    const [text, answer, hint, mistakes] = make();
+    const story = rnd(0, STORIES[level - 1].length - 1);
+    const emoji = STORIES[level - 1][story][0];
+    const [text, answer, hint, mistakes] = tell(level - 1, story, rnd(0, VARIANTS - 1));
     return { key: text, q: 'Lies genau und rechne!', text, emoji, answer: String(answer), options: numOptions(answer, mistakes), hint: hint && `So geht es: ${hint}`, say: text };
 };
