@@ -477,7 +477,7 @@ a.panel-link:active { transform: translateY(3px); }
 .reward-top::before { content: ''; position: absolute; inset: -60% -20%; background: repeating-conic-gradient(rgb(255 255 255 / 0.5) 0 12deg, transparent 12deg 24deg); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent); animation: spin 40s linear infinite; }
 .reward-top > * { position: relative; }
 .reward-sticker-card { align-self: center; width: 148px; padding: 12px 10px; border-radius: var(--r-l); background: #fff6dc; border: 6px solid #fff; box-shadow: 0 10px 24px -6px rgb(30 39 70 / 0.45); text-align: center; }
-.reward-sticker-card span:first-child { display: block; font-size: 4rem; line-height: 1.15; }
+.reward-sticker-card > span:first-child { display: block; font-size: 4rem; line-height: 1.15; }
 .reward-sticker-card strong { font-size: 1.0625rem; font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; }
 .modal-x + .reward-sticker-card { margin: 0 auto 14px; }
 .reward-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 0; }

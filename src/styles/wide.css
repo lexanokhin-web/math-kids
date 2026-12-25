@@ -26,6 +26,7 @@
   .play .key { border-radius: 28px; }
   .play .choice, .play.mate .choice { min-height: 104px; } .play.mate .choice { font-size: 1.875rem; } .play .choices-long .choice, .play.mate .choices-long .choice { min-height: 84px; font-size: 1.3125rem; }
   .play .choices-words:not(.choices-long) .choice { font-size: 1.625rem; }
+  .play[data-subject='math'] .quiz-stage .choices-words:not(.choices-long) .choice { font-size: 2.125rem; }
   .play.math-play .choice { min-height: 124px; font-size: 3rem; }
   .play .choices-3:not(.choices-words, .is-baskets) .choice:not(.article-key) { font-size: 2.5rem; } .play .choices-3 .choice small { font-size: 1rem; }
   .clock-play.play .choices-words .choice { min-height: 88px; font-size: 1.5rem; }
@@ -76,7 +77,6 @@
   .play .choice, .play.mate .choice { min-height: clamp(96px, 17dvh, 150px); } .play .choices-long .choice, .play.mate .choices-long .choice { min-height: clamp(76px, 12dvh, 100px); }
   .play.math-play .choice { min-height: clamp(110px, 19dvh, 170px); font-size: 3.25rem; }
   .play .numpad .key { min-height: clamp(66px, 11.5dvh, 104px); font-size: 2.25rem; }
-  .play[data-subject='math'] .quiz-stage .choices-words:not(.choices-long) .choice { font-size: 2.125rem; }
   .play .order-tiles:not(.is-long) .key { min-width: 104px; min-height: 100px; font-size: 1.875rem; }
   .play .choices-flow { gap: 20px; } .play .choices-flow .choice { min-width: 116px; min-height: 116px; font-size: 2.5rem; }
   .play .sort-box .key { min-height: clamp(160px, 27dvh, 230px); font-size: 1.5rem; } .clock-play.play .choices-words .choice { min-height: clamp(96px, 16dvh, 140px); }
