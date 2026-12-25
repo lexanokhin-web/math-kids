@@ -9,6 +9,7 @@ import { picture } from '../data/pictures';
 import { addXP, loadProgress } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
 import { stopSpeech } from '../audio/player';
+import { useRecorded } from '../i18n/recorded';
 import { soundManager } from '../utils/soundManager';
 import { CLOUD_PICTURES } from './artNames';
 import Critter, { BuildingArt, ItemArt, type Mood } from './Critter';
@@ -41,7 +42,9 @@ const withWish = (world: World): World => {
 };
 
 const Stars = ({ n }: { n: number }) => <><Star aria-hidden className="star-ic" />{n}<span className="sr-only"> Sterne</span></>;
-const Say = ({ text }: { text: string }) => <button type="button" className="icon-btn" onClick={() => speakGerman(text)} aria-label="Vorlesen"><Volume2 aria-hidden /></button>;
+const Say = ({ text }: { text: string }) => useRecorded([text], 'de')
+    ? <button type="button" className="icon-btn" onClick={() => speakGerman(text)} aria-label="Vorlesen"><Volume2 aria-hidden /></button>
+    : null;
 
 const WorldView = () => {
     const [world, setWorld] = useState<World>(() => withWish(loadWorld()));
