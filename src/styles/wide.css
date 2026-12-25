@@ -17,12 +17,14 @@
   .play .ask-foxi, .play .ask-foxi .critter { width: 144px; }
   .play .ask-bubble { margin-bottom: 58px; padding: 16px 24px 18px; border-radius: 30px; }
   .play .ask + :is(.sheet, .reading-card, .story-page) { margin-top: -50px; }
+  .play .ask-bubble .ask-cheer { bottom: calc(100% - 9px); }
+  html:has(.play) .modal:not(.is-sheet) .modal-card { max-width: 620px; }
   .play button.ask-foxi::after { width: 40px; height: 40px; }
   .play .sheet { padding: 40px 32px 44px; } .play .sheet:has(.quiz-say) { padding-inline: 78px; }
   .play .quiz-sheet { min-height: 210px; gap: 16px; }
   .play :is(.choices, .order-tiles, .match-grid, .pairs) { gap: 16px; } .play .pairs-col { gap: 14px; }
   .play .key { border-radius: 28px; }
-  .play .choice { min-height: 104px; } .play .choices-long .choice { min-height: 84px; font-size: 1.3125rem; }
+  .play .choice, .play.mate .choice { min-height: 104px; } .play.mate .choice { font-size: 1.875rem; } .play .choices-long .choice, .play.mate .choices-long .choice { min-height: 84px; font-size: 1.3125rem; }
   .play .choices-words:not(.choices-long) .choice { font-size: 1.625rem; }
   .play.math-play .choice { min-height: 124px; font-size: 3rem; }
   .play .choices-3:not(.choices-words, .is-baskets) .choice:not(.article-key) { font-size: 2.5rem; } .play .choices-3 .choice small { font-size: 1rem; }
@@ -70,7 +72,7 @@
   .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) { justify-content: center; }
 }
 @media (min-width: 1000px) and (min-height: 600px) and (min-aspect-ratio: 5/4) {
-  .play .choice { min-height: clamp(96px, 17dvh, 150px); } .play .choices-long .choice { min-height: clamp(76px, 12dvh, 100px); }
+  .play .choice, .play.mate .choice { min-height: clamp(96px, 17dvh, 150px); } .play .choices-long .choice, .play.mate .choices-long .choice { min-height: clamp(76px, 12dvh, 100px); }
   .play.math-play .choice { min-height: clamp(110px, 19dvh, 170px); font-size: 3.25rem; }
   .play .numpad .key { min-height: clamp(66px, 11.5dvh, 104px); font-size: 2.25rem; }
   .play[data-subject='math'] .quiz-stage .choices-words:not(.choices-long) .choice { font-size: 2.125rem; }
@@ -91,7 +93,7 @@
 @media (min-width: 640px) and (max-height: 480px) {
   .play { gap: 8px; padding-top: 8px; padding-bottom: 10px; } .gh-tools { margin-top: 4px; }
   .play .sheet { min-height: 0; padding-block: 14px 18px; } .play .picture .big-emoji, .play .quiz-emoji, .play .gap-emoji { font-size: 2.75rem; }
-  .play .choice, .play.math-play .choice { min-height: 60px; } .play .numpad .key { min-height: 46px; }
+  .play .choice, .play:is(.math-play, .mate) .choice { min-height: 60px; } .play .numpad .key { min-height: 46px; }
   .play .clock:is(.clock) { width: min(100%, 60dvh); min-width: 170px; margin-top: -30px; }
 }
 @media (min-width: 640px) and (max-height: 480px) { .play.clock-play:has(.clock) .clock { width: 190px; min-width: 0; } .clock-play .ask-says { display: none; } }
