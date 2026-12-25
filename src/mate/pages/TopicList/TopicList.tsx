@@ -23,7 +23,7 @@ const TopicList = () => {
     const levels = config.topics.flatMap(topic => topic.levels), got = levels.reduce((sum, l) => sum + (progress[l.id]?.stars ?? 0), 0);
 
     return (
-        <div className="play mate" data-subject="math" data-sky={SKY[getAgeGroup(grade)]}>
+        <div className="play is-long mate" data-subject="math" data-sky={SKY[getAgeGroup(grade)]}>
             <GameHeader title={translate(config.label, lang)} onBack={back}>
                 <LangSwitch />
                 <span className="mate-stars" role="img" aria-label={`${got} von ${levels.length * 3} Sternen`}><Star aria-hidden /> {got}/{levels.length * 3}</span>

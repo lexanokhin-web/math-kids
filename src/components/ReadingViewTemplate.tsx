@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AArrowDown, AArrowUp, ArrowRight, Languages, Shuffle, Volume2 } from 'lucide-react';
 import { shuffleArray } from '../utils/syllablesData';
@@ -47,7 +47,6 @@ const ReadingViewTemplate = ({
     const [showTranslation, setShowTranslation] = useState(false);
     const [notice, setNotice] = useState<string | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
-    const watchdog = useRef<number | undefined>(undefined);
 
     const text = cards[index % cards.length];
     const { lang, t } = useTranslation();
@@ -69,65 +68,20 @@ const ReadingViewTemplate = ({
     }, [notice]);
 
     const stopSpeech = useCallback(() => {
-        clearTimeout(watchdog.current);
         stopRecording();
         setSpeaking(false);
         setHighlight(-1);
     }, []);
 
-    useEffect(() => () => clearTimeout(watchdog.current), []);
-
-    /** Plays the recording, or lets the device read if there is none */
+    /** Plays the recording */
     const read = (words: string, lang: VoiceLang) => {
         stopSpeech();
-        const locale = lang === 'de' ? 'de-DE' : lang;
+        setSpeaking(true);
         play([words], lang, {
             onEnd: () => { setSpeaking(false); setHighlight(-1); },
             onWord: lang === 'de' ? setHighlight : undefined,
-            fallback: () => speak(words, locale),
+            onFail: () => setNotice('Das Vorlesen geht gerade nicht.'),
         });
-        setSpeaking(true);
-    };
-
-    const speak = (words: string, lang: string) => {
-        if (!('speechSynthesis' in window)) {
-            setSpeaking(false);
-            setNotice('Dieses Gerät kann leider nicht vorlesen.');
-            return;
-        }
-
-        const utterance = new SpeechSynthesisUtterance(words);
-        utterance.lang = lang;
-        utterance.rate = lang === 'de-DE' ? 0.7 : 0.9;
-
-        if (lang !== 'de-DE') {
-            // German keeps the system default voice, which is usually the best one on German devices
-            const voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith(lang));
-            const best = voices.find(v => /Google|Natural/.test(v.name)) ?? voices[0];
-            if (best) utterance.voice = best;
-        } else {
-            utterance.onboundary = event => {
-                if (event.name !== 'word') return;
-                const before = words.slice(0, event.charIndex).trim();
-                setHighlight(before === '' ? 0 : before.split(/\s+/).length);
-            };
-        }
-
-        const done = () => {
-            clearTimeout(watchdog.current);
-            setSpeaking(false);
-            setHighlight(-1);
-        };
-        utterance.onend = done;
-        utterance.onerror = event => {
-            // "interrupted" and "canceled" come from our own cancel() before the next utterance
-            if (event.error !== 'interrupted' && event.error !== 'canceled') done();
-        };
-
-        setSpeaking(true);
-        window.speechSynthesis.speak(utterance);
-        // Some devices without a matching voice never report the end
-        watchdog.current = window.setTimeout(done, 4000 + words.length * 180);
     };
 
     const listen = () => {

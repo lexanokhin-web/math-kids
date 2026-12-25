@@ -116,24 +116,3 @@ export const shuffleArray = <T>(array: T[]): T[] => {
     }
     return result;
 };
-
-// Text-to-speech for German
-export const speakGerman = (text: string): Promise<void> => {
-    return new Promise((resolve) => {
-        if (!('speechSynthesis' in window)) {
-            console.warn('Speech synthesis not supported');
-            resolve();
-            return;
-        }
-
-        window.speechSynthesis.cancel();
-
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'de-DE';
-        utterance.rate = 0.7;
-        utterance.onend = () => resolve();
-        utterance.onerror = () => resolve();
-
-        window.speechSynthesis.speak(utterance);
-    });
-};

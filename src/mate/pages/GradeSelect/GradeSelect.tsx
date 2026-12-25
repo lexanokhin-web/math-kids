@@ -18,7 +18,7 @@ const GradeSelect = () => {
     const total = useGameStore(s => s.getTotalStars());
     const { t, lang } = useLocalization();
     return (
-        <div className="play mate" data-subject="math">
+        <div className="play is-long mate" data-subject="math">
             <GameHeader title="Mathe-Olympiade">
                 <LangSwitch />
                 <span className="mate-stars" role="img" aria-label={`${total} Sterne`}><Star aria-hidden /> {total}</span>

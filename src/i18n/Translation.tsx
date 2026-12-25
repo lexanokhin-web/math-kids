@@ -17,15 +17,7 @@ export const TranslateButton = ({ of }: { of: string[] }) => {
     useEffect(() => { void prepareVoice(lang); }, [lang]);
     const lines = of.map(t).filter(l => l !== null);
     if (lines.length < of.length) return null;
-    // Without a recording only a device voice of the same language may read, any other would mangle the words
-    const fallback = () => {
-        const voice = window.speechSynthesis?.getVoices().find(v => v.lang.startsWith(lang));
-        if (!voice) return;
-        const speech = new SpeechSynthesisUtterance(lines.join(' '));
-        speech.voice = voice; speech.lang = voice.lang; speech.rate = 0.9;
-        window.speechSynthesis.speak(speech);
-    };
-    const listen = () => { if (hasVoice(lang)) play(lines, lang, { fallback }); };
+    const listen = () => { if (hasVoice(lang)) play(lines, lang); };
     const toggle = () => { if (open) stopSpeech(); setOpen(!open); };
     return (
         <div className="tr-box">
