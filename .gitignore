@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Texts and recordings of the speaker, see scripts/audio/list.py
+/ozvuchka/

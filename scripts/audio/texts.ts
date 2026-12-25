@@ -1,12 +1,12 @@
-// Lists every text the app reads aloud, as JSON on stdout. Run by record.py.
+// Lists every text the app reads aloud, as JSON on stdout. Run by record.py and list.py.
 import { audioId } from '../../src/audio/id';
 import { TEXTS } from '../../src/quiz/texte';
 import { QUIZZES } from '../../src/quiz/registry';
 import { inWords, storyTexts } from '../../src/quiz/math';
-import { CHAPTERS, PLACES } from '../../src/world/places';
+import { PLACES, STORIES } from '../../src/world/places';
 import * as s from '../../src/utils/syllablesData';
 import { artikelKlasse2List, wortartenKlasse2List } from '../../src/data/grundwortschatzKlasse2';
-import { getSmartGermanTime } from '../../src/components/ClockGameView';
+import { getSmartGermanTime } from '../../src/utils/germanTime';
 import { allGrades } from '../../src/mate/data/topics';
 import { translate } from '../../src/mate/hooks/useLocalization';
 import { speechText } from '../../src/mate/data/speechText';
@@ -16,20 +16,23 @@ import uk from '../../src/i18n/texts/uk.json';
 import en from '../../src/i18n/texts/en.json';
 import tr from '../../src/i18n/texts/tr.json';
 
-const out: Record<string, Map<string, { lang: string; id: string; text: string; words: boolean; story: boolean; english: boolean }>> = {};
+interface Item { lang: string; id: string; text: string; /** Where it is heard */ part: string; /** The story or friend it belongs to */ head?: string; words: boolean; story: boolean; english: boolean }
+const out: Record<string, Map<string, Item>> = {};
 const stats: Record<string, number> = {};
-const add = (part: string, lang: string, texts: string[], timed = false, story = false, english = false) => {
+const add = (part: string, lang: string, texts: string[], { timed = false, story = false, english = false, head }: { timed?: boolean; story?: boolean; english?: boolean; head?: string } = {}) => {
     const map = (out[lang] ??= new Map());
-    for (const text of texts) if (text && !map.has(text)) { map.set(text, { lang, id: audioId(text), text, words: timed, story, english }); stats[`${lang} ${part}`] = (stats[`${lang} ${part}`] ?? 0) + 1; }
+    for (const text of texts) if (text && !map.has(text)) { map.set(text, { lang, id: audioId(text), text, part, head, words: timed, story, english }); stats[`${lang} ${part}`] = (stats[`${lang} ${part}`] ?? 0) + 1; }
 };
 
-const sentences = [...s.extendedSentences, ...s.lolaSentences, ...s.lolaSentencesLvl2, ...s.elsaAnnaSentences, ...s.lolaStoriesLvl3, ...s.lolaStoriesLvl4];
-const story = CHAPTERS.flatMap(c => c.pages.map(p => p.text));
+const sentences = [...s.extendedSentences, ...s.lolaSentences, ...s.lolaSentencesLvl2, ...s.lolaStoriesLvl3, ...s.lolaStoriesLvl4];
+const chapters = (['home', 'cloud'] as const).flatMap(isle => STORIES[isle].map((c, i) => ({ isle, head: `${i + 1}: ${c.title}`, texts: c.pages.map(p => p.text) })));
 // Sentences and stories get the warm voice. Single words get a voice that only knows German and never reads "Hand" in English.
-add('sentences', 'de', sentences, true, true);
-add('cards', 'de', [...s.germanPhrases, ...s.generateSyllables(), ...s.twoSyllableWords], true);
-add('island', 'de', [...story, ...PLACES.flatMap(p => [p.friend.hello, ...p.friend.lines])], false, true);
-add('library', 'de', TEXTS.flatMap(t => [t.title, ...t.paragraphs]), false, true);
+add('sentences', 'de', sentences, { timed: true, story: true });
+add('film', 'de', s.elsaAnnaSentences, { timed: true, story: true });
+add('cards', 'de', [...s.germanPhrases, ...s.generateSyllables(), ...s.twoSyllableWords], { timed: true });
+for (const c of chapters) add(c.isle, 'de', c.texts, { story: true, head: c.head });
+for (const p of PLACES) add(p.isle, 'de', [p.friend.hello, ...p.friend.lines], { story: true, head: `${p.friend.name} (${p.friend.kind})` });
+for (const t of TEXTS) add('library', 'de', [t.title, ...t.paragraphs], { story: true, head: t.title });
 
 add('artikel', 'de', artikelKlasse2List.flatMap(w => [w.word, `${w.gender} ${w.word}. Mehrzahl: ${w.plural}`]));
 add('artikel', 'de', ['der', 'die', 'das'].map(g => `Nicht ${g}, versuche es noch einmal!`));
@@ -45,7 +48,7 @@ for (let h = 1; h <= 12; h++) add('clock', 'de', [`Richtig! ${h} Uhr und ${h + 1
 
 for (const [id, make] of Object.entries(QUIZZES)) for (const level of [1, 2, 3]) for (let i = 0; i < 12000; i++) {
     const q = make(level);
-    add('questions', 'de', [q.q], false, false, id === 'englisch-reden');
+    add(id === 'englisch-reden' ? 'questions about English' : 'questions', 'de', [q.q], { english: id === 'englisch-reden' });
     if (q.say) add(`quiz ${id}`, q.lang === 'en-GB' ? 'en' : 'de', [q.say]);
 }
 add('questions', 'de', TEXTS.flatMap(t => t.questions.map(q => q.q)));
@@ -60,7 +63,13 @@ for (const lang of ['ru', 'de'] as const) for (const g of allGrades) for (const 
 }
 
 const at = new Map(de.map((text, i) => [text, i]));
-for (const [lang, list] of Object.entries({ ru, uk, en, tr })) add('translations', lang, [...sentences, ...story, ...TEXTS.flatMap(t => t.paragraphs)].map(text => list[at.get(text) ?? -1]));
+for (const [lang, list] of Object.entries({ ru, uk, en, tr })) {
+    const inLang = (texts: string[]) => texts.map(text => list[at.get(text) ?? -1]);
+    add('sentences', lang, inLang(sentences));
+    add('film', lang, inLang(s.elsaAnnaSentences));
+    for (const c of chapters) add(c.isle, lang, inLang(c.texts), { head: c.head });
+    for (const t of TEXTS) add('library', lang, inLang(t.paragraphs), { head: t.title });
+}
 
 for (const [lang, map] of Object.entries(out)) {
     const list = [...map.values()];
