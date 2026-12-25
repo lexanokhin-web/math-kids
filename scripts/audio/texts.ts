@@ -28,7 +28,7 @@ const sentences = [...s.extendedSentences, ...s.lolaSentences, ...s.lolaSentence
 const chapters = (['home', 'cloud'] as const).flatMap(isle => STORIES[isle].map((c, i) => ({ isle, head: `${i + 1}: ${c.title}`, texts: c.pages.map(p => p.text) })));
 // Sentences and stories get the warm voice. Single words get a voice that only knows German and never reads "Hand" in English.
 add('sentences', 'de', sentences, { timed: true, story: true });
-add('film', 'de', s.elsaAnnaSentences, { timed: true, story: true });
+add('winter', 'de', s.winterSentences, { timed: true, story: true });
 add('cards', 'de', [...s.germanPhrases, ...s.generateSyllables(), ...s.twoSyllableWords], { timed: true });
 for (const c of chapters) add(c.isle, 'de', c.texts, { story: true, head: c.head });
 for (const p of PLACES) add(p.isle, 'de', [p.friend.hello, ...p.friend.lines], { story: true, head: `${p.friend.name} (${p.friend.kind})` });
@@ -66,7 +66,7 @@ const at = new Map(de.map((text, i) => [text, i]));
 for (const [lang, list] of Object.entries({ ru, uk, en, tr })) {
     const inLang = (texts: string[]) => texts.map(text => list[at.get(text) ?? -1]);
     add('sentences', lang, inLang(sentences));
-    add('film', lang, inLang(s.elsaAnnaSentences));
+    add('winter', lang, inLang(s.winterSentences));
     for (const c of chapters) add(c.isle, lang, inLang(c.texts), { head: c.head });
     for (const t of TEXTS) add('library', lang, inLang(t.paragraphs), { head: t.title });
 }

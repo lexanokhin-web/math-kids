@@ -1,10 +1,8 @@
 import { basicTranslations } from './translations/basic';
-import { elsaAnnaTranslations } from './translations/elsaAnna';
 import { lolaTranslations } from './translations/lola';
 
 const translations: Record<string, string> = {
     ...basicTranslations,
-    ...elsaAnnaTranslations,
     ...lolaTranslations,
 };
 

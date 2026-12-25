@@ -103,9 +103,9 @@ export const germanPhrases: string[] = [
 ];
 
 import { lolaSentences, lolaSentencesLvl2, lolaStoriesLvl3, lolaStoriesLvl4, extendedSentences } from './sentencesData';
-import { elsaAnnaSentences } from './elsaAnnaData';
+import { winterSentences } from './winterData';
 
-export { lolaSentences, lolaSentencesLvl2, lolaStoriesLvl3, lolaStoriesLvl4, extendedSentences, elsaAnnaSentences };
+export { lolaSentences, lolaSentencesLvl2, lolaStoriesLvl3, lolaStoriesLvl4, extendedSentences, winterSentences };
 
 // Shuffle array utility
 export const shuffleArray = <T>(array: T[]): T[] => {

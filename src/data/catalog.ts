@@ -162,7 +162,7 @@ export const SUBJECTS: Subject[] = [
                 label: 'Geschichten',
                 games: [
                     { to: '/texte', icon: '📚', title: 'Geschichten mit Fragen', example: '30 Texte' },
-                    { to: '/elsa-anna', icon: '❄️', title: 'Eiskönigin', example: 'Elsa & Anna' },
+                    { to: '/winter', icon: '❄️', title: 'Foxis Winter', example: 'Spaß im Schnee' },
                 ],
             },
             {
@@ -224,4 +224,9 @@ const LAST_GAME_KEY = 'mathkids_last_game';
 export const rememberGame = (path: string) => {
     if (findGame(path)) localStorage.setItem(LAST_GAME_KEY, path);
 };
-export const getLastGame = () => findGame(localStorage.getItem(LAST_GAME_KEY));
+/** Pages that moved. Bookmarks and the last game of a child may still know the old address. */
+export const MOVED: Record<string, string> = { '/elsa-anna': '/winter' };
+export const getLastGame = () => {
+    const path = localStorage.getItem(LAST_GAME_KEY) ?? '';
+    return findGame(MOVED[path] ?? path);
+};

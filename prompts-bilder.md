@@ -2147,12 +2147,14 @@ A complete scene that fills the picture right to its edges. One clear main motif
 Do not include: words, letters, numbers, logos, watermarks, borders or frames, extra limbs or fingers, sharp teeth, a scary or sad mood, realistic people.
 ```
 
-### 136. lesen-eis: Eiskönigin
+### 136. lesen-winter: Foxis Winter
 
 Формат 3:2, от 1536 × 1024 пикселей
 
 ```text
-A glittering ice castle on a snowy mountain with northern lights, in front of it a small toy reindeer and big snowflakes. No people and no film characters.
+Foxi, a small young fox cub with an oversized round head, thick fluffy bright orange fur, cream-white cheeks, muzzle, belly and paws, big round amber-brown eyes with white highlights, a small dark brown nose, tall ears with dark brown tips and cream inner fur, a big bushy tail with a cream-white tip, wearing blue denim dungarees with two round yellow buttons, a red scarf and a blue and white striped bobble hat with a pink rim, no glasses. Foxi stands in the snow and points proudly at the castle he has built out of snow, with three round towers and a golden star on top, big soft snowflakes around.
+
+If a reference picture is attached, keep exactly the same character (Foxi): same face, fur, colours and proportions, but without glasses.
 
 Style: high-end 3D animated feature film look, an adorable plush-toy world. Fine soft fluffy fur on the animals, chunky rounded shapes, tactile materials such as felt, painted wood and soft clay. Clean pastel colours: sky blue, mint green, peach and butter yellow, with warm orange as the accent. Warm soft key light from the upper left, gentle rim light, soft shadows, slight depth of field. Cheerful, cosy and calm, made for children aged 6 to 10. Very high detail, crisp and clean.
 

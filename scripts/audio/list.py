@@ -4,6 +4,7 @@
 
 One line for each recording: file name, tab, what has to be heard. The file names depend on the exact text,
 so write the list again after a text was changed. The folder ozvuchka is not part of the repository.
+Leave the last list where it is: it keeps the order of the lines.
 """
 import datetime, re
 import record
@@ -16,11 +17,11 @@ SECTIONS = {
         ('sentences', 'Предложения и истории для чтения', True), ('cards', 'Слоги, слова и короткие фразы для чтения', True), ('questions', 'Вопросы и задания в играх', True),
         ('questions about English', 'Вопросы про английский (английские слова и фразы читать по-английски)', True), ('quiz sachaufgaben', 'Задачи с историями (Sachaufgaben)', False),
         ('artikel', 'Артикли', False), ('wortarten', 'Части речи', False), ('quiz mehrzahl', 'Множественное число', False), ('quiz', 'Другие игры со словами', False),
-        ('clock', 'Часы', False), ('quiz zahlwoerter', 'Числа словами', False), ('olympiad', 'Олимпиада, 1-12 класс', False), ('film', 'Предложения про Эльзу, Анну и Олафа', False),
+        ('clock', 'Часы', False), ('quiz zahlwoerter', 'Числа словами', False), ('olympiad', 'Олимпиада, 1-12 класс', False), ('winter', 'Foxis Winter, зима Фокси: предложения для чтения', False),
     ],
     'en': [
         ('quiz englisch', 'Английские слова из заданий', True), ('home', 'Остров Фокси: история', True), ('cloud', 'Второй остров, Wolkeninsel: история', True), ('library', 'Рассказы из библиотеки', True),
-        ('sentences', 'Предложения и истории для чтения', True), ('film', 'Предложения про Эльзу, Анну и Олафа', False),
+        ('sentences', 'Предложения и истории для чтения', True), ('winter', 'Foxis Winter, зима Фокси: предложения для чтения', False),
     ],
 }
 KINDS = {
@@ -56,13 +57,21 @@ def hours(seconds):
     return f'{seconds / 3600:.1f}'.replace('.', ',') + ' ч'
 
 
+def places():
+    """Line of every recording in the last list. The tasks are drawn at random, and a section may be recorded as one file: known lines must not change places."""
+    lines = TARGET.read_text('utf-8-sig').splitlines() if TARGET.exists() else []
+    return {line.split('\t')[0]: n for n, line in enumerate(lines) if '\t' in line}
+
+
 def main():
-    items = [i for i in record.texts() if i['lang'] in SECTIONS]
+    items, before = [i for i in record.texts() if i['lang'] in SECTIONS], places()
     body, sections, used = [], [], 0
     for lang, parts in SECTIONS.items():
         named = {part for part, *_ in parts}
         for number, (part, title, first) in enumerate(parts, 1):
             mine = [i for i in items if i['lang'] == lang and (i['part'] == part or part == 'quiz' and i['part'].startswith('quiz ') and i['part'] not in named)]
+            if part.startswith(('quiz', 'questions')):
+                mine.sort(key=lambda i: before.get(f"{i['lang']}/{i['id']}.mp3", float('inf')))
             rows, head, chars, seconds, silent = [], None, 0, 0, 0
             for i in mine:
                 if i.get('head') != head:
@@ -79,7 +88,7 @@ def main():
             facts = f"{many(len(mine))}, {many(chars, 'знак', 'знака', 'знаков')}, примерно {max(1, round(seconds / 60))} мин"
             if silent:
                 facts += ', записей ещё нет' if silent == len(mine) else f', без записи {silent}'
-            sections.append({'lang': lang, 'part': part, 'name': name, 'title': title, 'facts': facts, 'first': first, 'n': len(mine), 'chars': chars, 'seconds': seconds})
+            sections.append({'lang': lang, 'part': part, 'name': name, 'title': title, 'facts': facts, 'first': first, 'silent': silent == len(mine), 'n': len(mine), 'chars': chars, 'seconds': seconds})
             body += ['', '', LINE, f'{name}. {title}', facts, LINE, '', *rows]
     if used != len(items):
         raise SystemExit(f'{len(items) - used} texts belong to no section')
@@ -87,17 +96,22 @@ def main():
     def total(key, **where):
         return sum(s[key] for s in sections if all(s[k] == v for k, v in where.items()))
 
-    def names(part):
-        return ' и '.join(s['name'] for s in sections if s['part'] == part)
+    def names(**where):
+        found = [s['name'] for s in sections if all(s[k] == v for k, v in where.items())]
+        return ' и '.join([', '.join(found[:-1])] * (len(found) > 1) + found[-1:])
 
     begin = ' и '.join(f"{lang.upper()} 1-{sum(s['first'] for s in sections if s['lang'] == lang)}" for lang in SECTIONS)
     long = [s for s in sections if s['part'] in ('quiz sachaufgaben', 'quiz zahlwoerter')]
+    silent = names(silent=True)
+    important = f'''
+8. Важнее всего {silent}: здесь записей ещё нет совсем.
+   Это {many(total('n', silent=True))}, примерно {hours(total('seconds', silent=True))} звука.''' if silent else ''
     text = f'''MATH KIDS: ТЕКСТЫ ДЛЯ ОЗВУЧКИ ДЕТСКИМ ГОЛОСОМ
 Список от {datetime.date.today():%d.%m.%Y}
 
 Немецкий: {many(total('n', lang='de'))}, примерно {hours(total('seconds', lang='de'))} звука
 Английский: {many(total('n', lang='en'))}, примерно {hours(total('seconds', lang='en'))} звука
-Второй остров уже включён: разделы {names('cloud')}.
+Второй остров уже включён: разделы {names(part='cloud')}.
 
 КАК ЗАПИСЫВАТЬ
 1. Одна строка = одна запись. Слева имя файла, справа то, что нужно произнести.
@@ -113,9 +127,7 @@ def main():
 6. Строки с # и заголовки читать не нужно.
 7. Начать лучше с разделов {begin}. Это истории, рассказы, слова и вопросы:
    {many(total('n', first=True))}, примерно {hours(total('seconds', first=True))} звука.
-   Больше всего времени занимают {' и '.join(s['name'] for s in long)} (задачи и числа): примерно {hours(sum(s['seconds'] for s in long))}.
-8. Последними запишите {names('film')}. Это {total('n', part='film')} предложений про Эльзу, Анну и Олафа, героев
-   мультфильма Disney. Возможно, перед записью их лучше заменить своими героями.
+   Больше всего времени занимают {' и '.join(s['name'] for s in long)} (задачи и числа): примерно {hours(sum(s['seconds'] for s in long))}.{important}
 
 FÜR DIE SPRECHERIN ODER DEN SPRECHER
 - Jede Zeile ist eine Aufnahme. Bitte nur den Text rechts vom Dateinamen lesen.

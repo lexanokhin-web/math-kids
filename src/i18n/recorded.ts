@@ -15,14 +15,16 @@ const load = async (lang: VoiceLang) => {
 };
 void load('de');
 
-/** Is there a recording? A key that would stay silent is not shown, and it appears by itself once the text is recorded. */
-export const useRecorded = (texts: string[], lang: string) => {
-    const [, look] = useState(0);
+/** Is there a recording? A key that would stay silent is not shown, and it appears by itself once the text is recorded. Undefined while the list is loading. */
+export const useRecorded = (texts: string[], lang: string): boolean | undefined => {
+    const [looked, setLooked] = useState('');
     useEffect(() => {
-        if (!hasVoice(lang) || known[lang]) return;
+        if (!hasVoice(lang)) return;
         let here = true;
-        void load(lang).then(() => { if (here) look(n => n + 1); });
+        void load(lang).then(() => { if (here) setLooked(lang); });
         return () => { here = false; };
     }, [lang]);
-    return hasVoice(lang) && texts.some(t => known[lang]?.has(audioId(t)));
+    if (!hasVoice(lang)) return false;
+    const ids = known[lang];
+    return ids ? texts.some(t => ids.has(audioId(t))) : looked === lang ? false : undefined;
 };

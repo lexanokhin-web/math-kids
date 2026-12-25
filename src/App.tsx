@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { applyTheme } from './utils/theme';
-import { findGame, rememberGame } from './data/catalog';
+import { findGame, MOVED, rememberGame } from './data/catalog';
 import AppShell from './components/ui/AppShell';
 import ErrorBoundary from './components/ErrorBoundary';
 import MainMenu from './components/MainMenu';
@@ -23,7 +23,7 @@ const ProgressView = lazy(() => import('./components/ProgressView'));
 const SettingsView = lazy(() => import('./components/SettingsView'));
 const ParentsView = lazy(() => import('./components/ParentsView'));
 const BreakReminder = lazy(() => import('./components/BreakReminder'));
-const ElsaAnnaView = lazy(() => import('./components/ElsaAnnaView'));
+const WinterView = lazy(() => import('./components/WinterView'));
 const StickerBookView = lazy(() => import('./components/StickerBookView'));
 const MatchingGameView = lazy(() => import('./components/MatchingGameView'));
 const ArtikelGameView = lazy(() => import('./components/ArtikelGameView'));
@@ -125,7 +125,7 @@ function App() {
               <Route path="/lola-level-3" element={<LolaLevel3View />} />
               <Route path="/lola-level-4" element={<LolaLevel4View />} />
               <Route path="/extended-sentences" element={<ExtendedSentencesView />} />
-              <Route path="/elsa-anna" element={<ElsaAnnaView />} />
+              <Route path="/winter" element={<WinterView />} />
               <Route path="/matching/:type" element={<MatchingGameView />} />
               <Route path="/artikel" element={<ArtikelGameView />} />
               <Route path="/wortarten" element={<WortartenGameView />} />
@@ -145,6 +145,7 @@ function App() {
               <Route path="/texte/:id?" element={<TextLibrary />} />
               <Route path="/mate/*" element={<MateApp />} />
               </Route>
+              {Object.entries(MOVED).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

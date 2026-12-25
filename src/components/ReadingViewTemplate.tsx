@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AArrowDown, AArrowUp, ArrowRight, Languages, Shuffle, Volume2 } from 'lucide-react';
 import { shuffleArray } from '../utils/syllablesData';
@@ -6,6 +6,7 @@ import { addXP, rewardOf, trackReading } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import { hasVoice, play, prepareVoice, prepareWords, stopSpeech as stopRecording, type VoiceLang } from '../audio/player';
 import { useTranslation } from '../i18n/language';
+import { useRecorded } from '../i18n/recorded';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import RewardCelebration, { type Reward } from './RewardCelebration';
@@ -51,6 +52,9 @@ const ReadingViewTemplate = ({
     const text = cards[index % cards.length];
     const { lang, t } = useTranslation();
     const translation = translate ? t(text) : null;
+    // Without a recording the child only reads: no key and no card that would stay silent
+    const recorded = useRecorded([text], 'de');
+    const translationRecorded = useRecorded(translation ? [translation] : [], lang);
 
     useEffect(() => { void prepareVoice('de'); void prepareWords(); }, []);
     useEffect(() => { void prepareVoice(lang); }, [lang]);
@@ -95,7 +99,7 @@ const ReadingViewTemplate = ({
     const toggleTranslation = () => {
         setShowTranslation(!showTranslation);
         if (showTranslation) stopSpeech();
-        else if (translation && hasVoice(lang)) read(translation, lang);
+        else if (translation && translationRecorded !== false && hasVoice(lang)) read(translation, lang);
     };
 
     const goNext = () => {
@@ -129,6 +133,24 @@ const ReadingViewTemplate = ({
         localStorage.setItem(storageKey, String(size));
     };
 
+    const sentence = (
+        <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+                key={`${index}-${text}`}
+                className="reading-text"
+                style={{ fontSize: `${fontSize}rem` }}
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -30 }}
+                transition={{ duration: 0.16 }}
+            >
+                {text.split(/\s+/).map((word, i) => (
+                    <Fragment key={i}><span className={i === highlight ? 'is-spoken' : ''}>{word}</span>{' '}</Fragment>
+                ))}
+            </motion.span>
+        </AnimatePresence>
+    );
+
     return (
         <div className="play reading-play" data-subject="reading">
             <GameHeader title={title} score={readCount}>
@@ -146,33 +168,21 @@ const ReadingViewTemplate = ({
             </GameHeader>
 
             <Ask>
-                <p className="reading-tip" role="status">{notice ?? (locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}</p>
+                <p className="reading-tip" role="status">{notice ?? (recorded === false ? 'Lies laut vor.' : locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}</p>
             </Ask>
 
-            <button type="button" className="reading-card" onClick={listen} aria-label={`${text}. Anhören`}>
-                <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                        key={`${index}-${text}`}
-                        className="reading-text"
-                        style={{ fontSize: `${fontSize}rem` }}
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -30 }}
-                        transition={{ duration: 0.16 }}
-                    >
-                        {text.split(/\s+/).map((word, i) => (
-                            <span key={i} className={i === highlight ? 'is-spoken' : ''}>{word} </span>
-                        ))}
-                    </motion.span>
-                </AnimatePresence>
-            </button>
+            {recorded === false
+                ? <div className="reading-card">{sentence}</div>
+                : <button type="button" className="reading-card" onClick={listen} aria-label={`${text}. Anhören`}>{sentence}</button>}
 
             {showTranslation && translation && <p className="tr-text" lang={lang}>{translation}</p>}
 
             <div className="reading-actions">
-                <button type="button" className="btn" onClick={listen} aria-disabled={locked}>
-                    <Volume2 aria-hidden className={speaking ? 'is-speaking' : ''} /> Anhören
-                </button>
+                {recorded !== false && (
+                    <button type="button" className="btn" onClick={listen} aria-disabled={locked} style={recorded ? undefined : { visibility: 'hidden' }}>
+                        <Volume2 aria-hidden className={speaking ? 'is-speaking' : ''} /> Anhören
+                    </button>
+                )}
                 {translation && (
                     <button type="button" className="btn" onClick={toggleTranslation} aria-expanded={showTranslation} aria-label="Übersetzung">
                         <Languages aria-hidden /> {lang.toUpperCase()}

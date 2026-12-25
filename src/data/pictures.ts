@@ -11,7 +11,7 @@ const NAMES: Record<string, string> = {
     '/quiz/gross-klein': 'spiel-gross-klein', '/quiz/rechtschreiben': 'spiel-richtig-schreiben', '/quiz/fehlende-laute': 'spiel-fehlende-laute', '/quiz/anlaute': 'spiel-anlaute', '/quiz/abc': 'spiel-abc', '/matching/antonyms': 'spiel-gegenteile', '/matching/synonyms': 'spiel-synonyme',
     '/rhyme': 'spiel-reim', '/gap': 'spiel-luecken', '/unscramble': 'spiel-wort-salat', '/image-match': 'spiel-bild-wort', '/syllables-train': 'spiel-silben-zug', '/quiz/wort-baumeister': 'spiel-baumeister', '/quiz/passt-nicht': 'spiel-passt-nicht',
     '/syllables': 'lesen-silben', '/words': 'lesen-woerter', '/phrases': 'lesen-saetze', '/extended-sentences': 'lesen-stufe-1', '/sentences': 'lesen-stufe-2', '/lola-level-2': 'lesen-stufe-3', '/lola-level-3': 'lesen-stufe-4', '/lola-level-4': 'lesen-stufe-5',
-    '/texte': 'lesen-geschichten', '/elsa-anna': 'lesen-eis', '/quiz/raetsel': 'lesen-raetsel', '/quiz/stimmt-das': 'lesen-stimmt-das', '/quiz/geschichten': 'lesen-puzzle',
+    '/texte': 'lesen-geschichten', '/winter': 'lesen-winter', '/quiz/raetsel': 'lesen-raetsel', '/quiz/stimmt-das': 'lesen-stimmt-das', '/quiz/geschichten': 'lesen-puzzle',
     '/quiz/tiere': 'wissen-tiere', '/quiz/natur': 'wissen-natur', '/quiz/koerper': 'wissen-koerper', '/quiz/verkehr': 'wissen-verkehr', '/quiz/weltall': 'wissen-weltall', '/quiz/deutschland': 'wissen-deutschland', '/quiz/englisch': 'wissen-englisch', '/quiz/englisch-reden': 'wissen-englisch-reden', '/quiz/logik': 'wissen-logik',
 };
 export const picture = (name: string) => `/images/spiele/${name}.webp`;
