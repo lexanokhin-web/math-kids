@@ -11,7 +11,7 @@ const DETAILS = [
 ];
 
 const MultiplicationLevelSelect = () => (
-    <div className="play" data-subject="math">
+    <div className="play is-long" data-subject="math">
         <GameHeader title="Malrechnen" />
         <div className="page-art"><GameArt id="/game/multiplication" /></div>
         <div className="level-list level-list-page">

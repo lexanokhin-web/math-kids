@@ -17,7 +17,7 @@ const doneTexts = () => (loadProgress().textsRead as string[] | undefined) ?? []
 const Library = () => {
     const [done] = useState(doneTexts);
     return (
-        <div className="play" data-subject="reading">
+        <div className="play is-long" data-subject="reading">
             <GameHeader title="Geschichten mit Fragen" />
             <div className="panel panel-link">
                 <img className="panel-pic" src={picture('lesen-geschichten')} alt="" width={384} height={256} />

@@ -21,6 +21,11 @@
 .play-world i:nth-child(3) { display: none; }
 @keyframes drift { to { transform: translateX(46px); } }
 @media (min-width: 900px) { .play-world i { left: 5%; width: 250px; } .play-world i:nth-child(2) { top: 20%; left: 80%; width: 200px; } .play-world i:nth-child(3) { display: block; top: 48%; left: 12%; width: 130px; opacity: 0.7; animation-duration: 60s; } }
+/* Pages with a long list: the meadow waits at their end and never lies behind small text */
+.app-container:has(> .is-long) { position: relative; }
+.play.is-long { position: static; padding-bottom: calc(max(100vw, 860px) * 0.22); }
+.is-long > .play-world { position: absolute; background: linear-gradient(var(--sky), #f3faff 900px); }
+.is-long > .play-world i { top: 90px; } .is-long > .play-world i:nth-child(2) { top: 230px; } .is-long > .play-world i:nth-child(3) { top: 480px; }
 
 /* ---------- Header ---------- */
 .gh { width: 100%; }
