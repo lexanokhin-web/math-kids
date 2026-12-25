@@ -4,6 +4,7 @@
 
 One line for each recording: file name, tab, what has to be heard. The file names depend on the exact text,
 so write the list again after a text was changed. The folder ozvuchka is not part of the repository.
+The recordings come into the app with take.py.
 Leave the last list where it is: it keeps the order of the lines.
 """
 import datetime, re

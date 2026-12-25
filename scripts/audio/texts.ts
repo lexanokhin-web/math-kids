@@ -1,4 +1,4 @@
-// Lists every text the app reads aloud, as JSON on stdout. Run by record.py and list.py.
+// Lists every text the app reads aloud, as JSON on stdout. Run by record.py, take.py and list.py.
 import { audioId } from '../../src/audio/id';
 import { TEXTS } from '../../src/quiz/texte';
 import { QUIZZES } from '../../src/quiz/registry';

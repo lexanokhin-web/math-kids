@@ -1,8 +1,9 @@
-"""Records every text the app reads aloud with Microsoft voices (edge-tts, no key needed).
+"""Records the texts in Russian, Ukrainian and Turkish with Microsoft voices (edge-tts, no key needed).
+German and English are read by a speaker: list.py writes the texts for that, take.py takes over the recordings.
 
     python scripts/audio/record.py            record what is missing and write src/audio/index/
     python scripts/audio/record.py --list     only count
-    python scripts/audio/record.py ru en      only these languages (can run beside a run for others)
+    python scripts/audio/record.py ru uk      only these languages (can run beside a run for others)
     python scripts/audio/record.py ru --together   ten texts per request, for days when the service
                                               turns down most requests for a voice
 
@@ -317,9 +318,28 @@ async def record_together(items, gate, left):
         left.extend(items)
 
 
+def write_index(items, words):
+    """What the app knows about its recordings: which there are, megabytes per language and the start of the words"""
+    timed = {i['id'] for i in items if i['words']}
+    if timed:
+        (INDEX / 'words.json').write_text(json.dumps({k: v for k, v in sorted(words.items()) if k in timed}, separators=(',', ':')), 'utf8')
+    done = collections.defaultdict(list)
+    for i in items:
+        if path(i).exists():
+            done[i['lang']].append(i['id'])
+    for lang, ids in done.items():
+        (INDEX / f'{lang}.json').write_text(json.dumps(''.join(sorted(ids))) + '\n', 'utf8')
+    # Megabytes are shown before the recordings are loaded for offline use
+    sizes = {}
+    for lang in ('de', 'ru', 'uk', 'en', 'tr'):
+        ids = json.loads((INDEX / f'{lang}.json').read_text('utf8'))
+        sizes[lang] = round(sum((OUT / lang / f'{ids[k:k + 8]}.mp3').stat().st_size for k in range(0, len(ids), 8)) / 1e6)
+    (INDEX / 'sizes.json').write_text(json.dumps(sizes) + '\n', 'utf8')
+
+
 async def main():
-    only = [a for a in sys.argv[1:] if a in VOICES]
-    items = [i for i in texts() if not only or i['lang'] in only]
+    only = [a for a in sys.argv[1:] if a in VOICES] or ['ru', 'uk', 'tr']
+    items = [i for i in texts() if i['lang'] in only]
     words_file = INDEX / 'words.json'
     words = json.loads(words_file.read_text('utf8')) if words_file.exists() else {}
     todo = [i for i in items if not path(i).exists() or (i['words'] and i['id'] not in words)]
@@ -330,37 +350,19 @@ async def main():
     for lang in {i['lang'] for i in items}:
         (OUT / lang).mkdir(parents=True, exist_ok=True)
     gate, failed = asyncio.Semaphore(PARALLEL), []
-    timed = {i['id'] for i in items if i['words']}
-
-    def save():
-        if timed:
-            words_file.write_text(json.dumps({k: v for k, v in sorted(words.items()) if k in timed}, separators=(',', ':')), 'utf8')
-        done = collections.defaultdict(list)
-        for i in items:
-            if path(i).exists():
-                done[i['lang']].append(i['id'])
-        for lang, ids in done.items():
-            (INDEX / f'{lang}.json').write_text(json.dumps(''.join(sorted(ids))) + '\n', 'utf8')
-        # Megabytes per language, shown before the recordings are loaded for offline use
-        sizes = {}
-        for lang in ('de', 'ru', 'uk', 'en', 'tr'):
-            ids = json.loads((INDEX / f'{lang}.json').read_text('utf8'))
-            sizes[lang] = round(sum((OUT / lang / f'{ids[k:k + 8]}.mp3').stat().st_size for k in range(0, len(ids), 8)) / 1e6)
-        (INDEX / 'sizes.json').write_text(json.dumps(sizes) + '\n', 'utf8')
-
     if '--together' in sys.argv:
         left = [i for i in todo if i['words']]
         jobs = [record_together(g, gate, left) for g in groups([i for i in todo if not i['words']])]
         for k, job in enumerate(asyncio.as_completed(jobs), 1):
             await job
-            save()
+            write_index(items, words)
             print(k, 'of', len(jobs), 'groups done', flush=True)
         todo = left
     for k in range(0, len(todo), 200):
         await asyncio.gather(*(record(i, gate, words, failed) for i in todo[k:k + 200]))
-        save()
+        write_index(items, words)
         print(min(k + 200, len(todo)), 'done, failed', len(failed), flush=True)
-    save()
+    write_index(items, words)
     wanted = {path(i) for i in items}
     old = [str(f.relative_to(OUT)) for lang in {i['lang'] for i in items} for f in (OUT / lang).glob('*.mp3') if f not in wanted]
     if old:

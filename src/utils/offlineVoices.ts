@@ -22,11 +22,13 @@ export const useOfflineVoices = () => useSyncExternalStore(subscribe, () => stat
 /** Only with a service worker can anything be played without internet */
 export const canStoreVoices = () => 'caches' in window && !!navigator.serviceWorker?.controller;
 
-/** What is still missing of a language */
+/** What is still missing of a language. Sound that was recorded again or belongs to no text any more is thrown away here. */
 const missing = async (lang: VoiceLang) => {
     const cache = await caches.open(CACHE);
     const have = new Set((await cache.keys()).map(r => { const { pathname, search } = new URL(r.url); return pathname + search; }));
-    const all = await recordingUrls(lang);
+    const all = await recordingUrls(lang), wanted = new Set(all);
+    // Without internet the list may not be there
+    if (all.length) await Promise.all([...have].filter(url => url.startsWith(`/audio/${lang}/`) && !wanted.has(url)).map(url => cache.delete(url)));
     return { all, todo: all.filter(url => !have.has(url)) };
 };
 

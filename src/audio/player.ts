@@ -52,9 +52,9 @@ export const stopSpeech = () => {
     ended?.();
 };
 
-/** Browsers keep recordings for a year. Raise this after recording a text again, so that they fetch the new sound. */
-const EDITION = 1;
-const fileOf = (id: string, lang: VoiceLang) => `/audio/${lang}/${id}.mp3?${EDITION}`;
+/** Browsers keep recordings for a year. Raise the number of a language by one after its texts were recorded again, so that they fetch the new sound. */
+const EDITION: Record<VoiceLang, number> = { de: 2, en: 2, ru: 1, uk: 1, tr: 1 };
+const fileOf = (id: string, lang: VoiceLang) => `/audio/${lang}/${id}.mp3?${EDITION[lang]}`;
 const urlOf = (text: string, lang: VoiceLang) => {
     const id = audioId(text);
     return known[lang]?.has(id) ? fileOf(id, lang) : null;
