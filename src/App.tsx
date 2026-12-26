@@ -7,6 +7,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import MainMenu from './components/MainMenu';
 import { stopSpeech } from './audio/player';
 import { breakIsDue, breakIsOver, countActiveTime } from './utils/breaks';
+import { takeNewVersion } from './utils/freshStart';
 
 /** Animations are loaded with the first page that needs them, the start page does without */
 const Motion = lazy(() => import('./components/ui/Motion'));
@@ -50,7 +51,7 @@ const MateApp = lazy(() => import('./mate/App'));
 const APP_NAME = document.title;
 const PAGE_NAMES: Record<string, string> = { '/insel': 'Foxis Insel', '/sticker-book': 'Stickerbuch', '/progress': 'Erfolge', '/settings': 'Optionen', '/eltern': 'Für Eltern', '/mate': 'Mathe-Olympiade' };
 
-/** Remembers the last game for "Weiter lernen", names the tab, starts pages at the top and stops leftover speech. */
+/** Remembers the last game for "Weiter lernen", names the tab, starts pages at the top, stops leftover speech and lets a new version in. */
 const RouteEffects = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -58,6 +59,7 @@ const RouteEffects = () => {
     const name = findGame(pathname)?.game.title ?? PAGE_NAMES[pathname];
     document.title = name ? `${name} – Math Kids` : APP_NAME;
     window.scrollTo(0, 0);
+    takeNewVersion();
     return stopSpeech;
   }, [pathname]);
   return null;
