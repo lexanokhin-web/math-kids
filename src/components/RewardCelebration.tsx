@@ -1,13 +1,15 @@
 import { useEffect, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import { ROUND_OVER } from '../utils/breaks';
 import { isCalm } from '../utils/comfort';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Achievement } from '../utils/progressManager';
 import type { Sticker } from '../utils/stickerData';
 import { NEXT } from '../speech/messages';
-import { useMenuVoice, useVoice } from '../speech/useVoice';
+import { useGoOn, useMenuVoice, useVoice } from '../speech/useVoice';
 import Modal from './ui/Modal';
+import NextKey from './ui/NextKey';
 import VoiceKey from './ui/VoiceKey';
 import Critter, { BuildingArt } from '../world/Critter';
 import { PLOTS, nextGoal } from '../world/plots';
@@ -32,11 +34,15 @@ interface RewardCelebrationProps {
 }
 
 const COLORS = ['#2563D9', '#D8404A', '#FF9A3D', '#1F9D57'];
+/** Time to look at a reward before a round played with the voice goes on */
+const LOOK = 7000;
 
 const RewardCelebration = ({ show, onClose, reward, voice: listens = false, onBack }: RewardCelebrationProps) => {
+    const goOn = () => { onClose(); window.dispatchEvent(new Event(ROUND_OVER)); };
     const leveledUp = Boolean(reward?.leveledUp);
     const navigate = useNavigate(), menu = useMenuVoice();
-    const voice = useVoice({ use: listens || menu, task: show ? NEXT : null, onAnswer: onClose });
+    const voice = useVoice({ use: listens || menu, task: show ? NEXT : null, onAnswer: goOn });
+    const goes = useGoOn(show, goOn, LOOK);
 
     useEffect(() => {
         if (!show) return;
@@ -58,7 +64,7 @@ const RewardCelebration = ({ show, onClose, reward, voice: listens = false, onBa
     return (
         <AnimatePresence>
             {show && (
-                <Modal label="Geschafft" onClose={onClose} onBack={onBack ?? (() => navigate('/'))} showClose={false}>
+                <Modal label="Geschafft" onClose={goOn} onBack={onBack ?? (() => navigate('/'))} showClose={false}>
                     <div className="reward-top">
                         {sticker ? (
                             <motion.div
@@ -92,8 +98,8 @@ const RewardCelebration = ({ show, onClose, reward, voice: listens = false, onBa
                             </Link>
                         </>}
                     </div>
-                    {voice && voice.phase !== 'off' && <VoiceKey voice={voice} ask={menu ? 'Sag „Weiter“ oder „Zurück“.' : 'Sag „Weiter“.'} />}
-                    <button type="button" className="btn btn-primary btn-wide" onClick={onClose}>Weiter</button>
+                    {voice && voice.phase !== 'off' && <VoiceKey voice={voice} ask={goes ? 'Gleich geht es weiter.' : menu ? 'Sag „Weiter“ oder „Zurück“.' : 'Sag „Weiter“.'} />}
+                    <NextKey goes={goes} ms={LOOK} onClick={goOn} />
                 </Modal>
             )}
         </AnimatePresence>

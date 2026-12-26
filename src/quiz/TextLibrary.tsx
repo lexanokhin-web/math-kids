@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Volume2, VolumeX } from 'lucide-react';
 import GameHeader from '../components/ui/GameHeader';
@@ -7,6 +7,7 @@ import VoiceMenu from '../components/ui/VoiceMenu';
 import { LEVELS } from '../utils/levels';
 import { loadProgress, saveProgress, rewardOf, trackGeneralGame } from '../utils/progressManager';
 import { speakGerman } from '../utils/germanSpeech';
+import { turnPage } from '../utils/turnPage';
 import { stopSpeech } from '../audio/player';
 import QuizStage from './QuizStage';
 import { TEXTS, type ReadingText } from './texte';
@@ -44,6 +45,7 @@ const Library = () => {
 
 const Reader = ({ text }: { text: ReadingText }) => {
     const navigate = useNavigate();
+    const page = useRef<HTMLDivElement>(null);
     const [index, setIndex] = useState(-1);
     const [speaking, setSpeaking] = useState(false);
     const [peek, setPeek] = useState(false);
@@ -55,7 +57,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
         setSpeaking(true);
         speakGerman([text.title, ...text.paragraphs], () => setSpeaking(false));
     };
-    const toQuestions = () => { stopSpeech(); setIndex(0); };
+    const toQuestions = () => { stopSpeech(); turnPage(page.current); setIndex(0); };
     const next = () => {
         setPeek(false);
         if (index + 1 < text.questions.length) { setIndex(index + 1); return; }
@@ -67,7 +69,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
         setReward(rewardOf(res));
         setShowReward(true);
     };
-    const body = <div className={`story-page level-${text.level}`}><span className="book-cover story-cover" aria-hidden><span>{text.emoji}</span></span>{text.paragraphs.map((p, i) => <p key={i}>{p}</p>)}<TranslateButton of={text.paragraphs} /></div>;
+    const body = <div ref={page} className={`story-page level-${text.level}`}><span className="book-cover story-cover" aria-hidden><span>{text.emoji}</span></span>{text.paragraphs.map((p, i) => <p key={i}>{p}</p>)}<TranslateButton of={text.paragraphs} /></div>;
 
     return (
         <div className="play" data-subject="reading">
@@ -76,7 +78,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
                 <VoiceMenu top ask="Sag „Vorlesen“ oder „Fragen“." choices={[{ name: 'Zu den Fragen', say: ['fragen', 'weiter'], go: toQuestions }, { name: 'Vorlesen', say: ['lies vor', 'lies mir vor', 'bitte vorlesen'], go: listen }]} />
                 {body}
                 <div className="reading-actions">
-                    <button type="button" className="btn" onClick={listen} aria-label={speaking ? 'Vorlesen stoppen' : 'Vorlesen'}>{speaking ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}</button>
+                    <button type="button" className="btn" onClick={listen} aria-label={speaking ? 'Vorlesen stoppen' : 'Vorlesen'}>{speaking ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}<span className="only-wide">{speaking ? 'Stopp' : 'Vorlesen'}</span></button>
                     <button type="button" className="btn btn-primary reading-next" onClick={toQuestions}><span>Zu den Fragen</span> <ArrowRight aria-hidden /></button>
                 </div>
             </> : <>

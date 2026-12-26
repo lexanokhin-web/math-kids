@@ -5,7 +5,7 @@ import workletUrl from './microphone.worklet.ts?worker&url';
 import workerUrl from './worker.ts?worker&url';
 
 /** Answers with the voice are off until a grown-up switches them on. The menu is a second step: there the microphone goes on together with the app. */
-const KEY = 'mathkids_voice_answers', MENU_KEY = 'mathkids_voice_menu';
+const KEY = 'mathkids_voice_answers', MENU_KEY = 'mathkids_voice_menu', AUTO_KEY = 'mathkids_voice_auto', SEEN_KEY = 'mathkids_voice_seen';
 /** Same name as in vite.config.ts: the service worker answers from here */
 const CACHE = 'speech';
 const SMALL = [wasmUrl, workletUrl, workerUrl];
@@ -18,6 +18,12 @@ interface State {
     on: boolean;
     /** Games are chosen with the voice too */
     menu: boolean;
+    /** After a spoken answer the next task comes by itself */
+    auto: boolean;
+    /** The window that shows how it works is open: for games where the answer is said, or for reading aloud */
+    help: 'answer' | 'read' | null;
+    /** It was open once. From then on the games show only the key. */
+    seen: boolean;
     /** Everything is on this device, null = not looked yet */
     ready: boolean | null;
     /** It works, but there is a newer model with the words of new texts */
@@ -26,16 +32,19 @@ interface State {
     percent: number | null;
     failed: boolean;
 }
-let state: State = { on: localStorage.getItem(KEY) === 'true', menu: localStorage.getItem(MENU_KEY) === 'true', ready: null, old: false, percent: null, failed: false };
+let state: State = { on: localStorage.getItem(KEY) === 'true', menu: localStorage.getItem(MENU_KEY) === 'true', auto: localStorage.getItem(AUTO_KEY) !== 'false', help: null, seen: localStorage.getItem(SEEN_KEY) === 'true', ready: null, old: false, percent: null, failed: false };
 const listeners = new Set<() => void>();
 const update = (change: Partial<State>) => { state = { ...state, ...change }; listeners.forEach(fn => fn()); };
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export const useSpeechStore = () => useSyncExternalStore(subscribe, () => state);
 export const hearsMenu = () => state.on && state.menu;
 
-/** A microphone, a thread for the recogniser and a place to keep it without internet */
-export const canHear = () => 'caches' in window && !!navigator.serviceWorker?.controller && !!navigator.mediaDevices?.getUserMedia
+/** Has this browser a microphone, a thread for the recogniser and a place to keep it without internet? */
+export const couldHear = () => 'caches' in window && 'serviceWorker' in navigator && !!navigator.mediaDevices?.getUserMedia
     && 'AudioWorkletNode' in window && 'DecompressionStream' in window && 'WebAssembly' in window;
+/** On the first visit it takes a moment until the app is stored on the device */
+export const canHear = () => couldHear() && !!navigator.serviceWorker.controller;
+navigator.serviceWorker?.addEventListener('controllerchange', () => update({}));
 
 const keep = async (cache: Cache, url: string, signal?: AbortSignal, count?: (bytes: number) => void) => {
     // With "?load" the service worker lets it pass, so that nothing is stored twice and stopping really stops
@@ -90,6 +99,14 @@ export const loadSpeech = async () => {
     }
 };
 
+export const showVoiceHelp = (help: State['help']) => {
+    if (help) localStorage.setItem(SEEN_KEY, 'true');
+    update({ help, seen: state.seen || help !== null });
+};
+export const setVoiceAuto = (auto: boolean) => {
+    localStorage.setItem(AUTO_KEY, String(auto));
+    update({ auto });
+};
 export const setVoiceMenu = (menu: boolean) => {
     localStorage.setItem(MENU_KEY, String(menu));
     update({ menu });

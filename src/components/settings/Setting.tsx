@@ -10,7 +10,7 @@ interface SettingProps {
     desc?: string;
     /** On the page for parents the title is translated too, for children one line of help is enough */
     both?: boolean;
-    children: ReactNode;
+    children?: ReactNode;
 }
 
 const Setting = ({ title, desc, both = !desc, children }: SettingProps) => (

@@ -3,20 +3,17 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Undo2 } from 'lucide-react';
 import { canUndo, fromCode, undo, type SaveGame } from '../utils/saveGame';
+import { isParentHere, parentCame } from '../utils/parents';
 import { loadProgress } from '../utils/progressStore';
-import { session } from '../utils/storageGuard';
 import { Both } from '../i18n/Translation';
 import Gate from './parents/Gate';
 import { AboutPanel, BreakPanel, InstallPanel, VoicesPanel } from './parents/DevicePanels';
 import { ResetPanel, SavePanel, TakeOver, TransferPanel } from './parents/SavePanels';
 import { VoiceAnswersPanel } from './parents/VoiceAnswersPanel';
 
-const OPEN_UNTIL = 'mathkids_parents';
-const MINUTES = 10;
-
 /** Everything a child should not change by accident */
 const ParentsView = () => {
-    const [open, setOpen] = useState(() => Number(session.get(OPEN_UNTIL)) > Date.now());
+    const [open, setOpen] = useState(isParentHere);
     const [incoming, setIncoming] = useState<SaveGame | null>(null);
     const [brokenLink, setBrokenLink] = useState(false);
     /** Raised when the save game was deleted: all panels read it again */
@@ -37,7 +34,7 @@ const ParentsView = () => {
     }, []);
 
     const pass = () => {
-        session.set(OPEN_UNTIL, String(Date.now() + MINUTES * 60_000));
+        parentCame();
         setOpen(true);
     };
     const takeBack = () => { undo(); window.location.reload(); };

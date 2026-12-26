@@ -138,6 +138,13 @@ button.world-card { cursor: pointer; } .world-pic { flex: none; width: 104px; he
 .story-art .critter { height: 200px; }
 .story-text { margin: 10px 0 18px; font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; line-height: 1.5; text-align: left; }
 .story-row { display: flex; align-items: center; gap: 10px; } .story-row .btn { margin: 0; }
+/* A phone held sideways: the picture stands beside the text, so that both are in view */
+@media (min-width: 640px) and (max-height: 480px) {
+  .modal-card:has(> .story-art) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: start; column-gap: 22px; max-width: 780px; padding: 18px 22px; }
+  .modal-card > .story-art { grid-row: 1 / span 6; margin: 0; } .modal-card > .story-art ~ * { grid-column: 2; }
+  .modal-card:has(> .story-art) > .modal-x { position: absolute; top: 12px; right: 14px; margin: 0; } .modal-card > .story-art + h2 { padding-right: 52px; text-align: left; }
+  .story-text { margin: 8px 0 12px; font-size: 1.1875rem; line-height: 1.4; }
+}
 .world-have { display: inline-flex; align-items: center; gap: 6px; font-size: 1.125rem; font-weight: 900; }
 .modal-card h3 { margin: 18px 0 8px; font-size: 1.125rem; font-weight: 900; text-align: left; }
 .shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -171,7 +178,7 @@ button.world-card { cursor: pointer; } .world-pic { flex: none; width: 104px; he
 .choices-long { grid-template-columns: 1fr; } .choices-long .choice { min-height: 60px; font-size: 1.1875rem; }
 .quiz-sheet.is-order { flex-flow: row wrap; gap: 8px; min-height: 90px; padding: 16px 12px; } .quiz-sheet.is-order.is-long { flex-direction: column; align-items: stretch; }
 .quiz-sheet.is-order:has(.quiz-say) { padding-right: 60px; }
-.slot { min-width: 54px; min-height: 52px; display: grid; place-items: center; padding: 6px 10px; border-radius: 16px; background: #e8eef8; box-shadow: inset 0 3px 4px rgb(38 58 118 / 0.22); font-family: var(--font-read); font-size: 1.1875rem; font-weight: 400; line-height: 1.25; }
+.slot { min-width: 54px; min-height: 52px; display: flex; align-items: center; justify-content: center; padding: 6px 10px; border-radius: 16px; background: #e8eef8; box-shadow: inset 0 3px 4px rgb(38 58 118 / 0.22); font-family: var(--font-read); font-size: 1.1875rem; font-weight: 400; line-height: 1.25; }
 .slot:is(.is-full, .filled) { background: var(--subject-soft); box-shadow: inset 0 0 0 2px var(--subject); } .slot.is-right { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); }
 .order-tiles { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } .order-tiles .key { min-width: 64px; padding: 8px 16px 13px; font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; }
 .order-tiles.is-long { flex-direction: column; } .order-tiles.is-long .key.is-used { display: none; }
@@ -196,8 +203,19 @@ button.world-card { cursor: pointer; } .world-pic { flex: none; width: 104px; he
 .book-cover > span { width: 74px; height: 74px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 3px 6px rgb(20 30 70 / 0.28); font-size: 2.75rem; line-height: 1; transform: rotate(-5deg); } .library-shelf li:nth-child(even) .book-cover > span { transform: rotate(5deg); }
 .book strong { margin-top: 18px; padding: 0 4px; font-weight: 800; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
 .book-check { position: absolute; top: -8px; right: -6px; width: 36px; height: 36px; padding: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px #fff, 0 4px 8px rgb(20 30 70 / 0.3); color: #fff; stroke-width: 4; }
-.story-page { flex: 1; padding: 24px 22px; border-radius: 14px 30px 30px 14px; background: linear-gradient(90deg, var(--spine) 10px, #e9eef7 10px, transparent 26px), var(--surface); box-shadow: inset 0 -5px 0 #dbe4f2, var(--lift); padding-left: 32px; font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; line-height: 1.6; } .story-page.level-1 { font-size: 1.5rem; } .story-page p + p { margin-top: 0.8em; }
-.story-cover { width: 150px; margin: 0 auto 26px; }
+/* A page of a book: the spine on the left, more pages below it */
+.story-page, .reading-card { border-radius: 14px 30px 30px 14px; background: linear-gradient(90deg, var(--spine) 10px, #e9eef7 10px, rgb(233 238 247 / 0) 26px), var(--surface); box-shadow: inset 0 -5px 0 #dbe4f2, 3px 3px 0 -1px #fff, 4px 4px 0 -1px #c9d5e8, 7px 7px 0 -2px #fff, 8px 8px 0 -2px #c9d5e8, var(--lift); }
+/* The page that turns over, see utils/turnPage.ts */
+.leaf-scene { position: fixed; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
+.leaf-shade, .leaf-book { position: absolute; } .leaf-shade { border-radius: 14px 30px 30px 14px; background: linear-gradient(90deg, rgb(24 34 78 / 0.42), rgb(24 34 78 / 0) 90%); transform-origin: 0 50%; }
+.leaf-book, .leaf { transform-style: preserve-3d; } .leaf { position: absolute; top: 0; height: 100%; transform-origin: 0 50%; }
+/* One pixel wider than its place, so that nothing shines through between two strips */
+.leaf-front, .leaf-back { position: absolute; inset: 0 -1px 0 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.leaf-back { transform: rotateY(180deg); background: #fbfaf5; }
+.leaf-book > .leaf > .leaf-front { border-radius: 14px 0 0 14px; } .leaf:not(:has(.leaf)) > .leaf-front { border-radius: 0 30px 30px 0; } .leaf:not(:has(.leaf)) > .leaf-back { border-radius: 30px 0 0 30px; }
+.leaf-shadow { position: absolute; inset: 0; opacity: 0; }
+.story-page { flex: 1; padding: 24px 22px; padding-left: 32px; font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; line-height: 1.6; } .story-page.level-1 { font-size: 1.5rem; } .story-page p + p { margin-top: 0.8em; }
+.story-cover { width: 150px; margin: 0 auto 26px; } .text-peek + .story-page .story-cover { display: none; }
 .text-peek { align-self: center; }
 
 @media (prefers-reduced-motion: reduce) { .island *, .critter *, .hop, .nod, .bubble, .trip, .trip *, .world-card > b, .point-down { animation: none !important; } }

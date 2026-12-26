@@ -80,7 +80,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
             <GameHeader title="Malrechnen" step={step} total={ROUND_LENGTH} onBack={() => navigate('/game/multiplication')} />
 
             <div className="play-stage">
-                <Ask voice={<VoiceKey voice={voice} />}>
+                <Ask voice={<VoiceKey voice={voice} offer={spoken === 'no' ? undefined : 'answer'} />}>
                     {exercise.hint && (showHint ? (
                         <div className="hint" role="note">
                             <Lightbulb aria-hidden />

@@ -212,7 +212,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
             </GameHeader>
 
             <div className="play-stage">
-                <Ask voice={<VoiceKey voice={voice} confirm={inputMode === 'manual' ? 'Sag „Ja“ oder tippe auf den Haken.' : undefined} />}>
+                <Ask voice={<VoiceKey voice={voice} offer="answer" confirm={inputMode === 'manual' ? 'Sag „Ja“ oder tippe auf den Haken.' : undefined} />}>
                     {showHint ? (
                         <MathHint first={problem.firstNumber} second={problem.secondNumber} operation={problem.operation ?? '+'} />
                     ) : (

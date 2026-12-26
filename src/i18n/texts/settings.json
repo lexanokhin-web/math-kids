@@ -97,13 +97,6 @@
   "tr": "Ebeveynler için",
   "hy": "Ծնողների համար"
  },
- "Spielstand sichern oder übertragen, Pausen, Vorlesen ohne Internet": {
-  "ru": "Сохранить или перенести прогресс, перерывы, озвучка без интернета",
-  "uk": "Зберегти або перенести прогрес, перерви, озвучення без інтернету",
-  "en": "Save or move the progress, breaks, reading aloud without internet",
-  "tr": "İlerlemeyi kaydet veya aktar, molalar, internetsiz sesli okuma",
-  "hy": "Պահպանել կամ տեղափոխել առաջընթացը, ընդմիջումներ, ընթերցում առանց ինտերնետի"
- },
  "Dieser Browser merkt sich nichts. Math Kids am besten in einem normalen Fenster öffnen, nicht im privaten.": {
   "ru": "Этот браузер ничего не запоминает. Откройте Math Kids в обычном окне, не в приватном.",
   "uk": "Цей браузер нічого не запам’ятовує. Відкрийте Math Kids у звичайному вікні, не в приватному.",
@@ -447,13 +440,6 @@
   "tr": "Sesle cevaplama",
   "hy": "Պատասխաններ ձայնով"
  },
- "Das Kind spricht die Antwort, die Tasten bleiben. Für Rechnen, Quiz und lautes Lesen. Mit „Ja“, „Hilfe“ und „Weiter“ geht eine ganze Runde ohne Tippen.": {
-  "ru": "Ребёнок произносит ответ, кнопки остаются. Для счёта, викторин и чтения вслух. «Ja», «Hilfe» и «Weiter» помогут пройти весь раунд без нажатий.",
-  "uk": "Дитина вимовляє відповідь, кнопки залишаються. Для лічби, вікторин і читання вголос. «Ja», «Hilfe» і «Weiter» допоможуть пройти весь раунд без натискань.",
-  "en": "The child says the answer, the buttons stay. For maths, quizzes and reading aloud. With “Ja”, “Hilfe” and “Weiter” a whole round works without tapping.",
-  "tr": "Çocuk cevabı söyler, düğmeler kalır. Matematik, bilgi yarışması ve sesli okuma için. “Ja”, “Hilfe” ve “Weiter” ile bütün tur dokunmadan oynanır.",
-  "hy": "Երեխան ասում է պատասխանը, կոճակները մնում են։ Հաշվելու, վիկտորինաների և բարձրաձայն կարդալու համար։ «Ja», «Hilfe» և «Weiter» բառերով ամբողջ խաղափուլը կարելի է անցնել առանց սեղմելու։"
- },
  "Neue Wörter laden": {
   "ru": "Загрузить новые слова",
   "uk": "Завантажити нові слова",
@@ -516,5 +502,159 @@
   "en": "For this the microphone goes on by itself as soon as the app is open. If the browser asks, please allow it permanently, not just this time.",
   "tr": "Bunun için uygulama açılır açılmaz mikrofon kendiliğinden açılır. Tarayıcı sorarsa, yalnızca bu seferlik değil, sürekli izin verin.",
   "hy": "Դրա համար խոսափողն ինքն է միանում, հենց որ հավելվածը բացվում է։ Եթե դիտարկիչը հարցնի, թույլատրեք մշտապես, ոչ թե միայն այս անգամ։"
+ },
+ "Antworten mit der Stimme, Spielstand sichern oder übertragen, Pausen, Vorlesen ohne Internet": {
+  "ru": "Ответы голосом, сохранить или перенести прогресс, перерывы, озвучка без интернета",
+  "uk": "Відповіді голосом, зберегти або перенести прогрес, перерви, озвучення без інтернету",
+  "en": "Answers by voice, save or move the progress, breaks, reading aloud without internet",
+  "tr": "Sesle cevaplama, ilerlemeyi kaydet veya aktar, molalar, internetsiz sesli okuma",
+  "hy": "Պատասխաններ ձայնով, պահպանել կամ տեղափոխել առաջընթացը, ընդմիջումներ, ընթերցում առանց ինտերնետի"
+ },
+ "Das Kind spricht die Antwort, die Tasten bleiben. Für Rechnen, Quiz und lautes Lesen. „Ja“ bestätigt eine Antwort, „Hilfe“ bringt einen Tipp.": {
+  "ru": "Ребёнок произносит ответ, кнопки остаются. Для счёта, викторин и чтения вслух. «Ja» подтверждает ответ, «Hilfe» даёт подсказку.",
+  "uk": "Дитина вимовляє відповідь, кнопки залишаються. Для лічби, вікторин і читання вголос. «Ja» підтверджує відповідь, «Hilfe» дає підказку.",
+  "en": "The child says the answer, the buttons stay. For maths, quizzes and reading aloud. “Ja” confirms an answer, “Hilfe” brings a tip.",
+  "tr": "Çocuk cevabı söyler, düğmeler kalır. Matematik, bilgi yarışması ve sesli okuma için. “Ja” cevabı onaylar, “Hilfe” ipucu verir.",
+  "hy": "Երեխան ասում է պատասխանը, կոճակները մնում են։ Հաշվելու, վիկտորինաների և բարձրաձայն կարդալու համար։ «Ja»-ն հաստատում է պատասխանը, «Hilfe»-ն հուշում է տալիս։"
+ },
+ "In diesen Spielen geht das Mikrofon von selbst an. Die Taste mit dem Mikrofon schaltet es aus.": {
+  "ru": "В этих играх микрофон включается сам. Кнопка с микрофоном его выключает.",
+  "uk": "У цих іграх мікрофон вмикається сам. Кнопка з мікрофоном його вимикає.",
+  "en": "In these games the microphone goes on by itself. The key with the microphone switches it off.",
+  "tr": "Bu oyunlarda mikrofon kendiliğinden açılır. Mikrofonlu düğme onu kapatır.",
+  "hy": "Այս խաղերում խոսափողն ինքն է միանում։ Խոսափողով կոճակն այն անջատում է։"
+ },
+ "Von selbst zur nächsten Aufgabe": {
+  "ru": "Следующее задание начинается само",
+  "uk": "Наступне завдання починається саме",
+  "en": "The next task starts by itself",
+  "tr": "Sonraki görev kendiliğinden başlar",
+  "hy": "Հաջորդ առաջադրանքն ինքն է սկսվում"
+ },
+ "Nach einer gesprochenen Antwort kommt nach einer kurzen Pause die nächste Aufgabe. Ist das aus, sagt das Kind „Weiter“. Wer den Bildschirm berührt, hält die Pause an.": {
+  "ru": "После ответа голосом через короткую паузу начинается следующее задание. Если выключить, ребёнок говорит «Weiter». Касание экрана останавливает отсчёт.",
+  "uk": "Після відповіді голосом через коротку паузу починається наступне завдання. Якщо вимкнути, дитина каже «Weiter». Дотик до екрана зупиняє відлік.",
+  "en": "After a spoken answer the next task starts after a short pause. If this is off, the child says “Weiter”. Touching the screen stops the countdown.",
+  "tr": "Sesli cevaptan sonra kısa bir ara verilir ve sonraki görev başlar. Kapalıysa çocuk “Weiter” der. Ekrana dokunmak geçişi durdurur.",
+  "hy": "Ձայնով պատասխանից հետո կարճ դադար է լինում, ապա սկսվում է հաջորդ առաջադրանքը։ Եթե անջատված է, երեխան ասում է «Weiter»։ Էկրանին դիպչելը կանգնեցնում է անցումը։"
+ },
+ "Safari fragt bei jedem Besuch nach dem Mikrofon. So hört das auf: auf das Zeichen neben der Adresse tippen („AA“), dann „Website-Einstellungen“, „Mikrofon“ und „Erlauben“.": {
+  "ru": "Safari спрашивает про микрофон при каждом посещении. Чтобы не спрашивал: нажмите на значок рядом с адресом («аА»), затем «Настройки веб-сайта», «Микрофон» и «Разрешить».",
+  "uk": "Safari запитує про мікрофон під час кожного відвідування. Щоб не запитував: торкніться значка біля адреси («аА»), потім «Параметри вебсайту», «Мікрофон» і «Дозволити».",
+  "en": "Safari asks for the microphone on every visit. To stop that: tap the sign next to the address (“AA”), then “Website Settings”, “Microphone” and “Allow”.",
+  "tr": "Safari her ziyarette mikrofonu sorar. Sormaması için adresin yanındaki işarete (“AA”) dokunun, ardından “Web Sitesi Ayarları”, “Mikrofon” ve “İzin Ver”.",
+  "hy": "Safari-ն ամեն այցելության ժամանակ հարցնում է խոսափողի մասին։ Որպեսզի այլևս չհարցնի, սեղմեք հասցեի կողքի նշանը («AA»), ապա «Website Settings», «Microphone» և «Allow»։"
+ },
+ "In diesem Browser geht das nicht. Auf iPhone und iPad braucht es Safari ab Version 16.4, sonst Chrome, Edge oder Firefox.": {
+  "ru": "В этом браузере это не работает. На iPhone и iPad нужен Safari версии 16.4 или новее, на других устройствах Chrome, Edge или Firefox.",
+  "uk": "У цьому браузері це не працює. На iPhone та iPad потрібен Safari версії 16.4 або новішої, на інших пристроях Chrome, Edge або Firefox.",
+  "en": "This browser cannot do that. iPhone and iPad need Safari 16.4 or newer, other devices Chrome, Edge or Firefox.",
+  "tr": "Bu tarayıcıda çalışmıyor. iPhone ve iPad için Safari 16.4 veya üstü, diğer cihazlarda Chrome, Edge ya da Firefox gerekir.",
+  "hy": "Այս դիտարկիչում դա չի աշխատում։ iPhone-ում և iPad-ում պետք է Safari 16.4 կամ ավելի նոր, մյուս սարքերում՝ Chrome, Edge կամ Firefox։"
+ },
+ "Die App wird noch auf diesem Gerät gespeichert. Das dauert meist nur eine Minute, dann geht es hier von selbst weiter.": {
+  "ru": "Приложение ещё сохраняется на этом устройстве. Обычно это занимает около минуты, потом здесь всё продолжится само.",
+  "uk": "Застосунок ще зберігається на цьому пристрої. Зазвичай це триває близько хвилини, потім тут усе продовжиться саме.",
+  "en": "The app is still being stored on this device. This usually takes about a minute, then it goes on here by itself.",
+  "tr": "Uygulama hâlâ bu cihaza kaydediliyor. Bu genellikle bir dakika sürer, sonra burada kendiliğinden devam eder.",
+  "hy": "Հավելվածը դեռ պահպանվում է այս սարքում։ Սովորաբար դա տևում է մոտ մեկ րոպե, հետո այստեղ ամեն ինչ ինքն իրեն կշարունակվի։"
+ },
+ "Sag mir die Antwort!": {
+  "ru": "Скажи мне ответ!",
+  "uk": "Скажи мені відповідь!",
+  "en": "Tell me the answer!",
+  "tr": "Cevabı bana söyle!",
+  "hy": "Ասա՛ ինձ պատասխանը։"
+ },
+ "Sag sie laut und auf Deutsch, zum Beispiel „zwölf“. Diese Wörter verstehe ich auch:": {
+  "ru": "Говори громко и по-немецки, например «zwölf». Эти слова я тоже понимаю:",
+  "uk": "Кажи голосно й німецькою, наприклад «zwölf». Ці слова я теж розумію:",
+  "en": "Say it out loud in German, for example “zwölf”. I understand these words too:",
+  "tr": "Yüksek sesle ve Almanca söyle, örneğin “zwölf”. Şu kelimeleri de anlarım:",
+  "hy": "Ասա բարձրաձայն և գերմաներեն, օրինակ՝ «zwölf»։ Այս բառերն էլ եմ հասկանում՝"
+ },
+ "Lies mir vor!": {
+  "ru": "Почитай мне!",
+  "uk": "Почитай мені!",
+  "en": "Read to me!",
+  "tr": "Bana oku!",
+  "hy": "Կարդա՛ ինձ համար։"
+ },
+ "Jedes Wort, das ich verstehe, wird grün. Dieses Wort verstehe ich auch:": {
+  "ru": "Каждое слово, которое я понял, становится зелёным. Это слово я тоже понимаю:",
+  "uk": "Кожне слово, яке я зрозумів, стає зеленим. Це слово я теж розумію:",
+  "en": "Every word I understand turns green. I understand this word too:",
+  "tr": "Anladığım her kelime yeşil olur. Şu kelimeyi de anlarım:",
+  "hy": "Ամեն բառ, որը հասկանում եմ, դառնում է կանաչ։ Այս բառն էլ եմ հասկանում՝"
+ },
+ "Ich habe dich richtig verstanden.": {
+  "ru": "Я понял тебя правильно.",
+  "uk": "Я зрозумів тебе правильно.",
+  "en": "I have understood you correctly.",
+  "tr": "Seni doğru anladım.",
+  "hy": "Ես քեզ ճիշտ եմ հասկացել։"
+ },
+ "Du möchtest einen Tipp.": {
+  "ru": "Тебе нужна подсказка.",
+  "uk": "Тобі потрібна підказка.",
+  "en": "You would like a tip.",
+  "tr": "İpucu istiyorsun.",
+  "hy": "Դու հուշում ես ուզում։"
+ },
+ "Ein Satz ist zu schwer, der nächste kommt.": {
+  "ru": "Предложение слишком трудное, будет следующее.",
+  "uk": "Речення надто складне, буде наступне.",
+  "en": "A sentence is too hard, the next one comes.",
+  "tr": "Cümle çok zor, sonraki gelir.",
+  "hy": "Նախադասությունը շատ դժվար է, կգա հաջորդը։"
+ },
+ "Ein Erwachsener schaltet das Mikrofon einmal ein.": {
+  "ru": "Взрослый один раз включает микрофон.",
+  "uk": "Дорослий один раз вмикає мікрофон.",
+  "en": "A grown-up switches the microphone on once.",
+  "tr": "Bir yetişkin mikrofonu bir kez açar.",
+  "hy": "Մեծահասակը մեկ անգամ միացնում է խոսափողը։"
+ },
+ "Das macht ein Erwachsener.": {
+  "ru": "Это делает взрослый.",
+  "uk": "Це робить дорослий.",
+  "en": "This is for a grown-up.",
+  "tr": "Bunu bir yetişkin yapar.",
+  "hy": "Սա անում է մեծահասակը։"
+ },
+ "Ich lerne gerade zuhören.": {
+  "ru": "Я учусь слушать.",
+  "uk": "Я вчуся слухати.",
+  "en": "I am learning to listen.",
+  "tr": "Dinlemeyi öğreniyorum.",
+  "hy": "Ես սովորում եմ լսել։"
+ },
+ "Einmal {n} MB, danach geht es auch ohne Internet. Was gesprochen wird, bleibt auf diesem Gerät.": {
+  "ru": "Один раз {n} МБ, потом работает и без интернета. Сказанное остаётся на этом устройстве.",
+  "uk": "Один раз {n} МБ, потім працює й без інтернету. Сказане залишається на цьому пристрої.",
+  "en": "{n} MB once, after that it also works without internet. What is said stays on this device.",
+  "tr": "Bir kez {n} MB, sonra internetsiz de çalışır. Söylenenler bu cihazda kalır.",
+  "hy": "Մեկ անգամ {n} ՄԲ, հետո աշխատում է նաև առանց ինտերնետի։ Ասվածը մնում է այս սարքում։"
+ },
+ "Fertig! Jetzt höre ich dir zu.": {
+  "ru": "Готово! Теперь я тебя слушаю.",
+  "uk": "Готово! Тепер я тебе слухаю.",
+  "en": "Done! Now I am listening to you.",
+  "tr": "Hazır! Artık seni dinliyorum.",
+  "hy": "Պատրաստ է։ Հիմա լսում եմ քեզ։"
+ },
+ "Weiterspielen": {
+  "ru": "Играть дальше",
+  "uk": "Грати далі",
+  "en": "Keep playing",
+  "tr": "Oynamaya devam et",
+  "hy": "Շարունակել խաղալ"
+ },
+ "Einschalten": {
+  "ru": "Включить",
+  "uk": "Увімкнути",
+  "en": "Switch on",
+  "tr": "Aç",
+  "hy": "Միացնել"
  }
 }

@@ -1,15 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AArrowDown, AArrowUp, ArrowRight, Languages, Shuffle, Volume2 } from 'lucide-react';
 import { shuffleArray } from '../utils/syllablesData';
 import { addXP, rewardOf, trackReading } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
+import { turnPage } from '../utils/turnPage';
 import { hasVoice, play, prepareVoice, prepareWords, stopSpeech as stopRecording, type VoiceLang } from '../audio/player';
 import { useRecorded } from '../i18n/recorded';
 import { useTranslation } from '../i18n/language';
 import { NEXT } from '../speech/messages';
 import { readingWords } from '../speech/reading';
-import { useVoice } from '../speech/useVoice';
+import { useGoOn, useVoice } from '../speech/useVoice';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import VoiceKey from './ui/VoiceKey';
@@ -58,13 +58,13 @@ const ReadingViewTemplate = ({
     const [notice, setNotice] = useState<string | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
 
-    const text = cards[index % cards.length];
+    const page = useRef<HTMLDivElement>(null);
+    const text = cards[index % cards.length], words = text.split(/\s+/), allRead = readTo === words.length;
     const { lang, t } = useTranslation();
     const translation = translate ? t(text) : null;
-    // Without a recording the child only reads: no key and no card that would stay silent
+    // Without a recording the child only reads: no key and no page that would stay silent
     const recorded = useRecorded([text], 'de');
     const translationRecorded = useRecorded(translation ? [translation] : [], lang);
-    const Card = recorded === false ? 'div' : 'button';
 
     useEffect(() => { void prepareVoice('de'); void prepareWords(); }, []);
     useEffect(() => { void prepareVoice(lang); }, [lang]);
@@ -115,6 +115,7 @@ const ReadingViewTemplate = ({
 
     const goNext = () => {
         stopSpeech();
+        turnPage(page.current);
         const sticker = countsAsReading ? trackReading().unlockedSticker : null;
         const gain = addXP(xp);
         setReadCount(count => count + 1);
@@ -126,13 +127,15 @@ const ReadingViewTemplate = ({
         if (sticker || gain.leveledUp || gain.unlockedAchievement) {
             soundManager.playLevelUp();
             setReward(rewardOf({ ...gain, unlockedSticker: sticker }));
-        } else {
+        } else if (!allRead) {
+            // Read aloud to the end: that was praised already
             soundManager.playCorrect();
         }
     };
 
     const shuffle = () => {
         stopSpeech();
+        turnPage(page.current);
         setCards(shuffleArray([...data]));
         setShowTranslation(false);
         setReadTo(0);
@@ -140,8 +143,6 @@ const ReadingViewTemplate = ({
         setLocked(readFirstSeconds > 0);
     };
 
-    const words = text.split(/\s+/);
-    const allRead = readTo === words.length;
     const voice = useVoice({
         use: aloud,
         task: reward ? null : allRead ? NEXT : { kind: 'reading', words: readingWords(text) },
@@ -157,6 +158,7 @@ const ReadingViewTemplate = ({
             soundManager.playCorrect();
         },
     });
+    const goes = useGoOn(allRead && !showTranslation && !reward, goNext, 1300);
 
     const changeFont = (delta: number) => {
         const size = Math.min(MAX_FONT, Math.max(MIN_FONT, fontSize + delta));
@@ -180,27 +182,18 @@ const ReadingViewTemplate = ({
                 </button>
             </GameHeader>
 
-            <Ask voice={aloud ? <VoiceKey voice={voice} start="Tippe hier und lies vor." ask={allRead ? 'Sag „Weiter“.' : 'Lies laut vor. Ich höre zu.'} /> : undefined}>
+            <Ask voice={aloud ? <VoiceKey voice={voice} offer="read" start="Tippe hier und lies vor." ask={goes ? 'Gleich geht es weiter.' : allRead ? 'Sag „Weiter“.' : 'Lies laut vor. Ich höre zu.'} /> : undefined}>
                 {(notice || !voice) && <p className="reading-tip" role="status">{notice ?? (recorded === false ? 'Lies laut vor.' : locked ? 'Lies zuerst selbst.' : 'Tippe auf „Anhören“ und vergleiche.')}</p>}
             </Ask>
 
-            <Card className="reading-card" {...(recorded !== false && { type: 'button', onClick: listen, 'aria-label': `${text}. Anhören` })}>
-                <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                        key={`${index}-${text}`}
-                        className="reading-text"
-                        style={{ fontSize: `${fontSize}rem` }}
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -30 }}
-                        transition={{ duration: 0.16 }}
-                    >
-                        {words.map((word, i) => (
-                            <span key={i} className={i === highlight ? 'is-spoken' : i < readTo ? 'is-read' : ''}>{word} </span>
-                        ))}
-                    </motion.span>
-                </AnimatePresence>
-            </Card>
+            <div ref={page} className="reading-card">
+                <p className="reading-text" style={{ fontSize: `${fontSize}rem` }} aria-hidden={recorded !== false}>
+                    {words.map((word, i) => (
+                        <span key={i} className={i === highlight ? 'is-spoken' : i < readTo ? 'is-read' : ''}>{word} </span>
+                    ))}
+                </p>
+                {recorded !== false && <button type="button" className="reading-listen" onClick={listen} aria-label={`${text}. Anhören`} />}
+            </div>
 
             {showTranslation && translation && <p className="tr-text" lang={lang}>{translation}</p>}
 

@@ -2,17 +2,23 @@ import { useEffect, useState } from 'react';
 import { Check, Download, Trash2, X } from 'lucide-react';
 import { Both } from '../../i18n/Translation';
 import { askForMicrophone, type Problem } from '../../speech/listener';
-import { canHear, checkSpeech, deleteSpeech, loadSpeech, MEGABYTES, setVoiceAnswers, setVoiceMenu, stopSpeechLoad, useSpeechStore } from '../../speech/store';
+import { canHear, checkSpeech, couldHear, deleteSpeech, loadSpeech, MEGABYTES, setVoiceAnswers, setVoiceAuto, setVoiceMenu, stopSpeechLoad, useSpeechStore } from '../../speech/store';
 import Setting from '../settings/Setting';
+import SafariNote from './SafariNote';
 
-const NAME = 'Spracherkennung';
+const TITLE = 'Antworten mit der Stimme', NAME = 'Spracherkennung';
 
 /** Off until a grown-up wants it: it needs the microphone and a download */
 export const VoiceAnswersPanel = () => {
-    const { on, menu, ready, old, percent, failed } = useSpeechStore();
+    const { on, menu, auto, ready, old, percent, failed } = useSpeechStore();
     const [problem, setProblem] = useState<Problem | null>(null);
     useEffect(() => { void checkSpeech(); }, []);
-    if (!canHear()) return null;
+    if (!canHear()) return (
+        <Setting both title={TITLE} desc={couldHear()
+            ? 'Die App wird noch auf diesem Gerät gespeichert. Das dauert meist nur eine Minute, dann geht es hier von selbst weiter.'
+            : 'In diesem Browser geht das nicht. Auf iPhone und iPad braucht es Safari ab Version 16.4, sonst Chrome, Edge oder Firefox.'}
+        />
+    );
     const loading = percent !== null;
     const toggle = () => {
         setVoiceAnswers(!on);
@@ -27,7 +33,7 @@ export const VoiceAnswersPanel = () => {
         if (!menu) void askForMicrophone().then(setProblem);
     };
     return (
-        <Setting both title="Antworten mit der Stimme" desc="Das Kind spricht die Antwort, die Tasten bleiben. Für Rechnen, Quiz und lautes Lesen. Mit „Ja“, „Hilfe“ und „Weiter“ geht eine ganze Runde ohne Tippen.">
+        <Setting both title={TITLE} desc="Das Kind spricht die Antwort, die Tasten bleiben. Für Rechnen, Quiz und lautes Lesen. „Ja“ bestätigt eine Antwort, „Hilfe“ bringt einen Tipp.">
             <button type="button" className="switch-row" role="switch" aria-checked={on} onClick={toggle}>
                 <span><Both>Mikrofon in den Spielen</Both></span>
                 <span className="switch" aria-hidden />
@@ -48,6 +54,13 @@ export const VoiceAnswersPanel = () => {
                 </ul>
             )}
             {on && <>
+                <p className="panel-note"><Both>In diesen Spielen geht das Mikrofon von selbst an. Die Taste mit dem Mikrofon schaltet es aus.</Both></p>
+                <SafariNote />
+                <button type="button" className="switch-row" role="switch" aria-checked={auto} onClick={() => setVoiceAuto(!auto)}>
+                    <span><Both>Von selbst zur nächsten Aufgabe</Both></span>
+                    <span className="switch" aria-hidden />
+                </button>
+                <p className="panel-note"><Both>Nach einer gesprochenen Antwort kommt nach einer kurzen Pause die nächste Aufgabe. Ist das aus, sagt das Kind „Weiter“. Wer den Bildschirm berührt, hält die Pause an.</Both></p>
                 <button type="button" className="switch-row" role="switch" aria-checked={menu} onClick={toggleMenu}>
                     <span><Both>Mikrofon auch im Menü</Both></span>
                     <span className="switch" aria-hidden />

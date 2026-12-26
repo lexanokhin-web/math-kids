@@ -22,5 +22,7 @@ export const countActiveTime = () => {
 };
 
 export const breakIsDue = () => getBreak() > 0 && active >= getBreak() * 60;
+/** Sent at the end of a round: whoever plays the same game with the voice for a long time never opens another page */
+export const ROUND_OVER = 'mathkids-round-over';
 /** After the break the counting starts again */
 export const breakIsOver = () => { active = 0; };

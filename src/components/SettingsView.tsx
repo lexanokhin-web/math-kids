@@ -114,7 +114,7 @@ const SettingsView = ({ themeId, onThemeChange }: SettingsViewProps) => {
                 <span className="panel-emoji" aria-hidden>🔑</span>
                 <span>
                     <strong><Both>Für Eltern</Both></strong>
-                    <small><Both>Spielstand sichern oder übertragen, Pausen, Vorlesen ohne Internet</Both></small>
+                    <small><Both>Antworten mit der Stimme, Spielstand sichern oder übertragen, Pausen, Vorlesen ohne Internet</Both></small>
                 </span>
                 <ArrowRight aria-hidden />
             </Link>

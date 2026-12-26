@@ -93,6 +93,21 @@ export const useVoice = ({ task, round = 0, onAnswer, extras = {}, onRead, nameO
     return { ...listening, menu, able: listening.able && task !== 'no', says, toggle, forget: () => setSays(null) };
 };
 
+/** After a spoken answer the next task comes by itself, unless a grown-up has switched that off. A touch of the screen stops it. True while it waits. */
+export const useGoOn = (done: boolean, go: () => void, ms: number) => {
+    const { auto } = useSpeechStore(), { spoken } = useSyncExternalStore(subscribe, getListening);
+    const goes = done && auto && spoken, latest = useRef(go);
+    useEffect(() => { latest.current = go; });
+    useEffect(() => {
+        if (!goes) return;
+        const timer = setTimeout(() => latest.current(), ms);
+        return () => clearTimeout(timer);
+    }, [goes, ms]);
+    return goes;
+};
+/** Long enough for a child to read this */
+export const timeToRead = (text: string) => 1400 + 75 * text.length;
+
 /** The microphone is on only while its sign is on the screen */
 export const useSign = (shown: boolean) => { useEffect(() => (shown ? enter() : undefined), [shown]); };
 

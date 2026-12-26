@@ -6,7 +6,8 @@ import AppShell from './components/ui/AppShell';
 import ErrorBoundary from './components/ErrorBoundary';
 import MainMenu from './components/MainMenu';
 import { stopSpeech } from './audio/player';
-import { breakIsDue, breakIsOver, countActiveTime } from './utils/breaks';
+import { showVoiceHelp, useSpeechStore } from './speech/store';
+import { breakIsDue, breakIsOver, countActiveTime, ROUND_OVER } from './utils/breaks';
 import { takeNewVersion } from './utils/freshStart';
 
 /** Animations are loaded with the first page that needs them, the start page does without */
@@ -24,6 +25,7 @@ const ProgressView = lazy(() => import('./components/ProgressView'));
 const SettingsView = lazy(() => import('./components/SettingsView'));
 const ParentsView = lazy(() => import('./components/ParentsView'));
 const BreakReminder = lazy(() => import('./components/BreakReminder'));
+const VoiceHelp = lazy(() => import('./components/VoiceHelp'));
 const WinterView = lazy(() => import('./components/WinterView'));
 const StickerBookView = lazy(() => import('./components/StickerBookView'));
 const MatchingGameView = lazy(() => import('./components/MatchingGameView'));
@@ -65,17 +67,29 @@ const RouteEffects = () => {
   return null;
 };
 
-/** Comes between two pages, never in the middle of a task */
+/** Comes between two pages or two rounds, never in the middle of a task */
 const Breaks = () => {
   const { pathname } = useLocation();
   const [page, setPage] = useState(pathname);
   const [due, setDue] = useState(false);
   useEffect(countActiveTime, []);
+  useEffect(() => {
+    const check = () => { if (breakIsDue()) setDue(true); };
+    window.addEventListener(ROUND_OVER, check);
+    return () => window.removeEventListener(ROUND_OVER, check);
+  }, []);
   if (page !== pathname) {
     setPage(pathname);
     if (breakIsDue()) setDue(true);
   }
   return due && <Suspense fallback={null}><BreakReminder onClose={() => { breakIsOver(); setDue(false); }} /></Suspense>;
+};
+
+/** Opened by the microphone in a game as long as nobody has switched it on */
+const Help = () => {
+  const { pathname } = useLocation(), { help } = useSpeechStore();
+  useEffect(() => () => showVoiceHelp(null), [pathname]);
+  return help && <Suspense fallback={null}><VoiceHelp kind={help} /></Suspense>;
 };
 
 const Guarded = ({ children }: { children: ReactNode }) => <ErrorBoundary path={useLocation().pathname}>{children}</ErrorBoundary>;
@@ -98,6 +112,7 @@ function App() {
       <BrowserRouter>
         <RouteEffects />
         <Breaks />
+        <Help />
         <div className="app-container">
           <Guarded>
           <Suspense fallback={<div className="page-loading" role="status" aria-label="Wird geladen" />}>

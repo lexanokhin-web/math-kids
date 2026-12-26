@@ -341,5 +341,33 @@
   "en": "Say “Bis gleich”.",
   "tr": "“Bis gleich” de.",
   "hy": "Ասա «Bis gleich»։"
+ },
+ "Du kannst auch sprechen.": {
+  "ru": "Можно отвечать и вслух.",
+  "uk": "Можна відповідати і вголос.",
+  "en": "You can also say it.",
+  "tr": "Sesli de söyleyebilirsin.",
+  "hy": "Կարող ես նաև բարձրաձայն ասել։"
+ },
+ "Du kannst auch laut vorlesen.": {
+  "ru": "Можно почитать мне вслух.",
+  "uk": "Можна почитати мені вголос.",
+  "en": "You can also read it aloud.",
+  "tr": "Sesli de okuyabilirsin.",
+  "hy": "Կարող ես նաև բարձրաձայն կարդալ։"
+ },
+ "Foxi lernt zuhören: {n} %": {
+  "ru": "Фокси учится слушать: {n} %",
+  "uk": "Фоксі вчиться слухати: {n} %",
+  "en": "Foxi is learning to listen: {n} %",
+  "tr": "Foxi dinlemeyi öğreniyor: %{n}",
+  "hy": "Ֆոքսին սովորում է լսել՝ {n} %"
+ },
+ "Gleich geht es weiter.": {
+  "ru": "Сейчас пойдём дальше.",
+  "uk": "Зараз підемо далі.",
+  "en": "We'll go on in a moment.",
+  "tr": "Birazdan devam ediyoruz.",
+  "hy": "Հիմա կշարունակենք։"
  }
 }

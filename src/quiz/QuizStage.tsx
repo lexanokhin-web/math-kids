@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import Ask from '../components/ui/Ask';
+import NextKey from '../components/ui/NextKey';
 import VoiceKey from '../components/ui/VoiceKey';
 import { PRAISE, TRY, pick } from '../data/cheer';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
 import { NEXT } from '../speech/messages';
-import { choiceTask, useVoice } from '../speech/useVoice';
+import { choiceTask, timeToRead, useGoOn, useVoice } from '../speech/useVoice';
 import QuizVisual from './QuizVisual';
 import { shuffle, type Question } from './core';
 import { Hint } from '../i18n/Translation';
@@ -32,8 +33,8 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
     const [shake, setShake] = useState<number | null>(null);
     const [says, setSays] = useState<string | null>(null);
     const [mistakes, setMistakes] = useState(0);
-    const timers = useRef<number[]>([]);
-    const { order, options } = question;
+    const timers = useRef<number[]>([]), left = useRef(false);
+    const { order, options, explain } = question;
     const tiles = useMemo(() => {
         const list = (order ?? []).map((text, i) => ({ text, i }));
         let mixed = shuffle(list);
@@ -44,9 +45,11 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
 
     const giveTip = () => { if (!solved) setSays(question.hint ?? 'Du schaffst das! Lies noch einmal in Ruhe.'); };
     const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
+    // The voice, a finger and the time may all say it at once
+    const goOn = () => { if (!left.current) { left.current = true; onDone(mistakes > 0); } };
     const finish = () => {
-        setSolved(true); soundManager.playCorrect(); setSays(question.explain ?? pick(PRAISE));
-        if (!question.explain) later(() => onDone(mistakes > 0), 1100);
+        setSolved(true); soundManager.playCorrect(); setSays(explain ?? pick(PRAISE));
+        if (!explain) later(goOn, 1100);
     };
     const miss = () => { soundManager.playIncorrect(); setMistakes(m => m + 1); setSays(question.hint ?? pick(TRY)); };
 
@@ -69,14 +72,15 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
     const listens = canSay && !order;
     const voice = useVoice({
         use: listens,
-        task: !solved ? spoken : question.explain ? NEXT : null,
+        task: !solved ? spoken : explain ? NEXT : null,
         onAnswer: (answer, sure) => {
             if (!sure || !options) return;
-            if (solved) onDone(mistakes > 0); else choose(options[answer]);
+            if (solved) goOn(); else choose(options[answer]);
         },
         extras: { help: solved ? undefined : giveTip },
         nameOf: answer => options?.[answer] ?? '',
     });
+    const pause = timeToRead(explain ?? ''), goes = useGoOn(solved && Boolean(explain), goOn, pause);
 
     const long = Boolean(order?.some(o => o.length > 14)) || Boolean(options?.some(o => o.length > 13));
     const signs = options?.every(o => o.length <= 3) ?? false;
@@ -84,7 +88,7 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
 
     return (
         <div className="play-stage quiz-stage">
-            <Ask text={question.q} onSay={() => speakGerman(question.q)} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; giveTip(); }} voice={listens ? <VoiceKey voice={voice} ask={solved && question.explain ? 'Sag „Weiter“.' : undefined} /> : undefined}>
+            <Ask text={question.q} onSay={() => speakGerman(question.q)} mood={solved ? 'happy' : mistakes ? 'think' : 'idle'} foxiLabel="Foxi um einen Tipp bitten" onFoxi={() => { knowsTips = true; giveTip(); }} voice={listens ? <VoiceKey voice={voice} offer={spoken === 'no' ? undefined : 'answer'} ask={goes ? 'Gleich geht es weiter.' : solved && explain ? 'Sag „Weiter“.' : undefined} /> : undefined}>
                 <p className={`ask-says ${solved ? 'is-right' : says ? '' : 'is-invite'}`} role="status">{says ?? (!knowsTips && <>{ASK}<Hint of={ASK} /></>)}</p>
             </Ask>
             {(question.big || question.text || question.emoji || question.visual || order) && (
@@ -107,7 +111,7 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
                     {tiles.map(({ text, i }) => <button type="button" key={i} className={`key ${placed.includes(i) ? 'is-used' : ''} ${shake === i ? 'is-wrong' : ''}`} onClick={() => place(i)}>{text}</button>)}
                 </div>
             )}
-            {solved && question.explain && <button type="button" className="btn btn-primary btn-wide quiz-next" autoFocus onClick={() => onDone(mistakes > 0)}>Weiter</button>}
+            {solved && explain && <NextKey className="quiz-next" autoFocus goes={goes} ms={pause} onClick={goOn} />}
         </div>
     );
 };

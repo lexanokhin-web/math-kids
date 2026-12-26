@@ -14,20 +14,22 @@ export interface Listening {
     paused: boolean;
     /** The recogniser knows words for every answer of this task */
     able: boolean;
+    /** The last thing that counted was said. Whoever touches the screen goes on with the hands. */
+    spoken: boolean;
 }
 export type Heard = Extract<FromWorker, { type: 'heard' | 'read' }>;
 
-let state: Listening = { phase: 'off', problem: null, hearing: false, paused: false, able: true };
+let state: Listening = { phase: 'off', problem: null, hearing: false, paused: false, able: true, spoken: false };
 const listeners = new Set<() => void>();
 const update = (change: Partial<Listening>) => { state = { ...state, ...change }; listeners.forEach(fn => fn()); };
 export const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export const getListening = () => state;
+for (const touch of ['pointerdown', 'keydown']) window.addEventListener(touch, () => { if (state.spoken) update({ spoken: false }); }, true);
 
-/**
- * What the child chose with the key. Stays so from game to game and is forgotten when the app is closed.
- * null = nothing yet: where the menu listens too, the microphone goes on by itself.
- */
-let wanted: boolean | null = null;
+/** Switched off with the key. Stays so from game to game and is forgotten when the app is closed. Otherwise the microphone goes on by itself. */
+let unwanted = false;
+/** The next touch of the page brings it back: some browsers give no sound before the first one, or nobody has spoken for a long time */
+let asleep = false;
 /** Signs of the microphone on the screen. Without one nothing is heard. */
 let screens = 0;
 /** Raised by every start and stop: whatever still arrives from before is ignored */
@@ -76,7 +78,7 @@ window.addEventListener(GAME_SOUND, () => {
 /** Nobody speaks: the microphone does not stay on for a child that went away. Longer where nothing else is there to go on with. */
 const LONELY = 180_000, LONELY_MENU = 600_000;
 let lonely = 0;
-const stayAwake = () => { clearTimeout(lonely); lonely = window.setTimeout(() => { wanted = null; stop(); }, hearsMenu() ? LONELY_MENU : LONELY); };
+const stayAwake = () => { clearTimeout(lonely); lonely = window.setTimeout(() => { stop(); asleep = true; }, hearsMenu() ? LONELY_MENU : LONELY); };
 
 /** Nobody touches the screen of a game that is played with the voice, it would go dark */
 let light: WakeLockSentinel | null = null;
@@ -100,7 +102,10 @@ const startEngine = () => engine ??= new Promise<void>((ready, failed) => {
         else if (data.id !== taskId || !isQuiet()) return;
         else if (data.type === 'able') update({ able: data.able });
         else if (data.type === 'heard' && data.verdict === 'back') back?.go();
-        else offer?.hear(data);
+        else {
+            if (data.type === 'read' || data.verdict === 'right' || data.verdict === 'yes') update({ spoken: true });
+            offer?.hear(data);
+        }
     };
     send({ type: 'load', model: PARTS.model, wasm: PARTS.wasm });
 });
@@ -118,7 +123,7 @@ const stop = (problem: Problem | null = null) => {
     send({ type: 'task', id: 0, task: null });
     clearTimeout(sleep);
     sleep = window.setTimeout(closeEngine, 60_000);
-    update({ phase: 'off', problem, hearing: false, paused: false });
+    update({ phase: 'off', problem, hearing: false, paused: false, spoken: false });
 };
 
 const start = async () => {
@@ -131,11 +136,11 @@ const start = async () => {
         stream = sound;
         sound.getAudioTracks()[0].onended = () => stop('missing');
         const audio = context = new AudioContext();
-        // Some browsers wait here for the first touch of the page. Then the key has to be pressed once.
+        // Some browsers wait here for the first touch of the page
         const runs = Promise.race([audio.resume().then(() => true), new Promise<boolean>(ok => setTimeout(ok, 3000, false))]);
         await Promise.all([startEngine(), audio.audioWorklet.addModule(PARTS.worklet), runs]);
         if (mine !== run) return;
-        if (!await runs) { stop(); return; }
+        if (!await runs) { stop(); asleep = true; return; }
         const node = new AudioWorkletNode(audio, 'microphone', { channelCount: 1, channelCountMode: 'explicit', numberOfOutputs: 1 });
         const { port1, port2 } = new MessageChannel();
         node.port.postMessage(port1, [port1]);
@@ -152,31 +157,26 @@ const start = async () => {
         const name = e instanceof DOMException ? e.name : '';
         stop(name === 'NotAllowedError' || name === 'SecurityError' ? 'blocked' : name === 'NotFoundError' || name === 'NotReadableError' ? 'missing' : 'broken');
         if (!name) closeEngine();
-        wanted = false;
+        unwanted = true;
     }
 };
 
-export const switchOn = () => { wanted = true; if (state.phase === 'off') void start(); };
-export const switchOff = () => { wanted = false; if (state.phase !== 'off' || state.problem) stop(); };
+export const switchOn = () => { unwanted = false; if (state.phase === 'off') void start(); };
+export const switchOff = () => { unwanted = true; if (state.phase !== 'off' || state.problem) stop(); };
 
-/** Only where the browser may use it already, so that no question of the browser comes up in front of a child */
-const isAllowed = async () => {
-    try { return (await navigator.permissions.query({ name: 'microphone' })).state === 'granted'; } catch { return false; }
-};
-const begin = async () => {
-    const may = () => screens > 0 && state.phase === 'off' && wanted !== false && !document.hidden;
-    if (may() && (wanted || (hearsMenu() && await isAllowed())) && may()) void start();
-};
+/** Some browsers ask on every visit whether they may use it. Only a grown-up can end that, in the settings of the browser. */
+const begin = () => { if (screens > 0 && state.phase === 'off' && !unwanted && !document.hidden) void start(); };
+window.addEventListener('click', () => { if (asleep) { asleep = false; begin(); } });
 
 /** Nothing is heard while the page is in the background */
 document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) void begin(); else if (state.phase !== 'off') stop();
+    if (!document.hidden) begin(); else if (state.phase !== 'off') stop();
 });
 
-/** A sign of the microphone is on the screen. It goes on by itself if it was on in the game before. */
+/** A sign of the microphone is on the screen, so it goes on. Not if it was switched off with the key. */
 export const enter = () => {
     screens += 1;
-    void begin();
+    begin();
     return () => {
         screens -= 1;
         // The next page may still be on its way, and going off and on again takes longer

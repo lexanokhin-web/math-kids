@@ -84,6 +84,26 @@ class SoundManager {
         });
     }
 
+    /** The rustle of a page that turns over: noise that gets brighter, swells and fades */
+    playPage() {
+        const volume = 0.05 * (getComfort().volume / 100), seconds = 0.5;
+        if (!this.enabled || !volume) return;
+        try {
+            const ctx = this.getCtx(), length = Math.round(ctx.sampleRate * seconds), noise = ctx.createBuffer(1, length, ctx.sampleRate);
+            noise.copyToChannel(Float32Array.from({ length }, (_, i) => (Math.random() * 2 - 1) * Math.sin(Math.PI * Math.sqrt(i / length)) ** 2), 0);
+            const paper = ctx.createBufferSource(), band = ctx.createBiquadFilter(), gain = ctx.createGain();
+            paper.buffer = noise;
+            band.type = 'bandpass';
+            band.frequency.setValueAtTime(1200, ctx.currentTime);
+            band.frequency.exponentialRampToValueAtTime(5000, ctx.currentTime + seconds);
+            gain.gain.value = volume;
+            paper.connect(band).connect(gain).connect(ctx.destination);
+            paper.start();
+        } catch (e) {
+            console.error('Failed to play sound', e);
+        }
+    }
+
     playSticker() {
         this.playTone(880, 0.1, 'square', 0.05); // A5
         setTimeout(() => this.playTone(1760, 0.4, 'sine', 0.1), 100); // A6
