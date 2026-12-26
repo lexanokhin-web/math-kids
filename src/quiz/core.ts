@@ -6,6 +6,11 @@ export type Visual =
     | { kind: 'line'; min: number; max: number; tick: number; label: number; at: number }
     | { kind: 'place'; h: number; z: number; e: number };
 
+/** A sentence with blanks like {a} */
+export interface Phrase { of: string; with?: Record<string, string> }
+/** `say` turns what stands in a blank into another language */
+export const fill = ({ of, with: values }: Phrase, say = (value: string) => value) => of.replace(/\{(\w)\}/g, (_, blank: string) => say(values?.[blank] ?? ''));
+
 export interface Question {
     /** Same key = same task; keeps one round free of repeats */
     key: string;
@@ -28,6 +33,29 @@ export interface Question {
     /** Read aloud button */
     say?: string;
     lang?: 'de-DE' | 'en-GB';
+    /** Tasks with the same name ask for the same thing and never come in one round */
+    twin?: string;
+    /** What all this means in the help language of the family. Opens with a key. */
+    help?: {
+        q?: string;
+        big?: string;
+        text?: string;
+        /** Tasks that are made up new: the question and the text in sentences that are known, see src/i18n/texts/quiz.json */
+        ask?: Phrase;
+        sentences?: Phrase[];
+        /** Texts that the child reads first */
+        reading?: string[];
+        /** German answer → meaning */
+        options?: Record<string, string>;
+        explain?: string;
+    };
+}
+
+/** What the child has done before, see memory.ts */
+export interface Memory {
+    /** Undefined: never. Otherwise the higher the later. */
+    when: (key: string) => number | undefined;
+    add: (key: string) => void;
 }
 
 /** Makes one question for a level from 1 to 3 */
@@ -80,16 +108,15 @@ export const numOptions = (answer: number, mistakes: number[] = [], step = 1, mi
 export const withWrong = (answer: string, wrong: readonly string[], n = 3): string[] =>
     shuffle([answer, ...sample([...new Set(wrong)].filter(w => w && w !== answer), n)]);
 
-/** Questions for one round, without repeats as long as the pool allows it. `seen` lives as long as the game is open. */
-export const buildRound = (make: Generator, level: number, count: number, seen: Set<string>): Question[] => {
-    const round: Question[] = [];
-    const inRound = new Set<string>();
-    for (let tries = 0; round.length < count && tries < 400; tries++) {
+/** Questions for one round. The ones done before only come again if chance brings nothing new, those from longest ago first. */
+export const buildRound = (make: Generator, level: number, count: number, memory: Memory): Question[] => {
+    const found = new Map<string, Question>();
+    for (let tries = 0, fresh = 0; fresh < count && tries < 400; tries++) {
         const question = make(level);
-        if (inRound.has(question.key) || (tries < 250 && seen.has(question.key))) continue;
-        inRound.add(question.key);
-        seen.add(question.key);
-        round.push(question);
+        if (found.has(question.key)) continue;
+        found.set(question.key, question);
+        if (memory.when(question.key) === undefined) fresh++;
     }
-    return round;
+    const age = (q: Question) => memory.when(q.key) ?? -1;
+    return shuffle([...found.values()].sort((a, b) => age(a) - age(b)).slice(0, count));
 };

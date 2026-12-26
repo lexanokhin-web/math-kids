@@ -1,6 +1,8 @@
 // Every word a child can say in the app. Used by pack.mjs.
 import { TEXTS } from '../../src/quiz/texte';
+import { thinking } from '../../src/quiz/logik';
 import { QUIZZES } from '../../src/quiz/registry';
+import { setTasks } from '../quiz/all';
 import { PLACES, STORIES } from '../../src/world/places';
 import * as reading from '../../src/utils/syllablesData';
 import { SUBJECTS } from '../../src/data/catalog';
@@ -16,10 +18,9 @@ const add = (text: string) => text.toLowerCase().match(/[a-zäöüß]+/g)?.forEa
 // The same tasks every time: the file with the model changes only when the texts do
 let dice = 1;
 Math.random = () => (dice = (dice * 48271) % 2147483647) / 2147483647;
-for (const [id, make] of Object.entries(QUIZZES)) if (!id.startsWith('englisch')) for (const level of [1, 2, 3]) for (let i = 0; i < 2000; i++) {
-    const { options } = make(level);
-    options?.forEach(o => { add(o); spokenForms(o).forEach(add); });
-}
+const answers = (options: string[] = []) => options.forEach(o => { add(o); spokenForms(o).forEach(add); });
+for (const make of [...Object.values(QUIZZES), thinking]) for (const level of [1, 2, 3]) for (let i = 0; i < 2000; i++) answers(make(level).options);
+for (const [id, task] of setTasks) if (!id.startsWith('englisch')) answers(task.options);
 // Every list of texts in this file is for reading aloud
 for (const list of Object.values(reading)) if (Array.isArray(list)) list.forEach(t => { if (typeof t === 'string') add(t); });
 for (const t of TEXTS) [t.title, ...t.paragraphs].forEach(add);

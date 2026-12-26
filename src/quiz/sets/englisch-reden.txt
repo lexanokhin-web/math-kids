@@ -1,0 +1,124 @@
+# 1
+Was sagst du auf Englisch am Morgen?|Good morning!|Good night!;Goodbye!;Thank you!|Good morning heißt Guten Morgen.
+Was heißt „Danke“?|Thank you|Please;Sorry;Hello|Antworte darauf mit: You’re welcome.
+Was heißt „Tschüss“?|Bye-bye|Hello;Please;Yes|Auch Goodbye ist richtig.
+Was heißt „ja“?|yes|no;me;he|Das Gegenteil ist no.
+Was heißt „bitte“, wenn du etwas möchtest?|please|sorry;bye;yes|Zum Beispiel: A juice, please.
+Was heißt „nein“?|no|yes;go;on|Das Gegenteil ist yes.
+Was sagst du vor dem Schlafen?|Good night!|Good morning!;Hello!;Happy birthday!|Good night heißt Gute Nacht.
+Was heißt „Hallo“?|Hello|Bye;Thanks;Please|Man kann auch Hi sagen.
+Was heißt „Entschuldigung“, wenn dir etwas leidtut?|Sorry|Hello;Please;Yes|Sorry heißt: Es tut mir leid.
+Was heißt „Alles Gute zum Geburtstag“?|Happy birthday|Good night;Goodbye;Thank you|Dazu gibt es auch ein Lied.
+Was sagst du auf Englisch am Abend zur Begrüßung?|Good evening!|Good morning!;Good night!;Goodbye!|Good night sagt man erst vor dem Schlafen.
+Was heißt „Ich bin Tom“?|I’m Tom.|I’m ten.;I like Tom.;Tom is big.|I’m ist kurz für I am.
+Was heißt „Freund“?|friend|fish;family;finger|Mehrere Freunde sind friends.
+Was heißt „Mama“?|mum|dad;sister;brother|In Amerika schreibt man mom.
+Was heißt „Schule“?|school|shoe;shop;ship|Am Anfang spricht man sk.
+Welche Zahl ist „five“?|5|4;9;15|Vier heißt four.
+Welche Farbe ist „white“?|weiß|schwarz;rot;grün|Schwarz heißt black.
+Was heißt „Let’s play“?|Lass uns spielen|Lass uns essen;Lass uns schlafen;Lass uns malen|Let’s go heißt: Los geht’s!
+Was heißt „big“?|groß|klein;schnell;laut|Klein heißt small.
+Welches Tier ist „a cow“?|eine Kuh|eine Katze;ein Huhn;ein Hund|Zwei Kühe sind two cows.
+Es ist Nachmittag. Wie grüßt du auf Englisch?|Good afternoon!|Good morning!;Good night!;Goodbye!|After heißt nach, noon heißt Mittag.
+Jemand sagt: „Thank you!“ Was antwortest du?|You’re welcome.|I’m sorry.;Good morning.;Happy birthday.|Das heißt so viel wie: Gern geschehen.
+Auf der Fußmatte steht „Welcome“. Was heißt das?|Willkommen|Vorsicht;Geschlossen;Auf Wiedersehen|In welcome steckt come. Das heißt kommen.
+Zähle weiter! „One, two, three, …“|four|six;nine;ten|Danach kommen five, six und seven.
+Wie viel ist „five plus five“?|ten|two;six;nine|Ten toes sind zehn Zehen.
+Welche Farbe ist „grey“?|grau|grün;gelb;rosa|Elefanten sind grey, viele Mäuse auch.
+Schau auf die Wiese! Welche Farbe hat das Gras?|green|blue;pink;black|Gras heißt auf Englisch grass.
+Wer ist „my grandma“?|meine Oma|mein Opa;meine Mama;meine Tante|Der Opa heißt grandpa.
+Was heißt „meine Schwester“?|my sister|my brother;my mum;my friend|My heißt mein oder meine.
+Was heißt „I love you“?|Ich hab dich lieb.|Ich sehe dich.;Ich suche dich.;Ich höre dich.|Statt love malen viele einfach ein Herz.
+Was heißt „ich“?|I|you;we;she|Das I schreibt man immer groß, auch mitten im Satz.
+Was heißt „Ich mag Pizza“?|I like pizza.|I am a pizza.;I see a pizza.;I make a pizza.|Mit I like sagst du, was du magst.
+Was heißt „Stand up“?|Steh auf!|Setz dich!;Komm her!;Sei leise!|Setz dich heißt: Sit down.
+Im Garten sind „two cats“. Was siehst du?|zwei Katzen|eine Katze;zwei Hunde;drei Katzen|Bei mehreren kommt ein s dazu: one cat, two cats.
+Welches Tier macht auf Englisch „oink“?|das Schwein|die Katze;der Hund;das Pferd|Auf Deutsch sagt man: Es grunzt.
+Was reimt sich auf „cat“?|hat|dog;sun;milk|Hat heißt Hut. Auch bat reimt sich, die Fledermaus.
+Du bist satt und willst nichts mehr. Was sagst du?|No, thank you.|Yes, please.;Good night.;I’m hungry.|Das ist höflicher als nur No.
+Du möchtest einen Keks. Was sagst du?|A biscuit, please.|A book, please.;I’m a biscuit.;Goodbye, biscuit.|Biscuit spricht man etwa so: Biskit.
+Was heißt „Good luck“?|Viel Glück!|Gute Nacht!;Guten Morgen!;Gute Reise!|Luck klingt fast wie Lack und heißt Glück.
+Du bist sechs. Wie sagst du das auf Englisch?|I’m six.|I’m sick.;I see six.;It’s six.|Sick klingt fast gleich und heißt krank.
+# 2
+What’s your name? Was antwortest du?|My name is Mia.|I’m fine.;I’m eight.;Goodbye.|What’s your name heißt: Wie heißt du?
+How are you? Was antwortest du?|I’m fine.|I’m eight.;It’s blue.;My name is Ben.|How are you heißt: Wie geht es dir?
+How old are you? Was antwortest du?|I’m eight.|I’m fine.;It’s a dog.;Good night.|How old are you heißt: Wie alt bist du?
+What colour is the sun?|yellow|green;black;purple|Die Sonne malt man gelb.
+What does the cat say?|meow|woof;moo;quack|Die Kuh sagt auf Englisch moo.
+Do you like ice cream? Was passt?|Yes, I do.|Yes, I am.;I'm eight.;It's a cat.|Auf Do you antwortet man mit do.
+What's this? 🍎|It's an apple.|It's a dog.;It's a ball.;I'm an apple.|Vor a, e, i, o, u sagt man an statt a.
+Where is the cat? 🐱📦|in the box|in the car;in the tree;on the moon|In heißt in, on heißt auf.
+What day comes after Monday?|Tuesday|Sunday;Friday;Saturday|Monday, Tuesday, Wednesday …
+How many legs does a dog have?|four|two;six;eight|Four heißt vier.
+Where are you from? Was antwortest du?|I’m from Germany.|I’m fine.;I’m ten.;I’m tired.|Where are you from heißt: Woher kommst du?
+What time is it? Was passt?|It’s three o’clock.|It’s blue.;It’s a dog.;It’s my bag.|What time is it heißt: Wie spät ist es?
+What’s your favourite colour? Was passt?|My favourite colour is red.|I have two cats.;I’m eight.;It’s Monday.|Favourite colour heißt Lieblingsfarbe.
+Can you swim? Was passt?|Yes, I can.|Yes, I am.;It’s cold.;I’m fine.|Auf Can you antwortet man mit can.
+What do we see with?|eyes|ears;hands;feet|Eyes sind Augen, ears sind Ohren.
+What do rabbits like to eat?|carrots|cars;shoes;books|Carrots sind Karotten.
+Which animal can fly?|a bird|a dog;a horse;a cow|Can fly heißt: kann fliegen.
+What’s the weather like? 🌧️|It’s raining.|It’s sunny.;It’s snowing.;It’s hot.|Rain heißt Regen.
+How many days are in a week?|seven|five;ten;twelve|Week heißt Woche.
+What do you wear on your feet?|shoes|gloves;a hat;glasses|Zwei Füße sind two feet, ein Fuß ist one foot.
+Where do you live? Was antwortest du?|I live in Berlin.|I like my dog.;It’s five o’clock.;I’m nine years old.|Where do you live heißt: Wo wohnst du?
+Are you tired? Was passt?|Yes, I am.|Yes, I do.;Yes, I can.;Yes, it is.|Tired heißt müde. Auf Are you antwortet man mit I am.
+When is your birthday? Was passt?|It’s in May.|It’s in my bag.;It’s a big cake.;It’s on the table.|When heißt wann, where heißt wo.
+What are you doing? Was passt?|I’m reading a book.|I’m eight years old.;It’s a big book.;Yes, I do.|Die Frage heißt: Was machst du gerade?
+Would you like some tea? Was passt?|Yes, please.|You’re welcome.;It’s Monday.;I’m a cup.|In England trinken viele ihren Tee mit Milch.
+How much is the ice cream? Was passt?|It’s two pounds.|It’s two o’clock.;It’s too hot.;It’s two years old.|In England bezahlt man mit pounds, auf Deutsch Pfund.
+Mix blue and yellow. What colour do you get?|green|red;black;white|Mix heißt mischen. Red und yellow ergeben orange.
+What does a cow drink?|water|milk;tea;juice|Milk kommt von der Kuh. Sie selbst trinkt Wasser.
+Can a pig fly? Was passt?|No, it can’t.|Yes, it can.;Yes, I am.;No, I’m not.|Pigs might fly, sagt man in England, wenn man etwas nicht glaubt.
+What do you call a baby cat?|a kitten|a puppy;a lamb;a chick|A puppy ist ein junger Hund.
+Welches Tier ruft auf Englisch „cock-a-doodle-doo“?|der Hahn|das Schaf;der Hund;die Kuh|Auf Deutsch ruft er: Kikeriki!
+What do you need when it rains?|an umbrella|a spoon;a pillow;a balloon|When it rains heißt: wenn es regnet.
+What is white and cold and falls from the sky?|snow|rain;milk;sand|Falls from the sky heißt: fällt vom Himmel.
+How many wheels has a bike got?|two|one;three;four|Bike ist kurz für bicycle. Bi bedeutet zwei.
+What has got four legs but can’t walk?|a table|a horse;a bird;a ball|Auch a chair passt: Ein Stuhl hat Beine und läuft nicht.
+It’s noon. What time is it?|twelve o’clock|eight o’clock;three o’clock;six o’clock|Noon ist der Mittag, midnight ist die Mitternacht.
+Wie geht es weiter? „Ready, steady, …“|go!|stop!;wait!;bye!|Auf Deutsch: Auf die Plätze, fertig, los!
+Beim Fangen ruft Mia: „You’re it!“ Was heißt das?|Du bist dran!|Du bist toll!;Du bist müde!;Du bist zu laut!|It ist in diesem Spiel das Kind, das fängt.
+Es ist Silvester, Mitternacht. Was rufen alle auf Englisch?|Happy New Year!|Happy birthday!;Good morning!;Merry Christmas!|Das heißt: Ein frohes neues Jahr!
+Abends im Bett hörst du: „Sweet dreams!“ Was heißt das?|Träum süß!|Iss etwas Süßes!;Steh schnell auf!;Putz die Zähne!|Dream heißt Traum.
+# 3
+Was heißt „I can swim“?|Ich kann schwimmen.|Ich mag Fische.;Ich gehe heim.;Ich bin müde.|Can heißt können.
+Was heißt „There are two birds“?|Da sind zwei Vögel.|Ich habe zwei Hunde.;Zwei Vögel schlafen.;Das ist ein Vogel.|There are heißt: Da sind.
+Was heißt „I don’t like milk“?|Ich mag keine Milch.|Ich mag Milch.;Ich trinke Milch.;Ich habe Milch.|Don’t macht den Satz verneint.
+Welches Wort fehlt? She ___ a dog.|has|have;am;are|I have, you have, she has.
+Welches Wort fehlt? They ___ happy.|are|is;am;be|I am, she is, they are.
+Was ist die Mehrzahl von „mouse“?|mice|mouses;mouse;mices|Mice ist eine besondere Form.
+Welches Wort fehlt? I ___ like spiders.|don’t|isn’t;aren’t;am|Don’t verneint den Satz.
+Was heißt „yesterday“?|gestern|heute;morgen;immer|Today heißt heute, tomorrow heißt morgen.
+Was heißt „The book is under the table“?|Das Buch ist unter dem Tisch.|Das Buch ist auf dem Tisch.;Der Tisch ist im Buch.;Das Buch ist neben dem Tisch.|Under heißt unter.
+Welches Wort ist ein Gegenteil von „big“?|small|tall;fast;long|Big heißt groß, small heißt klein.
+Was heißt „Can you help me“?|Kannst du mir helfen?|Kann ich dir helfen?;Hilfst du gern?;Wo ist mein Heft?|Help heißt helfen.
+Welches Wort fehlt? He ___ football every day.|plays|play;playing;player|Bei he, she und it kommt ein s an das Verb.
+Welches Wort fehlt? I am ___ a book now.|reading|read;reads;reader|Was gerade passiert, bekommt am Ende ing.
+Wie heißt „go“ in der Vergangenheit?|went|goed;going;goes|Yesterday I went to school.
+Was ist die Mehrzahl von „child“?|children|childs;childes;childrens|Children ist eine besondere Form.
+Welches Wort fehlt? This is my sister. ___ name is Lea.|Her|His;Its;He|Her gehört zu she, his gehört zu he.
+Was heißt „Have you got a pet“?|Hast du ein Haustier?|Magst du Tiere?;Wo ist dein Hund?;Hast du ein Fahrrad?|Pet heißt Haustier.
+Welches Wort ist ein Gegenteil von „hot“?|cold|warm;dry;sunny|Hot heißt heiß, cold heißt kalt.
+Was heißt „between“?|zwischen|unter;hinter;neben|Behind heißt hinter, next to heißt neben.
+Welches Wort fehlt? There ___ three apples on the table.|are|is;am;be|Bei mehreren Dingen sagt man there are.
+Was heißt „I’m looking for my key“?|Ich suche meinen Schlüssel.|Ich sehe deinen Schlüssel.;Ich habe einen Schlüssel.;Ich mache die Tür auf.|Look for heißt suchen.
+Welches Wort fehlt? ___ you like a biscuit?|Would|Is;Has;Does|Der Satz heißt: Möchtest du einen Keks?
+Welches Wort fehlt? My birthday is ___ July.|in|on;at;to|Vor Monaten steht in, vor Wochentagen steht on.
+Welches Wort fehlt? I get up ___ seven o’clock.|at|in;on;to|Vor einer Uhrzeit steht at. Get up heißt aufstehen.
+Welches Wort fehlt? He is taller ___ his brother.|than|as;from;like|Taller than heißt: größer als.
+Was heißt „in front of the house“?|vor dem Haus|hinter dem Haus;neben dem Haus;in dem Haus|Behind the house heißt: hinter dem Haus.
+Was heißt „wer“?|who|where;when;why|Leicht zu verwechseln: Where heißt wo!
+Was ist die Mehrzahl von „tooth“?|teeth|tooths;toothes;teeths|Genauso geht es mit foot: one foot, two feet.
+Was ist die Mehrzahl von „sheep“?|sheep|sheeps;sheepes;shoop|Nur die Zahl verrät, wie viele es sind: one sheep, ten sheep.
+Wie heißt „see“ in der Vergangenheit?|saw|seed;sees;seeing|I saw a fox heißt: Ich sah einen Fuchs. A saw ist aber auch eine Säge.
+Wie heißt „play“ in der Vergangenheit?|played|plays;playing;player|Viele Verben bekommen einfach ed ans Ende.
+Welches Wort ist das Gegenteil von „always“?|never|often;soon;today|Always heißt immer, never heißt nie.
+Welches Wort ist das Gegenteil von „full“?|empty|heavy;new;round|Full heißt voll, empty heißt leer.
+Was heißt „It’s raining cats and dogs“?|Es regnet sehr stark.|Es regnet nur ein wenig.;Die Tiere werden nass.;Hunde jagen Katzen.|Auf Deutsch sagt man: Es gießt wie aus Eimern.
+Was heißt „half past three“?|halb vier|halb drei;Viertel nach drei;Viertel vor drei|Gemeint ist: eine halbe Stunde nach drei.
+Wie nennt man ein Handy in England?|mobile phone|handy;hand phone;small phone|Das englische Wort handy heißt praktisch.
+Was heißt „become“?|werden|bekommen;kommen;behalten|Es klingt wie bekommen, aber das heißt auf Englisch get.
+Emma has got two cats, a dog and a fish. How many pets has she got?|four|two;three;five|Pets sind Haustiere. Has got heißt: hat.
+Mia is faster than Ben, and Ben is faster than Tom. Who is the fastest?|Mia|Ben;Tom;nobody|Fast, faster, fastest heißt: schnell, schneller, am schnellsten.
+Wer ist das? My mum’s sister is my …|aunt|grandma;cousin;daughter|Aunt heißt Tante, uncle heißt Onkel.
+In der Londoner U-Bahn hörst du: „Mind the gap!“ Was heißt das?|Achte auf die Lücke!|Alle bitte einsteigen!;Fahrkarten, bitte!;Nicht so laut!|Gemeint ist die Lücke zwischen Zug und Bahnsteig.

@@ -1,4 +1,4 @@
-import { isSpeaking, watchSpeaking } from '../audio/player';
+import { beforeSpeaking, isSpeaking, watchSpeaking } from '../audio/player';
 import { GAME_SOUND } from '../utils/soundManager';
 import type { FromWorker, Task, ToWorker } from './messages';
 import { hearsMenu, PARTS } from './store';
@@ -56,19 +56,21 @@ let engine: Promise<void> | null = null;
 let sleep = 0;
 let stream: MediaStream | null = null;
 let context: AudioContext | null = null;
+let node: AudioWorkletNode | null = null;
 
 const send = (message: ToWorker, transfer: Transferable[] = []) => worker?.postMessage(message, transfer);
 
 /** After a tone it takes a moment until the room is quiet again */
 const TONE = 700;
 let tone = 0;
-const isQuiet = () => !isSpeaking() && !tone;
+/** The microphone is closed while the app speaks, see `letGo` */
+let away = false;
+const isQuiet = () => !isSpeaking() && !tone && !away;
 const sendTask = () => {
     if (state.phase !== 'on') return;
-    update({ paused: isSpeaking(), hearing: false });
+    update({ paused: isSpeaking() || away, hearing: false });
     send({ type: 'task', id: taskId, task: isQuiet() ? task() : null });
 };
-watchSpeaking(sendTask);
 window.addEventListener(GAME_SOUND, () => {
     clearTimeout(tone);
     tone = window.setTimeout(() => { tone = 0; sendTask(); }, TONE);
@@ -89,6 +91,62 @@ const keepLight = async () => {
         if (mine === run) light = got; else void got.release();
     } catch { /* not every browser can do that */ }
 };
+
+/** Safari lets a page say what its sound is for */
+const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+const soundIsFor = (type: 'auto' | 'playback') => { if (session && session.type !== type) session.type = type; };
+const openMicrophone = () => {
+    soundIsFor('auto');
+    return navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+};
+const close = (sound: MediaStream | null) => sound?.getTracks().forEach(t => { t.onended = null; t.stop(); });
+
+/**
+ * Phones and tablets treat an open microphone like a phone call: whatever is played meanwhile gets much quieter, even at full volume.
+ * There the microphone closes while the app speaks and comes back after the last word.
+ */
+const LETS_GO = session !== undefined || matchMedia('(pointer: coarse)').matches;
+/** How long the change takes, and the pause before it comes back: another text may follow (ms) */
+const CHANGE = 350, COME_BACK = 250;
+let coming = 0;
+const letGo = () => {
+    away = true;
+    close(stream);
+    stream = null;
+    // As long as this runs, some phones do not leave the call
+    void context?.suspend().catch(() => {});
+    soundIsFor('playback');
+};
+const comeBack = async (evenNow = false) => {
+    const mine = run;
+    try {
+        const sound = await openMicrophone();
+        // Switched off meanwhile, or the app speaks again
+        if (mine !== run || !away || (isSpeaking() && !evenNow)) { close(sound); return false; }
+        away = false;
+        hold(sound);
+        context!.createMediaStreamSource(sound).connect(node!);
+        void context!.resume().catch(() => {});
+        sendTask();
+        return true;
+    } catch (e) {
+        if (mine === run) giveUp(e);
+        return false;
+    }
+};
+beforeSpeaking({
+    letGo: () => {
+        if (!LETS_GO || !stream) return 0;
+        letGo();
+        return CHANGE;
+    },
+    comeBack: () => comeBack(true),
+});
+watchSpeaking(() => {
+    clearTimeout(coming);
+    if (away && !isSpeaking() && state.phase === 'on') coming = window.setTimeout(comeBack, COME_BACK);
+    sendTask();
+});
 
 const closeEngine = () => { worker?.terminate(); worker = null; engine = null; };
 const startEngine = () => engine ??= new Promise<void>((ready, failed) => {
@@ -114,10 +172,13 @@ const startEngine = () => engine ??= new Promise<void>((ready, failed) => {
 const stop = (problem: Problem | null = null) => {
     run += 1;
     clearTimeout(lonely);
-    stream?.getTracks().forEach(t => { t.onended = null; t.stop(); });
+    clearTimeout(coming);
+    close(stream);
     stream = null;
+    away = false;
+    soundIsFor('auto');
     void context?.close().catch(() => {});
-    context = null;
+    context = node = null;
     void light?.release().catch(() => {});
     light = null;
     send({ type: 'task', id: 0, task: null });
@@ -126,39 +187,46 @@ const stop = (problem: Problem | null = null) => {
     update({ phase: 'off', problem, hearing: false, paused: false, spoken: false });
 };
 
+const hold = (sound: MediaStream) => {
+    stream = sound;
+    sound.getAudioTracks()[0].onended = () => stop('missing');
+};
+const giveUp = (e: unknown) => {
+    const name = e instanceof DOMException ? e.name : '';
+    stop(name === 'NotAllowedError' || name === 'SecurityError' ? 'blocked' : name === 'NotFoundError' || name === 'NotReadableError' ? 'missing' : 'broken');
+    if (!name) closeEngine();
+    unwanted = true;
+};
+
 const start = async () => {
     const mine = ++run;
     clearTimeout(sleep);
     update({ phase: 'starting', problem: null });
     try {
-        const sound = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-        if (mine !== run) { sound.getTracks().forEach(t => t.stop()); return; }
-        stream = sound;
-        sound.getAudioTracks()[0].onended = () => stop('missing');
+        const sound = await openMicrophone();
+        if (mine !== run) { close(sound); return; }
+        hold(sound);
+        if (LETS_GO && isSpeaking()) letGo();
         const audio = context = new AudioContext();
         // Some browsers wait here for the first touch of the page
         const runs = Promise.race([audio.resume().then(() => true), new Promise<boolean>(ok => setTimeout(ok, 3000, false))]);
         await Promise.all([startEngine(), audio.audioWorklet.addModule(PARTS.worklet), runs]);
         if (mine !== run) return;
         if (!await runs) { stop(); asleep = true; return; }
-        const node = new AudioWorkletNode(audio, 'microphone', { channelCount: 1, channelCountMode: 'explicit', numberOfOutputs: 1 });
+        node = new AudioWorkletNode(audio, 'microphone', { channelCount: 1, channelCountMode: 'explicit', numberOfOutputs: 1 });
         const { port1, port2 } = new MessageChannel();
         node.port.postMessage(port1, [port1]);
         send({ type: 'microphone', port: port2, rate: audio.sampleRate }, [port2]);
-        audio.createMediaStreamSource(sound).connect(node);
         // Without this some browsers do not run it. It gives out silence.
         node.connect(audio.destination);
+        if (stream) audio.createMediaStreamSource(stream).connect(node);
         update({ phase: 'on' });
         stayAwake();
         void keepLight();
         sendTask();
-    } catch (e) {
-        if (mine !== run) return;
-        const name = e instanceof DOMException ? e.name : '';
-        stop(name === 'NotAllowedError' || name === 'SecurityError' ? 'blocked' : name === 'NotFoundError' || name === 'NotReadableError' ? 'missing' : 'broken');
-        if (!name) closeEngine();
-        unwanted = true;
-    }
+        // The app spoke while everything was getting ready
+        if (away && !isSpeaking()) void comeBack();
+    } catch (e) { if (mine === run) giveUp(e); }
 };
 
 export const switchOn = () => { unwanted = false; if (state.phase === 'off') void start(); };

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Volume2, VolumeX } from 'lucide-react';
 import GameHeader from '../components/ui/GameHeader';
@@ -10,8 +10,11 @@ import { speakGerman } from '../utils/germanSpeech';
 import { turnPage } from '../utils/turnPage';
 import { stopSpeech } from '../audio/player';
 import QuizStage from './QuizStage';
+import { loadTextHelp } from './loadSet';
+import { toQuestion } from './sets';
 import { TEXTS, type ReadingText } from './texte';
 import { picture } from '../data/pictures';
+import { useTranslation } from '../i18n/language';
 import { Hint, TranslateButton } from '../i18n/Translation';
 
 const doneTexts = () => (loadProgress().textsRead as string[] | undefined) ?? [];
@@ -51,6 +54,14 @@ const Reader = ({ text }: { text: ReadingText }) => {
     const [peek, setPeek] = useState(false);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
+    const { lang } = useTranslation();
+    const [help, setHelp] = useState<string[]>([]);
+    useEffect(() => {
+        let here = true;
+        void loadTextHelp(lang).then(all => { if (here) setHelp(all.slice(TEXTS.slice(0, TEXTS.indexOf(text)).flatMap(t => t.questions).length)); });
+        return () => { here = false; };
+    }, [text, lang]);
+    const questions = useMemo(() => text.questions.map((line, i) => toQuestion(line, help[i])), [text, help]);
 
     const listen = () => {
         if (speaking) { stopSpeech(); return; }
@@ -60,7 +71,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
     const toQuestions = () => { stopSpeech(); turnPage(page.current); setIndex(0); };
     const next = () => {
         setPeek(false);
-        if (index + 1 < text.questions.length) { setIndex(index + 1); return; }
+        if (index + 1 < questions.length) { setIndex(index + 1); return; }
         const done = doneTexts(), first = !done.includes(text.id);
         // New texts are worth more, reading one again still counts
         const xp = first ? 15 + text.level * 5 : 10;
@@ -73,7 +84,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
 
     return (
         <div className="play" data-subject="reading">
-            <GameHeader title={text.title} onBack={() => navigate('/texte')} {...(index >= 0 ? { step: index + 1, total: text.questions.length } : {})} />
+            <GameHeader title={text.title} onBack={() => navigate('/texte')} {...(index >= 0 ? { step: index + 1, total: questions.length } : {})} />
             {index < 0 ? <>
                 <VoiceMenu top ask="Sag „Vorlesen“ oder „Fragen“." choices={[{ name: 'Zu den Fragen', say: ['fragen', 'weiter'], go: toQuestions }, { name: 'Vorlesen', say: ['lies vor', 'lies mir vor', 'bitte vorlesen'], go: listen }]} />
                 {body}
@@ -84,7 +95,7 @@ const Reader = ({ text }: { text: ReadingText }) => {
             </> : <>
                 <button type="button" className="btn text-peek" aria-expanded={peek} onClick={() => setPeek(!peek)}>{peek ? 'Text zuklappen' : 'Im Text nachlesen'}</button>
                 {peek && body}
-                <QuizStage key={index} question={text.questions[index]} onDone={next} />
+                <QuizStage key={index} question={questions[index]} onDone={next} />
             </>}
             <RewardCelebration voice show={showReward} reward={reward} onClose={() => navigate('/texte')} onBack={() => navigate('/texte')} />
         </div>

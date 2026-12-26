@@ -76,4 +76,6 @@ woolhouse teahouse post bath music flight atelier greenhouse circus clocktower w
 ☁️ 🍭 💎 🐝 🕊️ 🌟 🌙 🧸 🚀 🛸
 🧀 🌻 🥨 🪷 🪁 📚 🍦 🌿 🎐 ⚓ 🔭 🎉 🧶 🫖 💌 🪣 🥁 🦴 🎨 🌵 🍌 ⏰ 🍿 🪄
 beanie hearts pilot rainbow horn wings
+mixLevel laenderLevel frueherLevel maerchenLevel essenLevel berufeLevel sportLevel
+mixGamesCount laenderGamesCount frueherGamesCount maerchenGamesCount essenGamesCount berufeGamesCount sportGamesCount
 `.trim().split(/\s+/);

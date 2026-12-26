@@ -90,6 +90,12 @@
   .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .ask-bubble { margin: 0; padding: 22px 30px 24px; text-align: center; } .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .ask-bubble::before { left: calc(50% - 12px); bottom: -9px; width: 24px; height: 24px; transform: rotate(-45deg); }
   .play-stage > .ask:has(+ :is(.choices, .order-tiles, .pairs)) .play-q { font-size: 1.75rem; }
 }
+/* The translation makes the bubble higher: on a tablet held sideways Foxi gives it room */
+@media (min-width: 900px) and (min-height: 481px) and (max-height: 780px) and (orientation: landscape) {
+  .quiz-stage.play-stage > .ask:has(.tr-btn):has(+ .choices) { gap: 16px; }
+  .quiz-stage.play-stage > .ask:has(.tr-btn):has(+ .choices) :is(.ask-foxi, .critter) { width: min(200px, 26dvh); }
+  .quiz-stage.play-stage > .ask:has(.tr-btn[aria-expanded='true']):has(+ .choices) :is(.ask-foxi, .critter) { width: 19dvh; }
+}
 /* A phone held sideways has little height: smaller header and Foxi */
 @media (min-width: 640px) and (max-height: 480px) {
   .play { gap: 8px; padding-top: 8px; padding-bottom: 10px; } .gh-tools { margin-top: 4px; }

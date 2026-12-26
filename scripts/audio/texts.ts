@@ -1,7 +1,9 @@
 // Lists every text the app reads aloud, as JSON on stdout. Run by record.py, take.py and list.py.
 import { audioId } from '../../src/audio/id';
 import { TEXTS } from '../../src/quiz/texte';
+import { thinking } from '../../src/quiz/logik';
 import { QUIZZES } from '../../src/quiz/registry';
+import { setTasks } from '../quiz/all';
 import { storyTexts } from '../../src/quiz/math';
 import { inWords } from '../../src/utils/numberWords';
 import { PLACES, STORIES } from '../../src/world/places';
@@ -47,12 +49,16 @@ for (let h = 0; h < 24; h++) {
 add('clock', 'de', ['Stelle die Uhr auf 24 Uhr', 'Super! 24 Uhr zeigt auf die 12.']);
 for (let h = 1; h <= 12; h++) add('clock', 'de', [`Richtig! ${h} Uhr und ${h + 12} Uhr.`]);
 
-for (const [id, make] of Object.entries(QUIZZES)) for (const level of [1, 2, 3]) for (let i = 0; i < 12000; i++) {
+for (const [id, make] of Object.entries({ ...QUIZZES, logik: thinking })) for (const level of [1, 2, 3]) for (let i = 0; i < 12000; i++) {
     const q = make(level);
+    add('questions', 'de', [q.q]);
+    if (q.say) add(`quiz ${id}`, 'de', [q.say]);
+}
+for (const [id, q] of setTasks) {
     add(id === 'englisch-reden' ? 'questions about English' : 'questions', 'de', [q.q], { english: id === 'englisch-reden' });
     if (q.say) add(`quiz ${id}`, q.lang === 'en-GB' ? 'en' : 'de', [q.say]);
 }
-add('questions', 'de', TEXTS.flatMap(t => t.questions.map(q => q.q)));
+add('questions', 'de', TEXTS.flatMap(t => t.questions.map(line => line.split('|')[0])));
 add('quiz sachaufgaben', 'de', storyTexts());
 add('quiz zahlwoerter', 'de', Array.from({ length: 1000 }, (_, n) => inWords(n)));
 

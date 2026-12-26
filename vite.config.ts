@@ -68,7 +68,8 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'languages',
-              expiration: { maxEntries: 12 },
+              // All texts of one language are about 20 files
+              expiration: { maxEntries: 80 },
               cacheableResponse: { statuses: [200] }
             }
           },
@@ -97,7 +98,10 @@ export default () => null`, { headers: { 'Content-Type': style ? 'text/css' : 't
         // The libraries change rarely: in a file of their own they stay cached when the app is updated
         manualChunks: id => (/node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id) ? 'react' : undefined),
         // Translations get a name of their own, so that the offline list above can leave them out
-        chunkFileNames: chunk => /[\\/]i18n[\\/]texts[\\/](?!de\.|ui\.)/.test(chunk.facadeModuleId ?? '') ? 'assets/lang-[name]-[hash].js' : 'assets/[name]-[hash].js'
+        chunkFileNames: ({ facadeModuleId: file }) => {
+          const set = /[\\/]quiz[\\/]sets[\\/](\w\w)[\\/]/.exec(file ?? '')
+          return set ? `assets/lang-${set[1]}-[name]-[hash].js` : /[\\/]i18n[\\/]texts[\\/](?!de\.|ui\.)/.test(file ?? '') ? 'assets/lang-[name]-[hash].js' : 'assets/[name]-[hash].js'
+        }
       }
     }
   }

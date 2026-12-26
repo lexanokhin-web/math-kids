@@ -1,6 +1,7 @@
 import { toProfile, useGameStore } from '../mate/store/useGameStore';
 import type { PlayerProfile } from '../mate/data/types';
 import { ISLAND_PIC, loadWorld, saveWorld, toList, toWorld, type World } from '../world/state';
+import { putTasks, takeTasks } from '../quiz/memory';
 import { pack, unpack } from './packed';
 import { session } from './storageGuard';
 import { dayKey, getEmptyProgress, loadProgress, resetProgress, saveProgress, toProgress, type Progress } from './progressStore';
@@ -63,9 +64,9 @@ export const readSaveGame = (text: string): SaveGame | null => {
     }
 };
 
-const UNDO = 'mathkids_undo';
+const UNDO = 'mathkids_undo', UNDO_TASKS = 'mathkids_undo_tasks';
 /** Until the tab is closed, a wrong tap can be taken back */
-const keepUndo = () => session.set(UNDO, JSON.stringify(takeSaveGame()));
+const keepUndo = () => { session.set(UNDO, JSON.stringify(takeSaveGame())); session.set(UNDO_TASKS, takeTasks()); };
 const write = (game: SaveGame) => {
     saveProgress(game.progress);
     saveWorld(game.world);
@@ -88,13 +89,14 @@ export const startOver = () => {
     resetProgress();
     useGameStore.getState().resetProfile();
     localStorage.removeItem('mathkids_last_game');
+    putTasks('');
 };
 
 export const canUndo = () => session.get(UNDO) !== null;
 export const undo = () => {
     const game = readSaveGame(session.get(UNDO) ?? '');
     session.remove(UNDO);
-    if (game) write(game);
+    if (game) { write(game); putTasks(session.get(UNDO_TASKS) ?? ''); }
 };
 
 /* A save game as part of a link. What follows the # stays in the browser and is never sent to a server. */

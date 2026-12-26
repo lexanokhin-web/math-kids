@@ -1,0 +1,126 @@
+# 1
+Güneş nedir?|bir yıldız|bir uydu;bir bulut;bir lamba|O bize en yakın yıldızdır.
+Hangi gezegende yaşıyoruz?|Dünya|Mars;Venüs;Jüpiter|Yukarıdan mavi görünür.
+Gece gökyüzünde ne görürsün?|yıldız|solucan;güneş;balık|Gündüz de oradadırlar ama çok sönük kalırlar.
+Astronot ne giyer?|uzay giysisi|bornoz;kürk;mayo|Giysi ona hava verir ve onu korur.
+Uzaya neyle uçulur?|roketle|bisikletle;balonla;gemiyle|Roketler bütün uçaklardan hızlıdır.
+Dünya’nın çevresinde ne döner?|Ay|Satürn;Mars;Jüpiter|Bir tur yaklaşık dört hafta sürer.
+Dünya hangi şekildedir?|neredeyse bir küre|bir küp;bir disk;bir üçgen|Kutuplarda biraz daha basıktır.
+Güneşi ne zaman görürsün?|gündüz|gece yarısı;yalnız kışın;hiçbir zaman|Geceleri Dünya’nın öbür tarafını aydınlatır.
+Ay bazen neye benzer?|bir orağa|bir kareye;bir yıldıza;bir ağaca|Biz hep yalnız aydınlanan bölümünü görürüz.
+Hiçbir zaman doğrudan neye bakmamalısın?|güneşe|aya;yıldızlara;bulutlara|Işığı gözlerine zarar verebilir.
+Ay neyle daha büyük görünür?|teleskopla|büyüteçle;aynayla;el feneriyle|Gözlemevinde çok büyük bir teleskop vardır.
+Gece gökyüzü ne renktir?|siyah|yeşil;turuncu;pembe|Güneş ışığı olmayınca karanlık kalır.
+Gece en parlak ne ışıldar?|Ay|Mars;bulut;gökkuşağı|Işığı Güneş’ten gelir.
+Uzaya uçan insana ne denir?|astronot|dalgıç;kaptan;fırıncı|Rusya’da kozmonot denir.
+Dünya’dan büyük olan nedir?|Güneş|Ay;bir dağ;bir uçak|Güneş’in içine bir milyondan fazla Dünya sığar.
+Dünya’yı ne aydınlatır ve ısıtır?|Güneş|Ay;yağmur;bulutlar|O olmasa Dünya’da hayat olmazdı.
+Kalkışta roketin altından ne çıkar?|ateş|su;konfeti;kar|Sıcak gazlar roketi yukarı iter.
+Astronotlar Ay’da nasıl ilerler?|büyük sıçramalarla|kayakla;patenle;trenle|Orada Dünya’dakinden çok daha hafiftirler.
+Takımyıldız nedir?|birlikte bir şekil oluşturan yıldızlar|bir yıldızın fotoğrafı;yüzü olan çizilmiş bir ay;çok küçük bir yıldız|Büyük Kepçe çok iyi bilinir.
+Ay’ın yüzeyi neyden oluşur?|toz ve taştan|sarı peynirden;ılık sudan;yeşil ottan|Tozun içinde bugün bile ayak izleri görülür.
+Gece en çok yıldızı nerede görürsün?|şehirden uzakta|şehrin ortasında;sokak lambasının altında;aydınlık odada|Şehirde gece o kadar aydınlıktır ki birçok yıldız görünmez.
+Gündüz üstümüzde kaç güneş parlar?|1|2;5;10|Geceki yıldızlar uzaktaki güneşlerdir.
+Ay’da kim yaşar?|hiç kimse|bir kral;çok sayıda inek;Paskalya Tavşanı|Aydaki adam yalnız masallarda vardır.
+Uzayda bir kaşığı elinden bırakıyorsun. Ne yapar?|havada süzülür|yere düşer;kırılır;dans etmeye başlar|Uzay istasyonunda neredeyse her şey süzülür.
+Gerçek bir yıldız hangi şekildedir?|top gibi yuvarlak|sivri köşeli;tabak gibi düz;ev gibi köşeli|Yalnız resimlerde ona sivri köşeler çizeriz.
+Güneş akşam ne yapar?|batar|söner;soğur;durur|Aslında yalnızca Dünya dönmeye devam eder.
+Roket kalkmadan önce nasıl sayılır?|geriye doğru|ileriye doğru;karışık;hiç sayılmaz|Üç, iki, bir, sıfır! Buna geri sayım denir.
+İnsanlar uzayda nerede yürüdü?|Ay’da|Güneş’te;Mars’ta;bir yıldızda|Oraya uçuş yaklaşık üç gün sürer.
+Masallarda hangi hayvan aya ulur?|kurt|inek;tavşan;tavuk|Aslında böylece sürüsünü çağırır.
+Uzayda astronotlar yemeği neyden yer?|paketlerden|tencerelerden;kovalardan;ayakkabılardan|Tabaktaki yemek havaya uçup giderdi.
+Almancada hangi gün adında „Sonne“ (güneş) saklıdır?|Sonntag|Montag;Freitag;Samstag|„Montag“ sözcüğünde de ay (Mond) saklıdır.
+Güneş’e neden kimse uçmaz?|orası çok sıcaktır|orası çok karanlıktır;orası çok ıslaktır;orası çok gürültülüdür|Orada taşlar bile erirdi.
+Bütün yıldızlar sayılabilir mi?|hayır, çok fazladır|evet, on tanedir;evet, yüz tanedir;evet, parmakla|Teleskopsuz birkaç bin yıldız görürsün.
+Yıldız kayınca birçok kişi ne yapar?|dilek tutar|saklanır;yüksek sesle havlar;hızla kaçar|Ağustosta çok sayıda yıldız kayar.
+Astronot dışarıda neden başlık takar?|nefes almak için|uyumak için;yüzmek için;tatlı yemek için|Uzayda hava yoktur.
+Ay’ın yarısı görünüyor. O zaman ona ne denir?|yarım ay|dolunay;yeni ay;kurabiye ay|Yaklaşık bir hafta sonra tam yuvarlak ya da tam karanlık olur.
+Kalkarken roketin sesi nasıldır?|çok yüksek|çok hafif;flüt gibi;kuş gibi|Bu yüzden izleyiciler uzakta durur.
+Astronotlar uzayda nerede uyur?|duvardaki uyku tulumunda|pencerenin yanındaki ranzada;kanepede;küvette|Kendilerini bağlarlar, yoksa oradan oraya süzülürler.
+Dünya yukarıdan mavidir. Bu mavi şey nedir?|deniz|orman;kum;kar|Dünya’da su karadan çok daha fazladır.
+Dışarıda çalışan astronotları ne tutar?|bir halat|bir çit;bir ağaç;bir mıknatıs|Halat olmasa uzaklaşıp gidebilirler.
+Akşam gökyüzü çoğu zaman ne renk olur?|kırmızı|yeşil;kahverengi;beyaz|Buna akşam kızıllığı denir.
+# 2
+Güneş sistemimizde kaç gezegen vardır?|8|5;10;12|En küçüğü Merkür, en büyüğü Jüpiter’dir.
+Hangi gezegenin göze çarpan halkaları vardır?|Satürn|Mars;Dünya;Venüs|Halkalar buz ve kayadan oluşur.
+Hangi gezegene Kızıl Gezegen denir?|Mars|Satürn;Neptün;Dünya|Paslı toz onu kırmızıya boyar.
+Dünya Güneş’in çevresinde bir turu ne kadar sürede atar?|bir yılda|bir günde;bir haftada;bir ayda|Bu sürede dört mevsimi de yaşarız.
+Neden gece olur?|Dünya döner|Güneş söner;Ay onu örter;bulutlar gelir|O sırada öbür tarafta gündüzdür.
+Ay neden parlar?|Güneş onu aydınlatır|yanıyordur;lambaları vardır;bir yıldızdır|Kendi ışığı yoktur.
+En büyük gezegen hangisidir?|Jüpiter|Dünya;Mars;Merkür|İçine binden fazla Dünya sığar.
+Ay’a ilk kim ayak bastı?|Neil Armstrong|Albert Einstein;Kristof Kolomb;Pippi Uzunçorap|Bu 1969 yılında oldu.
+Tamamen yuvarlak görünen aya ne denir?|dolunay|yeni ay;yarım ay;hilal|Yeni ay zamanında onu hiç göremeyiz.
+Hangi gezegen bizim evimizdir?|Güneş’ten üçüncü sıradaki|Güneş’in yanındaki birinci;beşinci;sekizinci ve sonuncu|Dünya’dan önce Merkür ve Venüs gelir.
+Ay’da ne yoktur?|solunacak hava|taş;krater;toz|Bu yüzden astronotların özel giysiye ihtiyacı vardır.
+Dünya kendi çevresinde bir dönüşü ne kadar sürede yapar?|bir günde|bir saatte;bir haftada;bir yılda|Gece ve gündüz bu yüzden olur.
+En küçük gezegen hangisidir?|Merkür|Jüpiter;Dünya;Satürn|Ay’ımızdan yalnızca biraz daha büyüktür.
+Ay’daki krater nedir?|bir çarpmanın açtığı çukur|astronotlar için bir ev;balık dolu bir göl;karanlık bir orman|Uzaydan gelen bir kaya parçası oraya çarpmıştır.
+Merkür, Venüs, … Sırada hangi gezegen gelir?|Dünya|Mars;Jüpiter;Neptün|Ondan sonra Mars gelir.
+Uydu ne yapar?|Dünya’nın çevresinde döner|Güneş’e iner;denizde yüzer;yıldızlara uçar|Hava durumuna ve navigasyona yardım eder.
+Ay neden çok sessizdir?|orada hava yoktur|orada herkes uyur;orası çok soğuktur;orada ses yasaktır|Sesleri duyabilmemiz için hava gerekir.
+Bilim insanları Mars’a gitmeden orada neyle dolaşır?|gezici araçla|traktörle;mopedle;denizaltıyla|Araç Dünya’dan yönetilir ve fotoğraf yollar.
+Astronotlar uzay istasyonunda nasıl su içer?|pipetli bir torbadan|fincandan;musluktan;kovadan|Yoksa su top şeklinde havada süzülürdü.
+Neptün gezegeni ne renktir?|mavi|kırmızı;kahverengi;beyaz|Güneş’ten en uzak gezegendir.
+Uzaya çıkan ilk insan kimdir?|Yuri Gagarin|Neil Armstrong;Albert Einstein;Kristof Kolomb|1961’de Dünya’nın çevresinde bir tur uçtu.
+Astronotlar havada süzülmeyi nerede çalışır?|derin bir su havuzunda|yüksek bir trambolinde;çok uzun bir kaydırakta;oyun parkında|Suyun altında kendilerini neredeyse uzaydaki kadar hafif hissederler.
+1960’ta Dünya’nın çevresinde uçup sağ salim dönen kimdi?|iki köpek|iki fil;iki penguen;iki eşek|Adları Belka ve Strelka’ydı.
+Yıldızlar neden çok küçük görünür?|çok uzaktadırlar|kum gibi küçüktürler;her gece küçülürler;saklanırlar|Birçoğu aslında Güneş’imizden büyüktür.
+ISS uzay istasyonunda ne yoktur?|duş|tuvalet;pencere;bilgisayar|Astronotlar ıslak bezlerle temizlenir.
+Ay’ı gündüz de görebilir misin?|evet, bazen|hayır, asla;yalnız kışın;yalnız büyüteçle|Onu mavi gökyüzünde bir ara.
+Ay’a giden ilk insanlar toprağa ne dikti?|bir bayrak|bir şemsiye;bir çiçek;bir yol levhası|Ay’da rüzgâr esmediği için bir çubuk onu açık tuttu.
+Gündüz yıldızlar nerededir?|hâlâ gökyüzünde|denizin derinliklerinde;bulutların içinde;Ay’da|Gökyüzü çok aydınlık olduğu için onları göremezsin.
+Uzay istasyonunda neden kırıntılı ekmek yoktur?|kırıntılar etrafta uçuşurdu|hemen taş gibi sertleşirdi;orada kimse ekmek sevmez;ekmekler erirdi|Astronotlar neredeyse hiç kırıntı bırakmayan yumuşak yassı ekmek yemeyi seçer.
+Yıldızları ve gezegenleri araştıran kadına ne denir?|astronom|astronot;bahçıvan;kaptan|Astronot uzaya uçar, astronom uzayı gözler.
+Güneş saatinde zamanı ne gösterir?|gölge|yağmur;rüzgâr;su|Hava bulutluyken ve gece okunamaz.
+Astronotlar Ay’da ne bıraktı?|üç araba|üç ev;üç çadır;üç ağaç|Elektrikle çalışırlardı ve bisiklet kadar hızlıydılar.
+Bizde öğle vakti. Yeni Zelanda’daki çocuklar ne yapıyor?|uyuyorlar|kahvaltı ediyorlar;öğle yemeği yiyorlar;okuldalar|Orada o sırada gece olmuştur.
+Roketin ucu neden sivridir?|havayı kolayca yarsın diye|bulutları delsin diye;yolu bulsun diye;garaja sığsın diye|Birçok kuş ve balık da önden incedir.
+Uzay istasyonunda tuvalet nasıl çalışır?|her şeyi havayla içine çeker|çok fazla suyla temizler;yalnızca eski bir kovadır;her şeyi buza çevirir|Yoksa her şey havada uçuşurdu. Iyy!
+Bir dolunaydan öbür dolunaya ne kadar zaman geçer?|yaklaşık bir ay|yaklaşık bir gün;yaklaşık bir hafta;yaklaşık bir yıl|Almancada „Monat“ (ay) sözcüğü bile Ay’dan (Mond) gelir.
+Uzay kapsülünü inişten önce ne yavaşlatır?|paraşütler|şemsiyeler;balonlar;bisiklet frenleri|Bazı kapsüller sonra denize iner.
+Planetaryumda ne görürsün?|yapay bir yıldızlı gökyüzü|büyük kafeslerde gerçek gezegenler;derin havuzlarda balıklar;eski şövalyeler ve kaleler|Orada gündüz de yıldızlara bakabilirsin.
+Bizde en uzun gece hangi aydadır?|aralıkta|martta;haziranda;eylülde|Sonra günler yavaş yavaş yeniden uzar.
+Astronotlar uzayda neden her gün spor yapar?|kasları güçlü kalsın diye|daha hızlı uçabilmek için;ısınmak için;daha iyi duymak için|Süzülürken bacakları hiç ağırlık taşımaz.
+Büyük Kepçe’de kaç parlak yıldız vardır?|7|3;5;12|Uzun saplı bir kepçeye benzer.
+# 3
+Güneş’e en yakın gezegen hangisidir?|Merkür|Venüs;Dünya;Neptün|Orada bir yıl yalnız 88 gün sürer.
+Galaksimizin adı nedir?|Samanyolu|Andromeda;Büyük Kepçe;Kutup Yıldızı|İçinde yüz milyardan fazla yıldız vardır.
+Güneş ışığı Dünya’ya ne kadar sürede ulaşır?|yaklaşık 8 dakikada|1 saniyede;1 günde;1 yılda|Işık saniyede 300 000 kilometre yol alır.
+Güneş tutulmasında ne olur?|Ay Güneş’in önünü kapatır|Güneş söner;Dünya durur;Mars parlar|Bunu izlemek için özel bir koruyucu gözlük gerekir.
+Astronotlar uzay istasyonunda neden süzülür?|Dünya’nın çevresinde sürekli düşerler|orada sert bir rüzgâr eser;giysilerinde kanat vardır;hava kadar hafiftirler|Bu yüzden kendilerini ağırlıksız hissederler.
+Kuzeyde duran yıldızın adı nedir?|Kutup Yıldızı|Sabah Yıldızı;Sirius;Vega|Denizciler onunla yollarını bulurdu.
+Kayan yıldız nedir?|yanıp kül olan bir toz tanesi|düşen bir yıldız;bir uçak;Güneş’in bir parçası|Havanın çok yükseklerinde yanıp yok olur.
+En sıcak gezegen hangisidir?|Venüs|Merkür;Mars;Neptün|Kalın hava tabakası sıcaklığı içeride tutar.
+Gezegenleri yörüngelerinde ne tutar?|Güneş’in çekim kuvveti|uzun görünmez ipler;uzaydaki rüzgâr;Ay’ın ışığı|Buna yerçekimi de denir.
+Kuyruklu yıldız en çok neyden oluşur?|buz ve tozdan|ateşten;odundan;altından|Güneş’e yaklaşınca kuyruğu oluşur.
+Bizde temmuzda neden yazdır?|bizim yarım küre Güneş’e eğiktir|Güneş büyür;Ay daha uzaktadır;Dünya durur|O sırada Avustralya’da kıştır.
+Dünya’nın kaç uydusu vardır?|1|2;3;8|Jüpiter’in 90’dan fazla uydusu vardır.
+Işık yılı ile ne ölçülür?|uzaklık|zaman;parlaklık;sıcaklık|Işık yılı, ışığın bir yılda aldığı yoldur.
+2006’dan beri hangisi artık gezegen sayılmıyor?|Plüton|Merkür;Uranüs;Neptün|Artık ona cüce gezegen denir.
+Seni yerde hangi kuvvet tutar?|yerçekimi kuvveti|rüzgâr gücü;kas gücü;su gücü|Ay’da altı kat daha zayıftır.
+Ay tutulmasında ne olur?|Ay Dünya’nın gölgesine girer|Güneş söner;Ay arkasını döner;bulutlar Ay’ı kapatır|O zaman Ay çoğu kez kızılımsı görünür.
+Hangi gezegenler en çok gazdan oluşur?|Jüpiter ve Satürn|Dünya ve Mars;Merkür ve Venüs;Dünya ve Venüs|Üzerlerinde hiçbir yerde ayakta duramazdın.
+Ay yaklaşık ne kadar uzaktadır?|384 000 kilometre|400 kilometre;1000 kilometre;20 milyon kilometre|Arabayla gitmek beş aydan fazla sürerdi.
+Kara delik nedir?|çok büyük çekim gücü olan bir yer|Ay’ın içinde bir tünel;Dünya’da bir mağara;Güneş’in gölgesi|Oradan ışık bile çıkamaz.
+Mars ile Jüpiter arasında Güneş’in çevresinde ne döner?|birçok asteroit|birçok uydu;birçok yıldız;dokuzuncu bir gezegen|Bunlar büyüklü küçüklü kaya parçalarıdır.
+Dünya yaklaşık kaç yaşındadır?|4,5 milyar|2000;100 000;bir milyon|İnsanlar yalnızca kısa bir süredir var.
+ISS’teki astronotlar bir günde güneşin doğuşunu kaç kez görür?|yaklaşık on altı kez|yalnız bir kez;yaklaşık üç kez;hiç|İstasyon Dünya’nın çevresini yalnız 90 dakikada dolaşır.
+Jüpiter’deki Büyük Kırmızı Leke nedir?|dev bir fırtına|bir lav gölü;derin bir krater;kırmızı yapraklı bir orman|Yüz yıldan çok daha uzun süredir orada esiyor.
+Yıldızlar neden göz kırpar gibi parlar?|havamız sürekli hareket eder|durmadan sönüp yanarlar;çok hızlı dönerler;simden yapılmışlardır|Uzaydan bakınca hiç titremeden parlarlar.
+Hangi gezegen dev bir küvette yüzerdi?|Satürn|Dünya;Mars;Merkür|En çok gazdan oluşur ve aynı miktardaki sudan hafiftir.
+1978’de uzaya uçan ilk Alman kimdir?|Sigmund Jähn|Otto Lilienthal;Carl Benz;Albert Einstein|Yanında küçük bir Kum Adam figürü götürdü.
+Uzayda astronotların boyuna ne olur?|biraz uzar|biraz kısalır;iki katına çıkar;hiç değişmez|Omurgaları gerilir. Dünya’da eski haline döner.
+Mars’ta gün batımı ne renktir?|mavi|kırmızı;yeşil;sarı|Bunu havadaki ince toz yapar. Gezici araçlar bunun fotoğrafını çekti.
+Büyük gözlemevleri neden çoğu zaman yüksek dağlardadır?|orada hava temiz ve durgundur|orada yıldızlar çok daha yakındır;orası güzel sıcaktır;orada Ay hiç görünmez|Ayrıca orada şehir ışıkları rahatsız etmez.
+Bilim insanları Voyager uzay aracıyla uzaya ne gönderdi?|altın bir plak|gümüş bir trompet;tahta bir küre;kalın bir sözlük|Plakta müzik ve 55 dilde selamlar var.
+Jüpiter’in dört uydusunu teleskopla kim keşfetti?|Galileo Galilei|Kristof Kolomb;Neil Armstrong;Johannes Gutenberg|Bu 400 yıldan uzun süre önce İtalya’da oldu.
+Uzay istasyonunda içme suyunun çoğu nereden gelir?|temizlenmiş ter ve idrardan|çok derin bir kuyudan;Ay’dan getirilen erimiş buzdan;yağmur bulutlarından|Bir makine bunlardan tertemiz su yapar.
+Hangi gezegen yan yatmış olarak döner?|Uranüs|Mars;Dünya;Merkür|Güneş’in çevresinde neredeyse top gibi yuvarlanır.
+Ufukta bir gemi neden alttan üste doğru kaybolur?|Dünya yuvarlaktır|gemi yavaşça batar;dalgalar çok yüksektir;hava çok nemlidir|En son yalnız direğin ucunu görürsün.
+1971’de bir astronot Ay’da hangi sporu yaptı?|golf|tenis;futbol;binicilik|İki top hâlâ orada duruyor.
+Hannoverli Caroline Herschel gökyüzünde ne keşfetti?|birkaç kuyruklu yıldız|Samanyolu’nu;ikinci bir ay;birkaç gökkuşağı|Araştırmacı olarak para kazanan ilk kadınlardan biriydi.
+„Ufo“ sözcüğü neyi anlatır?|tanımlanamayan uçan cisim|görünmeyen uçan cisim;uçan ninemiz;olağanüstü tembel su samuru|Çoğu zaman bu bir balon, uçak ya da uydudur.
+Kutup ışıkları neden oluşur?|Güneş’ten gelen parçacıklardan|büyük şehirlerin ışığından;yanan buzdan;kardaki şimşeklerden|Çoğu zaman yeşil parlarlar, daha çok Dünya’nın en kuzeyinde ya da en güneyinde görülürler.
+Hangi gezegene akşam yıldızı da denir?|Venüs|Mars;Satürn;Uranüs|Güneş ve Ay’dan sonra en parlak odur.
+Roket yolda neden bazı parçalarını atar?|hafiflesin diye|daha güzel görünsün diye;yavaşlasın diye;geri dönebilsin diye|Boş tanklara artık ihtiyacı yoktur.
+Yazın Kuzey Kutbu’nda ne olur?|güneş batmaz|bütün gün karanlık kalır;ay durur;çöl gibi sıcak olur|Buna karşılık kışın orası aylarca karanlık kalır.

@@ -1,0 +1,478 @@
+{
+ "Wer ist größer?": {
+  "ru": "Кто выше?",
+  "uk": "Хто вищий?",
+  "en": "Who is taller?",
+  "tr": "Kim daha uzun?",
+  "hy": "Ո՞վ է ավելի բարձրահասակ։"
+ },
+ "Wer ist kleiner?": {
+  "ru": "Кто ниже?",
+  "uk": "Хто нижчий?",
+  "en": "Who is shorter?",
+  "tr": "Kim daha kısa?",
+  "hy": "Ո՞վ է ավելի ցածրահասակ։"
+ },
+ "Wer ist am größten?": {
+  "ru": "Кто самый высокий?",
+  "uk": "Хто найвищий?",
+  "en": "Who is the tallest?",
+  "tr": "En uzun kim?",
+  "hy": "Ո՞վ է ամենաբարձրահասակը։"
+ },
+ "Wer ist am kleinsten?": {
+  "ru": "Кто самый низкий?",
+  "uk": "Хто найнижчий?",
+  "en": "Who is the shortest?",
+  "tr": "En kısa kim?",
+  "hy": "Ո՞վ է ամենացածրահասակը։"
+ },
+ "Wer ist älter?": {
+  "ru": "Кто старше?",
+  "uk": "Хто старший?",
+  "en": "Who is older?",
+  "tr": "Kimin yaşı daha büyük?",
+  "hy": "Ո՞վ է տարիքով ավելի մեծ։"
+ },
+ "Wer ist jünger?": {
+  "ru": "Кто младше?",
+  "uk": "Хто молодший?",
+  "en": "Who is younger?",
+  "tr": "Kimin yaşı daha küçük?",
+  "hy": "Ո՞վ է տարիքով ավելի փոքր։"
+ },
+ "Wer ist am ältesten?": {
+  "ru": "Кто самый старший?",
+  "uk": "Хто найстарший?",
+  "en": "Who is the oldest?",
+  "tr": "Yaşı en büyük olan kim?",
+  "hy": "Ո՞վ է տարիքով ամենամեծը։"
+ },
+ "Wer ist am jüngsten?": {
+  "ru": "Кто самый младший?",
+  "uk": "Хто наймолодший?",
+  "en": "Who is the youngest?",
+  "tr": "Yaşı en küçük olan kim?",
+  "hy": "Ո՞վ է տարիքով ամենափոքրը։"
+ },
+ "Wer ist schneller?": {
+  "ru": "Кто быстрее?",
+  "uk": "Хто швидший?",
+  "en": "Who is faster?",
+  "tr": "Kim daha hızlı?",
+  "hy": "Ո՞վ է ավելի արագ։"
+ },
+ "Wer ist langsamer?": {
+  "ru": "Кто медленнее?",
+  "uk": "Хто повільніший?",
+  "en": "Who is slower?",
+  "tr": "Kim daha yavaş?",
+  "hy": "Ո՞վ է ավելի դանդաղ։"
+ },
+ "Wer ist am schnellsten?": {
+  "ru": "Кто самый быстрый?",
+  "uk": "Хто найшвидший?",
+  "en": "Who is the fastest?",
+  "tr": "En hızlı kim?",
+  "hy": "Ո՞վ է ամենաարագը։"
+ },
+ "Wer ist am langsamsten?": {
+  "ru": "Кто самый медленный?",
+  "uk": "Хто найповільніший?",
+  "en": "Who is the slowest?",
+  "tr": "En yavaş kim?",
+  "hy": "Ո՞վ է ամենադանդաղը։"
+ },
+ "Wer hat mehr Murmeln?": {
+  "ru": "У кого больше шариков?",
+  "uk": "У кого більше кульок?",
+  "en": "Who has more marbles?",
+  "tr": "Kimin daha çok bilyesi var?",
+  "hy": "Ո՞վ ունի ավելի շատ գնդիկ։"
+ },
+ "Wer hat weniger Murmeln?": {
+  "ru": "У кого меньше шариков?",
+  "uk": "У кого менше кульок?",
+  "en": "Who has fewer marbles?",
+  "tr": "Kimin daha az bilyesi var?",
+  "hy": "Ո՞վ ունի ավելի քիչ գնդիկ։"
+ },
+ "Wer hat die meisten Murmeln?": {
+  "ru": "У кого больше всего шариков?",
+  "uk": "У кого найбільше кульок?",
+  "en": "Who has the most marbles?",
+  "tr": "En çok bilye kimde?",
+  "hy": "Ո՞վ ունի ամենաշատ գնդիկը։"
+ },
+ "Wer hat die wenigsten Murmeln?": {
+  "ru": "У кого меньше всего шариков?",
+  "uk": "У кого найменше кульок?",
+  "en": "Who has the fewest marbles?",
+  "tr": "En az bilye kimde?",
+  "hy": "Ո՞վ ունի ամենաքիչ գնդիկը։"
+ },
+ "Wer steht in der Mitte?": {
+  "ru": "Кто посередине?",
+  "uk": "Хто посередині?",
+  "en": "Who is in the middle?",
+  "tr": "Ortada kim var?",
+  "hy": "Ո՞վ է մեջտեղում։"
+ },
+ "{a} ist größer als {b}.": {
+  "ru": "{a} выше, чем {b}.",
+  "uk": "{a} має більший зріст, ніж {b}.",
+  "en": "{a} is taller than {b}.",
+  "tr": "{a} daha uzun, {b} daha kısa.",
+  "hy": "{a} ավելի բարձրահասակ է, քան {b}։"
+ },
+ "{a} ist älter als {b}.": {
+  "ru": "{a} старше, чем {b}.",
+  "uk": "{a} має більше років, ніж {b}.",
+  "en": "{a} is older than {b}.",
+  "tr": "{a} yaşça daha büyük, {b} daha küçük.",
+  "hy": "{a} տարիքով ավելի մեծ է, քան {b}։"
+ },
+ "{a} ist schneller als {b}.": {
+  "ru": "{a} быстрее, чем {b}.",
+  "uk": "{a} бігає швидше, ніж {b}.",
+  "en": "{a} is faster than {b}.",
+  "tr": "{a} daha hızlı, {b} daha yavaş.",
+  "hy": "{a} ավելի արագ է, քան {b}։"
+ },
+ "{a} hat mehr Murmeln als {b}.": {
+  "ru": "У {a} больше шариков, чем у {b}.",
+  "uk": "У {a} більше кульок, ніж у {b}.",
+  "en": "{a} has more marbles than {b}.",
+  "tr": "Bilyeler: {a} daha çok, {b} daha az.",
+  "hy": "{a} ունի ավելի շատ գնդիկ, քան {b}։"
+ },
+ "Wo liegt der Ball?": {
+  "ru": "Где лежит мяч?",
+  "uk": "Де лежить м’яч?",
+  "en": "Where is the ball?",
+  "tr": "Top nerede?",
+  "hy": "Որտե՞ղ է գնդակը։"
+ },
+ "Der Ball liegt nicht {x}.": {
+  "ru": "Мяч лежит не {x}.",
+  "uk": "М’яч лежить не {x}.",
+  "en": "The ball is not {x}.",
+  "tr": "Top {x} değil.",
+  "hy": "Գնդակը {x} չէ։"
+ },
+ "Er liegt auch nicht {x}.": {
+  "ru": "И не {x}.",
+  "uk": "І не {x}.",
+  "en": "It is not {x} either.",
+  "tr": "Ayrıca {x} da değil.",
+  "hy": "Այն նաև {x} չէ։"
+ },
+ "im roten Becher": {
+  "ru": "в красном стаканчике",
+  "uk": "у червоному стаканчику",
+  "en": "in the red cup",
+  "tr": "kırmızı bardakta",
+  "hy": "կարմիր բաժակում"
+ },
+ "im blauen Becher": {
+  "ru": "в синем стаканчике",
+  "uk": "у синьому стаканчику",
+  "en": "in the blue cup",
+  "tr": "mavi bardakta",
+  "hy": "կապույտ բաժակում"
+ },
+ "im grünen Becher": {
+  "ru": "в зелёном стаканчике",
+  "uk": "у зеленому стаканчику",
+  "en": "in the green cup",
+  "tr": "yeşil bardakta",
+  "hy": "կանաչ բաժակում"
+ },
+ "im gelben Becher": {
+  "ru": "в жёлтом стаканчике",
+  "uk": "у жовтому стаканчику",
+  "en": "in the yellow cup",
+  "tr": "sarı bardakta",
+  "hy": "դեղին բաժակում"
+ },
+ "{a}, {b} und {c} haben zusammen drei Tiere: {x}, {y} und {z}.": {
+  "ru": "У {a}, {b} и {c} вместе три животных: {x}, {y} и {z}.",
+  "uk": "У {a}, {b} і {c} разом троє тварин: {x}, {y} і {z}.",
+  "en": "{a}, {b} and {c} have three animals together: {x}, {y} and {z}.",
+  "tr": "{a}, {b} ve {c} adlı çocukların üç hayvanı var: {x}, {y} ve {z}.",
+  "hy": "{a}, {b} և {c} միասին ունեն երեք կենդանի՝ {x}, {y} և {z}։"
+ },
+ "{a} hat {x}.": {
+  "ru": "У {a} — {x}.",
+  "uk": "У {a} — {x}.",
+  "en": "{a} has {x}.",
+  "tr": "{a}: {x}.",
+  "hy": "{a} ունի {x}։"
+ },
+ "{a} hat nicht {x}.": {
+  "ru": "У {a} не {x}.",
+  "uk": "У {a} не {x}.",
+  "en": "{a} does not have {x}.",
+  "tr": "{a}: {x} değil.",
+  "hy": "{a} չունի {x}։"
+ },
+ "{a} hat nicht {x} und nicht {y}.": {
+  "ru": "У {a} не {x} и не {y}.",
+  "uk": "У {a} не {x} і не {y}.",
+  "en": "{a} has neither {x} nor {y}.",
+  "tr": "{a}: ne {x} ne {y}.",
+  "hy": "{a} չունի ո՛չ {x}, ո՛չ {y}։"
+ },
+ "Wer hat {x}?": {
+  "ru": "У кого {x}?",
+  "uk": "У кого {x}?",
+  "en": "Who has {x}?",
+  "tr": "Kimde {x} var?",
+  "hy": "Ո՞վ ունի {x}։"
+ },
+ "den Hund": {
+  "ru": "собака",
+  "uk": "собака",
+  "en": "the dog",
+  "tr": "köpek",
+  "hy": "շունը"
+ },
+ "die Katze": {
+  "ru": "кошка",
+  "uk": "кішка",
+  "en": "the cat",
+  "tr": "kedi",
+  "hy": "կատուն"
+ },
+ "den Hasen": {
+  "ru": "кролик",
+  "uk": "кролик",
+  "en": "the rabbit",
+  "tr": "tavşan",
+  "hy": "նապաստակը"
+ },
+ "den Vogel": {
+  "ru": "птица",
+  "uk": "пташка",
+  "en": "the bird",
+  "tr": "kuş",
+  "hy": "թռչունը"
+ },
+ "die Maus": {
+  "ru": "мышка",
+  "uk": "мишка",
+  "en": "the mouse",
+  "tr": "fare",
+  "hy": "մուկը"
+ },
+ "den Fisch": {
+  "ru": "рыбка",
+  "uk": "рибка",
+  "en": "the fish",
+  "tr": "balık",
+  "hy": "ձուկը"
+ },
+ "die Schildkröte": {
+  "ru": "черепаха",
+  "uk": "черепаха",
+  "en": "the turtle",
+  "tr": "kaplumbağa",
+  "hy": "կրիան"
+ },
+ "das Pferd": {
+  "ru": "лошадь",
+  "uk": "кінь",
+  "en": "the horse",
+  "tr": "at",
+  "hy": "ձին"
+ },
+ "Wie heißt meine Zahl?": {
+  "ru": "Какое у меня число?",
+  "uk": "Яке в мене число?",
+  "en": "What is my number?",
+  "tr": "Benim sayım kaç?",
+  "hy": "Ո՞րն է իմ թիվը։"
+ },
+ "Meine Zahl ist größer als {n}.": {
+  "ru": "Моё число больше, чем {n}.",
+  "uk": "Моє число більше, ніж {n}.",
+  "en": "My number is bigger than {n}.",
+  "tr": "Sayım {n} sayısından büyük.",
+  "hy": "Իմ թիվը մեծ է {n} թվից։"
+ },
+ "Sie ist kleiner als {n}.": {
+  "ru": "Оно меньше, чем {n}.",
+  "uk": "Воно менше, ніж {n}.",
+  "en": "It is smaller than {n}.",
+  "tr": "Sayım {n} sayısından küçük.",
+  "hy": "Այն փոքր է {n} թվից։"
+ },
+ "Sie ist gerade.": {
+  "ru": "Оно чётное.",
+  "uk": "Воно парне.",
+  "en": "It is even.",
+  "tr": "Sayım çift.",
+  "hy": "Այն զույգ է։"
+ },
+ "Sie ist ungerade.": {
+  "ru": "Оно нечётное.",
+  "uk": "Воно непарне.",
+  "en": "It is odd.",
+  "tr": "Sayım tek.",
+  "hy": "Այն կենտ է։"
+ },
+ "Sie hat hinten eine Null.": {
+  "ru": "На конце у него ноль.",
+  "uk": "Наприкінці в нього нуль.",
+  "en": "It has a zero at the end.",
+  "tr": "Sonunda sıfır var.",
+  "hy": "Այն վերջանում է զրոյով։"
+ },
+ "{a} steht auf Platz {n}.": {
+  "ru": "{a} на месте номер {n}.",
+  "uk": "{a} на місці номер {n}.",
+  "en": "{a} is in place number {n}.",
+  "tr": "{a} {n}. sırada.",
+  "hy": "{a} կանգնած է {n}-րդ տեղում։"
+ },
+ "Was passt genauso zusammen?": {
+  "ru": "Что подходит друг к другу так же?",
+  "uk": "Що так само пасує одне до одного?",
+  "en": "What goes together in the same way?",
+  "tr": "Aynı şekilde ne birbirine uyar?",
+  "hy": "Ի՞նչն է նույն ձևով իրար համապատասխանում։"
+ },
+ "Ja": {
+  "ru": "да",
+  "uk": "так",
+  "en": "yes",
+  "tr": "evet",
+  "hy": "այո"
+ },
+ "Nein": {
+  "ru": "нет",
+  "uk": "ні",
+  "en": "no",
+  "tr": "hayır",
+  "hy": "ոչ"
+ },
+ "Lies den Satz noch einmal ganz genau.": {
+  "ru": "Прочитай предложение ещё раз очень внимательно.",
+  "uk": "Прочитай речення ще раз дуже уважно.",
+  "en": "Read the sentence again very carefully.",
+  "tr": "Cümleyi bir kez daha çok dikkatli oku.",
+  "hy": "Նախադասությունը մեկ անգամ էլ կարդա շատ ուշադիր։"
+ },
+ "Überlege: Was muss vorher passiert sein?": {
+  "ru": "Подумай: что должно было случиться раньше?",
+  "uk": "Подумай: що мало статися раніше?",
+  "en": "Think: what must have happened before?",
+  "tr": "Düşün: Daha önce ne olmuş olmalı?",
+  "hy": "Մտածի՛ր. ի՞նչ պետք է եղած լինի դրանից առաջ։"
+ },
+ "Überlege zuerst, wie die beiden oberen Wörter zusammengehören.": {
+  "ru": "Сначала подумай, как связаны два верхних слова.",
+  "uk": "Спочатку подумай, як пов’язані два верхні слова.",
+  "en": "First think about how the two words at the top belong together.",
+  "tr": "Önce üstteki iki kelimenin birbiriyle ilgisini düşün.",
+  "hy": "Նախ մտածի՛ր, թե ինչպես են կապված վերևի երկու բառերը։"
+ },
+ "Male dir die drei Kinder der Reihe nach auf.": {
+  "ru": "Нарисуй троих детей по порядку.",
+  "uk": "Намалюй трьох дітей по порядку.",
+  "en": "Draw the three children in order.",
+  "tr": "Üç çocuğu sırayla çiz.",
+  "hy": "Նկարի՛ր երեք երեխաներին հերթականությամբ։"
+ },
+ "Streiche weg, was nicht sein kann.": {
+  "ru": "Вычеркни то, чего не может быть.",
+  "uk": "Викресли те, чого не може бути.",
+  "en": "Cross out what cannot be.",
+  "tr": "Olamayacakları ele.",
+  "hy": "Ջնջի՛ր այն, ինչ չի կարող լինել։"
+ },
+ "Male für jedes Kind einen Punkt in eine Reihe.": {
+  "ru": "Нарисуй в ряд по точке для каждого ребёнка.",
+  "uk": "Намалюй у ряд по крапці для кожної дитини.",
+  "en": "Draw one dot in a row for each child.",
+  "tr": "Her çocuk için yan yana bir nokta çiz.",
+  "hy": "Յուրաքանչյուր երեխայի համար շարքում մեկ կետ նկարի՛ր։"
+ },
+ "Du schaffst das! Lies noch einmal in Ruhe.": {
+  "ru": "У тебя получится! Прочитай ещё раз спокойно.",
+  "uk": "У тебе вийде! Прочитай ще раз спокійно.",
+  "en": "You can do it! Read it again calmly.",
+  "tr": "Başarabilirsin! Sakince bir daha oku.",
+  "hy": "Քեզ կհաջողվի։ Մեկ անգամ էլ հանգիստ կարդա։"
+ },
+ "Fast! Probier es noch einmal.": {
+  "ru": "Почти! Попробуй ещё раз.",
+  "uk": "Майже! Спробуй ще раз.",
+  "en": "Almost! Try again.",
+  "tr": "Neredeyse! Bir daha dene.",
+  "hy": "Գրեթե։ Փորձի՛ր ևս մեկ անգամ։"
+ },
+ "Schau noch mal genau hin.": {
+  "ru": "Посмотри ещё раз внимательно.",
+  "uk": "Подивись ще раз уважно.",
+  "en": "Take another close look.",
+  "tr": "Bir kez daha dikkatlice bak.",
+  "hy": "Մեկ անգամ էլ ուշադիր նայի՛ր։"
+ },
+ "Nicht schlimm. Noch ein Versuch!": {
+  "ru": "Ничего страшного. Попробуй ещё!",
+  "uk": "Нічого страшного. Спробуй ще!",
+  "en": "No problem. Have another go!",
+  "tr": "Önemli değil. Bir daha dene!",
+  "hy": "Ոչինչ։ Մի փորձ էլ արա՛։"
+ },
+ "{n} neu": {
+  "ru": "новых: {n}",
+  "uk": "нових: {n}",
+  "en": "{n} new",
+  "tr": "{n} yeni",
+  "hy": "նոր՝ {n}"
+ },
+ "alle geschafft": {
+  "ru": "все пройдены",
+  "uk": "усі пройдено",
+  "en": "all done",
+  "tr": "hepsi tamam",
+  "hy": "բոլորն անցած են"
+ },
+ "Wie viele Kinder stehen weiter hinten?": {
+  "ru": "Сколько детей стоит дальше, сзади?",
+  "uk": "Скільки дітей стоїть далі, позаду?",
+  "en": "How many children are further back?",
+  "tr": "Daha arkada kaç çocuk var?",
+  "hy": "Քանի՞ երեխա է կանգնած ավելի հետևում։"
+ },
+ "Wie viele Kinder stehen weiter vorne?": {
+  "ru": "Сколько детей стоит ближе к началу?",
+  "uk": "Скільки дітей стоїть ближче до початку?",
+  "en": "How many children are further ahead?",
+  "tr": "Daha önde kaç çocuk var?",
+  "hy": "Քանի՞ երեխա է կանգնած ավելի առջևում։"
+ },
+ "{n} Kinder stehen in einer Schlange.": {
+  "ru": "В очереди стоят дети: {n}.",
+  "uk": "У черзі стоять діти: {n}.",
+  "en": "{n} children are standing in a queue.",
+  "tr": "Kuyrukta {n} çocuk var.",
+  "hy": "Հերթում կանգնած է {n} երեխա։"
+ },
+ "Jedes Kind hat genau ein Tier.": {
+  "ru": "У каждого ребёнка ровно одно животное.",
+  "uk": "У кожної дитини рівно одна тварина.",
+  "en": "Each child has exactly one animal.",
+  "tr": "Her çocuğun tam bir hayvanı var.",
+  "hy": "Յուրաքանչյուր երեխա ունի ճիշտ մեկ կենդանի։"
+ },
+ "Die drei Kinder stellen sich der Größe nach auf.": {
+  "ru": "Трое детей встают по росту.",
+  "uk": "Троє дітей стають за зростом.",
+  "en": "The three children line up by height.",
+  "tr": "Üç çocuk boy sırasına giriyor.",
+  "hy": "Երեք երեխաները կանգնում են ըստ հասակի։"
+ }
+}

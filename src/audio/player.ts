@@ -41,6 +41,18 @@ export const isSpeaking = () => speaking;
 /** The microphone does not listen while the app itself speaks, see src/speech/listener.ts */
 export const watchSpeaking = (fn: () => void) => { watchers.add(fn); return () => { watchers.delete(fn); }; };
 
+/** On a phone the open microphone makes every sound quieter, so it closes before the first word */
+interface Microphone {
+    /** Returns how long the voice has to wait for that (ms) */
+    letGo: () => number;
+    comeBack: () => Promise<boolean>;
+}
+let microphone: Microphone | undefined;
+export const beforeSpeaking = (m: Microphone) => { microphone = m; };
+
+// Safari only plays what was started by a finger once. After the first tap the voice may also answer to a spoken word.
+window.addEventListener('click', () => { if (!audio) (audio = new Audio()).load(); }, { capture: true, once: true });
+
 /** Also tells whoever was listening that the reading is over */
 export const stopSpeech = () => {
     run += 1;
@@ -53,7 +65,7 @@ export const stopSpeech = () => {
 };
 
 /** Browsers keep recordings for a year. Raise the number of a language by one after its texts were recorded again, so that they fetch the new sound. */
-const EDITION: Record<VoiceLang, number> = { de: 2, en: 2, ru: 1, uk: 1, tr: 1 };
+const EDITION: Record<VoiceLang, number> = { de: 3, en: 3, ru: 1, uk: 1, tr: 1 };
 const fileOf = (id: string, lang: VoiceLang) => `/audio/${lang}/${id}.mp3?${EDITION[lang]}`;
 const urlOf = (text: string, lang: VoiceLang) => {
     const id = audioId(text);
@@ -88,6 +100,7 @@ export const play = (texts: string[], lang: VoiceLang, { onEnd, onWord, onFail }
         if (parts.length === 0) { fail(); return; }
         const urls = parts.map(t => urlOf(t, lang)!);
         const player = (audio ??= new Audio());
+        const wait = microphone?.letGo() ?? 0;
         setSpeaking(true);
         const next = (i: number) => {
             if (mine !== run) return;
@@ -100,7 +113,10 @@ export const play = (texts: string[], lang: VoiceLang, { onEnd, onWord, onFail }
             // A new file starts with the default speed
             player.defaultPlaybackRate = player.playbackRate = speed;
             player.volume = volume / 100;
-            player.play().then(() => keep(urls[i]), fail);
+            const go = (refused: (e: unknown) => void) => { if (mine === run) player.play().then(() => keep(urls[i]), refused); };
+            // The file is already on its way. Before the first touch of the page Chrome only lets it speak while the microphone is open.
+            if (wait && i === 0) setTimeout(go, wait, () => void microphone!.comeBack().then(back => { if (back) go(fail); else fail(); }));
+            else go(fail);
             if (!onWord || !times) return;
             let shown = -1;
             const follow = () => {

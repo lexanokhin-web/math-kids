@@ -1,0 +1,137 @@
+# 1
+Which animal gives us milk?|cow|hen;dog;fish|Cow's milk is also used to make cheese and yoghurt.
+Which animal lays eggs?|hen|cat;horse;sheep|A hen lays an egg nearly every day.
+Where does the fish live?|in water|in a nest;in a stable;in a tree|Fish breathe in water with gills.
+Which animal has a long trunk?|elephant|giraffe;lion;monkey|With its trunk it can drink, grab things and shower.
+Which animal has spines?|hedgehog|hare;mouse;deer|In danger the hedgehog rolls up into a ball.
+How many legs does a dog have?|4|2;6;8|Dogs walk on four paws.
+Which animal can fly?|blackbird|penguin;dog;frog|Penguins are birds, but they cannot fly.
+Which animal carries its house on its back?|snail|bee;frog;hamster|In dry weather it pulls back into its house.
+Who makes honey?|bees|ants;flies;beetles|Bees make honey from the nectar of flowers.
+What is a baby dog called?|puppy|calf;chick;foal|At first a puppy drinks its mother's milk.
+What is a baby horse called?|foal|calf;lamb;puppy|A foal can stand soon after it is born.
+Which animal croaks?|frog|cow;sheep;horse|This is how male frogs attract the females.
+Which animal barks?|dog|cat;cow;duck|That is how it warns others or says hello to you.
+Which animal miaows?|cat|dog;horse;sheep|When it purrs, it is usually feeling well.
+Which animal does wool come from?|sheep|cow;pig;hen|It is shorn once a year. That does not hurt.
+Which animal has a very long neck?|giraffe|hedgehog;mouse;hamster|So it can reach the leaves of tall trees.
+Which animal has black and white stripes?|zebra|lion;elephant;bear|Every zebra has its own pattern.
+Where do many birds lay their eggs?|in a nest|in water;in a shoe;in the snow|In the nest the eggs are kept warm.
+Which animal hops and has long ears?|hare|fox;horse;snail|With its big ears it hears enemies early.
+What is a baby cat called?|kitten|puppy;chick;calf|At first its eyes are still closed.
+What is a baby cow called?|calf|foal;lamb;piglet|At first it drinks its mother's milk.
+Which animal grunts?|pig|horse;hen;goat|Pigs are very clever animals.
+What does a cow eat?|grass|meat;fish;pasta|It chews it twice, so it is called a ruminant.
+How many legs does a bird have?|2|4;6;8|It also has two wings.
+What does a dog wag?|its tail|its nose;its paw;its ear|That often shows that it is happy.
+Who bleats on the farm?|the goat|the cow;the duck;the cat|Goats are very good climbers, even on rocks.
+What hatches from a hen's egg?|a chick|a piglet;a foal;a kitten|It pecks its own hole in the shell.
+What does a cat clean itself with?|with its tongue|with its tail;with its ear;with soap|Its tongue is rough like a little brush.
+Which beetle is red with black spots?|ladybird|cockchafer;dung beetle;stag beetle|It eats lots of greenfly. That helps the plants.
+Which bird can copy words?|parrot|duck;stork;hen|Some parrots can even copy a telephone.
+Who builds a big mound in the forest?|the ants|the deer;the hares;the foxes|Many thousands of ants live in a mound like that.
+What does a horse have on its feet?|hooves|claws;fins;spines|Hooves are hard like very thick fingernails.
+What does a bird eat with?|with its beak|with a fork;with its wings;with its feathers|No bird has teeth.
+Which animal has no legs?|snake|lizard;duck;beetle|Even so, it can climb and swim.
+Where does the rhino have its horn?|on its nose|on its tummy;on its back;on its tail|The horn keeps growing, like your hair.
+Which animal is orange with black stripes?|tiger|lion;zebra;bear|Tigers love bathing. Not many cats like that.
+Who helps a sick dog?|the vet|the baker;the painter;the pilot|The vet also treats horses, birds and snakes.
+What does a dog need every day?|a walk|a haircut;a cake;a new ball|By sniffing it finds out who has been there.
+What does a rabbit like to eat?|dandelions|sausage;fish;cheese|It also needs hay every day.
+Who glows in the garden at night?|the glow-worm|the squirrel;the rabbit;the robin|It is not a worm but a beetle.
+Which animal has a curly tail?|pig|horse;cow;rabbit|It cools down in mud. It can hardly sweat.
+Who does not live on the farm?|the lion|the cockerel;the pig;the cow|Lions live in Africa, and a few in India too.
+Where does the stork build its nest?|on the roof|underground;in water;in a stable|Every year it adds more. So the nest gets huge.
+What do you do when you see a bird's nest?|walk on quietly|sing loudly;shake the branch;take the eggs|Then the birds can sit on their eggs in peace.
+# 2
+How many legs does an insect have?|6|4;8;10|Bees, beetles and ants all have six legs.
+How many legs does a spider have?|8|4;6;10|With eight legs it is not an insect.
+What does a caterpillar turn into?|butterfly|bee;spider;earthworm|In between it rests as a pupa.
+What does a tadpole turn into?|frog|fish;lizard;snail|It grows legs and its tail disappears.
+Which animal hibernates?|hedgehog|deer;fox;blackbird|Before that it eats until it has a layer of fat.
+What does a squirrel like to eat?|nuts|grass;fish;honey|It hides nuts as a store for the winter.
+Which animal is awake at night?|owl|hen;bee;sparrow|Owls can hear and see very well in the dark.
+What is the biggest animal in the world?|blue whale|elephant;giraffe;shark|It can grow to about 30 metres long.
+Which land animal is the tallest?|giraffe|elephant;camel;horse|It grows over five metres tall.
+What does a fish breathe with?|with gills|with its nose;with lungs;with its skin|Gills take the oxygen out of the water.
+Who pecks holes in trees?|woodpecker|stork;duck;swan|There it looks for insects and makes its hole.
+Which bird lays eggs in other birds' nests?|cuckoo|tit;blackbird;stork|Other birds bring up its chicks.
+What is a baby sheep called?|lamb|piglet;calf;foal|Many lambs are born in spring.
+What is a baby pig called?|piglet|lamb;chick;puppy|A sow often has ten piglets at once.
+Which animal builds a dam in a stream?|beaver|duck;frog;hare|With its sharp teeth it even cuts down trees.
+How does a bat sleep?|with its head down|standing up;in water;on its back|It holds on with its feet.
+Which animal digs tunnels under the meadow?|mole|deer;stork;dragonfly|It pushes the soil up. That makes the molehills.
+Which animal spins a web?|spider|ant;bee;dragonfly|Insects get stuck on the sticky threads.
+Which animal carries its baby in a pouch?|kangaroo|elephant;dog;giraffe|It is warm in there, and there is milk.
+Which bird clatters with its beak?|stork|sparrow;blackbird;pigeon|In late summer it flies all the way to Africa.
+What is a male chicken called?|cockerel|bull;boar;tomcat|It crows early in the morning.
+What do we call a group of wolves?|pack|herd;class;team|In a pack they hunt together.
+What does a frog catch flies with?|with its tongue|with its feet;with its ears;with its tummy|Its tongue is long and sticky.
+Which animal can change its colour?|chameleon|hedgehog;hen;donkey|This also shows how it feels.
+Why doesn't a duck get wet in water?|its feathers are oiled|it swims so fast;the water is too warm;it wears a coat|It spreads the oil with its beak.
+What does a cat need its whiskers for?|for feeling|for purring;for hearing;for tasting|So it can tell if it fits through a gap.
+What do you put out for a thirsty hedgehog?|water|milk;cocoa;lemonade|Milk gives it a tummy ache.
+How many humps does a dromedary have?|1|2;3;4|The Bactrian camel has two humps.
+How many corners does a honeycomb cell have?|6|3;4;8|So the cells fit together without any gaps.
+What does a dog do when it is hot?|it pants|it barks;it growls;it howls|Dogs sweat almost only through their paws.
+Which bird is the biggest in the world?|ostrich|eagle;stork;penguin|It cannot fly, but it runs faster than any human.
+Which animal does not lay eggs?|hare|frog;crocodile;tortoise|Only the Easter Bunny brings eggs.
+What do we call lots of fish swimming together?|shoal|pack;herd;club|This makes them hard for hunters to catch.
+What is a baby roe deer called?|fawn|lamb;puppy;foal|Its pale spots make it hard to see in the grass.
+What does a pufferfish do in danger?|it puffs itself up|it rolls away;it turns invisible;it climbs ashore|To do this it quickly swallows lots of water.
+What does a snail do if you touch its feelers?|it pulls them in|it bites;it runs away;it barks softly|Its eyes sit on the long feelers.
+Which bird can turn its head almost all the way round?|owl|duck;stork;sparrow|That is because it cannot move its eyes.
+How do emperor penguins keep warm in winter?|they huddle together|they make a fire;they fly south;they sleep in water|They take turns in the warm middle.
+What does a llama do when it is annoyed?|it spits|it barks;it sings;it turns red|Usually it hits other llamas and not people.
+Which letter do cranes form in the sky?|V|O;S;X|This saves them energy on the long journey.
+Why does an elephant flap its ears?|to cool down|to wave;to fly;to smell better|It gives off lots of heat through its big ears.
+What can a lizard drop off when in danger?|its tail|its tongue;its eyes;its legs|It grows back, but a little shorter.
+A track in the snow has three thin toes in front. Who was there?|a bird|a dog;a horse;a hare|Many birds also have a fourth toe at the back.
+What do you do when a strange dog comes up?|stand still calmly|scream loudly;run away fast;pull its tail|Always ask before you stroke a dog.
+What are animals that only eat plants called?|herbivores|carnivores;omnivores;predators|Cows, deer and hares are some of them.
+What are animals that only eat meat called?|carnivores|herbivores;omnivores;ruminants|Lions, lynxes and eagles are some of them.
+# 3
+Which group does the whale belong to?|mammals|fish;birds;reptiles|Whales breathe air and feed their babies milk.
+Which mammal can really fly?|bat|squirrel;penguin;mole|It finds its way using echoes.
+Which animal is a reptile?|snake|frog;shark;mouse|Reptiles have dry skin with scales.
+Which land animal runs the fastest?|cheetah|horse;lion;hare|It can do over 90 kilometres an hour.
+Where do many migratory birds fly in autumn?|to the south|to the north;to the mountains;underground|It is warmer there and they find food.
+How many arms does an octopus have?|8|6;10;12|An octopus also has three hearts.
+Where do polar bears live?|in the Arctic|in the Antarctic;in Africa;in Australia|Penguins, however, live in the south of the Earth.
+Which is an amphibian?|frog|snake;fish;bird|Amphibians live in water and on land.
+What does a snake mainly smell with?|with its tongue|with its eyes;with its tail;with its teeth|That is why it flicks its tongue so often.
+Which animals have a backbone?|birds|snails;worms;beetles|Animals with a backbone are called vertebrates.
+Which animal is not an insect?|spider|bee;ant;ladybird|Insects have six legs, spiders have eight.
+What does an omnivore eat?|plants and animals|only grass;only meat;only fish|Bears, pigs and many people eat both.
+What is inside a camel's hump?|fat|water;air;sand|It can live on this when it finds no food for ages.
+How do dolphins breathe?|with lungs|with gills;with their skin;with their fins|So they have to keep coming up for air.
+Which mammal lays eggs?|platypus|dolphin;hedgehog;bat|It lives in Australia.
+How many wings does a butterfly have?|4|2;6;8|They are covered in tiny, colourful scales.
+Why does the mountain hare turn white in winter?|so it is hard to see in snow|because it is cold in winter;because it is old already;because it drinks so much milk|This is called camouflage.
+What is the change from caterpillar to butterfly called?|metamorphosis|photosynthesis;hibernation;moulting|The egg becomes a caterpillar, then a pupa, then a butterfly.
+Which animal has three hearts?|octopus|dog;eagle;horse|Two hearts pump blood through the gills, one through the body.
+Where do penguins live in the wild?|in the southern half of the Earth|right up at the North Pole;in the forests of Germany;in the mountains of Russia|Polar bears live at the North Pole instead.
+Which animal lives in a colony with a queen?|ant|spider;snail;dragonfly|Bees live together like this too.
+What do we call birds that stay here in winter?|resident birds|migratory birds;running birds;birds of prey|The sparrow and the magpie are two of them.
+In seahorses, who has the babies?|the male|the female;both together;another fish|The female lays the eggs into a pouch on his tummy.
+What colour is the skin under a polar bear's fur?|black|white;pink;light blue|Its hairs are hollow and really see-through.
+Where does a cricket have its ears?|on its front legs|on its wing tips;on its head;on its bottom|This is how females hear where a male is chirping.
+What does a butterfly taste with?|with its feet|with its wings;with its eyes;with its tummy|So when it lands it can tell if the plant is good.
+How do bees show each other the way to flowers?|with a dance|with a song;with a map;with arrows of wax|In the waggle dance they wiggle their bottoms.
+What makes flamingos turn pink?|their food|the sun;salt water;raspberries|Their chicks are still completely grey.
+Which fish is the biggest in the world?|whale shark|blue whale;dolphin;salmon|The blue whale is bigger, but it is not a fish.
+How long does an elephant mother carry her baby inside her?|nearly two years|only three weeks;about five months;over four years|At birth it already weighs about 100 kilograms.
+What do ants get from greenfly?|sweet juice|soft wool;green paint;bright feathers|In return they protect the greenfly from ladybirds.
+What do wasps build their nest from?|from chewed wood|from soft wool;from bird feathers;from beeswax|With spit it becomes a kind of paper.
+What do a fire salamander's yellow patches tell other animals?|Careful, I am poisonous!|Come and play with me!;Please feed me!;Here is my nest!|Wasps also warn others with yellow and black.
+Frogs lie completely still in winter. What is this called?|winter torpor|hibernation;winter rest;winter holiday|Their bodies get almost as cold as their surroundings.
+What happens when birds moult?|birds get new feathers|birds catch lots of mice;birds build a nest;birds fly south|The old feathers fall out bit by bit.
+What rests when a dolphin sleeps?|only half its brain|only its left flipper;only its tail;only its mouth|The other half stays awake and remembers to breathe.
+Why do most fish sleep with their eyes open?|they have no eyelids|they are always scared;they are never tired;the water is too bright|Some lie down on the bottom to sleep.
+How can you recognise a cat's paw print?|you see no claws|you see long claws;you see a hoof;you see only three toes|Cats pull their claws in when they walk.
+Why can't people hear some dog whistles?|the sound is too high|the sound is too low;the sound is too short;the sound is too slow|Dogs hear much higher sounds than we do.
+Where does the thread for real silk come from?|from a caterpillar|from a sheep;from a goat;from a flower|It wraps itself in it before it becomes a moth.
+What shape is a wombat's poo?|cubes|balls;stars;rings|Wombats live in Australia and dig long tunnels.
+What do rabbits do that hares do not?|they dig tunnels|they eat grass;they hop away;they clean their fur|Hares rest in a shallow hollow.
+Which animal is a herbivore?|beaver|hedgehog;fox;badger|It eats bark, leaves and grasses, but no fish.
+Which animal is a carnivore?|lynx|beaver;roe deer;hare|It mainly hunts roe deer.

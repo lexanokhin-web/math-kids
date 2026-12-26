@@ -369,5 +369,54 @@
   "en": "We'll go on in a moment.",
   "tr": "Birazdan devam ediyoruz.",
   "hy": "Հիմա կշարունակենք։"
+ },
+ "Bunter Mix": {
+  "ru": "Пёстрая смесь",
+  "uk": "Строката суміш",
+  "en": "Colourful mix",
+  "tr": "Renkli karışım",
+  "hy": "Խայտաբղետ խառնուրդ"
+ },
+ "Länder der Welt": {
+  "ru": "Страны мира",
+  "uk": "Країни світу",
+  "en": "Countries of the world",
+  "tr": "Dünya ülkeleri",
+  "hy": "Աշխարհի երկրներ"
+ },
+ "Dinos und Ritter": {
+  "ru": "Динозавры и рыцари",
+  "uk": "Динозаври та лицарі",
+  "en": "Dinosaurs and knights",
+  "tr": "Dinozorlar ve şövalyeler",
+  "hy": "Դինոզավրեր և ասպետներ"
+ },
+ "Märchen": {
+  "ru": "Сказки",
+  "uk": "Казки",
+  "en": "Fairy tales",
+  "tr": "Masallar",
+  "hy": "Հեքիաթներ"
+ },
+ "Essen und Trinken": {
+  "ru": "Еда и напитки",
+  "uk": "Їжа та напої",
+  "en": "Food and drink",
+  "tr": "Yiyecek ve içecek",
+  "hy": "Ուտելիք և խմիչք"
+ },
+ "Berufe": {
+  "ru": "Профессии",
+  "uk": "Професії",
+  "en": "Jobs",
+  "tr": "Meslekler",
+  "hy": "Մասնագիտություններ"
+ },
+ "Sport und Spiel": {
+  "ru": "Спорт и игры",
+  "uk": "Спорт та ігри",
+  "en": "Sport and games",
+  "tr": "Spor ve oyun",
+  "hy": "Սպորտ և խաղ"
  }
 }

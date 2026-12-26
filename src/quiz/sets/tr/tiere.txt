@@ -1,0 +1,137 @@
+# 1
+Hangi hayvan bize süt verir?|inek|tavuk;köpek;balık|İnek sütünden peynir ve yoğurt da yapılır.
+Hangi hayvan yumurtlar?|tavuk|kedi;at;koyun|Bir tavuk neredeyse her gün yumurtlar.
+Balık nerede yaşar?|suda|yuvada;ahırda;ağaçta|Balıklar suda solungaçlarıyla nefes alır.
+Hangi hayvanın uzun bir hortumu var?|fil|zürafa;aslan;maymun|Fil hortumuyla su içebilir, bir şeyleri tutabilir ve duş yapabilir.
+Hangi hayvanın dikenleri var?|kirpi|tavşan;fare;karaca|Tehlike anında kirpi top gibi kıvrılır.
+Bir köpeğin kaç bacağı var?|4|2;6;8|Köpekler dört patisiyle yürür.
+Hangi hayvan uçabilir?|karatavuk|penguen;köpek;kurbağa|Penguenler kuştur ama uçamaz.
+Hangi hayvan evini sırtında taşır?|salyangoz|arı;kurbağa;hamster|Hava kuru olunca evinin içine çekilir.
+Balı kim yapar?|arılar|karıncalar;sinekler;kın kanatlılar|Arılar balı çiçek özünden yapar.
+Köpeğin yavrusuna ne denir?|enik|buzağı;civciv;tay|Enik önce annesinin sütünü içer.
+Atın yavrusuna ne denir?|tay|buzağı;kuzu;enik|Tay doğduktan kısa süre sonra ayakta durabilir.
+Hangi hayvan vıraklar?|kurbağa|inek;koyun;at|Erkek kurbağalar dişileri böyle çağırır.
+Hangi hayvan havlar?|köpek|kedi;inek;ördek|Böylece başkalarını uyarır ya da seni selamlar.
+Hangi hayvan miyavlar?|kedi|köpek;at;koyun|Mırlıyorsa çoğu zaman keyfi yerindedir.
+Yün hangi hayvandan gelir?|koyun|inek;domuz;tavuk|Yılda bir kez kırkılır. Bu canını acıtmaz.
+Hangi hayvanın çok uzun bir boynu var?|zürafa|kirpi;fare;hamster|Böylece yüksek ağaçların yapraklarına yetişir.
+Hangi hayvanın siyah beyaz çizgileri var?|zebra|aslan;fil;ayı|Her zebranın kendine özgü bir deseni vardır.
+Birçok kuş yumurtalarını nereye bırakır?|yuvaya|suya;ayakkabıya;karın içine|Yuvada yumurtalar sıcak tutulur.
+Hangi hayvan zıplaya zıplaya gider ve uzun kulaklıdır?|tavşan|tilki;at;salyangoz|Büyük kulaklarıyla düşmanlarını erkenden duyar.
+Kedinin yavrusuna ne denir?|kedi yavrusu|enik;civciv;buzağı|Başlangıçta gözleri daha kapalıdır.
+İneğin yavrusuna ne denir?|buzağı|tay;kuzu;domuz yavrusu|Önce annesinin sütünü içer.
+Hangi hayvan homurdanır?|domuz|at;tavuk;keçi|Domuzlar çok akıllı hayvanlardır.
+İnek ne yer?|ot|et;balık;makarna|Otu iki kez çiğner, bu yüzden ona geviş getiren denir.
+Bir kuşun kaç bacağı var?|2|4;6;8|Ayrıca iki kanadı vardır.
+Köpek neyini sallar?|kuyruğunu|burnunu;patisini;kulağını|Sevindiğini çoğu zaman böyle gösterir.
+Çiftlikte kim meler?|keçi|inek;ördek;kedi|Keçiler çok iyi tırmanır, kayalara bile çıkar.
+Tavuğun yumurtasından ne çıkar?|civciv|domuz yavrusu;tay;kedi yavrusu|Kabukta gagasıyla kendine bir delik açar.
+Kedi neyiyle temizlenir?|diliyle|kuyruğuyla;kulağıyla;sabunla|Dili küçük bir fırça gibi pürüzlüdür.
+Hangi böcek kırmızıdır ve siyah benekleri vardır?|uğur böceği|mayıs böceği;gübre böceği;geyik böceği|Çok sayıda yaprak biti yer. Bu bitkilere yardım eder.
+Hangi kuş sözcükleri tekrar edebilir?|papağan|ördek;leylek;tavuk|Bazı papağanlar telefon sesini bile taklit eder.
+Ormanda kim büyük bir tepe yapar?|karıncalar|karacalar;tavşanlar;tilkiler|Böyle bir tepede binlerce karınca yaşar.
+Atın ayaklarında ne vardır?|toynak|pençe;yüzgeç;diken|Toynaklar çok kalın tırnaklar gibi serttir.
+Kuş yemeğini neyiyle yer?|gagasıyla|çatalla;kanatlarıyla;tüyleriyle|Hiçbir kuşun dişi yoktur.
+Hangi hayvanın bacakları yoktur?|yılan|kertenkele;ördek;böcek|Yine de tırmanabilir ve yüzebilir.
+Gergedan boynuzunu nerede taşır?|burnunda|karnında;sırtında;kuyruğunda|Boynuz saçların gibi hep uzar.
+Hangi hayvan turuncudur ve siyah çizgileri vardır?|kaplan|aslan;zebra;ayı|Kaplanlar suya girmeyi sever. Çoğu kedi bunu sevmez.
+Hasta bir köpeğe kim yardım eder?|veteriner|fırıncı;boyacı;pilot|Veteriner atları, kuşları ve yılanları da tedavi eder.
+Bir köpeğin her gün neye ihtiyacı vardır?|yürüyüşe|saç tıraşına;bir pastaya;yeni bir topa|Koklayarak oradan kimin geçtiğini anlar.
+Tavşan ne yemeyi sever?|karahindiba|sosis;balık;peynir|Her gün kuru ota da ihtiyacı vardır.
+Gece bahçede kim ışık saçar?|ateş böceği|sincap;tavşan;kızılgerdan|O bir kurt değil, kanatlı bir böcektir.
+Hangi hayvanın kıvrık bir kuyruğu var?|domuz|at;inek;tavşan|Çamurda serinler. Neredeyse hiç terleyemez.
+Çiftlikte kim yaşamaz?|aslan|horoz;domuz;inek|Aslanlar Afrika’da, birkaçı da Hindistan’da yaşar.
+Leylek yuvasını nereye yapar?|çatıya|yerin altına;suya;ahıra|Her yıl yuvaya ekleme yapar. Böylece yuva kocaman olur.
+Bir kuş yuvası görürsen ne yaparsın?|sessizce geçerim|yüksek sesle şarkı söylerim;dalı sallarım;yumurtaları alırım|Böylece kuşlar rahatça kuluçkaya yatabilir.
+# 2
+Bir böceğin kaç bacağı var?|6|4;8;10|Arıların, kın kanatlıların ve karıncaların hepsinin altı bacağı var.
+Bir örümceğin kaç bacağı var?|8|4;6;10|Sekiz bacaklı olduğu için o bir böcek değildir.
+Tırtıl neye dönüşür?|kelebeğe|arıya;örümceğe;solucana|Arada bir süre koza içinde dinlenir.
+İribaş neye dönüşür?|kurbağaya|balığa;kertenkeleye;salyangoza|Bacakları çıkar ve kuyruğu kaybolur.
+Hangi hayvan kış uykusuna yatar?|kirpi|karaca;tilki;karatavuk|Önceden bol bol yiyip yağ depolar.
+Sincap ne yemeyi sever?|fındık|ot;balık;bal|Fındıkları kış için saklar.
+Hangi hayvan gece uyanıktır?|baykuş|tavuk;arı;serçe|Baykuşlar karanlıkta da çok iyi duyar ve görür.
+Dünyanın en büyük hayvanı hangisidir?|mavi balina|fil;zürafa;köpek balığı|Yaklaşık 30 metre uzunluğa ulaşabilir.
+En uzun boylu kara hayvanı hangisidir?|zürafa|fil;deve;at|Boyu beş metreyi geçer.
+Balık neyle nefes alır?|solungaçlarla|burnuyla;akciğerlerle;derisiyle|Solungaçlar oksijeni sudan alır.
+Ağaçlara vurup kim delik açar?|ağaçkakan|leylek;ördek;kuğu|Orada böcek arar ve kendine yuva oyar.
+Hangi kuş yumurtasını başka kuşların yuvasına bırakır?|guguk kuşu|baştankara;karatavuk;leylek|Yavrularını başka kuşlar büyütür.
+Koyunun yavrusuna ne denir?|kuzu|domuz yavrusu;buzağı;tay|Birçok kuzu ilkbaharda dünyaya gelir.
+Domuzun yavrusuna Almanca ne denir?|Ferkel|Lamm;Küken;Welpe|Dişi domuz çoğu zaman bir kerede on yavru doğurur.
+Hangi hayvan derede baraj yapar?|kunduz|ördek;kurbağa;tavşan|Keskin dişleriyle ağaçları bile devirir.
+Yarasa nasıl uyur?|baş aşağı|ayakta;suda;sırtüstü|Ayaklarıyla sıkıca tutunur.
+Hangi hayvan çayırın altında tüneller kazar?|köstebek|karaca;leylek;yusufçuk|Toprağı yukarı iter. Küçük tepeler böyle oluşur.
+Hangi hayvan ağ örer?|örümcek|karınca;arı;yusufçuk|Böcekler yapışkan iplere takılır.
+Hangi hayvan yavrusunu kesesinde taşır?|kanguru|fil;köpek;zürafa|Kesenin içi sıcaktır ve orada süt vardır.
+Hangi kuş gagasını takırdatır?|leylek|serçe;karatavuk;güvercin|Yaz sonunda ta Afrika’ya kadar uçar.
+Tavuğun erkeğine ne denir?|horoz|boğa;erkek domuz;erkek kedi|Sabah erkenden öter.
+Bir grup kurda ne denir?|sürü|kervan;sınıf;takım|Sürü halinde birlikte avlanırlar.
+Kurbağa sinekleri neyiyle yakalar?|diliyle|ayaklarıyla;kulaklarıyla;karnıyla|Dili uzun ve yapışkandır.
+Hangi hayvan rengini değiştirebilir?|bukalemun|kirpi;tavuk;eşek|Bununla nasıl hissettiğini de gösterir.
+Ördek suda neden ıslanmaz?|tüyleri yağlıdır|çok hızlı yüzer;su çok sıcaktır;palto giyer|Yağı tüylerine gagasıyla sürer.
+Kedinin bıyıkları ne işe yarar?|dokunup hissetmeye|mırlamaya;duymaya;tat almaya|Böylece bir aralıktan sığıp sığmayacağını anlar.
+Susamış bir kirpinin önüne ne koyarsın?|su|süt;kakao;limonata|Süt onun karnını ağrıtır.
+Hecin devesinin kaç hörgücü var?|1|2;3;4|Baktriya devesinin iki hörgücü vardır.
+Bir petek gözünün kaç köşesi var?|6|3;4;8|Böylece gözler hiç boşluk bırakmadan yan yana dizilir.
+Köpek sıcaklayınca ne yapar?|dilini çıkarıp solur|havlar;hırlar;ulur|Köpekler neredeyse yalnızca patilerinden terler.
+Dünyanın en büyük kuşu hangisidir?|devekuşu|kartal;leylek;penguen|Uçamaz ama her insandan daha hızlı koşar.
+Hangi hayvan yumurtlamaz?|tavşan|kurbağa;timsah;kaplumbağa|Yalnızca Paskalya Tavşanı yumurta getirir.
+Birlikte yüzen çok sayıda balığa ne denir?|sürü|çete;kervan;dernek|Böylece avcıların onları yakalaması zorlaşır.
+Karacanın yavrusuna Almanca ne denir?|Kitz|Lamm;Welpe;Fohlen|Tüyündeki açık renkli benekler yüzünden otların arasında zor görülür.
+Balon balığı tehlike anında ne yapar?|kendini şişirir|yuvarlanıp kaçar;görünmez olur;karaya tırmanır|Bunun için çok hızlı bir şekilde bol su yutar.
+Salyangozun duyargalarına dokunursan ne yapar?|onları içine çeker|ısırır;koşup kaçar;hafifçe havlar|Gözleri uzun duyargalarının ucundadır.
+Hangi kuş başını neredeyse tam bir tur çevirebilir?|baykuş|ördek;leylek;serçe|Çünkü gözlerini hareket ettiremez.
+İmparator penguenler kışın nasıl ısınır?|birbirine sokulurlar|ateş yakarlar;güneye göç ederler;suda uyurlar|Sırayla herkes sıcak ortaya geçer.
+Lama kızınca ne yapar?|tükürür|havlar;şarkı söyler;kızarır|Çoğu zaman insanlara değil, başka lamalara tükürür.
+Turnalar gökyüzünde hangi harfi oluşturur?|V|O;S;X|Böylece uzun yolculukta güçlerini korurlar.
+Fil kulaklarını neden sallar?|serinlemek için|el sallamak için;uçmak için;daha iyi koklamak için|Büyük kulaklarından bolca ısı atar.
+Kertenkele tehlike anında neyini bırakabilir?|kuyruğunu|dilini;gözlerini;bacaklarını|Kuyruk yeniden çıkar ama biraz daha kısa olur.
+Karda önde üç ince parmaklı bir iz var. Oradan kim geçti?|bir kuş|bir köpek;bir at;bir tavşan|Birçok kuşun arkada dördüncü bir parmağı daha vardır.
+Yabancı bir köpek gelirse ne yaparsın?|sakince dururum|bağırırım;hızla kaçarım;kuyruğunu çekerim|Bir köpeği okşamadan önce hep sor.
+Yalnızca bitki yiyen hayvanlara ne denir?|otçul|etçil;hepçil;yırtıcı|İnekler, karacalar ve tavşanlar bunlardandır.
+Yalnızca et yiyen hayvanlara ne denir?|etçil|otçul;hepçil;geviş getiren|Aslan, vaşak ve kartal bunlardandır.
+# 3
+Balina hangi gruptandır?|memeliler|balıklar;kuşlar;sürüngenler|Balinalar hava solur ve yavrularını emzirir.
+Hangi memeli gerçekten uçabilir?|yarasa|sincap;penguen;köstebek|Yolunu yankılar sayesinde bulur.
+Hangi hayvan sürüngendir?|yılan|kurbağa;köpek balığı;fare|Sürüngenlerin kuru ve pullu bir derisi vardır.
+En hızlı koşan kara hayvanı hangisidir?|çita|at;aslan;tavşan|Saatte 90 kilometreden fazla hıza ulaşır.
+Birçok göçmen kuş sonbaharda nereye gider?|güneye|kuzeye;dağlara;yerin altına|Orası daha sıcaktır ve yiyecek bulurlar.
+Ahtapotun kaç kolu var?|8|6;10;12|Ahtapotun ayrıca üç kalbi vardır.
+Kutup ayıları nerede yaşar?|Kuzey Kutbu’nda|Antarktika’da;Afrika’da;Avustralya’da|Penguenler ise dünyanın güneyinde yaşar.
+Hangisi amfibidir?|kurbağa|yılan;balık;kuş|Amfibiler hem suda hem karada yaşar.
+Yılan en çok neyiyle koku alır?|diliyle|gözleriyle;kuyruğuyla;dişleriyle|Bu yüzden dilini sık sık çıkarır.
+Hangi hayvanların omurgası vardır?|kuşların|salyangozların;solucanların;böceklerin|Omurgası olan hayvanlara omurgalı denir.
+Hangi hayvan böcek değildir?|örümcek|arı;karınca;uğur böceği|Böceklerin altı, örümceklerin sekiz bacağı vardır.
+Hepçil hayvan ne yer?|bitki ve hayvan|yalnız ot;yalnız et;yalnız balık|Ayılar, domuzlar ve birçok insan ikisini de yer.
+Devenin hörgücünde ne vardır?|yağ|su;hava;kum|Uzun süre yiyecek bulamazsa bu yağla yaşayabilir.
+Yunuslar neyle nefes alır?|akciğerle|solungaçlarla;derisiyle;yüzgeçleriyle|Bunun için sık sık su yüzüne çıkmaları gerekir.
+Hangi memeli yumurtlar?|ornitorenk|yunus;kirpi;yarasa|Avustralya’da yaşar.
+Bir kelebeğin kaç kanadı var?|4|2;6;8|Kanatlarında minicik, renkli pullar vardır.
+Kar tavşanı kışın neden beyaz olur?|karda görünmemek için|kışın üşüdüğü için;yaşlandığı için;çok süt içtiği için|Buna kamuflaj denir.
+Tırtılın kelebeğe dönüşmesine ne denir?|başkalaşım|fotosentez;kış uykusu;tüy değiştirme|Yumurtadan tırtıl, sonra koza, sonra kelebek çıkar.
+Hangi hayvanın üç kalbi vardır?|ahtapotun|köpeğin;kartalın;atın|İki kalp kanı solungaçlardan, biri de vücuttan geçirir.
+Penguenler doğada nerede yaşar?|dünyanın güney yarısında|en tepede Kuzey Kutbu’nda;Almanya’nın ormanlarında;Rusya’nın dağlarında|Kuzey Kutbu’nda ise kutup ayıları yaşar.
+Hangi hayvan kraliçesi olan bir toplulukta yaşar?|karınca|örümcek;salyangoz;yusufçuk|Arılar da böyle birlikte yaşar.
+Kışın burada kalan kuşlara ne denir?|yerli kuşlar|göçmen kuşlar;koşucu kuşlar;yırtıcı kuşlar|Serçe ve saksağan bunlardandır.
+Deniz atlarında yavruları kim dünyaya getirir?|erkek|dişi;ikisi birlikte;başka bir balık|Dişi, yumurtaları erkeğin karnındaki keseye bırakır.
+Kutup ayısının tüylerinin altındaki deri ne renktir?|siyah|beyaz;pembe;açık mavi|Tüylerinin içi boştur ve aslında saydamdır.
+Cırcır böceğinin kulakları nerededir?|ön bacaklarında|kanat uçlarında;başında;arkasında|Dişiler bunlarla bir erkeğin nerede öttüğünü duyar.
+Kelebek neyiyle tat alır?|ayaklarıyla|kanatlarıyla;gözleriyle;karnıyla|Böylece konunca bitkinin iyi olup olmadığını anlar.
+Arılar birbirine çiçeklerin yolunu nasıl gösterir?|bir dansla|bir şarkıyla;bir haritayla;balmumundan oklarla|Sallanma dansında arkalarını sallarlar.
+Flamingolar neden pembe olur?|yedikleri yüzünden|güneş yüzünden;tuzlu su yüzünden;ahududu yüzünden|Yavruları henüz tamamen gridir.
+Dünyanın en büyük balığı hangisidir?|balina köpek balığı|mavi balina;yunus;somon|Mavi balina daha büyüktür ama balık değildir.
+Fil anne yavrusunu karnında ne kadar taşır?|neredeyse iki yıl|yalnız üç hafta;yaklaşık beş ay;dört yıldan fazla|Doğduğunda yavru yaklaşık 100 kilogramdır.
+Karıncalar yaprak bitlerinden ne alır?|tatlı bir sıvı|yumuşak yün;yeşil boya;renkli tüyler|Karşılığında bitleri uğur böceklerinden korurlar.
+Yaban arıları yuvalarını neyden yapar?|çiğnenmiş odundan|yumuşak yünden;kuş tüyünden;balmumundan|Tükürükle karışınca bir tür kâğıt olur.
+Benekli semenderin sarı lekeleri diğer hayvanlara ne söyler?|Dikkat, ben zehirliyim!|Gel, benimle oyna!;Lütfen beni besle!;Yuvam burada!|Yaban arıları da sarı ve siyahla uyarır.
+Kurbağalar kışın hiç kımıldamadan durur. Buna ne denir?|kış uyuşukluğu|kış uykusu;kış dinlenmesi;kış tatili|Vücutları neredeyse çevreleri kadar soğur.
+Kuşlar tüy değiştirirken ne olur?|yeni tüyleri çıkar|çok fare yakalarlar;yuva yaparlar;güneye göç ederler|Eski tüyler yavaş yavaş dökülür.
+Uyuyan bir yunusta ne dinlenir?|beynin yalnız yarısı|yalnız sol yüzgeç;yalnız kuyruk;yalnız ağız|Öbür yarısı uyanık kalır ve nefes almayı düşünür.
+Balıkların çoğu neden gözleri açık uyur?|göz kapakları yoktur|hep korkarlar;hiç yorulmazlar;su çok aydınlıktır|Bazıları uyumak için dibe yatar.
+Bir kedinin izini nasıl tanırsın?|pençe izi görünmez|uzun pençeler görünür;bir toynak görünür;yalnız üç parmak görünür|Kediler yürürken pençelerini içeri çeker.
+İnsanlar bazı köpek düdüklerini neden duymaz?|ses çok incedir|ses çok kalındır;ses çok kısadır;ses çok yavaştır|Köpekler bizden çok daha ince sesleri duyar.
+Gerçek ipeğin ipliği nereden gelir?|bir tırtıldan|bir koyundan;bir keçiden;bir çiçekten|Tırtıl kelebek olmadan önce bu iplikle kendini sarar.
+Vombatın dışkısı ne biçimdedir?|küp|top;yıldız;halka|Vombatlar Avustralya’da yaşar ve uzun tüneller kazar.
+Ada tavşanları ne yapar da yaban tavşanları yapmaz?|tünel kazarlar|ot yerler;zıplayıp kaçarlar;tüylerini temizlerler|Yaban tavşanları sığ bir çukurda dinlenir.
+Hangi hayvan otçuldur?|kunduz|kirpi;tilki;porsuk|Kabuk, yaprak ve ot yer ama balık yemez.
+Hangi hayvan etçildir?|vaşak|kunduz;karaca;yaban tavşanı|En çok karaca avlar.

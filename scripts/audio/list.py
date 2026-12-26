@@ -1,16 +1,18 @@
 """Writes every German and English text into one file for a speaker: ozvuchka/teksty.txt
 
     python scripts/audio/list.py
+    python scripts/audio/list.py --new      only what has no recording yet: ozvuchka/novye-teksty.txt
 
 One line for each recording: file name, tab, what has to be heard. The file names depend on the exact text,
 so write the list again after a text was changed. The folder ozvuchka is not part of the repository.
 The recordings come into the app with take.py.
 Leave the last list where it is: it keeps the order of the lines.
 """
-import datetime, re
+import datetime, re, sys
 import record
 
-TARGET = record.ROOT / 'ozvuchka/teksty.txt'
+NEW = '--new' in sys.argv
+TARGET = record.ROOT / ('ozvuchka/novye-teksty.txt' if NEW else 'ozvuchka/teksty.txt')
 # In this order. The ones marked True are the best to begin with.
 SECTIONS = {
     'de': [
@@ -65,7 +67,7 @@ def places():
 
 
 def main():
-    items, before = [i for i in record.texts() if i['lang'] in SECTIONS], places()
+    items, before = [i for i in record.texts() if i['lang'] in SECTIONS and not (NEW and record.path(i).exists())], places()
     body, sections, used = [], [], 0
     for lang, parts in SECTIONS.items():
         named = {part for part, *_ in parts}
@@ -85,7 +87,10 @@ def main():
                 seconds += file.stat().st_size / 4000 if file.exists() else len(said) / 13
                 silent += not file.exists()
             used += len(mine)
-            name = f'{lang.upper()} {number}'
+            if not mine:
+                continue
+            # A list of its own has numbers of its own: a section recorded as one file must not be taken for one of the whole list
+            name = f"{lang.upper()} {'NEU ' if NEW else ''}{number}"
             facts = f"{many(len(mine))}, {many(chars, 'знак', 'знака', 'знаков')}, примерно {max(1, round(seconds / 60))} мин"
             if silent:
                 facts += ', записей ещё нет' if silent == len(mine) else f', без записи {silent}'
@@ -101,18 +106,23 @@ def main():
         found = [s['name'] for s in sections if all(s[k] == v for k, v in where.items())]
         return ' и '.join([', '.join(found[:-1])] * (len(found) > 1) + found[-1:])
 
+    # Only the whole list says where to begin: a list of new texts is short, and every line of it is needed
     begin = ' и '.join(f"{lang.upper()} 1-{sum(s['first'] for s in sections if s['lang'] == lang)}" for lang in SECTIONS)
     long = [s for s in sections if s['part'] in ('quiz sachaufgaben', 'quiz zahlwoerter')]
     silent = names(silent=True)
+    whole = '' if NEW else f'''
+7. Начать лучше с разделов {begin}. Это истории, рассказы, слова и вопросы:
+   {many(total('n', first=True))}, примерно {hours(total('seconds', first=True))} звука.
+   Больше всего времени занимают {' и '.join(s['name'] for s in long)} (задачи и числа): примерно {hours(sum(s['seconds'] for s in long))}.'''
     important = f'''
 8. Важнее всего {silent}: здесь записей ещё нет совсем.
-   Это {many(total('n', silent=True))}, примерно {hours(total('seconds', silent=True))} звука.''' if silent else ''
-    text = f'''MATH KIDS: ТЕКСТЫ ДЛЯ ОЗВУЧКИ ДЕТСКИМ ГОЛОСОМ
+   Это {many(total('n', silent=True))}, примерно {hours(total('seconds', silent=True))} звука.''' if silent and not NEW else ''
+    island = '' if NEW else f"\nВторой остров уже включён: разделы {names(part='cloud')}."
+    text = f'''MATH KIDS: {'НОВЫЕ ' if NEW else ''}ТЕКСТЫ ДЛЯ ОЗВУЧКИ ДЕТСКИМ ГОЛОСОМ
 Список от {datetime.date.today():%d.%m.%Y}
 
 Немецкий: {many(total('n', lang='de'))}, примерно {hours(total('seconds', lang='de'))} звука
-Английский: {many(total('n', lang='en'))}, примерно {hours(total('seconds', lang='en'))} звука
-Второй остров уже включён: разделы {names(part='cloud')}.
+Английский: {many(total('n', lang='en'))}, примерно {hours(total('seconds', lang='en'))} звука{island}
 
 КАК ЗАПИСЫВАТЬ
 1. Одна строка = одна запись. Слева имя файла, справа то, что нужно произнести.
@@ -125,10 +135,7 @@ def main():
    между строками пауза 2 секунды, имя файла по номеру раздела, например DE-1.wav.
 5. Порядок разделов любой. Где новой записи ещё нет, остаётся прежний голос.
    Где записи пока нет совсем, кнопка чтения скрыта.
-6. Строки с # и заголовки читать не нужно.
-7. Начать лучше с разделов {begin}. Это истории, рассказы, слова и вопросы:
-   {many(total('n', first=True))}, примерно {hours(total('seconds', first=True))} звука.
-   Больше всего времени занимают {' и '.join(s['name'] for s in long)} (задачи и числа): примерно {hours(sum(s['seconds'] for s in long))}.{important}
+6. Строки с # и заголовки читать не нужно.{whole}{important}
 
 FÜR DIE SPRECHERIN ODER DEN SPRECHER
 - Jede Zeile ist eine Aufnahme. Bitte nur den Text rechts vom Dateinamen lesen.
@@ -137,7 +144,7 @@ FÜR DIE SPRECHERIN ODER DEN SPRECHER
 - Hochdeutsch, keine Musik, kein Hall. Englische Texte bitte in britischem Englisch.
 
 СОДЕРЖАНИЕ
-''' + '\n'.join(f"{s['name']:<6}{s['title']}: {s['facts']}" for s in sections) + '\n'.join(body) + '\n'
+''' + '\n'.join(f"{s['name'] + ' ':<6}{s['title']}: {s['facts']}" for s in sections) + '\n'.join(body) + '\n'
     TARGET.parent.mkdir(exist_ok=True)
     # Notepad and Excel only show umlauts right with this mark at the start
     TARGET.write_bytes(('\ufeff' + text.replace('\n', '\r\n')).encode('utf8'))

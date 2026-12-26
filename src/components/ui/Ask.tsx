@@ -11,6 +11,8 @@ import VoiceKey from './VoiceKey';
 interface Props {
     /** What Foxi asks */
     text?: string;
+    /** The line of help below it, if it is not one of the texts of the app */
+    help?: ReactNode;
     /** Reads the question aloud */
     onSay?: () => void;
     /** Anything else for the speech bubble, below the question */
@@ -26,7 +28,7 @@ interface Props {
 }
 
 /** Foxi stands behind the sheet of paper and asks the question. He hears whether an answer was right. */
-const Ask = ({ text, onSay, children, voice, onFoxi, foxiLabel, mood, kind = 'fox' }: Props) => {
+const Ask = ({ text, help, onSay, children, voice, onFoxi, foxiLabel, mood, kind = 'fox' }: Props) => {
     const back = useBackKey(voice === undefined), key = voice ?? (back && <VoiceKey voice={back} />), bubble = text || children || key;
     const [heard, setHeard] = useState<{ mood: Mood; says: string; nr: number }>({ mood: 'idle', says: '', nr: 0 });
     const [outfit] = useState(() => loadWorld().outfit);
@@ -51,7 +53,7 @@ const Ask = ({ text, onSay, children, voice, onFoxi, foxiLabel, mood, kind = 'fo
             {onFoxi ? <button type="button" className="ask-foxi" onClick={onFoxi} aria-label={foxiLabel}>{foxi}</button> : <span className="ask-foxi">{foxi}</span>}
             {bubble ? <div className="ask-bubble">
                 {text && <div className="ask-q">
-                    <h2 className="play-q">{text}<Hint of={text} /></h2>
+                    <h2 className="play-q">{text}{help ?? <Hint of={text} />}</h2>
                     {onSay && <button type="button" className="icon-btn" onClick={onSay} aria-label="Frage vorlesen"><Volume2 aria-hidden /></button>}
                 </div>}
                 {children}

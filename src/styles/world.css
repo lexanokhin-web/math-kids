@@ -231,3 +231,15 @@ button.world-card { cursor: pointer; } .world-pic { flex: none; width: 104px; he
 /* The app fonts have no Armenian letters */
 :lang(hy) { font-family: 'Nunito Variable', 'Noto Sans Armenian', 'Mshtakan', 'Segoe UI', Roboto, system-ui, sans-serif; }
 .tr-say { margin-left: 8px; }
+/* What the answers mean: small below the German, in the letters of the page */
+.choice .tr-hint, .order-tiles .tr-hint, .quiz-text .tr-hint, .quiz-big .tr-hint { font-family: var(--font-main); }
+.choices-words .choice .tr-hint { margin-top: 1px; font-size: 0.875rem; line-height: 1.2; }
+.choice.is-right .tr-hint { color: inherit; }
+.quiz-text .tr-hint, .quiz-big .tr-hint { margin-top: 6px; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+:is(.quiz-sheet, .quiz-stage .ask-bubble) > .tr-btn { margin-top: 2px; white-space: nowrap; }
+.level-new { flex: none; min-width: 58px; padding: 5px 10px 6px; border-radius: 14px; background: var(--subject-soft); color: var(--subject); font-size: 0.9375rem; font-weight: 900; line-height: 1.15; text-align: center; white-space: nowrap; }
+.level-new .tr-hint { margin: 0; color: inherit; font-size: 0.75rem; } .level-row[aria-current='true'] .level-new { background: var(--surface); }
+.level-new.is-done { min-width: 0; background: var(--ok-soft); color: var(--ok); } .level-new.is-done svg { display: block; width: 22px; height: 22px; stroke-width: 3.5; }
+.play .quiz-sheet.is-order.is-long { min-height: 0; padding-block: 18px; }
+/* Two answers next to each other: a long word gets smaller instead of being torn apart */
+.has-long-word { container-type: inline-size; } .has-long-word .choice-word { font-size: min(1em, calc((50cqi - 46px) / (var(--word) * 0.58))); }

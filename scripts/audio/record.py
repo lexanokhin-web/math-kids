@@ -179,8 +179,8 @@ def voices_for(item):
 def texts():
     with tempfile.TemporaryDirectory() as tmp:
         js = pathlib.Path(tmp) / 'texts.cjs'
-        subprocess.run(['node', ROOT / 'node_modules/esbuild/bin/esbuild', ROOT / 'scripts/audio/texts.ts', '--bundle', '--platform=node', '--jsx=automatic',
-                        '--define:import.meta.env={}', '--banner:js=globalThis.localStorage={getItem:()=>null,setItem(){},removeItem(){}};',
+        subprocess.run(['node', ROOT / 'node_modules/esbuild/bin/esbuild', ROOT / 'scripts/audio/texts.ts', '--bundle', '--platform=node', '--jsx=automatic', '--loader:.txt=text',
+                        '--define:import.meta.env={}', '--banner:js=globalThis.localStorage={getItem:()=>null,setItem(){},removeItem(){}};globalThis.window=globalThis;globalThis.addEventListener=()=>{};',
                         f'--outfile={js}', '--log-level=error'], check=True)
         return json.loads(subprocess.run(['node', js], check=True, stdout=subprocess.PIPE).stdout.decode('utf8'))
 

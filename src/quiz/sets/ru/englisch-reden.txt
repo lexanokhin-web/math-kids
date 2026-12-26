@@ -1,0 +1,124 @@
+# 1
+Что ты скажешь по-английски утром?|Good morning!|Good night!;Goodbye!;Thank you!|Good morning значит «доброе утро».
+Как по-английски «спасибо»?|Thank you|Please;Sorry;Hello|На это отвечают: You’re welcome.
+Как по-английски «пока»?|Bye-bye|Hello;Please;Yes|Goodbye тоже правильно.
+Как по-английски «да»?|yes|no;me;he|Противоположное слово — no.
+Как по-английски «пожалуйста», когда ты что-то просишь?|please|sorry;bye;yes|Например: A juice, please.
+Как по-английски «нет»?|no|yes;go;on|Противоположное слово — yes.
+Что ты скажешь перед сном?|Good night!|Good morning!;Hello!;Happy birthday!|Good night значит «спокойной ночи».
+Как по-английски «привет»?|Hello|Bye;Thanks;Please|Можно сказать и Hi.
+Как по-английски «извини», когда тебе жаль?|Sorry|Hello;Please;Yes|Sorry значит «мне жаль».
+Как по-английски «с днём рождения»?|Happy birthday|Good night;Goodbye;Thank you|Про это есть и песенка.
+Как ты поздороваешься по-английски вечером?|Good evening!|Good morning!;Good night!;Goodbye!|Good night говорят только перед сном.
+Как по-английски «Я Том»?|I’m Tom.|I’m ten.;I like Tom.;Tom is big.|I’m — это коротко от I am.
+Как по-английски «друг»?|friend|fish;family;finger|Несколько друзей — это friends.
+Как по-английски «мама»?|mum|dad;sister;brother|В Америке пишут mom.
+Как по-английски «школа»?|school|shoe;shop;ship|В начале слова говорят «ск».
+Какое число означает «five»?|5|4;9;15|Четыре — это four.
+Какой это цвет — «white»?|белый|чёрный;красный;зелёный|Чёрный по-английски black.
+Что значит «Let’s play»?|Давай играть|Давай есть;Давай спать;Давай рисовать|Let’s go значит «пошли!».
+Что значит «big»?|большой|маленький;быстрый;громкий|Маленький по-английски small.
+Какое животное называют «a cow»?|корова|кошка;курица;собака|Две коровы — это two cows.
+День уже в разгаре, после обеда. Как поздороваться по-английски?|Good afternoon!|Good morning!;Good night!;Goodbye!|After значит «после», noon — «полдень».
+Кто-то говорит: «Thank you!» Что ты ответишь?|You’re welcome.|I’m sorry.;Good morning.;Happy birthday.|Это всё равно что «не за что».
+На коврике у двери написано «Welcome». Что это значит?|Добро пожаловать|Осторожно;Закрыто;До свидания|В слове welcome прячется come — «приходить».
+Считай дальше! «One, two, three, …»|four|six;nine;ten|Потом идут five, six и seven.
+Сколько будет «five plus five»?|ten|two;six;nine|Ten toes — это десять пальцев на ногах.
+Какой это цвет — «grey»?|серый|зелёный;жёлтый;розовый|Слоны grey, и многие мыши тоже.
+Посмотри на лужайку! Какого цвета трава?|green|blue;pink;black|Трава по-английски grass.
+Кто такая «my grandma»?|моя бабушка|мой дедушка;моя мама;моя тётя|Дедушка по-английски grandpa.
+Как по-английски «моя сестра»?|my sister|my brother;my mum;my friend|My значит «мой» или «моя».
+Что значит «I love you»?|Я тебя люблю.|Я тебя вижу.;Я тебя ищу.;Я тебя слышу.|Вместо слова love многие рисуют сердечко.
+Как по-английски «я»?|I|you;we;she|I всегда пишут с большой буквы, даже в середине предложения.
+Как по-английски «Я люблю пиццу»?|I like pizza.|I am a pizza.;I see a pizza.;I make a pizza.|С I like ты говоришь, что тебе нравится.
+Что значит «Stand up»?|Встань!|Садись!;Подойди!;Тише!|«Садись» по-английски Sit down.
+В саду «two cats». Что ты видишь?|двух кошек|одну кошку;двух собак;трёх кошек|Когда их много, добавляется s: one cat, two cats.
+Какое животное по-английски говорит «oink»?|свинья|кошка;собака;лошадь|А по-русски свинья говорит «хрю».
+Что рифмуется с «cat»?|hat|dog;sun;milk|Hat — это шляпа. Рифмуется и bat — летучая мышь.
+Ты наелся и больше не хочешь. Что ты скажешь?|No, thank you.|Yes, please.;Good night.;I’m hungry.|Так вежливее, чем просто No.
+Ты хочешь печенье. Что ты скажешь?|A biscuit, please.|A book, please.;I’m a biscuit.;Goodbye, biscuit.|Biscuit произносят примерно так: «бискит».
+Что значит «Good luck»?|Удачи!|Спокойной ночи!;Доброе утро!;Счастливого пути!|Luck звучит почти как «лак», а значит «удача».
+Тебе шесть лет. Как сказать это по-английски?|I’m six.|I’m sick.;I see six.;It’s six.|Sick звучит очень похоже, а значит «больной».
+# 2
+What’s your name? Что ты ответишь?|My name is Mia.|I’m fine.;I’m eight.;Goodbye.|What’s your name значит «как тебя зовут?».
+How are you? Что ты ответишь?|I’m fine.|I’m eight.;It’s blue.;My name is Ben.|How are you значит «как дела?».
+How old are you? Что ты ответишь?|I’m eight.|I’m fine.;It’s a dog.;Good night.|How old are you значит «сколько тебе лет?».
+What colour is the sun?|yellow|green;black;purple|Солнце рисуют жёлтым.
+What does the cat say?|meow|woof;moo;quack|А корова по-английски говорит moo.
+Do you like ice cream? Что подойдёт?|Yes, I do.|Yes, I am.;I'm eight.;It's a cat.|На Do you отвечают с do.
+What's this? 🍎|It's an apple.|It's a dog.;It's a ball.;I'm an apple.|Перед a, e, i, o, u говорят an, а не a.
+Where is the cat? 🐱📦|in the box|in the car;in the tree;on the moon|In значит «в», а on — «на».
+What day comes after Monday?|Tuesday|Sunday;Friday;Saturday|Считай по порядку: Monday, Tuesday, Wednesday …
+How many legs does a dog have?|four|two;six;eight|Four значит «четыре».
+Where are you from? Что ты ответишь?|I’m from Germany.|I’m fine.;I’m ten.;I’m tired.|Where are you from значит «откуда ты?».
+What time is it? Что подойдёт?|It’s three o’clock.|It’s blue.;It’s a dog.;It’s my bag.|What time is it значит «который час?».
+What’s your favourite colour? Что подойдёт?|My favourite colour is red.|I have two cats.;I’m eight.;It’s Monday.|Favourite colour значит «любимый цвет».
+Can you swim? Что подойдёт?|Yes, I can.|Yes, I am.;It’s cold.;I’m fine.|На Can you отвечают с can.
+What do we see with?|eyes|ears;hands;feet|Eyes — это глаза, а ears — уши.
+What do rabbits like to eat?|carrots|cars;shoes;books|Carrots — это морковки.
+Which animal can fly?|a bird|a dog;a horse;a cow|Can fly значит «умеет летать».
+What’s the weather like? 🌧️|It’s raining.|It’s sunny.;It’s snowing.;It’s hot.|Rain значит «дождь».
+How many days are in a week?|seven|five;ten;twelve|Week значит «неделя».
+What do you wear on your feet?|shoes|gloves;a hat;glasses|Две ступни — two feet, а одна — one foot.
+Where do you live? Что ты ответишь?|I live in Berlin.|I like my dog.;It’s five o’clock.;I’m nine years old.|Where do you live значит «где ты живёшь?».
+Are you tired? Что подойдёт?|Yes, I am.|Yes, I do.;Yes, I can.;Yes, it is.|Tired значит «усталый». На Are you отвечают I am.
+When is your birthday? Что подойдёт?|It’s in May.|It’s in my bag.;It’s a big cake.;It’s on the table.|When значит «когда», а where — «где».
+What are you doing? Что подойдёт?|I’m reading a book.|I’m eight years old.;It’s a big book.;Yes, I do.|Вопрос значит «что ты сейчас делаешь?».
+Would you like some tea? Что подойдёт?|Yes, please.|You’re welcome.;It’s Monday.;I’m a cup.|В Англии многие пьют чай с молоком.
+How much is the ice cream? Что подойдёт?|It’s two pounds.|It’s two o’clock.;It’s too hot.;It’s two years old.|В Англии платят деньгами pounds, по-русски это фунты.
+Mix blue and yellow. What colour do you get?|green|red;black;white|Mix значит «смешать». Из red и yellow получится orange.
+What does a cow drink?|water|milk;tea;juice|Milk даёт корова. А сама она пьёт воду.
+Can a pig fly? Что подойдёт?|No, it can’t.|Yes, it can.;Yes, I am.;No, I’m not.|Pigs might fly — говорят в Англии, когда во что-то не верят.
+What do you call a baby cat?|a kitten|a puppy;a lamb;a chick|A puppy — это щенок.
+Какое животное по-английски кричит «cock-a-doodle-doo»?|петух|овца;собака;корова|По-русски он кричит «кукареку!».
+What do you need when it rains?|an umbrella|a spoon;a pillow;a balloon|When it rains значит «когда идёт дождь».
+What is white and cold and falls from the sky?|snow|rain;milk;sand|Falls from the sky значит «падает с неба».
+How many wheels has a bike got?|two|one;three;four|Bike — это коротко от bicycle. Bi значит «два».
+What has got four legs but can’t walk?|a table|a horse;a bird;a ball|Подойдёт и a chair: у стула есть ножки, а он не ходит.
+It’s noon. What time is it?|twelve o’clock|eight o’clock;three o’clock;six o’clock|Noon — это полдень, а midnight — полночь.
+Как дальше? «Ready, steady, …»|go!|stop!;wait!;bye!|По-русски говорят: на старт, внимание, марш!
+Играя в салки, Мия кричит: «You’re it!» Что это значит?|Ты водишь!|Ты супер!;Ты устал!;Ты слишком шумишь!|It в этой игре — тот, кто водит.
+Новогодняя ночь, ровно полночь. Что все кричат по-английски?|Happy New Year!|Happy birthday!;Good morning!;Merry Christmas!|Это значит «С Новым годом!».
+Вечером в кровати ты слышишь: «Sweet dreams!» Что это значит?|Сладких снов!|Съешь сладкое!;Быстро вставай!;Почисти зубы!|Dream значит «сон».
+# 3
+Что значит «I can swim»?|Я умею плавать.|Я люблю рыбок.;Я иду домой.;Я устал.|Can значит «мочь» или «уметь».
+Что значит «There are two birds»?|Там две птицы.|У меня две собаки.;Две птицы спят.;Это одна птица.|There are значит «там есть».
+Что значит «I don’t like milk»?|Я не люблю молоко.|Я люблю молоко.;Я пью молоко.;У меня есть молоко.|Don’t делает предложение отрицательным.
+Какого слова не хватает? She ___ a dog.|has|have;am;are|I have, you have, а she has.
+Какого слова не хватает? They ___ happy.|are|is;am;be|I am, she is, а they are.
+Как будет множественное число от «mouse»?|mice|mouses;mouse;mices|Mice — это особая форма.
+Какого слова не хватает? I ___ like spiders.|don’t|isn’t;aren’t;am|Don’t делает предложение отрицательным.
+Что значит «yesterday»?|вчера|сегодня;завтра;всегда|Today значит «сегодня», а tomorrow — «завтра».
+Что значит «The book is under the table»?|Книга под столом.|Книга на столе.;Стол в книге.;Книга рядом со столом.|Under значит «под».
+Какое слово противоположно слову «big»?|small|tall;fast;long|Big значит «большой», а small — «маленький».
+Что значит «Can you help me»?|Ты можешь мне помочь?|Могу я тебе помочь?;Ты любишь помогать?;Где моя тетрадь?|Help значит «помогать».
+Какого слова не хватает? He ___ football every day.|plays|play;playing;player|После he, she и it глагол получает s.
+Какого слова не хватает? I am ___ a book now.|reading|read;reads;reader|Если что-то происходит сейчас, на конце будет ing.
+Как будет «go» в прошедшем времени?|went|goed;going;goes|Yesterday I went to school.
+Как будет множественное число от «child»?|children|childs;childes;childrens|Children — это особая форма.
+Какого слова не хватает? This is my sister. ___ name is Lea.|Her|His;Its;He|Her относится к she, а his — к he.
+Что значит «Have you got a pet»?|У тебя есть питомец?|Ты любишь животных?;Где твоя собака?;У тебя есть велосипед?|Pet значит «домашний питомец».
+Какое слово противоположно слову «hot»?|cold|warm;dry;sunny|Hot значит «горячий», а cold — «холодный».
+Что значит «between»?|между|под;за;рядом|Behind значит «за», а next to — «рядом».
+Какого слова не хватает? There ___ three apples on the table.|are|is;am;be|Когда вещей несколько, говорят there are.
+Что значит «I’m looking for my key»?|Я ищу свой ключ.|Я вижу твой ключ.;У меня есть ключ.;Я открываю дверь.|Look for значит «искать».
+Какого слова не хватает? ___ you like a biscuit?|Would|Is;Has;Does|Это значит: хочешь печенье?
+Какого слова не хватает? My birthday is ___ July.|in|on;at;to|Перед месяцами ставят in, а перед днями недели on.
+Какого слова не хватает? I get up ___ seven o’clock.|at|in;on;to|Перед временем на часах ставят at. Get up значит «вставать».
+Какого слова не хватает? He is taller ___ his brother.|than|as;from;like|Taller than значит «выше, чем».
+Что значит «in front of the house»?|перед домом|за домом;рядом с домом;в доме|Behind the house значит «за домом».
+Как по-английски «кто»?|who|where;when;why|Легко перепутать: where значит «где»!
+Как будет множественное число от «tooth»?|teeth|tooths;toothes;teeths|Так же меняется foot: one foot, two feet.
+Как будет множественное число от «sheep»?|sheep|sheeps;sheepes;shoop|Только число подскажет, сколько их: one sheep, ten sheep.
+Как будет «see» в прошедшем времени?|saw|seed;sees;seeing|I saw a fox значит «я увидел лису». А ещё a saw — это пила.
+Как будет «play» в прошедшем времени?|played|plays;playing;player|Многие глаголы просто получают ed на конце.
+Какое слово противоположно слову «always»?|never|often;soon;today|Always значит «всегда», а never — «никогда».
+Какое слово противоположно слову «full»?|empty|heavy;new;round|Full значит «полный», а empty — «пустой».
+Что значит «It’s raining cats and dogs»?|Идёт сильный ливень.|Дождик чуть капает.;Звери намокнут.;Собаки гоняют кошек.|По-русски говорят: льёт как из ведра.
+Что значит «half past three»?|половина четвёртого|половина третьего;четверть четвёртого;без четверти три|То есть после трёх прошло полчаса.
+Как называют мобильный телефон в Англии?|mobile phone|handy;hand phone;small phone|А английское слово handy значит «удобный».
+Что значит «become»?|стать|получить;прийти;сохранить|Похоже на немецкое «bekommen», но «получать» по-английски get.
+Emma has got two cats, a dog and a fish. How many pets has she got?|four|two;three;five|Pets — это домашние питомцы. Has got значит «у неё есть».
+Mia is faster than Ben, and Ben is faster than Tom. Who is the fastest?|Mia|Ben;Tom;nobody|Fast, faster, fastest значит «быстрый, быстрее, самый быстрый».
+Кто это? My mum’s sister is my …|aunt|grandma;cousin;daughter|Aunt значит «тётя», а uncle — «дядя».
+В лондонском метро ты слышишь: «Mind the gap!» Что это значит?|Осторожно, щель!|Заходите все!;Ваши билеты!;Не шумите!|Это щель между поездом и платформой.

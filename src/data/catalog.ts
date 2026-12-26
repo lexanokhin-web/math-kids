@@ -182,12 +182,19 @@ export const SUBJECTS: Subject[] = [
             {
                 label: 'Die Welt',
                 games: [
+                    { to: '/quiz/mix', icon: '🎲', title: 'Bunter Mix', example: 'Von allem etwas', levelId: 'quiz_mix' },
                     { to: '/quiz/tiere', icon: '🐘', title: 'Tiere', example: 'Wer frisst was?', levelId: 'quiz_tiere' },
                     { to: '/quiz/natur', icon: '🌱', title: 'Natur', example: 'Pflanzen und Wetter', levelId: 'quiz_natur' },
                     { to: '/quiz/koerper', icon: '❤️', title: 'Mein Körper', example: 'Herz, Zähne …', levelId: 'quiz_koerper' },
                     { to: '/quiz/verkehr', icon: '🚦', title: 'Verkehr', example: 'Sicher unterwegs', levelId: 'quiz_verkehr' },
                     { to: '/quiz/weltall', icon: '🪐', title: 'Weltall', example: 'Sterne und Planeten', levelId: 'quiz_weltall' },
                     { to: '/quiz/deutschland', icon: '🏰', title: 'Deutschland', example: 'Städte und Feste', levelId: 'quiz_deutschland' },
+                    { to: '/quiz/laender', icon: '🌍', title: 'Länder der Welt', example: 'Wo steht was?', levelId: 'quiz_laender' },
+                    { to: '/quiz/frueher', icon: '🦖', title: 'Dinos und Ritter', example: 'Vor langer Zeit', levelId: 'quiz_frueher' },
+                    { to: '/quiz/maerchen', icon: '👑', title: 'Märchen', example: 'Es war einmal …', levelId: 'quiz_maerchen' },
+                    { to: '/quiz/essen', icon: '🍎', title: 'Essen und Trinken', example: 'Woraus wird Brot?', levelId: 'quiz_essen' },
+                    { to: '/quiz/berufe', icon: '🚒', title: 'Berufe', example: 'Wer macht was?', levelId: 'quiz_berufe' },
+                    { to: '/quiz/sport', icon: '⚽', title: 'Sport und Spiel', example: 'Tore und Regeln', levelId: 'quiz_sport' },
                 ],
             },
             {

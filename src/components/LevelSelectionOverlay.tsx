@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import { Check } from 'lucide-react';
 import GameArt from './ui/GameArt';
 import Modal from './ui/Modal';
 import VoiceKey from './ui/VoiceKey';
@@ -16,11 +17,13 @@ interface LevelSelectionOverlayProps {
     onSelectLevel: (level: number) => void;
     onClose: () => void;
     title: string;
+    /** For each level: how many tasks the child does not know yet */
+    news?: number[];
     /** In games that listen, the level can be said too. In all games, if they are chosen with the voice. */
     voice?: boolean;
 }
 
-const LevelSelectionOverlay = ({ currentLevel, onSelectLevel, onClose, title, voice: listens = false }: LevelSelectionOverlayProps) => {
+const LevelSelectionOverlay = ({ currentLevel, onSelectLevel, onClose, title, news, voice: listens = false }: LevelSelectionOverlayProps) => {
     const { pathname } = useLocation();
     const menu = useMenuVoice();
     const voice = useVoice({
@@ -48,6 +51,7 @@ const LevelSelectionOverlay = ({ currentLevel, onSelectLevel, onClose, title, vo
                         <strong>{level.name}<Hint of={level.name} /></strong>
                         <small>{level.desc}</small>
                     </span>
+                    {news && (news[level.id - 1] ? <span className="level-new">{news[level.id - 1]} neu<Hint of={`${news[level.id - 1]} neu`} /></span> : <span className="level-new is-done"><Check aria-label="Alle geschafft" /></span>)}
                 </button>
             ))}
         </div>

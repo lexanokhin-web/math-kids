@@ -16,7 +16,7 @@ if (!model) throw new Error('Which folder has the unpacked model?');
 const read = file => readFileSync(join(model, file));
 
 const load = async file => {
-    const { outputFiles } = await build({ entryPoints: [join(root, file)], bundle: true, write: false, platform: 'node', format: 'esm', loader: { '.json': 'json' } });
+    const { outputFiles } = await build({ entryPoints: [join(root, file)], bundle: true, write: false, platform: 'node', format: 'esm', loader: { '.json': 'json', '.txt': 'text' } });
     return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`);
 };
 const { default: said } = await load('scripts/speech/words.ts'), { makeVocabulary } = await load('src/speech/vocabulary.ts');

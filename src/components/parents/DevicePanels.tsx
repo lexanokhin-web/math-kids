@@ -4,6 +4,7 @@ import { hasVoice, type VoiceLang } from '../../audio/player';
 import SIZES from '../../audio/index/sizes.json';
 import { LANGUAGES, useTranslation } from '../../i18n/language';
 import { Both } from '../../i18n/Translation';
+import { loadAllHelp } from '../../quiz/loadSet';
 import { BREAKS, getBreak, setBreak } from '../../utils/breaks';
 import { install, useInstall } from '../../utils/install';
 import { canStoreVoices, checkVoices, deleteVoices, loadVoices, stopVoices, useOfflineVoices } from '../../utils/offlineVoices';
@@ -33,7 +34,7 @@ export const VoicesPanel = () => {
                                 ? <button type="button" className="btn" onClick={stopVoices}><X aria-hidden /><span><Both>Anhalten</Both></span></button>
                                 : ready.includes(l)
                                     ? <><Check className="voice-ready" aria-label="Geladen" /><button type="button" className="btn" onClick={() => { void deleteVoices(l); }}><Trash2 aria-hidden /><span><Both>Löschen</Both></span></button></>
-                                    : <button type="button" className="btn" disabled={!!job} onClick={() => { void loadVoices(l); }}><Download aria-hidden /><span><Both>Laden</Both></span></button>}
+                                    : <button type="button" className="btn" disabled={!!job} onClick={() => { void loadVoices(l); void loadAllHelp(lang); }}><Download aria-hidden /><span><Both>Laden</Both></span></button>}
                             {mine && <span className="gh-bar" role="progressbar" aria-label={`${nameOf(l)} laden`} aria-valuemin={0} aria-valuemax={mine.total} aria-valuenow={mine.done}><span style={{ width: `${(mine.done / mine.total) * 100}%` }} /></span>}
                         </li>
                     );
