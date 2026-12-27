@@ -19,6 +19,8 @@ const Numpad = ({ onDigit, onErase, onSubmit, onMove, ready, paused }: Props) =>
     useEffect(() => {
         onKey.current = e => {
             if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
+            // What is typed into a field or while a dialog is open is not meant for the task behind it
+            if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select') || document.querySelector('[aria-modal=true]')) return;
             const other = e.target instanceof HTMLElement && e.target.closest('button, a') && !e.target.closest('.numpad');
             if (/^\d$/.test(e.key)) onDigit(e.key);
             else if (e.key === 'Backspace') onErase();
