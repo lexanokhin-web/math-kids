@@ -19,8 +19,8 @@ const grade5: GradeConfig = {
                     description: { ru: 'Числитель и знаменатель', de: 'Zähler und Nenner' }, 
                     difficulty: 'easy', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
-                        { id: 'g5f1-1', type: 'multiple-choice', difficulty: 'easy', timeLimit: 30, points: 10, question: { ru: 'Какая дробь больше?', de: 'Welcher Bruch ist größer?' }, options: ['1/2', '1/3', '1/4', '1/5'], correctIndex: 0 },
-                        { id: 'g5f1-2', type: 'multiple-choice', difficulty: 'medium', timeLimit: 30, points: 15, question: { ru: 'Какая дробь правильная?', de: 'Welcher Bruch ist echt?' }, options: ['7/5', '5/5', '3/5', '9/2'], correctIndex: 2 },
+                        { id: 'g5f1-1', type: 'multiple-choice', byOptions: true, difficulty: 'easy', timeLimit: 30, points: 10, question: { ru: 'Какая дробь больше?', de: 'Welcher Bruch ist größer?' }, options: ['1/2', '1/3', '1/4', '1/5'], correctIndex: 0 },
+                        { id: 'g5f1-2', type: 'multiple-choice', byOptions: true, difficulty: 'medium', timeLimit: 30, points: 15, question: { ru: 'Какая дробь правильная?', de: 'Welcher Bruch ist echt?' }, options: ['7/5', '5/5', '3/5', '9/2'], correctIndex: 2 },
                         { id: 'g5f1-3', type: 'fill-blank', difficulty: 'medium', timeLimit: 40, points: 20, question: '3/7 + 2/7 = ?', template: '___/7', correctAnswer: '5' },
                         { id: 'g5f1-4', type: 'fill-blank', difficulty: 'hard', timeLimit: 50, points: 25, question: '1 - 3/10 = ?', template: '___/10', correctAnswer: '7' },
                         { id: 'g5f1-5', type: 'multiple-choice', difficulty: 'hard', timeLimit: 60, points: 30, question: { ru: 'Какое из чисел равно 2/4?', de: 'Was entspricht 2/4?' }, options: ['1/2', '1/3', '2/2', '4/2'], correctIndex: 0 }

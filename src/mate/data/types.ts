@@ -20,12 +20,16 @@ export interface Exercise {
     timeLimit: number;
     /** Points awarded */
     points: number;
+    /** Tasks with the same name ask for the same thing and never come in one round */
+    twin?: string;
 }
 
 export interface MultipleChoiceExercise extends Exercise {
     type: 'multiple-choice';
     options: LocalizedString[];
     correctIndex: number;
+    /** The question reads the same in many tasks, only the answers make the difference */
+    byOptions?: boolean;
 }
 
 export interface FillBlankExercise extends Exercise {

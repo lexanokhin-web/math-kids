@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Clock, Heart } from 'lucide-react';
 import GameHeader from '../../../components/ui/GameHeader';
 import RewardCelebration, { type Reward } from '../../../components/RewardCelebration';
-import { shuffle } from '../../../quiz/core';
+import { memoryOf } from '../../../quiz/memory';
 import { rewardOf, trackGeneralGame } from '../../../utils/progressManager';
 import { useLater } from '../../../utils/useLater';
 import DragAndDrop from '../../components/exercises/DragAndDrop';
@@ -13,6 +13,7 @@ import MatchPairs from '../../components/exercises/MatchPairs';
 import MultipleChoice from '../../components/exercises/MultipleChoice';
 import TrueFalse from '../../components/exercises/TrueFalse';
 import ResultScreen from '../../components/ui/ResultScreen';
+import { newRound } from '../../data/make';
 import { formatDuration } from '../../data/time';
 import { getGradeConfig } from '../../data/topics';
 import type { AnyExercise, Level } from '../../data/types';
@@ -37,7 +38,8 @@ const Round = ({ level, onBack }: { level: Level; onBack: () => void }) => {
     const { lang } = useLocalization();
     const { later } = useLater();
     const { addXP, updateLevelProgress, incrementStreak } = useGameStore.getState();
-    const [exercises, setExercises] = useState(() => shuffle(level.exercises));
+    const [memory] = useState(() => memoryOf('olympiade', 2000));
+    const [exercises, setExercises] = useState(() => newRound(level, memory));
     const [index, setIndex] = useState(0);
     const [score, setScore] = useState(0);
     const [right, setRight] = useState(0);
@@ -69,13 +71,15 @@ const Round = ({ level, onBack }: { level: Level; onBack: () => void }) => {
 
     const answer = (correct: boolean) => {
         const nowRight = right + Number(correct), points = score + (correct ? exercises[index].points || 10 : 0), left = hearts - Number(!correct);
+        // A task with a mistake may come back in a later round
+        if (correct) memory.add(exercises[index].id);
         setRight(nowRight);
         setScore(points);
         setHearts(left);
         later(() => { if (index + 1 >= exercises.length || left <= 0) finish(nowRight, points); else setIndex(index + 1); }, 300);
     };
 
-    const again = () => { setExercises(shuffle(level.exercises)); setIndex(0); setScore(0); setRight(0); setHearts(HEARTS); setTime(0); setStars(null); };
+    const again = () => { setExercises(newRound(level, memory)); setIndex(0); setScore(0); setRight(0); setHearts(HEARTS); setTime(0); setStars(null); };
 
     if (stars !== null) return <>
         <GameHeader title={translate(level.title, lang)} onBack={onBack} />

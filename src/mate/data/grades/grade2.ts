@@ -97,7 +97,7 @@ const grade2: GradeConfig = {
                     difficulty: 'easy', requiredLevel: null, starThresholds: [50, 75, 95],
                     exercises: [
                         { id: 'g2me1-1', type: 'multiple-choice', difficulty: 'easy', timeLimit: 30, points: 10, question: { ru: 'В 1 метре сколько сантиметров?', de: 'Wie viele Zentimeter sind in 1 Meter?' }, options: ['10', '50', '100', '1000'], correctIndex: 2 },
-                        { id: 'g2me1-2', type: 'multiple-choice', difficulty: 'easy', timeLimit: 30, points: 10, question: { ru: 'Что длиннее?', de: 'Was ist länger?' }, options: [{ ru: '50 см', de: '50 cm' }, { ru: '1 м', de: '1 m' }, { ru: '90 см', de: '90 cm' }], correctIndex: 1 },
+                        { id: 'g2me1-2', type: 'multiple-choice', byOptions: true, difficulty: 'easy', timeLimit: 30, points: 10, question: { ru: 'Что длиннее?', de: 'Was ist länger?' }, options: [{ ru: '50 см', de: '50 cm' }, { ru: '1 м', de: '1 m' }, { ru: '90 см', de: '90 cm' }], correctIndex: 1 },
                         { id: 'g2me1-3', type: 'fill-blank', difficulty: 'medium', timeLimit: 30, points: 15, question: { ru: '2 дм = ? см', de: '2 dm = ? cm' }, template: { ru: '2 дм = ___ см', de: '2 dm = ___ cm' }, correctAnswer: '20' },
                     ],
                 },

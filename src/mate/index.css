@@ -41,6 +41,20 @@ input.mate-blank { width: 5em; max-width: 100%; } .mate-blank.is-typed { backgro
 .order-list .key { width: 100%; min-height: 60px; flex-direction: row; justify-content: flex-start; gap: 14px; font-size: 1.25rem; text-align: left; cursor: grab; }
 .order-list .key b { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: #e8eef8; font-size: 1.0625rem; font-weight: 900; }
 
+/* Wider than high: the list stands on the right like every other answer, and long tasks leave Foxi less room */
+@media (min-width: 640px) and (min-aspect-ratio: 5/4) {
+  .play.mate:has(> .play-stage > .order-list) { max-width: min(1240px, 94vw); }
+  .mate .play-stage:has(> .order-list) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: 1fr repeat(3, auto) 1fr; column-gap: clamp(20px, 3.4vw, 48px); row-gap: 0; justify-items: center; }
+  .mate .play-stage > .order-list { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+  .mate .order-list ~ :is(.note-line, .btn) { grid-column: 1; margin-top: 14px; }
+}
+@media (min-width: 1000px) and (min-height: 600px) and (max-height: 780px) and (min-aspect-ratio: 5/4) {
+  .play.mate .play-stage > .ask:has(+ .choices) { gap: 18px; }
+  .play.mate .play-stage > .ask:has(+ .choices) :is(.ask-foxi, .critter) { width: 25dvh; }
+  .play.mate .play-stage > .ask:has(.play-q.is-long):has(+ .choices) :is(.ask-foxi, .critter) { width: 19dvh; }
+  .play.mate .play-stage > .ask:has(+ .choices) .play-q.is-long { font-size: 1.3125rem; }
+}
+
 /* ---------- Result ---------- */
 .mate-result { flex-direction: column; gap: 6px; text-align: center; }
 .mate-result h2 { font-size: 1.75rem; font-weight: 900; line-height: 1.2; } .mate-result p { color: var(--ink-2); font-size: 1.0625rem; }

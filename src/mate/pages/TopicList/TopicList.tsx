@@ -4,6 +4,7 @@ import { Lock, Star } from 'lucide-react';
 import Ask from '../../../components/ui/Ask';
 import GameHeader from '../../../components/ui/GameHeader';
 import LangSwitch from '../../components/ui/LangSwitch';
+import { ROUND } from '../../data/make';
 import { getGradeConfig } from '../../data/topics';
 import { useGameStore } from '../../store/useGameStore';
 import { useLocalization, translate } from '../../hooks/useLocalization';
@@ -41,7 +42,7 @@ const TopicList = () => {
                                     <span className="level-row-text">
                                         <strong>{translate(level.title, lang)}</strong>
                                         <small>{translate(level.description, lang)}</small>
-                                        <small>{t(level.difficulty)} · {level.exercises.length} {t('exercises')}</small>
+                                        <small>{t(level.difficulty)} · {ROUND} {t('exercises')}</small>
                                     </span>
                                     {open
                                         ? <span className="level-stars" role="img" aria-label={`${stars} von 3 Sternen`}>{[1, 2, 3].map(n => <Star key={n} aria-hidden className={n <= stars ? 'on' : ''} />)}</span>
