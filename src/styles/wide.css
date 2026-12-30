@@ -179,7 +179,9 @@
 }
 /* Settings and trophies use the width next to the menu */
 @media (min-width: 1100px) {
-  .page-cols { display: block; max-width: 1060px; columns: 2; column-gap: 20px; } .page-cols > :is(.page-h1, .page-head) { column-span: all; margin-bottom: 16px; } .page-cols > .panel { break-inside: avoid; margin-bottom: 20px; }
+  .page-cols { display: block; max-width: 1060px; columns: 2; column-gap: 20px; } .page-cols > :is(.page-h1, .page-head) { column-span: all; margin-bottom: 16px; } .page-cols > .panel { display: inline-block; width: 100%; vertical-align: top; margin-bottom: 20px; } .page-cols > .panel-link { display: inline-flex; }
+  /* Inline, because Safari tears other boxes apart while something is typed into them. The question for grown-ups is alone on its page. */
+  .page-cols:has(> .gate) { max-width: 620px; columns: auto; }
   .page-wide { max-width: 1060px; }
 }
 @media (min-width: 700px) and (max-width: 899px) { .isle-card { gap: 6px; } .isle-card .building-art { width: 96px; height: 96px; } .isle-card > svg { display: none; } .isle-text strong { font-size: 1.25rem; } }

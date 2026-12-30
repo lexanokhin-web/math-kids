@@ -16,11 +16,13 @@ interface Props {
 /** Large digit keys, a real keyboard works too */
 const Numpad = ({ onDigit, onErase, onSubmit, onMove, ready, paused }: Props) => {
     const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
+    const pad = useRef<HTMLDivElement>(null);
     useEffect(() => {
         onKey.current = e => {
             if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
-            // What is typed into a field or while a dialog is open is not meant for the task behind it
-            if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select') || document.querySelector('[aria-modal=true]')) return;
+            // What is typed into a field or into a dialog in front is not meant for the task behind it
+            if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
+            if ([...document.querySelectorAll('[aria-modal=true]')].some(dialog => !dialog.contains(pad.current))) return;
             const other = e.target instanceof HTMLElement && e.target.closest('button, a') && !e.target.closest('.numpad');
             if (/^\d$/.test(e.key)) onDigit(e.key);
             else if (e.key === 'Backspace') onErase();
@@ -37,7 +39,7 @@ const Numpad = ({ onDigit, onErase, onSubmit, onMove, ready, paused }: Props) =>
     }, []);
 
     return (
-        <div className="numpad">
+        <div className="numpad" ref={pad}>
             {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(d => <button key={d} type="button" className="key" onClick={() => onDigit(d)}>{d}</button>)}
             <button type="button" className="key key-soft" onClick={onErase} aria-label="Löschen"><Delete aria-hidden /></button>
             <button type="button" className="key" onClick={() => onDigit('0')}>0</button>
