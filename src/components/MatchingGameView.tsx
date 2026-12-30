@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { antonymsData } from '../utils/antonymsData';
-import { synonymsData } from '../utils/synonymsData';
+import { ANTONYMS, SYNONYMS } from '../data/wordLevels';
 import { soundManager } from '../utils/soundManager';
 import { rewardOf, trackMatchingGame } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { shuffle } from '../quiz/core';
+import { shuffle, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import GameArt from './ui/GameArt';
 import GameHeader from './ui/GameHeader';
@@ -23,9 +23,10 @@ const PAIRS_PER_ROUND = 5;
 type GamePhase = 'level-select' | 'playing';
 
 /** Pairs without a common word: with neu/alt and jung/alt on the table, two answers would be right and one of them would count as wrong */
-const pickPairs = (pairs: WordPair[]) => {
-    const used = new Set<string>();
-    return shuffle(pairs).filter(({ word1, word2 }) => {
+const keyOf = (pair: WordPair) => `${pair.word1}/${pair.word2}`;
+const pickPairs = (pairs: WordPair[], memory: Memory) => {
+    const used = new Set<string>(), age = (pair: WordPair) => memory.when(keyOf(pair)) ?? -1;
+    return shuffle(pairs).sort((a, b) => age(a) - age(b)).filter(({ word1, word2 }) => {
         if (used.size === PAIRS_PER_ROUND * 2 || used.has(word1) || used.has(word2)) return false;
         used.add(word1).add(word2);
         return true;
@@ -39,7 +40,8 @@ const MatchingGameView = () => {
     const { later, stop } = useLater();
 
     const isSynonyms = type === 'synonyms';
-    const allData: WordPair[] = isSynonyms ? synonymsData : antonymsData;
+    const [memory] = useState(() => memoryOf('matching'));
+    const allData: WordPair[] = isSynonyms ? SYNONYMS : ANTONYMS;
 
     const title = isSynonyms ? 'Synonyme' : 'Gegenteile';
     const subtitle = isSynonyms
@@ -51,7 +53,7 @@ const MatchingGameView = () => {
     const [level, setLevel] = useState<1 | 2 | 3>(1);
 
     // left = word1 column, right = word2 column (shuffled independently)
-    const [leftWords, setLeftWords] = useState<{ word: string; pairId: number }[]>([]);
+    const [leftWords, setLeftWords] = useState<{ word: string; pairId: number; key: string }[]>([]);
     const [rightWords, setRightWords] = useState<{ word: string; pairId: number }[]>([]);
 
     const [selectedLeft, setSelectedLeft] = useState<number | null>(null);
@@ -64,8 +66,8 @@ const MatchingGameView = () => {
 
     const startRound = (l: number) => {
         stop();
-        const pairs = pickPairs(allData.filter(p => p.level === l));
-        setLeftWords(shuffle(pairs.map((p, i) => ({ word: p.word1, pairId: i }))));
+        const pairs = pickPairs(allData.filter(p => p.level === l), memory);
+        setLeftWords(shuffle(pairs.map((p, i) => ({ word: p.word1, pairId: i, key: keyOf(p) }))));
         setRightWords(shuffle(pairs.map((p, i) => ({ word: p.word2, pairId: i }))));
         setMatchedPairs([]);
         setSelectedLeft(null);
@@ -93,6 +95,7 @@ const MatchingGameView = () => {
         if (leftItem.pairId === rightItem.pairId) {
             // Correct match!
             soundManager.playCorrect();
+            memory.add(leftItem.key);
             setMatchedPairs(prev => [...prev, leftItem.pairId]);
             setSelectedLeft(null);
             setSelectedRight(null);

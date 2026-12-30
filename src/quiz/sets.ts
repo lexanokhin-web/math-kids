@@ -75,8 +75,8 @@ export const toSet = (id: SetId, german: string, help?: string, lang?: string): 
     return {
         id,
         levels: own.map((level, l) => level.map((line, i): Line => {
-            // Without a line for every line the help would belong to other questions
-            const fields = other[l]?.length === level.length ? other[l][i].split('|') : undefined;
+            // New questions stand at the end of a level. A language that does not have them yet keeps its help for the ones before.
+            const fields = other[l]?.[i]?.split('|');
             if (fields && id === 'englisch-reden' && lang === 'en') { fields[1] = ''; fields[2] = ';;'; }
             return { de: line.split('|'), help: fields };
         })),

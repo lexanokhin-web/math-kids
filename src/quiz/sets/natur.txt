@@ -41,6 +41,69 @@ Wovon wird deine Zunge blau?|von Heidelbeeren|von Bananen;von Kartoffeln;von Äp
 Was macht plitsch, platsch?|der Regen|der Schnee;die Sonne;der Nebel|Nach dem Regen riecht die Erde besonders gut.
 Was hängt im Winter manchmal am Dach?|Eiszapfen|Bananen;Muscheln;Kastanien|Sie wachsen Tropfen für Tropfen nach unten.
 Was wächst nicht am Baum?|die Gurke|der Apfel;die Birne;die Kirsche|Gurken bestehen fast nur aus Wasser.
+Was leuchtet nachts am Himmel und ist manchmal rund?|der Mond|die Sonne;der Regenbogen;die Wolke|Der Mond leuchtet nicht selbst, die Sonne strahlt ihn an.
+Was funkelt nachts am klaren Himmel?|die Sterne|die Blumen;die Regentropfen;die Blätter|Sterne sind sehr weit weg.
+Was ist am Himmel weiß und flauschig?|die Wolke|die Sonne;der Mond;der Stern|Wolken ziehen mit dem Wind.
+Womit riechst du eine Blume?|mit der Nase|mit dem Ohr;mit dem Knie;mit dem Ellbogen|Viele Blüten duften sehr gut.
+Was trinken Bienen aus den Blüten?|süßen Nektar|Milch;Limonade;Salzwasser|Daraus machen sie Honig.
+Was wächst auf einem Feld und wird zu Brot?|Getreide|Bananen;Tannen;Kakteen|Die Körner werden zu Mehl gemahlen.
+Welche Farbe hat eine reife Tomate meistens?|rot|blau;weiß;grau|Unreife Tomaten sind noch grün.
+Welche Farbe hat der Schnee?|weiß|grün;braun;rot|Frischer Schnee glitzert in der Sonne.
+Welche Farbe hat eine Zitrone?|gelb|lila;braun;blau|Zitronen schmecken sehr sauer.
+Was schmeckt sauer?|die Zitrone|der Honig;die Banane;die Melone|Sauer spürst du sofort im Mund.
+Was schmeckt süß?|der Honig|das Salz;die Zitrone;die Zwiebel|Honig wird von Bienen gemacht.
+Welches Obst ist unten dick, oben schmal und wächst am Baum?|die Birne|die Kirsche;die Orange;die Pflaume|Birnen sind im Herbst reif.
+Welches kleine rote Obst wächst am Baum und hat einen Stein?|die Kirsche|die Erdbeere;die Himbeere;die Johannisbeere|Zwei Kirschen hängen oft zusammen.
+Was wächst an Rebstöcken?|Trauben|Äpfel;Nüsse;Gurken|Aus Trauben macht man Saft.
+Was wächst in einer grünen Hülse?|Erbsen|Kartoffeln;Möhren;Äpfel|Die Hülse schützt die Samen.
+Welches Gemüse ist orange und lang?|die Karotte|die Gurke;der Kohl;die Erbse|Karotten knacken beim Essen.
+Welches Gemüse ist grün und lang?|die Gurke|die Kartoffel;die Zwiebel;die Tomate|Gurken bestehen fast nur aus Wasser.
+Welches Obst hat eine dicke, grüne Schale und rotes Fruchtfleisch?|die Wassermelone|die Kirsche;die Birne;die Pflaume|Sie löscht im Sommer den Durst.
+Welches Obst musst du vor dem Essen schälen?|die Banane|die Erdbeere;die Himbeere;die Johannisbeere|Die Schale kommt in den Biomüll.
+Was steckt mitten im Apfel?|das Kerngehäuse|ein Stein;eine Nuss;ein Blatt|Dort sitzen kleine braune Kerne.
+Woraus wächst ein neuer Baum?|aus einem Samen|aus einem Stein;aus einem Knochen;aus einer Muschel|Manche Samen sind winzig klein.
+Was hat ein Baum in der Erde?|Wurzeln|Blüten;Blätter;Früchte|Die Wurzeln halten den Baum fest.
+Was ist der dicke Teil eines Baumes?|der Stamm|die Blüte;das Blatt;die Wurzelspitze|Außen schützt ihn die Rinde.
+Was wächst am Ende der Zweige?|Blätter|Fische;Steine;Muscheln|Mit den Blättern fängt der Baum Licht ein.
+Welche Jahreszeit ist am wärmsten?|der Sommer|der Winter;der Herbst;der Frühling|Im Sommer sind die Tage lang.
+In welcher Jahreszeit baust du einen Schneemann?|im Winter|im Sommer;im Mai;im Juni|Dafür braucht der Schnee etwas Feuchtigkeit.
+In welcher Jahreszeit blühen die ersten Krokusse?|im Frühling|im Herbst;im Sommer;im Dezember|Sie kommen oft noch durch den Schnee.
+In welcher Jahreszeit sammelst du bunte Blätter?|im Herbst|im Frühling;im Februar;im Sommer|Bunte Blätter kann man pressen.
+Was ziehst du bei Regen an die Füße?|Gummistiefel|Sandalen;Badelatschen;Hausschuhe|So bleiben die Socken trocken.
+Was schützt dich vor der heißen Sonne?|ein Sonnenhut|ein Regenmantel;ein Wollschal;Gummistiefel|Sonnencreme hilft auch.
+Was leuchtet bei einem Gewitter ganz plötzlich am Himmel auf?|ein Blitz|ein Regenbogen;ein Stern;ein Glühwürmchen|Ein Blitz ist ein riesiger elektrischer Funke.
+Was kann man aus Schnee formen?|einen Schneeball|eine Sandburg;einen Holzturm;eine Muschel|Nasser Schnee klebt am besten.
+Was machst du mit einer leeren Pfandflasche?|in den Laden zurückbringen|in den Teich werfen;im Garten vergraben;in den Wald legen|Dafür bekommst du ein wenig Geld zurück.
+Worauf kannst du noch malen, wenn ein Blatt vorne voll ist?|auf der Rückseite|auf der Tapete;auf dem Tisch;auf der Zimmertür|Wer Papier spart, schont die Bäume.
+Wo darf Abfall beim Spaziergang nicht liegen bleiben?|im Wald|im Mülleimer;im Rucksack;in der Tasche|Tiere könnten ihn fressen.
+Was macht man, um Wasser zu sparen?|den Hahn beim Zähneputzen zudrehen|das Wasser laufen lassen;zehnmal baden;den Schlauch offen lassen|Wasser ist sehr wertvoll.
+Womit löscht man ein Lagerfeuer?|mit Wasser|mit Papier;mit Stroh;mit Holz|Brennendes Fett in der Pfanne löscht man aber nie mit Wasser.
+Was schwimmt auf dem Wasser?|ein Korken|ein Stein;eine Münze;ein Nagel|Kork ist sehr leicht.
+Wie heißen die braunen Dinger, die von der Fichte fallen?|Zapfen|Kokosnüsse;Muscheln;Datteln|In den Zapfen stecken die Samen.
+Was klebt an den Schuhen, wenn die Erde nass ist?|Matsch|Staub;Watte;Mehl|Matsch entsteht aus Erde und Wasser.
+In welcher Farbe wird ein Auto in der Sonne besonders heiß?|Schwarz|Weiß;Gelb;Hellblau|Dunkle Farben nehmen viel Wärme auf.
+Was passiert mit einem Eiswürfel in der warmen Hand?|er schmilzt|er wächst;er leuchtet;er wird hart wie Stein|Aus Eis wird dann Wasser.
+Wie ist Feuer?|heiß und hell|kalt und nass;leise und dunkel;weich und süß|Feuer kann sehr gefährlich sein.
+Welches Gerät zeigt dir, wie warm es ist?|das Thermometer|das Lineal;die Waage;die Uhr|Im Sommer steigt die Säule hoch.
+Wo wachsen Seerosen?|auf dem Teich|in der Wüste;auf dem Berggipfel;im Schnee|Ihre Blätter schwimmen auf dem Wasser.
+Wo wachsen viele Bäume dicht beieinander?|im Wald|auf dem Parkplatz;in der Wüste;auf dem Meer|Im Wald leben auch viele Tiere.
+Was ist ein kleiner Hügel aus Sand am Meer?|eine Düne|eine Insel;ein Krater;eine Klippe|Der Wind kann Dünen wandern lassen.
+Was hat ringsum Ufer und ist viel größer als ein Teich?|ein See|eine Pfütze;ein Bach;ein Brunnen|Manche Seen sind so groß, dass Schiffe darauf fahren.
+Was fließt von den Bergen bis ins Tal?|ein Bach|eine Straße;ein Feld;ein Zaun|Viele Bäche werden zu Flüssen.
+Was sieht man morgens oft auf dem Gras?|Tautropfen|Schneebälle;Sandkörner;Muscheln|Der Tau glitzert wie kleine Perlen.
+Was macht der Frost mit der Pfütze?|er lässt sie gefrieren|er färbt sie rot;er macht sie salzig;er lässt sie kochen|Dann wird die Pfütze zu Eis.
+Was braucht ein Apfel, um reif zu werden?|Sonne und Zeit|Schnee und Eis;Sand und Salz;Dunkelheit und Kälte|Die Sonne macht ihn süß.
+Welche Blume ist weiß und hat eine gelbe Mitte?|das Gänseblümchen|die Rose;der Mohn;die Kornblume|Abends schließt es seine Blüte.
+Welche Blume ist rot wie Feuer und steht am Feld?|der Mohn|das Veilchen;die Kornblume;das Schneeglöckchen|Seine Blütenblätter sind ganz zart.
+Welche Blume ist blau und wächst am Feldrand?|die Kornblume|das Gänseblümchen;der Mohn;die Sonnenblume|Sie mag sonnige Plätze.
+Welche große gelbe Blume hat in der Mitte viele Kerne?|die Sonnenblume|das Schneeglöckchen;das Veilchen;die Seerose|Sie kann größer als ein Kind werden.
+Was ist im Herbst außen stachelig und platzt auf?|die Kastanienschale|der Apfel;die Birne;die Pflaume|Innen liegt eine glänzende Kastanie.
+Was wächst oft unter Bäumen und hat einen Hut?|der Pilz|die Rose;die Möhre;die Gurke|Iss nie einen Pilz, den du nicht kennst!
+Was tust du mit einem unbekannten Pilz?|stehen lassen|in den Mund stecken;Suppe kochen;Freunden schenken|Manche Pilze sind sehr giftig.
+Was ist rund, rot und hängt im Sommer am Strauch?|die Johannisbeere|die Kartoffel;die Gurke;die Kastanie|Sie schmeckt säuerlich.
+Was machen viele Blumen am Morgen, wenn die Sonne scheint?|sie öffnen sich|sie laufen weg;sie singen;sie werden zu Stein|Am Abend schließen sich manche Blüten wieder.
+Woher bekommt die Erde Licht und Wärme?|von der Sonne|vom Mond;vom Regen;von den Wolken|Ohne sie wäre es eiskalt.
+Wie sieht es nachts draußen aus?|dunkel|hell wie am Mittag;bunt wie der Regenbogen;weiß wie Milch|Darum brauchen wir Lampen.
 # 2
 Was wird aus Wasser, wenn es sehr kalt ist?|Eis|Dampf;Sand;Öl|Wasser gefriert bei null Grad.
 Was wird aus Wasser, wenn es kocht?|Dampf|Eis;Schnee;Salz|Wasser kocht bei etwa 100 Grad.
@@ -87,6 +150,66 @@ Was macht die Solaranlage auf dem Dach?|Strom aus Sonnenlicht|Regen aus Wolken;M
 Was passiert, wenn du einen Luftballon an deinen Haaren reibst?|die Haare stehen hoch|die Haare werden nass;die Haare werden blau;die Haare wachsen schneller|Der Ballon lädt sich auf und zieht die Haare an.
 Welche Energie kommt vom Wind?|Windkraft|Kohle;Erdöl;Atomkraft|Windräder machen daraus Strom.
 Wie nennt man den Kreislauf aus Regen, Fluss und Wolken?|Wasserkreislauf|Blutkreislauf;Jahreskreis;Kreisverkehr|Das Wasser der Erde geht nie verloren.
+Welcher Baum ist ein Laubbaum?|Eiche|Fichte;Tanne;Kiefer|Laubbäume haben breite Blätter statt Nadeln.
+Von welchem Baum stammt ein Blatt, das wie eine Hand mit spitzen Fingern aussieht?|vom Ahorn|von der Weide;von der Buche;von der Fichte|Seine Samen drehen sich beim Fallen wie kleine Propeller.
+Welcher Baum lässt seine langen Zweige oft bis ins Wasser hängen?|die Trauerweide|die Eiche;die Fichte;die Birke|Weiden mögen feuchten Boden.
+Wo sitzen bei vielen Pflanzen die winzigen Öffnungen zum Atmen?|an den Blättern|in den Wurzeln;in den Samen;in der Blütenmitte|Man nennt sie Spaltöffnungen.
+Was transportiert der Stängel nach oben?|Wasser und Nährstoffe|Sonnenlicht;Regenwürmer;Samen aus der Erde|Wie durch feine Röhrchen wandert das Wasser hoch.
+Was entsteht aus einer Blüte nach der Bestäubung?|eine Frucht|eine Wurzel;ein Ast;ein Stamm|In der Frucht liegen die Samen.
+Wer trägt oft Blütenstaub von Blume zu Blume?|Bienen|Würmer;Frösche;Schnecken|So können Samen wachsen.
+Wie heißen die kleinen Körnchen in der Blüte, die Bienen sammeln?|Pollen|Nektar;Harz;Tau|Pollen kann bei manchen Menschen Niesen auslösen.
+Was passiert mit dem Laub auf dem Waldboden?|es wird zu Erde|es wird zu Stein;es bleibt für immer;es wird zu Sand|Würmer und Pilze helfen dabei.
+Was braucht ein Samen, damit er keimt?|Wasser und Wärme|Salz und Eis;Sonne und Sand;Lärm und Wind|Der Keimling schiebt zuerst eine Wurzel nach unten.
+Was wächst aus einem Samen zuerst?|eine kleine Wurzel|eine Blüte;eine Frucht;ein Stamm|Danach streckt sich der Spross zum Licht.
+Wo speichert die Zwiebel ihre Nahrung?|in dicken Schichten|in ihren Blüten;in einem Nest;in der Luft|Darum treibt sie im Frühling schnell aus.
+Was wächst, wenn du eine Kartoffel in die Erde legst?|neue Kartoffeln|Kürbisse;Möhren;Tomaten|Aus den Augen der Knolle wachsen Triebe.
+Welches Gemüse wächst an einer Ranke und wird oft sehr groß?|der Kürbis|die Karotte;der Salat;die Zwiebel|Kürbisse brauchen viel Wasser.
+Was ist Kompost?|verrottete Pflanzenreste|neuer Plastikmüll;gemahlenes Glas;Salz aus dem Meer|Kompost macht den Gartenboden fruchtbar.
+Warum ist Regen für Pflanzen wichtig?|er bringt ihnen Wasser|er macht die Blätter bunt;er vertreibt die Sonne;er bringt Samen aus dem Meer|Die Wurzeln saugen es aus der Erde.
+Woraus entsteht Regen?|aus Wassertropfen in Wolken|aus Rauch von Häusern;aus Staub vom Feld;aus Blättern im Wind|Sind die Tropfen zu schwer, fallen sie herunter.
+Wann entsteht Schnee?|wenn es in den Wolken sehr kalt ist|wenn die Sonne sehr heiß ist;wenn der Wind warm weht;wenn es abends dunkel wird|Die Flocken bestehen aus Eiskristallen.
+Was ist Raureif?|Eiskristalle auf Gras und Ästen|warmer Dampf;nasser Sand;Staub auf den Blättern|Er entsteht in kalten, feuchten Nächten.
+Was kommt nach dem Regen oft aus dem Boden?|Regenwürmer|Schmetterlinge;Fledermäuse;Eidechsen|Sie kriechen auch nachts gern über den Boden.
+Was ist Wind?|bewegte Luft|warmes Wasser;heller Rauch;leise Musik|Den Wind siehst du nur an dem, was er bewegt.
+Wie heißt ein sehr starker Wind, der Bäume umwerfen kann?|Sturm|Brise;Tau;Nebel|Bei Sturm bleibt man besser drinnen.
+Welche Himmelsrichtung liegt dem Norden gegenüber?|Süden|Osten;Westen;Nordost|Auf der Karte ist oben meist Norden.
+Wo geht die Sonne unter?|im Westen|im Osten;im Norden;im Süden|Am Abend färbt sich der Himmel oft rot.
+Wann steht die Sonne am höchsten?|um die Mittagszeit|am frühen Morgen;am späten Abend;um Mitternacht|Dann sind die Schatten am kürzesten.
+Was braucht man, damit ein Schatten entsteht?|Licht und ein Hindernis|Wasser und Wind;Dunkelheit und Schnee;Regen und Eis|Ein Körper hält das Licht auf.
+Warum ist es im Winter früher dunkel?|die Tage sind kürzer|die Sonne ist ausgeschaltet;der Mond ist zu groß;es gibt weniger Sterne|Im Dezember ist der Tag am kürzesten.
+Welche Jahreszeit kommt vor dem Sommer?|der Frühling|der Herbst;der Winter;der Advent|Der Frühling weckt die Natur.
+Welche Jahreszeit folgt auf den Herbst?|der Winter|der Sommer;der Frühling;die Ernte|Dann ruhen viele Pflanzen.
+Welcher Monat ist im Frühling?|Mai|November;Januar;Dezember|Im Mai blühen viele Wiesen.
+Welcher Monat ist mitten im Winter?|Januar|Juli;Mai;September|Der Januar ist der erste Monat im Jahr.
+Warum verlieren viele Bäume im Herbst ihre Blätter?|um Wasser zu sparen|um leichter zu fliegen;um mehr Licht zu bekommen;weil Vögel sie abpflücken|Im Winter ist Wasser aus dem Boden schwer zu holen.
+Welches Blatt bleibt im Winter grün am Zweig?|das Stechpalmenblatt|das Buchenblatt;das Kirschblatt;das Birkenblatt|Die Stechpalme hat harte, stachelige Blätter.
+Womit sind die Blätter der Brennnessel besetzt?|mit feinen Brennhaaren|mit Zähnen aus Holz;mit kleinen Steinen;mit Federn|Die Härchen brechen bei Berührung ab.
+Welches Küchenkraut streut man frisch auf den Salat?|Petersilie|Pfeffer;Zimt;Salz|Petersilie riecht frisch und grün.
+Was wächst auf alten Steinen und feuchtem Holz wie ein grünes Kissen?|Moos|Gras vom Rasen;Schilf;Klee|Moos hat keine echten Wurzeln.
+Was ist kein Lebewesen?|ein Stein|ein Pilz;ein Baum;eine Blume|Lebewesen wachsen und vermehren sich.
+Was ist ein Lebewesen?|ein Grashalm|ein Stein;eine Wolke;ein Eiswürfel|Auch Pflanzen atmen und wachsen.
+Was haben Pflanzen und Tiere gemeinsam?|beide leben|beide bellen;beide haben Federn;beide brauchen keine Luft|Beide brauchen Wasser zum Leben.
+Was passiert mit einer Pflanze ohne Licht?|sie wird blass und schwach|sie wächst schneller zum Riesen;sie wird zu Stein;sie beginnt zu leuchten|Sie streckt sich lang und dünn zum Licht.
+Was schwimmt ganz oben auf einem ruhigen Teich?|Entengrütze|Kieselsteine;Sand;Muscheln|Die winzigen Blättchen bilden einen grünen Teppich.
+Welche Pflanze am Teich sieht aus, als hätte sie braune Würstchen am Stiel?|Rohrkolben|Sonnenblume;Tulpe;Kaktus|Später fliegen die flauschigen Samen mit dem Wind davon.
+Woher kommt zu Hause sauberes Trinkwasser?|aus der Wasserleitung|aus dem Meer;aus der Pfütze;aus dem Blumentopf|Bei uns wird es regelmäßig geprüft.
+Warum soll man aus Bächen nicht einfach trinken?|das Wasser kann Keime enthalten|das Wasser ist immer zu heiß;es gehört den Fischen;es wird sonst blau|Auch klares Wasser kann krank machen.
+Welches Insekt frisst Blattläuse und hilft so den Pflanzen?|der Marienkäfer|die Mücke;die Heuschrecke;der Kartoffelkäfer|Auch seine Larven fressen viele Läuse.
+Wo sind Pilze oft zu finden?|auf feuchtem Waldboden|auf heißem Wüstensand;auf trockenem Asphalt;im Kühlschrank|Unter der Erde haben sie ein großes Geflecht.
+Wie heißt das Netz aus dünnen Fäden, aus dem Pilze wachsen?|Myzel|Nektar;Harz;Pollen|Der Pilzhut ist nur ein kleiner Teil.
+Was ist Harz?|klebriger Saft vom Baum|Sand aus dem Bach;Wasser vom Himmel;Staub vom Feld|Es schließt Wunden in der Rinde.
+Warum gehört eine volle Glasflasche nicht ins Gefrierfach?|sie kann platzen|sie wird zu süß;sie beginnt zu leuchten;sie wird ganz weich|Wasser braucht mehr Platz, wenn es zu Eis wird.
+Wie nennt man Wasser, das als Gas in die Luft steigt?|Wasserdampf|Eis;Schnee;Schaum|Man sieht Wasserdampf selbst nicht.
+Wie nennt man den Ort, an dem Wasser aus der Erde sprudelt?|Quelle|Mündung;Düne;Krater|Viele Flüsse beginnen mit einer Quelle.
+Wo wachsen viele Gräser und Blumen auf freiem Land?|auf der Wiese|im dunklen Keller;auf dem Gletscher;in der Sandwüste|Auf Wiesen leben viele Insekten.
+Was ist eine Hecke?|eine Reihe von Sträuchern|ein hoher Berg;ein kleiner Teich;ein Haufen Steine|Vögel bauen gern darin ihre Nester.
+Welcher Strauch trägt Nüsse?|die Hasel|der Flieder;der Holunder;die Heckenrose|Eichhörnchen mögen Haselnüsse sehr.
+Woher kommt das Holz für Tische und Stühle?|von Bäumen|aus Gräsern;vom Meeresboden;aus Wolken|Aus Holz entstehen auch Spielsachen.
+Aus welchem Rohstoff macht man Papier?|aus Holz|aus Metall;aus Glas;aus Sand|Altpapier kann mehrmals wiederverwendet werden.
+Woraus macht man Glas?|aus Sand|aus Holz;aus Wolle;aus Leder|Sand wird dafür sehr stark erhitzt.
+Was gehört in die Biotonne?|Obstschalen|Batterien;Glasflaschen;Plastiktüten|Daraus entsteht Kompost oder Biogas.
+Wohin gehören leere Batterien?|in die Sammelbox|in den Hausmüll;ins Altglas;in die Biotonne|Batterien enthalten Stoffe, die nicht in die Natur dürfen.
+Was schadet Tieren im Meer besonders?|Plastikmüll|Seetang;Muschelschalen;Salzwasser|Manche Tiere halten Plastik für Futter.
 # 3
 Welches Gas brauchen wir zum Atmen?|Sauerstoff|Helium;Kohlenstoffdioxid;Wasserdampf|Pflanzen stellen Sauerstoff her.
 Was ist Fotosynthese?|Pflanzen machen Nahrung mit Licht|Fotos von Pflanzen;Regen im Wald;Winterschlaf der Bäume|Dabei entsteht auch Sauerstoff.
@@ -130,3 +253,66 @@ Womit fängt die Pflanze Sonnentau kleine Insekten?|mit klebrigen Tropfen|mit sc
 Was liegt am längsten im Wald, wenn es niemand aufhebt?|eine Plastikflasche|ein Apfelrest;ein Blatt;eine Papiertüte|Selbst nach hundert Jahren ist sie noch nicht weg.
 Welche Energiequelle wird nie aufgebraucht?|Wind|Kohle;Erdöl;Erdgas|Wind gibt es immer wieder neu. Windräder machen daraus Strom.
 Woher kommt das meiste Wasser in den Wolken?|aus dem Meer|aus Flüssen;aus Brunnen;aus Pfützen|Es verdunstet, regnet herunter und fließt wieder zurück.
+Wie viel von der Erdoberfläche ist mit Wasser bedeckt?|mehr als die Hälfte|ungefähr ein Zehntel;weniger als ein Viertel;gar nichts|Das meiste davon ist salziges Meerwasser.
+Welches Wasser können wir trinken?|sauberes Süßwasser|Salzwasser aus dem Meer;Wasser mit Öl;Abwasser|Nur ein kleiner Teil des Wassers auf der Erde ist süß.
+Bei welcher Temperatur gefriert Wasser?|bei null Grad|bei hundert Grad;bei zehn Grad;bei minus hundert Grad|So wurde die Celsius-Skala festgelegt.
+Bei welcher Temperatur kocht Wasser am Meer?|bei hundert Grad|bei null Grad;bei fünfzig Grad;bei tausend Grad|Hoch oben in den Bergen kocht es schon früher.
+Welche drei Formen kann Wasser annehmen?|fest, flüssig und gasförmig|rund, eckig und spitz;rot, blau und grün;warm, leise und hell|Eis, Wasser und Wasserdampf sind derselbe Stoff.
+Wie nennt man es, wenn Wasserdampf wieder zu Tropfen wird?|kondensieren|verdunsten;gefrieren;schmelzen|So entstehen auch Wolken.
+Welches Gas ist in der Luft am meisten enthalten?|Stickstoff|Sauerstoff;Kohlenstoffdioxid;Helium|Etwa vier Fünftel der Luft sind Stickstoff.
+Welches Gas atmen wir vermehrt wieder aus?|Kohlenstoffdioxid|Helium;Wasserstoff;Erdgas|Pflanzen nehmen es bei der Fotosynthese auf.
+Was geben Pflanzen bei der Fotosynthese ab?|Sauerstoff|Stickstoff;Rauch;Salz|So helfen Pflanzen, dass wir atmen können.
+Welcher Farbstoff macht Blätter grün?|Chlorophyll|Karotin;Melanin;Hämoglobin|Er fängt das Sonnenlicht ein.
+Warum werden Blätter im Herbst gelb?|das Grün wird abgebaut|die Sonne malt sie an;der Regen wäscht Farbe hinein;die Vögel picken Grün heraus|Dann sieht man die anderen Farben darunter.
+Wie nennt man Bäume, die ihre Blätter im Herbst abwerfen?|Laubbäume|Nadelbäume;Immergrüne;Palmen|Eine Ausnahme unter den Nadelbäumen ist die Lärche.
+Welche Pflanze kann ihre Blätter bei Berührung zusammenklappen?|Mimose|Kaktus;Tulpe;Farn|Die Bewegung schützt sie vor Fressfeinden.
+Wie vermehren sich Farne?|mit Sporen|mit Eiern;mit Zapfen;mit Zwiebeln|Die Sporen sitzen oft unter den Blättern.
+Wo speichert der Kaktus sein Wasser?|im dicken Stamm|in den Stacheln;in den Blüten;in der Luft|Die Stacheln sind umgewandelte Blätter.
+Warum hat die Wüstenpflanze oft Stacheln statt breiter Blätter?|so verdunstet weniger Wasser|so fängt sie mehr Vögel;so wird sie schneller grün;so kann sie besser klettern|Außerdem fressen Tiere sie nicht so leicht.
+Was passiert bei der Bestäubung?|Pollen gelangt auf die Narbe|die Wurzel trinkt Wasser;die Frucht fällt ab;das Blatt wird gelb|Danach kann ein Samen entstehen.
+Welche Pflanze wird vor allem vom Wind bestäubt?|Gras|Rose;Sonnenblume;Apfelbaum|Solche Blüten sind klein und unauffällig.
+Wie kommen die Samen der Klette in die Ferne?|sie haken sich im Fell fest|sie springen weit weg;sie fliegen mit Flügeln;sie schwimmen davon|So kam die Idee für den Klettverschluss.
+Wie verteilt der Löwenzahn seine Samen?|mit kleinen Schirmchen|mit Flossen;mit Haken aus Holz;mit Beinen|Der Wind trägt sie weit fort.
+Welche Schicht im Wald bilden vor allem Farne und Blumen?|Krautschicht|Baumschicht;Strauchschicht;Wurzelschicht|Darunter liegt die Moosschicht.
+Was ist die Baumkrone?|die Äste mit den Blättern|die Wurzeln;die Rinde unten;die Frucht in der Erde|Dort leben viele Vögel und Insekten.
+Was nennt man Humus?|dunkle Erde aus Pflanzenresten|weißen Sand am Strand;harten Fels tief unten;gebrannten Lehm im Ziegel|Er ist reich an Nährstoffen.
+Welche Rohstoffe wachsen nicht in kurzer Zeit nach?|Erdöl und Kohle|Holz und Wolle;Hanf und Flachs;Raps und Mais|Sie brauchen Millionen Jahre zum Entstehen.
+Wie heißt die Energie, die man aus strömenden Flüssen gewinnt?|Wasserkraft|Kernenergie;Windkraft;Erdwärme|Das Wasser dreht große Turbinen.
+Wie heißt die Wärme aus der Tiefe, mit der man Häuser heizen kann?|Erdwärme|Sonnenwärme;Körperwärme;Ofenwärme|Je tiefer man bohrt, desto wärmer wird es.
+Was treibt den Wasserkreislauf an?|die Sonne|der Mond;der Schnee;die Vulkane|Ihre Wärme lässt Wasser verdunsten.
+Wie nennt man die Lehre vom Wetter?|Meteorologie|Geologie;Biologie;Astronomie|Wetterfachleute messen Druck, Wind und Regen.
+Wie nennt man das Messgerät für den Luftdruck?|Barometer|Thermometer;Kompass;Lineal|Sinkt der Druck, kommt oft schlechtes Wetter.
+Welche Wolken bringen oft Gewitter?|hohe, dunkle Haufenwolken|dünne Federwolken;kleine weiße Schäfchenwolken;Nebelschwaden|Diese Wolken können wie ein Turm aussehen.
+Was ist ein Blitz?|eine elektrische Entladung|ein Stück Sonne;ein fallender Stern;ein Feuerball aus Holz|Dabei wird die Luft blitzschnell sehr heiß.
+Wo ist es bei einem Gewitter besonders gefährlich?|unter einem einzelnen Baum|in einem Haus;im Auto mit Dach aus Metall;in einer Schule|Blitze treffen oft hohe Ziele.
+Warum ist der Himmel tagsüber blau?|Luft streut blaues Licht besonders stark|weil das Meer darin gespiegelt wird;weil die Sonne blau ist;weil Wolken blau sind|Beim Sonnenuntergang sieht man mehr Rot.
+Warum sieht man nachts Sterne und tagsüber kaum?|der helle Himmel überstrahlt sie|sie gehen tagsüber schlafen;sie sind am Tag ausgeschaltet;sie sind hinter dem Mond|Die Sterne sind aber immer da.
+Was verursacht die Jahreszeiten?|die schräge Achse der Erde|der Abstand zum Mond;die Wolken am Himmel;das Meerwasser|Ist unsere Erdhälfte zur Sonne geneigt, haben wir Sommer.
+Warum gibt es Tag und Nacht?|die Erde dreht sich|die Sonne schläft ein;der Mond deckt sie ab;die Wolken ziehen weg|Eine Drehung dauert etwa 24 Stunden.
+Wie lange braucht die Erde einmal um die Sonne?|etwa ein Jahr|etwa einen Tag;etwa einen Monat;etwa eine Woche|Alle vier Jahre gibt es darum meist einen Schalttag.
+Woraus ist Erdöl vor allem entstanden?|aus Resten winziger Lebewesen|aus geschmolzenem Sand;aus altem Regen;aus Tannennadeln|Das dauerte Millionen Jahre und geschah tief im Gestein.
+Welches Gestein entsteht aus erkalteter Lava?|Basalt|Kreide;Sandstein;Marmor|Basalt ist dunkel und sehr hart.
+Wie entsteht Sandstein?|Sand wird lange zusammengepresst|Lava kühlt sehr schnell ab;Muscheln schmelzen in der Sonne;Wasser gefriert zu Felsen|Das dauert viele Tausend Jahre oder noch viel länger.
+Welcher Stoff ist in Kreide und Muschelschalen enthalten?|Kalk|Salz;Eisen;Zucker|Kalk sprudelt, wenn man Essig darauf gibt.
+Wie gewinnt man Salz aus Meerwasser?|man lässt das Wasser verdunsten|man fängt es mit einem Netz;man kocht Muscheln aus;man mischt Sand dazu|In Salzgärten hilft die Sonne dabei.
+Was passiert, wenn du Salz in Wasser rührst?|es löst sich auf|es schwimmt oben;es wird zu Sand;es brennt|Lässt man das Wasser verdunsten, bleibt Salz zurück.
+Welcher Stoff löst sich nicht in Wasser?|Sand|Zucker;Salz;Honig|Den Sand kann man wieder herausfiltern.
+Wie trennt man Sand aus Wasser?|durch Filtern|durch Umrühren;mit einem Magneten;durch Pusten|Ein Sieb oder Kaffeefilter hält ihn zurück.
+Welches dieser Dinge bleibt nicht am Magneten hängen?|ein Holzlöffel|ein Eisennagel;eine Büroklammer;eine Stahlschraube|Magnete wirken auf Eisen, Nickel und Kobalt.
+Was tun der Nordpol und der Südpol von zwei Magneten?|sie ziehen sich an|sie stoßen sich ab;sie werden zu Glas;sie kühlen ab|Ein Magnet hat immer beide Pole.
+Welcher Stoff leitet keinen Strom?|Gummi|Kupfer;Aluminium;Eisen|Deshalb sind Kabel mit Kunststoff umhüllt.
+Was braucht ein Stromkreis, damit die Lampe leuchtet?|er muss geschlossen sein|er muss offen sein;er muss nass sein;er muss aus Holz sein|Unterbrichst du ihn, geht das Licht aus.
+Was entsteht, wenn Licht durch Wassertropfen fällt?|ein Regenbogen|ein Gewitter;ein Schatten aus Eis;ein Nebel|Jeder Tropfen bricht das Licht in viele Farben.
+Was passiert, wenn man einen Gummiball fallen lässt?|die Schwerkraft zieht ihn zum Boden|die Luft saugt ihn nach oben;er schwebt stehen;er fliegt zum Mond|Danach springt er zurück, weil er elastisch ist.
+Welche Kraft bremst einen rollenden Ball auf dem Teppich?|die Reibung|die Anziehung der Sonne;der Magnetismus;die Fliehkraft|Auf glattem Eis ist sie viel kleiner.
+Warum rutscht man auf Eis so leicht?|es gibt wenig Reibung|es ist sehr schwer;es zieht die Füße an;es ist aus Gummi|Schuhe mit gutem Profil rutschen weniger.
+Warum liegt auf hohen Bergen lange Schnee?|weil es dort oben kälter ist|weil die Berge nah am Mond sind;weil Schnee nach oben fliegt;weil dort nie Tag ist|Je höher man steigt, desto kühler wird die Luft.
+Was wächst bei Flechten zusammen?|ein Pilz und eine Alge|eine Blume und ein Wurm;zwei Moose;eine Ameise und ein Pilz|Beide helfen sich gegenseitig.
+Was bedeutet ein besonders breiter Ring im Baumstamm?|der Baum ist gut gewachsen|der Baum war sehr krank;der Baum war hohl;der Baum stand im Meer|In guten Jahren wächst mehr Holz dazu.
+Was holen sich Pflanzen außer Wasser aus dem Boden?|Mineralstoffe|Sonnenstrahlen;fertigen Zucker;Kohlenstaub|Gärtner geben sie mit Dünger zurück.
+Wie heißt das feste Harz, mit dem man den Geigenbogen einreibt?|Kolophonium|Kreide;Marmor;Ton|Ohne das Harz würde der Bogen kaum klingen.
+Woraus macht man Kautschuk für Gummi?|aus dem Saft eines Baumes|aus Meeressand;aus Eis;aus Bienenwachs|Der Saft heißt Latex.
+Wie nennt man Pflanzen, die nur einen Sommer leben?|einjährige Pflanzen|Laubbäume;Sträucher;Zwiebelblumen|Sie hinterlassen Samen für das nächste Jahr.
+Wie heißt ein großer Bau aus Korallen im Meer?|Riff|Fjord;Delta;Düne|Korallen sind Tiere, viele haben ein Skelett aus Kalk.
+Wo fließt ein Fluss oft in mehreren Armen ins Meer?|im Delta|an der Quelle;am Wasserfall;in der Klamm|Dort lagert er viel Sand und Schlamm ab.
+Wie heißt der Vorgang, bei dem Wasser oder Wind Gestein abtragen?|Erosion|Fotosynthese;Kondensation;Bestäubung|So werden Berge über lange Zeit kleiner.

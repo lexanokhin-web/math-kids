@@ -13,12 +13,13 @@ const Coin = ({ value }: { value: string }) => {
     return <span className="coin" style={{ width: size, height: size, background: color[0], borderColor: color[1] }} aria-label={value}><b>{n}</b><i>{unit === '€' ? 'Euro' : 'Cent'}</i></span>;
 };
 
-const Dots = ({ count, field }: { count: number; field: number }) => {
+const Dots = ({ count, field, at: places, whole }: Omit<Extract<Visual, { kind: 'dots' }>, 'kind'>) => {
+    const full = (i: number) => (places ? places.includes(i) : i < count);
     const step = field === 100 ? 20 : 30, gap = field === 100 ? 6 : 10, perRow = field === 100 ? 10 : field === 10 ? 5 : 10;
-    const cells = field === 100 ? Math.ceil(count / 10) * 10 : field, rows = Math.ceil(cells / perRow);
+    const cells = field === 100 && !whole ? Math.ceil(count / 10) * 10 : field, rows = Math.ceil(cells / perRow);
     const at = (i: number) => i * step + (i >= 5 ? gap : 0) + step / 2;
     return <svg viewBox={`0 0 ${perRow * step + (perRow > 5 ? gap : 0)} ${at(rows - 1) + step / 2}`} style={{ maxWidth: field === 10 ? 230 : 330 }} role="img" aria-label="Punktebild">
-        {Array.from({ length: cells }, (_, i) => <circle key={i} cx={at(i % perRow)} cy={at(Math.floor(i / perRow))} r={step * 0.38} fill={i < count ? (i % perRow < 5 ? BLUE : '#f0565b') : '#fff'} stroke={i < count ? 'none' : '#c8d3e4'} strokeWidth="2" />)}
+        {Array.from({ length: cells }, (_, i) => <circle key={i} cx={at(i % perRow)} cy={at(Math.floor(i / perRow))} r={step * 0.38} fill={full(i) ? (i % perRow < 5 ? BLUE : '#f0565b') : '#fff'} stroke={full(i) ? 'none' : '#c8d3e4'} strokeWidth="2" />)}
     </svg>;
 };
 
@@ -59,6 +60,7 @@ const QuizVisual = ({ v }: { v: Visual }) => {
     switch (v.kind) {
         case 'coins': return <div className="coins">{v.coins.map((c, i) => <Coin key={i} value={c} />)}</div>;
         case 'dots': return <Dots {...v} />;
+        case 'shapes': return <div className="shapes">{v.names.map((name, i) => <Shape key={i} name={name} />)}</div>;
         case 'shape': return <Shape name={v.name} />;
         case 'line': return <Line {...v} />;
         case 'place': return <Place {...v} />;

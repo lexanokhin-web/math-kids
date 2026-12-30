@@ -7,7 +7,9 @@ import { useLater } from '../utils/useLater';
 import { getSmartGermanTime, type GermanTimeInfo } from '../utils/germanTime';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
-import { dayTime, formatTime, readClockPrefs, saveColored, saveUse24 } from '../utils/clock';
+import { askTime, dayTime, formatTime, newShift, readClockPrefs, saveColored, saveUse24, shiftedHour } from '../utils/clock';
+import { roundOf, type Memory } from '../quiz/core';
+import { FEW, memoryOf } from '../quiz/memory';
 import { Hint } from '../i18n/Translation';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -24,6 +26,12 @@ interface ClockProblem {
     targetDigital: string; // "15:30"
     germanTime: GermanTimeInfo;
     options: string[];
+    /** Hours between the clock and the time that is asked for */
+    shift: number;
+    shown24: number;
+    shown12: number;
+    key: string;
+    twin: string;
 }
 
 const generateClockProblem = (level: number, use24Hour: boolean): ClockProblem => {
@@ -89,7 +97,11 @@ const generateClockProblem = (level: number, use24Hour: boolean): ClockProblem =
         }
     }
 
-    const options = [...Array.from(wrongOptions), targetDigital];
+    // The easy levels have few times, so the child also goes on or back from the time on the clock
+    const shift = level === 3 ? 0 : newShift(), shown24 = shiftedHour(hour24, -shift, use24Hour), shownDigital = formatTime(shown24, minute);
+    const wrong = [...wrongOptions];
+    if (shift && !wrong.includes(shownDigital)) wrong[0] = shownDigital;
+    const options = [...wrong, targetDigital];
     for (let i = options.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [options[i], options[j]] = [options[j], options[i]];
@@ -101,9 +113,15 @@ const generateClockProblem = (level: number, use24Hour: boolean): ClockProblem =
         minute,
         targetDigital,
         germanTime,
-        options
+        options,
+        shift,
+        shown24,
+        shown12: shown24 % 12 === 0 ? 12 : shown24 % 12,
+        key: `${targetDigital}${shift}`,
+        twin: targetDigital
     };
 };
+const newRound = (level: number, use24Hour: boolean, memory: Memory) => roundOf(() => generateClockProblem(level, use24Hour), 10, memory);
 
 const ClockGameView = () => {
     const navigate = useNavigate();
@@ -112,8 +130,10 @@ const ClockGameView = () => {
     const [picking, setPicking] = useState(false);
     const [prefs, setPrefs] = useState(readClockPrefs);
     const { use24, colored } = prefs;
-    const [problem, setProblem] = useState(() => generateClockProblem(level, use24));
+    const [memory] = useState(() => memoryOf('clock', FEW));
+    const [problems, setProblems] = useState(() => newRound(level, use24, memory));
     const [round, setRound] = useState(1);
+    const problem = problems[round - 1];
     const [typing, setTyping] = useState(true);
     const [hours, setHours] = useState('');
     const [minutes, setMinutes] = useState('');
@@ -123,11 +143,11 @@ const ClockGameView = () => {
     const [help, setHelp] = useState(false);
     const [reward, setReward] = useState<Reward | null>(null);
 
-    const load = (l: number, full: boolean) => {
+    const clear = () => {
         stop();
         setHours(''); setMinutes(''); setField('hours'); setPicked(null); setFeedback(null);
-        setProblem(generateClockProblem(l, full));
     };
+    const load = (l: number, full: boolean) => { clear(); setProblems(newRound(l, full, memory)); };
 
     const toggle24 = () => { saveUse24(!use24); setPrefs({ ...prefs, use24: !use24 }); load(level, !use24); };
     const toggleColors = () => { saveColored(!colored); setPrefs({ ...prefs, colored: !colored }); };
@@ -147,11 +167,12 @@ const ClockGameView = () => {
         }
         soundManager.playCorrect();
         setFeedback('correct');
+        memory.add(problem.key);
         speak();
         if (round >= 10) {
             const won = rewardOf(trackGeneralGame('clock', 25));
             later(() => setReward(won), 1600);
-        } else later(() => { setRound(round + 1); load(level, use24); }, 2200);
+        } else later(() => { setRound(round + 1); clear(); }, 2200);
     };
 
     const digit = (d: string) => {
@@ -180,7 +201,7 @@ const ClockGameView = () => {
         else setField('hours');
     };
 
-    const day = dayTime(problem.hour24);
+    const day = dayTime(problem.shown24);
     const slot = (value: string, name: 'hours' | 'minutes', label: string) => (
         <button type="button" className={`time-slot ${solved ? 'is-right' : feedback ? 'is-wrong' : ''}`} aria-pressed={field === name} aria-label={`${label}: ${value || 'leer'}`} onClick={() => setField(name)}>
             <small>{label}</small>{value ? value.padStart(2, '0') : '--'}
@@ -203,9 +224,9 @@ const ClockGameView = () => {
                 <Ask>
                     {solved
                         ? <p className="clock-says"><strong>{problem.germanTime.colloquialRule}</strong> {problem.germanTime.formal24} <button type="button" className="icon-btn" onClick={speak} aria-label="Nochmal auf Deutsch anhören"><Volume2 aria-hidden /></button></p>
-                        : <><h2 className="play-q">Wie spät ist es?</h2><p className="ask-says"><span aria-hidden>{day.icon}</span> {day.name}{use24 && ` (${problem.hour24 >= 12 ? '12:00 – 23:59' : '00:00 – 11:59'})`}<Hint of={day.name} /></p></>}
+                        : <><h2 className="play-q">{askTime(problem.shift)}</h2>{problem.shift !== 0 && <Hint of={askTime(problem.shift)} />}<p className="ask-says"><span aria-hidden>{day.icon}</span> {day.name}{use24 && ` (${problem.shown24 >= 12 ? '12:00 – 23:59' : '00:00 – 11:59'})`}<Hint of={day.name} /></p></>}
                 </Ask>
-                <Clock hour={problem.hour12} minute={problem.minute} time={day.key} colored={colored} minutes={level > 1} afternoon={use24} mark={problem.hour24} />
+                <Clock hour={problem.shown12} minute={problem.minute} time={day.key} colored={colored} minutes={level > 1} afternoon={use24} mark={problem.shown24} />
                 {typing && <div className="time-slots">{slot(hours, 'hours', 'Stunde')}<b aria-hidden>:</b>{slot(minutes, 'minutes', 'Minute')}</div>}
             </div>
 

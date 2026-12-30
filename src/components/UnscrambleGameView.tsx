@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { expandedUnscrambleData } from '../utils/bigDataStore';
+import { SCRAMBLED } from '../data/wordLevels';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { mixed, sample } from '../quiz/core';
+import { mixed, roundFrom, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -11,15 +12,16 @@ import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
-const newRound = (level: number) => {
+const newRound = (level: number, memory: Memory) => {
     const [min, max] = level === 1 ? [2, 4] : level === 2 ? [5, 6] : [7, 99];
-    return sample(expandedUnscrambleData.filter(({ word }) => word.length >= min && word.length <= max), 10).map(item => ({ ...item, letters: mixed(item.word.split('')) }));
+    return roundFrom(SCRAMBLED.filter(({ word }) => word.length >= min && word.length <= max), item => item.word, 10, memory).map(item => ({ ...item, letters: mixed(item.word.split('')) }));
 };
 
 const UnscrambleGameView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().unscrambleLevel);
-    const [items, setItems] = useState(() => newRound(level));
+    const [memory] = useState(() => memoryOf('unscramble'));
+    const [items, setItems] = useState(() => newRound(level, memory));
     const [rounds, setRounds] = useState(1);
     /** Places of the tapped letters, in the order of the word */
     const [picked, setPicked] = useState<number[]>([]);
@@ -34,7 +36,7 @@ const UnscrambleGameView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setItems(newRound(l));
+        setItems(newRound(l, memory));
         setRounds(1);
         setPicked([]);
         setWrongPick(null);
@@ -47,6 +49,7 @@ const UnscrambleGameView = () => {
     };
 
     const startNextRound = () => {
+        memory.add(currentWord.word);
         if (rounds < items.length) {
             setRounds(rounds + 1);
             setPicked([]);

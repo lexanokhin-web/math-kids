@@ -15,7 +15,15 @@ export interface MathProblem {
     gameMode: GameMode;
     operation?: '+' | '-';
     options: number[];
+    result: number;
+    /** What the child looks for */
+    missing: 'first' | 'second' | 'result';
     correctAnswer: number;
+    /** The sum that leads to the answer */
+    hint: { first: number; second: number; operation: '+' | '-' };
+    key: string;
+    /** Tasks with the same numbers do not come in one round */
+    twin: string;
 }
 
 export const getSymbol = (mode: GameMode, problem?: MathProblem): string => {
@@ -40,7 +48,9 @@ export const getModeTitle = (mode: GameMode): string => {
     return titles[mode] || 'Mathematik';
 };
 
-export const generateProblem = (mode: GameMode, difficulty: number = 999): MathProblem => {
+export const generateProblem = (mode: GameMode, range: number = 999): MathProblem => {
+    // Written sums need numbers with two digits
+    const difficulty = isVertical(mode) ? Math.max(20, range) : range;
     let isAddition = true;
     if (mode === 'subtraction' || mode === 'verticalSubtraction' || mode === 'manualSubtraction') {
         isAddition = false;
@@ -73,7 +83,13 @@ export const generateProblem = (mode: GameMode, difficulty: number = 999): MathP
         }
     }
 
-    const correctAnswer = isAddition ? first + second : first - second;
+    const result = isAddition ? first + second : first - second;
+    // There are only few sums with small numbers. So sometimes another place is empty: 3 + ? = 7
+    const chance = Math.random(), missing = isVertical(mode) || difficulty > 20 || chance > 0.4 ? 'result' : chance > 0.2 ? 'second' : 'first';
+    const correctAnswer = { first, second, result }[missing];
+    const hint: MathProblem['hint'] = missing === 'result' ? { first, second, operation: isAddition ? '+' : '-' }
+        : missing === 'second' ? (isAddition ? { first: result, second: first, operation: '-' } : { first, second: result, operation: '-' })
+            : isAddition ? { first: result, second, operation: '-' } : { first: result, second, operation: '+' };
 
     // Generate wrong answers
     const wrongAnswers = new Set<number>();
@@ -98,6 +114,11 @@ export const generateProblem = (mode: GameMode, difficulty: number = 999): MathP
         gameMode: mode,
         operation: isAddition ? '+' : '-',
         options,
-        correctAnswer
+        result,
+        missing,
+        correctAnswer,
+        hint,
+        key: `${missing === 'first' ? '?' : first}${isAddition ? '+' : '-'}${missing === 'second' ? '?' : second}=${missing === 'result' ? '?' : result}`,
+        twin: isAddition ? `+${Math.min(first, second)},${Math.max(first, second)}` : `-${first},${Math.min(second, result)}`
     };
 };

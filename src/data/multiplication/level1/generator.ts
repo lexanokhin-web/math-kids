@@ -1,14 +1,17 @@
 import type { MultiplicationExercise } from './types';
-import { buildOptions } from '../options';
+import { buildOptions, missingFactor } from '../options';
 
 function getRandomInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 export function generateLevel1Exercise(index: number): MultiplicationExercise {
-  // Level 1: Multiplication with 1-5, format "a × b = ?" with 4 choices
-  const a = getRandomInt(1, 5);
-  const b = getRandomInt(1, 5);
+  // Level 1: Multiplication with 1-5 and 10 with 4 choices. Sometimes one of the factors is missing.
+  let a = getRandomInt(1, 5);
+  let b = getRandomInt(1, 5);
+  if (Math.random() < 0.15) { if (Math.random() < 0.5) a = 10; else b = 10; }
+  const twin = `${Math.min(a, b)}×${Math.max(a, b)}`;
+  if (Math.random() < 0.4) return missingFactor(`l1-${index}`, 'easy', a, b, twin);
   const product = a * b;
 
   const wrong1 = Math.max(1, product + getRandomInt(1, 3));
@@ -28,6 +31,7 @@ export function generateLevel1Exercise(index: number): MultiplicationExercise {
     },
     options,
     correctIndex,
+    twin,
     hint: {
       de: a === 1 ? `Einmal ${b}. Wie viel ist das?` : `Rechne: ${Array(a).fill(b).join(' + ')}`,
       ru: a === 1 ? `Один раз ${b}. Сколько это?` : `Посчитай: ${Array(a).fill(b).join(' + ')}`

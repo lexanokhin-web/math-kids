@@ -90,6 +90,19 @@ heart|Herz|❤️
 cloud|Wolke|☁️
 fire|Feuer|🔥
 sea|Meer|🌊
+goat|Ziege|🐐
+owl|Eule|🦉
+ant|Ameise|🐜
+whale|Wal|🐋
+tiger|Tiger|🐯
+leaf|Blatt|🍃
+wolf|Wolf|🐺
+tea|Tee|🫖
+wheat|Weizen|🌾
+nest|Nest|🐣
+shell|Muschel|🐚
+crown|Krone|👑
+drop|Tropfen|💧
 # 2
 horse|Pferd|🐴
 rabbit|Kaninchen|🐰
@@ -183,6 +196,19 @@ mouth|Mund|👄
 leg|Bein|🦵
 money|Geld|💶
 night|Nacht|🌃
+camel|Kamel|🐫
+swan|Schwan|🦢
+crab|Krabbe|🦀
+dolphin|Delfin|🐬
+peach|Pfirsich|🍑
+watermelon|Wassermelone|🍉
+butter|Butter|🧈
+broom|Besen|🧹
+bucket|Eimer|🪣
+sponge|Schwamm|🧽
+basket|Korb|🧺
+tent|Zelt|⛺
+giraffe|Giraffe|🦒
 # 3
 butterfly|Schmetterling|🦋
 squirrel|Eichhörnchen|🐿️
@@ -274,3 +300,16 @@ dangerous|gefährlich|⚠️
 firefighter|Feuerwehrfrau|👩‍🚒
 farmer|Bäuerin|👩‍🌾
 scientist|Forscher|👨‍🔬
+octopus|Krake|🐙
+kangaroo|Känguru|🦘
+flamingo|Flamingo|🦩
+peacock|Pfau|🦚
+volcano|Vulkan|🌋
+desert|Wüste|🏜️
+globe|Globus|🌍
+magnet|Magnet|🧲
+compass|Kompass|🧭
+telescope|Fernrohr|🔭
+thermometer|Thermometer|🌡️
+needle|Nadel|🪡
+castle|Schloss|🏰

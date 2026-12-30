@@ -39,6 +39,72 @@ Im Herbst fliegt etwas an einer Schnur. Was ist es?|ein Drachen|ein Igel;ein Apf
 Was pustest du am Geburtstag aus?|die Kerzen|die Lampe;den Luftballon;das Fenster|Dabei darfst du dir etwas wünschen.
 Wie heißt das Essen am Mittag?|Mittagessen|Frühstück;Abendbrot;Nachtisch|Am Abend essen viele Brot. Das heißt Abendbrot.
 Was machen viele im Winter in den Bergen?|Schlitten fahren|im See baden;Muscheln suchen;Kirschen pflücken|In den Alpen liegt oft noch im April Schnee.
+Wer bringt die Briefe zu euch nach Hause?|die Briefträgerin|der Bäcker;die Zahnärztin;der Förster|Oft fährt sie dabei mit einem gelben Fahrrad oder Auto.
+Wohin steckst du einen Brief, den du verschicken willst?|in den Briefkasten|in den Kühlschrank;in den Papierkorb;in den Brunnen|Der Kasten wird regelmäßig geleert.
+Was klebt man auf einen Brief, bevor man ihn abschickt?|eine Briefmarke|ein Pflaster;einen Kaugummi;ein Preisschild|Damit ist die Reise des Briefes bezahlt.
+Wo kannst du dir Bücher ausleihen?|in der Bücherei|in der Bäckerei;in der Apotheke;in der Metzgerei|Nach ein paar Wochen bringst du sie zurück.
+Wohin geht man, um Medizin zu kaufen?|in die Apotheke|in die Eisdiele;in den Blumenladen;ins Kino|Ein großes rotes A zeigt dir den Weg.
+Wen besuchst du, wenn ein Zahn wehtut?|die Zahnärztin|den Gärtner;die Briefträgerin;den Bäcker|Am besten geht man schon hin, bevor etwas wehtut.
+Wo kann man Tiere aus aller Welt ansehen?|im Zoo|im Rathaus;in der Bücherei;im Schuhladen|In manchen Städten heißt er auch Tierpark.
+Wo kannst du richtig schwimmen lernen?|im Schwimmbad|in der Turnhalle;im Sandkasten;auf dem Bahnsteig|Das erste Abzeichen heißt Seepferdchen.
+Wie heißt der Ort mit Rutsche, Schaukel und Sandkasten?|Spielplatz|Parkplatz;Friedhof;Bahnhof|Dort trifft man oft andere Kinder.
+Wo verkaufen Bauern Gemüse an bunten Ständen?|auf dem Wochenmarkt|in der Turnhalle;im Museum;im Hallenbad|Er findet oft mitten in der Stadt statt.
+Was trägst du auf dem Rücken in die Schule?|den Ranzen|den Reisekoffer;den Wäschekorb;den Putzeimer|Manche sagen auch Schulranzen oder Tornister.
+Was gibt es in der Schule zwischen zwei Stunden?|eine Pause|ein Feuerwerk;einen Umzug;eine Hochzeit|Dann kannst du essen, trinken und dich bewegen.
+Wer bringt dir in der Schule das Lesen bei?|die Lehrerin|die Ärztin;die Polizistin;die Köchin|Sie zeigt dir auch, wie man Buchstaben schreibt.
+Womit malst du in der Schule bunte Bilder?|mit Buntstiften|mit dem Lineal;mit dem Radiergummi;mit dem Anspitzer|Sie stecken oft in einem Mäppchen.
+Was passt gut zu einer Bratwurst?|Senf|Marmelade;Puderzucker;Schlagsahne|Er ist gelb oder braun und oft ein bisschen scharf.
+Woraus macht man Pommes?|aus Kartoffeln|aus Nudeln;aus Birnen;aus Reis|Man sagt auch Fritten dazu.
+Was passt süß und lecker zu Pfannkuchen?|Apfelmus|Senf;Gewürzgurken;Sauerkraut|Manche streuen auch Zimt und Zucker darauf.
+Wann bauen Kinder draußen Schneemänner?|im Winter|im Sommer;im Frühling;im Juni|Dafür braucht man Schnee, der gut zusammenklebt.
+Wann fallen die bunten Blätter von den Bäumen?|im Herbst|im Frühling;im Sommer;an Ostern|So sparen die Bäume Kraft für die kalte Zeit.
+Was sammeln Kinder im Herbst gern zum Basteln?|Kastanien|Muscheln;Schneeflocken;Osterglocken|Mit Zahnstochern werden daraus kleine Männchen.
+Was höhlt man im Herbst aus und stellt ein Licht hinein?|einen Kürbis|eine Zwiebel;eine Banane;eine Erdbeere|Man kann ihm ein lustiges Gesicht schnitzen.
+Welche weiße Blume blüht oft schon, wenn noch Schnee liegt?|das Schneeglöckchen|die Sonnenblume;die Rose;die Kornblume|Sie zeigt, dass der Frühling bald kommt.
+Welches Tier mit Stacheln trippelt abends durch den Garten?|der Igel|das Reh;der Frosch;die Ente|Bei Gefahr rollt er sich zu einer Kugel.
+Welches Tier mit buschigem Schwanz versteckt Nüsse für den Winter?|das Eichhörnchen|der Igel;der Frosch;die Schnecke|Manche Verstecke vergisst es, und dort wachsen neue Bäume.
+Welches Tier auf der Weide gibt uns Milch zum Trinken?|die Kuh|das Huhn;der Fuchs;der Schwan|Aus Milch macht man auch Käse und Joghurt.
+Von welchem Tier kommt das Frühstücksei meistens?|vom Huhn|von der Kuh;vom Schaf;vom Pferd|Der Hahn legt keine Eier.
+Was sagst du zu jemandem, der Geburtstag hat?|Herzlichen Glückwunsch|Gute Besserung;Auf Wiedersehen;Schlaf gut|Oft sagt man auch: Alles Gute!
+Du stößt aus Versehen jemanden an. Was sagst du?|Entschuldigung|Frohe Ostern;Guten Appetit;Gesundheit|Damit zeigst du, dass du es nicht wolltest.
+Was wünschst du jemandem, der ins Bett geht?|Gute Nacht|Guten Morgen;Guten Appetit;Frohe Ostern|Manche sagen auch: Träum was Schönes!
+Was wünscht man jemandem, der krank ist?|Gute Besserung|Guten Appetit;Viel Spaß;Frohes Fest|Ein gemaltes Bild freut Kranke besonders.
+Wie begrüßt man jemanden höflich am Nachmittag?|Guten Tag|Gute Nacht;Bis gestern;Schlaf gut|Unter Freunden reicht oft ein Hallo.
+Welcher Baum steht an Weihnachten in vielen Wohnzimmern?|ein Tannenbaum|ein Birnbaum;eine Birke;eine Palme|Er wird mit Lichtern und Schmuck verziert.
+Was stellen viele Dörfer zum 1. Mai auf?|den Maibaum|den Weihnachtsbaum;den Schneemann;die Vogelscheuche|Er ist oft mit bunten Bändern geschmückt.
+An welchem Tag im Mai bekommen viele Mamas Blumen?|am Muttertag|am Nikolaustag;an Silvester;am Martinstag|Er ist immer an einem Sonntag.
+Was knallt und leuchtet um Mitternacht an Silvester?|das Feuerwerk|der Maibaum;das Osternest;die Schultüte|Dann beginnt das neue Jahr.
+Was läutet hoch oben in vielen Kirchtürmen?|die Glocken|die Trommeln;die Flöten;die Wecker|Oft sagt ihr Klang auch die Uhrzeit an.
+Was steht oft auf dem Marktplatz und spritzt Wasser?|ein Brunnen|ein Leuchtturm;eine Windmühle;ein Zelt|Früher holten die Menschen dort ihr Wasser.
+Wer steht mit roter Zipfelmütze in manchen Vorgärten?|ein Gartenzwerg|ein Seehund;ein Flamingo;ein Schneeleopard|Er ist meistens aus Ton oder Kunststoff.
+Was ist ein Dirndl?|ein Trachtenkleid|ein süßer Kuchen;ein lustiger Tanz;ein kleines Haus|Man trägt es in Bayern und Österreich mit einer Schürze.
+Was tragen viele Männer in Bayern zum Volksfest?|eine Lederhose|einen Taucheranzug;einen Bademantel;eine Ritterrüstung|Sie hält viele Jahre lang.
+Wie heißt das runde Gebäck mit Marmelade, das viele an Karneval essen?|Krapfen|Brezel;Laugenstange;Zwieback|Anderswo heißt es Berliner oder Kreppel.
+Wie heißt der Mann aus süßem Hefeteig, den viele im Herbst und Winter essen?|Weckmann|Schneemann;Hampelmann;Seemann|Seine Augen sind oft Rosinen.
+Wie heißt die lange schulfreie Zeit im Juli oder August?|Sommerferien|Mittagspause;Wochenende;Unterricht|Jedes Bundesland hat dafür eigene Termine.
+Was bauen Kinder am Strand aus nassem Sand?|eine Burg|einen Maibaum;ein Baumhaus;einen Drachen|Mit Muscheln wird sie besonders schön.
+Was spannst du auf, wenn es regnet?|den Regenschirm|die Sonnenbrille;den Schlitten;die Hängematte|Eine Regenjacke hilft auch.
+Was ziehst du an, um durch Pfützen zu stapfen?|Gummistiefel|Sandalen;Hausschuhe;Turnschläppchen|Gummi lässt kein Wasser durch.
+Was schnallst du dir an die Füße, um auf Eis zu gleiten?|Schlittschuhe|Flossen;Gummistiefel;Sandalen|Unten haben sie eine schmale Kufe aus Metall.
+Wie heißt ein Geschäft, das bunte Kugeln zum Schlecken verkauft?|Eisdiele|Bäckerei;Apotheke;Bücherei|Im Sommer steht man dort oft Schlange.
+Wer backt früh am Morgen das Brot?|der Bäcker|der Metzger;der Maler;der Förster|Er beginnt oft schon mitten in der Nacht.
+Wer schneidet dir die Haare?|die Friseurin|die Försterin;die Richterin;die Maurerin|Ihr Geschäft heißt oft Salon.
+Wer leert die Mülltonnen vor den Häusern?|die Müllabfuhr|die Feuerwehr;die Post;die Polizei|Sie kommt an festen Tagen.
+In welche Tonne kommt in vielen Orten altes Papier?|in die blaue|in die gelbe;in die braune;in die graue|Aus altem Papier wird wieder neues.
+Wohin bringt man leere Gläser und Flaschen ohne Pfand?|zum Glascontainer|in den Gartenteich;in den Briefkasten;in die Sandkiste|Man sortiert sie nach Weiß, Grün und Braun.
+Worin sammeln viele Kinder ihre Münzen?|im Sparschwein|in der Gießkanne;in der Butterdose;im Zahnputzbecher|So sparst du für einen Wunsch.
+Was ist mehr wert als 50 Cent?|1 Euro|10 Cent;20 Cent;5 Cent|Ein Euro ist so viel wert wie zwei 50-Cent-Münzen.
+Womit spielst du gern im Sandkasten?|mit Eimer und Schaufel|mit Messer und Gabel;mit Hammer und Nagel;mit Topf und Herd|Mit Förmchen kann man Sandkuchen backen.
+Ein Kind zählt laut, die anderen suchen ein Plätzchen. Welches Spiel?|Verstecken|Fangen;Murmeln;Seilspringen|Danach ruft das Kind: Ich komme!
+Bei welchem Spiel klopft man mit verbundenen Augen mit dem Kochlöffel?|Topfschlagen|Dosenwerfen;Sackhüpfen;Eierlaufen|Die anderen rufen „heiß“ oder „kalt“.
+Welches Tier schnattert auf dem Teich im Park?|die Ente|die Katze;der Igel;der Regenwurm|Brot bekommt den Enten nicht gut, also füttere sie lieber nicht.
+Welcher Baum behält auch im Winter seine grünen Nadeln?|die Tanne|die Birke;die Eiche;der Apfelbaum|Ihre Zapfen stehen aufrecht auf den Zweigen.
+Wer bringt an Heiligabend in vielen Geschichten die Geschenke?|der Weihnachtsmann|der Osterhase;der Klapperstorch;die Zahnfee|In manchen Gegenden kommt stattdessen das Christkind.
+Wer holt in Geschichten den ausgefallenen Milchzahn ab?|die Zahnfee|der Nikolaus;der Sandmann;der Osterhase|Manchmal liegt am Morgen eine Münze unter dem Kissen.
+Wie heißt der Markt im Advent mit Buden, Lichtern und Mandeln?|Weihnachtsmarkt|Flohmarkt;Fischmarkt;Supermarkt|Berühmt ist der Christkindlesmarkt in Nürnberg.
+Welcher Handwerker in Schwarz soll Glück bringen?|der Schornsteinfeger|der Dachdecker;der Maler;der Gärtner|Er säubert die Schornsteine.
+Welches Kleeblatt soll Glück bringen?|das mit vier Blättern|das mit zwei Blättern;das mit einem Blatt;das mit neun Blättern|Die meisten haben nur drei.
+Wohin gehst du, wenn du einen Film auf großer Leinwand sehen willst?|ins Kino|ins Schwimmbad;in die Apotheke;ins Rathaus|Dort wird es dunkel, bevor der Film beginnt.
 # 2
 Wie viele Bundesländer hat Deutschland?|16|10;12;20|Das kleinste Bundesland ist Bremen.
 Welche Stadt hat einen großen Hafen an der Elbe?|Hamburg|München;Stuttgart;Frankfurt|Dort kommen riesige Containerschiffe an.
@@ -82,6 +148,70 @@ Wann haben Schulkinder manchmal hitzefrei?|wenn es sehr heiß ist|wenn es stark 
 Womit fahren viele Gäste durch den Spreewald?|mit dem Kahn|mit dem Segelschiff;mit der U-Bahn;mit dem Kamel|Dort teilt sich die Spree in viele kleine Wasserwege.
 Woraus macht man Sauerkraut?|aus Weißkohl|aus Gurken;aus Zitronen;aus Gras|Mit Salz wird der Kohl in ein paar Wochen von selbst sauer.
 Was darf man am Sonntag nicht, weil es zu laut ist?|den Rasen mähen|ein Bild malen;im Garten schaukeln;Fahrrad fahren|Der Sonntag ist bei uns ein Ruhetag. Auch die meisten Läden haben zu.
+In welcher Stadt stehen Esel, Hund, Katze und Hahn als Denkmal?|in Bremen|in Kassel;in Ulm;in Bonn|Wer die Beine des Esels anfasst, darf sich angeblich etwas wünschen.
+Welche Stadt ist berühmt für ihre Lebkuchen?|Nürnberg|Rostock;Bonn;Kiel|Gewürzhändler zogen früher oft durch diese Stadt.
+Aus welcher Stadt kommt der berühmte Christstollen?|aus Dresden|aus Kiel;aus Ulm;aus Hannover|Er ist voller Rosinen und dick mit Puderzucker bestreut.
+Welche Stadt im Norden ist für ihr Marzipan bekannt?|Lübeck|Trier;Jena;Würzburg|Marzipan macht man aus Mandeln und Zucker.
+In welcher Stadt kann man durch die alte Speicherstadt fahren?|in Hamburg|in Stuttgart;in Dresden;in Erfurt|Die Lagerhäuser aus rotem Backstein stehen am Wasser.
+Welcher Fluss fließt durch München?|die Isar|die Elbe;die Weser;die Oder|Er kommt aus den Alpen.
+Welcher Fluss fließt durch Bremen?|die Weser|die Isar;die Mosel;die Donau|Er mündet in die Nordsee.
+An welchem Fluss liegt die alte Stadt Heidelberg?|am Neckar|an der Elbe;an der Spree;an der Isar|Über dem Fluss steht eine berühmte Schlossruine.
+Welcher Fluss bildet ein Stück der Grenze zu Polen?|die Oder|die Elbe;der Rhein;die Isar|Er mündet in die Ostsee.
+Welche Insel mit roten Felsen liegt weit draußen in der Nordsee?|Helgoland|Rügen;Fehmarn;Mainau|Autos dürfen dort fast gar nicht fahren.
+Welche Insel im Bodensee ist für ihre Blumen berühmt?|Mainau|Sylt;Usedom;Borkum|Man nennt sie auch die Blumeninsel.
+Was hinterlässt im Watt kleine Häufchen, die wie Spaghetti aussehen?|der Wattwurm|der Seehund;die Möwe;der Hering|Er frisst Sand und verdaut das Essbare darin.
+Welches Gemüse in weißen Stangen ist im Frühling sehr beliebt?|Spargel|Möhre;Gurke;Paprika|Er bleibt weiß, weil er unter der Erde wächst.
+Was ist in vielen Gegenden fast dasselbe wie ein Knödel?|ein Kloß|eine Nudel;ein Keks;ein Pfannkuchen|Oft schwimmt er neben Rotkohl und Soße auf dem Teller.
+Welches Gericht mit würziger roter Soße ist in Berlin berühmt?|die Currywurst|die Maultasche;der Labskaus;die Rote Grütze|Oft isst man Pommes oder ein Brötchen dazu.
+Was sind Maultaschen?|gefüllte Teigtaschen|Taschen für Kamele;dicke Winterschuhe;lange Brotstangen|Sie kommen aus Schwaben.
+Was ist Pumpernickel?|ein sehr dunkles Brot|ein kleiner Hund;ein Volkstanz;ein bunter Hut|Er wird viele Stunden lang gebacken.
+Was bedeutet „Da hast du Schwein gehabt“?|du hattest Glück|du hast dich schmutzig gemacht;du hast ein Tier gekauft;du hast zu viel gegessen|Zu Neujahr verschenkt man auch kleine Glücksschweine.
+Jemand hat „Tomaten auf den Augen“. Was heißt das?|er übersieht etwas Offensichtliches|er schneidet Gemüse;er hat sehr rote Haare;er ist gerade sehr hungrig|Die Sache liegt direkt vor seiner Nase.
+Was bedeutet „den Nagel auf den Kopf treffen“?|etwas genau richtig sagen|sich beim Basteln verletzen;eine Wand reparieren;jemandem auf den Fuß treten|Handwerker freuen sich, wenn der Hammer sitzt.
+Wenn jemand „ins Fettnäpfchen tritt“, was ist passiert?|er hat aus Versehen Peinliches gesagt|er hat beim Kochen gekleckert;er hat neue Schuhe bekommen;er ist beim Laufen sehr schnell|Meistens merkt man es erst, wenn alle still werden.
+Wer hat die Bildergeschichten von „Max und Moritz“ gezeichnet?|Wilhelm Busch|Erich Kästner;Michael Ende;Otfried Preußler|Er reimte auch die Texte dazu.
+Wer hat das Buch „Die kleine Hexe“ geschrieben?|Otfried Preußler|Wilhelm Busch;Erich Kästner;Michael Ende|Von ihm stammt auch „Der Räuber Hotzenplotz“.
+Wer hat „Emil und die Detektive“ geschrieben?|Erich Kästner|Otfried Preußler;Wilhelm Busch;Jacob Grimm|Die Geschichte spielt in Berlin.
+Wer hat „Die unendliche Geschichte“ geschrieben?|Michael Ende|Erich Kästner;Wilhelm Busch;Otfried Preußler|Er erfand auch Jim Knopf und Lukas den Lokomotivführer.
+Welcher Spaßmacher aus alten Geschichten nimmt alles ganz wörtlich?|Till Eulenspiegel|Räuber Hotzenplotz;Rübezahl;Hans im Glück|In Mölln erinnert ein Brunnen an ihn.
+Aus welcher Stadt stammt die Sage vom Rattenfänger?|aus Hameln|aus Rostock;aus Augsburg;aus Kiel|Er lockte die Tiere mit seiner Flöte.
+Wie nennt man meistens die ersten Schuljahre in Deutschland?|Grundschule|Gymnasium;Kindergarten;Universität|In den meisten Bundesländern dauert sie vier Jahre.
+Mit wie vielen Jahren kommen Kinder meistens in die Schule?|mit sechs|mit drei;mit neun;mit zwölf|Manche sind beim Start auch erst fünf.
+Welche Farbe hat der Geldschein über zehn Euro?|rot|blau;grün;grau|Der Fünfer ist grau und der Zwanziger blau.
+Welches Nachbarland hat die Hauptstadt Paris?|Frankreich|Polen;Tschechien;Belgien|Es liegt im Westen von Deutschland.
+Welches Nachbarland hat die Hauptstadt Warschau?|Polen|Tschechien;Belgien;Frankreich|Es liegt im Osten.
+Welches Nachbarland hat die Hauptstadt Prag?|Tschechien|Polen;Österreich;Luxemburg|Es liegt südlich von Polen.
+Was ist ein Deich?|ein Erdwall gegen das Wasser|ein Teich mit vielen Fischen;eine Brücke über das Meer;ein Haus auf Stelzen|Ohne ihn würde das Land bei Sturmflut überschwemmt.
+Was kommt in die gelbe Tonne oder den gelben Sack?|leere Joghurtbecher|alte Zeitungen;Obstschalen;kaputte Kleidung|Dort sammelt man Verpackungen aus Plastik und Metall.
+Wohin gehören leere Batterien?|in eine Sammelbox|in den Hausmüll;in den Gartenboden;in die Papiertonne|Solche Boxen stehen in vielen Geschäften.
+Welche Stadt an der Ostsee feiert jedes Jahr eine berühmte Segelwoche?|Kiel|Kassel;Essen;Ulm|Dann liegen sehr viele Schiffe im Hafen.
+In welcher Stadt findet jeden Herbst eine riesige Buchmesse statt?|in Frankfurt|in Kiel;in Rostock;in Kassel|Verlage aus aller Welt zeigen dort neue Bücher.
+Was ist eine Kirmes?|ein Jahrmarkt mit Karussells|ein Wettrennen mit Booten;ein Wettbewerb im Kochen;eine Messe nur für Autos|Anderswo sagt man auch Rummel.
+Was ist ein Schrebergarten?|ein kleiner gemieteter Garten|ein Garten mit vielen Tieren;ein Park vor einem Schloss;ein Wald für Kinder|Viele bauen dort Gemüse an und haben eine Laube.
+Was trägt das Ampelmännchen aus Ostdeutschland auf dem Kopf?|einen Hut|eine Krone;einen Helm;eine Zipfelmütze|Heute ist es in vielen Städten auch ein beliebtes Andenken.
+Was ruft man in Köln, wenn Karneval ist?|Alaaf|Ahoi;Moin;Servus|In Mainz und Düsseldorf ruft man Helau.
+Was ist ein Flohmarkt?|ein Markt für gebrauchte Sachen|ein Markt nur für Haustiere;ein Zirkus mit kleinen Tieren;ein Geschäft für Bettwäsche|Dort kann man auch um den Preis handeln.
+Was ist ein Fachwerkhaus?|ein Haus mit sichtbaren Holzbalken|ein Haus für Handwerker;ein Haus ganz aus Glas;ein Haus auf dem Wasser|Zwischen den Balken sind oft Lehm oder Ziegel.
+Was bedeutet in Deutschland eine Sechs im Zeugnis?|ungenügend|sehr gut;gut;befriedigend|Es ist die schlechteste Note.
+Welche Farbe hat das Schild, das an einem Schulbus steckt?|orange|lila;rosa;weiß|Darauf sind zwei Kinder zu sehen.
+Welche Stadt in Deutschland ist nach Berlin die größte?|Hamburg|München;Köln;Frankfurt|Dort gibt es mehr Brücken als in Venedig.
+Was isst man in Norddeutschland oft auf einem Brötchen am Hafen?|Fisch|Pudding;Waffeln;Knödel|Ein beliebter Belag ist Hering.
+Wie nennt man die Alpenwiesen, auf denen Kühe im Sommer fressen?|Almen|Deiche;Watten;Dünen|Im Herbst ziehen die Tiere wieder ins Tal.
+Welches große Tier mit Geweih lebt in deutschen Wäldern?|der Rothirsch|das Zebra;das Kamel;der Eisbär|Er wirft sein Geweih jedes Jahr ab, und es wächst neu.
+Welches Gebirge liegt zwischen Sachsen und Tschechien?|das Erzgebirge|der Harz;die Eifel;der Taunus|Früher holten Bergleute dort Silber und Zinn aus der Erde.
+In welchem Bundesland liegt der Schwarzwald?|in Baden-Württemberg|in Niedersachsen;in Brandenburg;in Hessen|Dort stehen auch riesige Kuckucksuhren, so groß wie Häuser.
+Was bedeutet „blaumachen“?|heimlich nicht zur Arbeit gehen|die Wand neu streichen;den Himmel anschauen;in kaltem Wasser baden|Das sagt man auch, wenn jemand die Schule schwänzt.
+Wie nennt man den Wind, der warm von den Alpen herabweht?|Föhn|Monsun;Passat;Schirokko|Auch das Gerät zum Haaretrocknen heißt so.
+Welches Nachbarland hat die Hauptstadt Brüssel?|Belgien|Luxemburg;Frankreich;Dänemark|Es ist für Waffeln und Schokolade bekannt.
+Wie nennt man es, wenn sich das Meer an der Nordsee zurückzieht?|Ebbe|Flut;Brandung;Sturm|Einige Stunden später kommt das Wasser wieder.
+Zu welcher Inselgruppe gehören Borkum und Norderney?|zu den Ostfriesischen Inseln|zu den Kanarischen Inseln;zu den Halligen;zu den Balearen|Sie liegen wie eine Kette vor der Küste.
+Welcher Vogel kreischt an der Küste oft über den Schiffen?|die Möwe|der Specht;der Kuckuck;die Eule|Pass auf, manche stibitzen Fischbrötchen aus der Hand.
+Welches Tier staut mit seinen Dämmen manche Bäche auf?|der Biber|der Feldhase;der Maulwurf;der Dachs|Er fällt dafür sogar kleine Bäume mit den Zähnen.
+Was ist eine Litfaßsäule?|eine runde Säule für Plakate|ein Turm zum Klettern;ein Brunnen auf dem Markt;eine Stange für Fahnen|Die erste stand in Berlin.
+An welchem Tag zieht in Köln der größte Karnevalszug durch die Stadt?|am Rosenmontag|am Ostermontag;am Pfingstmontag;am Nikolaustag|Viele Kinder rufen dann „Kamelle“ und fangen Süßes.
+Welche Pflanze färbt im Mai viele Felder leuchtend gelb?|Raps|Mais;Klee;Lavendel|Aus seinen Samen presst man Öl.
+Welche Münze hat den kleinsten Wert?|1 Cent|5 Cent;10 Cent;2 Euro|Sie ist kupferfarben.
+Was ist ein Richtfest?|ein Fest für das neue Dach|ein Fest für die beste Note;ein Fest im Gericht;ein Fest für neue Schuhe|Man feiert, wenn der Dachstuhl steht, oft mit einem geschmückten Kranz.
 # 3
 Auf welchem Kontinent liegt Deutschland?|Europa|Asien;Afrika;Amerika|Europa hat über 40 Länder.
 Wie viele Nachbarländer hat Deutschland?|9|5;7;12|Polen und Frankreich gehören dazu.
@@ -124,3 +254,68 @@ Was malte und erforschte Maria Sibylla Merian?|Raupen und Schmetterlinge|Sterne 
 Welcher See liegt ganz in Deutschland und ist dort der größte?|Müritz|Bodensee;Chiemsee;Wannsee|Der Bodensee ist größer, aber er liegt an drei Ländern.
 Wo entstand die erste feste Jugendherberge der Welt?|auf einer deutschen Burg|auf einem Schiff in Norwegen;in einem Zelt in Amerika;in einem Hotel in Paris|Die Burg steht in Altena. Die alten Zimmer kann man heute besichtigen.
 Welches deutsche Wort benutzt man auch im Englischen?|Kindergarten|Schultüte;Hausaufgabe;Butterbrot|Friedrich Fröbel gründete 1840 den ersten in Thüringen.
+Wie heißt die Hauptstadt von Hessen?|Wiesbaden|Frankfurt;Kassel;Darmstadt|Frankfurt ist größer, aber nicht die Hauptstadt.
+Wie heißt die Hauptstadt von Niedersachsen?|Hannover|Braunschweig;Osnabrück;Göttingen|Berühmt sind dort die großen Herrenhäuser Gärten.
+Wie heißt die Hauptstadt von Nordrhein-Westfalen?|Düsseldorf|Köln;Dortmund;Essen|Sie liegt am Rhein.
+Wie heißt die Hauptstadt von Thüringen?|Erfurt|Weimar;Jena;Gera|Dort gibt es eine Brücke, auf der ganze Häuser stehen.
+Wie heißt die Hauptstadt von Brandenburg?|Potsdam|Cottbus;Berlin;Frankfurt an der Oder|Die Stadt liegt direkt neben Berlin.
+Wie heißt die Hauptstadt von Rheinland-Pfalz?|Mainz|Trier;Koblenz;Speyer|Mainz liegt dort, wo der Main in den Rhein fließt.
+Wie heißt die Hauptstadt von Mecklenburg-Vorpommern?|Schwerin|Rostock;Stralsund;Greifswald|Ein Schloss steht dort auf einer Insel im See.
+Wie heißt die Hauptstadt des Saarlands?|Saarbrücken|Saarlouis;Homburg;Trier|Von dort ist es nicht weit nach Frankreich.
+Wie heißt die Hauptstadt von Sachsen-Anhalt?|Magdeburg|Halle;Dessau;Leipzig|Ganz in der Nähe führt eine Brücke voller Wasser über die Elbe.
+In welcher Stadt am Rhein saß die Regierung, bevor sie nach Berlin zog?|in Bonn|in Köln;in Mainz;in Frankfurt|Bonn war viele Jahre lang Hauptstadt der Bundesrepublik.
+Wie heißt das Amt an der Spitze der deutschen Regierung?|Bundeskanzler|Bundespräsident;Bürgermeister;Ministerpräsident|Auch eine Frau kann es haben, dann sagt man Kanzlerin.
+Wer ist in Deutschland das Staatsoberhaupt?|der Bundespräsident|der Bundeskanzler;der Oberbürgermeister;der Verteidigungsminister|Sein Amtssitz in Berlin ist das Schloss Bellevue.
+Wer war die erste Frau an der Spitze der Bundesregierung?|Angela Merkel|Clara Schumann;Sophie Scholl;Bertha Benz|Sie regierte sechzehn Jahre lang.
+Wer war der erste Bundeskanzler?|Konrad Adenauer|Willy Brandt;Helmut Kohl;Theodor Heuss|Er war schon über siebzig, als er anfing.
+In welchem Jahr wurde das Grundgesetz verkündet?|1949|1919;1969;1990|Das war am 23. Mai.
+In welcher Versammlung reden die Regierungen der Bundesländer mit?|im Bundesrat|im Bundestag;in der Bundeswehr;in der Bundesliga|Viele Gesetze brauchen auch dort ein Ja.
+Wie heißt der Chef oder die Chefin der Regierung in Bayern oder Hessen?|Ministerpräsident|Bundeskanzler;Bürgermeister;Bundespräsident|In Hamburg heißt das Amt anders: Erster Bürgermeister.
+Wie viele Sterne sind auf der Flagge von Europa?|12|6;27;50|Sie stehen im Kreis, egal wie viele Länder mitmachen.
+Zu welchem Bund von Staaten gehört Deutschland?|zur Europäischen Union|zur Afrikanischen Union;zu den Vereinigten Staaten;zum Britischen Weltreich|Viele Länder in diesem Bund bezahlen mit dem Euro.
+Mit welchem Wort beginnt die deutsche Nationalhymne, die man heute singt?|Einigkeit|Heimat;Frieden;Deutschland|Es folgen „und Recht und Freiheit“.
+Wer dichtete die Worte der deutschen Nationalhymne?|Hoffmann von Fallersleben|Johann Wolfgang von Goethe;Wilhelm Busch;Heinrich Heine|Er schrieb auch viele Kinderlieder.
+Wer komponierte die Melodie der deutschen Nationalhymne?|Joseph Haydn|Johann Sebastian Bach;Ludwig van Beethoven;Robert Schumann|Haydn stammte aus Österreich.
+Welches Theaterstück über einen Gelehrten schrieb Goethe?|„Faust“|„Wilhelm Tell“;„Die Räuber“;„Momo“|Viele Sätze daraus benutzt man noch heute.
+Wer schrieb das Theaterstück „Wilhelm Tell“?|Friedrich Schiller|Wilhelm Hauff;Wilhelm Busch;Erich Kästner|Darin spielt ein Apfel eine berühmte Rolle.
+In welcher Stadt lebten die Dichter Goethe und Schiller als Freunde?|in Weimar|in Kiel;in Hannover;in Stuttgart|Vor dem Theater stehen beide als Denkmal.
+Welcher Forscher reiste um 1800 durch Südamerika und maß Berge und Flüsse?|Alexander von Humboldt|Albrecht Dürer;Johannes Kepler;Adam Ries|Ein Meeresstrom und eine Pinguinart tragen seinen Namen.
+Welcher Kaiser ließ in Aachen eine berühmte Kirche bauen?|Karl der Große|Friedrich der Große;König Ludwig der Zweite;Kaiser Augustus|Darin steht noch heute ein alter Thron aus Marmor.
+Wer übersetzte auf der Wartburg das Neue Testament ins Deutsche?|Martin Luther|Johannes Gutenberg;Wilhelm Grimm;Adam Ries|So konnten mehr Menschen die Bibel selbst lesen.
+Wer baute in Berlin einen der ersten Computer der Welt?|Konrad Zuse|Carl Benz;Werner von Siemens;Rudolf Diesel|Sein Gerät hieß Z3 und war so groß wie ein paar Schränke.
+Wer entdeckte 1895 Strahlen, mit denen man Knochen im Körper sehen kann?|Wilhelm Röntgen|Robert Koch;Carl Benz;Rudolf Diesel|Er bekam dafür den allerersten Nobelpreis für Physik.
+Wer schrieb vor etwa 500 Jahren berühmte deutsche Rechenbücher?|Adam Ries|Albrecht Dürer;Martin Luther;Johannes Gutenberg|Darum sagt man heute noch: „Das macht nach Adam Riese …“.
+Wie heißt der Felsen am Rhein, auf dem in der Sage eine Frau ihr Haar kämmt?|Loreley|Brocken;Zugspitze;Watzmann|Der Fluss ist an dieser Stelle schmal und kurvig.
+Wie heißt der Berggeist aus den Sagen vom Riesengebirge?|Rübezahl|Rumpelstilzchen;Till Eulenspiegel;Hotzenplotz|Er hilft armen Leuten und neckt die Stolzen.
+Wie nennt man in Berlin das Gebäck, das anderswo Berliner heißt?|Pfannkuchen|Semmel;Schrippe;Brezel|Was anderswo Pfannkuchen heißt, nennt man dort Eierkuchen.
+Wie grüßen sich viele Menschen in der deutschsprachigen Schweiz?|Grüezi|Moin;Ahoi;Alaaf|In Österreich hört man oft „Grüß Gott“ oder „Servus“.
+Welche zwei Flüsse vereinigen sich und heißen dann Weser?|Werra und Fulda|Mosel und Saar;Neckar und Main;Inn und Ilz|Das geschieht in der Stadt Hann. Münden.
+In welcher Stadt treffen Donau, Inn und Ilz zusammen?|in Passau|in Ulm;in Regensburg;in Ingolstadt|Darum nennt man sie die Dreiflüssestadt.
+Wie heißt in Koblenz die Spitze Land, wo Mosel und Rhein zusammenkommen?|Deutsches Eck|Schwarzer Zipfel;Goldene Kante;Alter Winkel|Dort steht ein großes Reiterdenkmal.
+In welches Meer mündet die Elbe?|in die Nordsee|in die Ostsee;ins Schwarze Meer;ins Mittelmeer|Vorher fließt sie durch Dresden und Hamburg.
+In welchem Land entspringt der Rhein?|in der Schweiz|in Österreich;in Frankreich;in den Niederlanden|Er fließt dann auch durch den Bodensee.
+Welche ist die größte deutsche Insel?|Rügen|Sylt;Usedom;Fehmarn|Über eine Brücke kann man sogar mit dem Auto hinfahren.
+Was verbindet der Kanal, der bei Kiel beginnt?|Ostsee und Nordsee|Rhein und Donau;Elbe und Oder;Bodensee und Rhein|So sparen Schiffe den weiten Weg um Dänemark herum.
+Welches Bundesland hat die meisten anderen Bundesländer als Nachbarn?|Niedersachsen|Bayern;Hessen;Sachsen|Es berührt neun andere Bundesländer.
+Welches ist das kleinste Bundesland, das kein Stadtstaat ist?|das Saarland|Bremen;Thüringen;Schleswig-Holstein|Berlin, Hamburg und Bremen haben weniger Fläche, sind aber Stadtstaaten.
+Wie viele Bundesländer sind Stadtstaaten?|3|1;5;16|Es sind Berlin, Hamburg und Bremen.
+Wie heißt das Schloss in Potsdam, das Friedrich der Große bauen ließ?|Sanssouci|Neuschwanstein;Bellevue;Herrenchiemsee|Der französische Name bedeutet „ohne Sorge“.
+Wie lange baute man ungefähr am Kölner Dom, mit Pausen?|über 600 Jahre|etwa 6 Jahre;etwa 60 Jahre;über 2000 Jahre|Man begann 1248 und wurde erst 1880 fertig.
+Wie heißt das höchste Bauwerk in Berlin?|der Fernsehturm|das Brandenburger Tor;der Berliner Dom;die Siegessäule|Oben in der Kugel kann man sogar essen.
+Welcher Komponist schrieb die Oper „Hänsel und Gretel“?|Engelbert Humperdinck|Ludwig van Beethoven;Georg Friedrich Händel;Johann Sebastian Bach|Sie wird oft in der Adventszeit gespielt.
+Welcher Komponist aus Halle schrieb die „Wassermusik“?|Georg Friedrich Händel|Robert Schumann;Joseph Haydn;Engelbert Humperdinck|Sie erklang zum ersten Mal auf Booten in London.
+Welche Mathematikerin aus Erlangen wurde weltberühmt?|Emmy Noether|Clara Schumann;Bertha Benz;Sophie Scholl|Als Frau durfte sie anfangs nicht unter eigenem Namen unterrichten.
+Was war die Hanse?|ein Bund von Handelsstädten|eine alte Königsfamilie;ein Schiff der Wikinger;ein Fest in Hamburg|Ihre Schiffe hießen Koggen.
+Welche Sprache hört man neben Deutsch an der Nordsee und auf manchen Inseln?|Friesisch|Latein;Sorbisch;Gotisch|Auch manche Ortsschilder sind zweisprachig.
+Was ist Plattdeutsch?|eine Sprache aus dem Norden|eine Schrift für Blinde;ein flaches Gebäck;ein Tanz aus Bayern|„Wo geiht di dat?“ heißt: Wie geht es dir?
+Wie heißt der höchste Berg im Schwarzwald?|Feldberg|Brocken;Watzmann;Wasserkuppe|Er ist fast 1500 Meter hoch.
+Auf welchem Berg in der Rhön starten seit über hundert Jahren Segelflieger?|auf der Wasserkuppe|auf der Zugspitze;auf dem Brocken;auf dem Watzmann|Dort oben weht fast immer ein guter Wind.
+Welche Stadt in Sachsen ist für feines Porzellan berühmt?|Meißen|Zwickau;Chemnitz;Görlitz|Dort stellt man es seit über 300 Jahren her.
+Welche Stadt hat die älteste Universität im heutigen Deutschland?|Heidelberg|Kiel;Hannover;Bonn|Man gründete sie schon 1386.
+In welcher Stadt steht das berühmte Deutsche Museum mit viel Technik?|in München|in Kiel;in Erfurt;in Bremen|Es liegt auf einer Insel in der Isar.
+Welcher Feiertag ist am 1. Mai?|Tag der Arbeit|Tag der Deutschen Einheit;Neujahr;Nikolaus|Viele nutzen den freien Tag für einen Ausflug.
+Wie nennt man den deutschen Sieg bei der Fußball-WM 1954?|das Wunder von Bern|das Sommermärchen;der Zauber von Rom;das Tor des Jahrhunderts|Kaum jemand hatte damit gerechnet.
+In welchem Land wurde die deutsche Männer-Elf 2014 Fußball-Weltmeister?|in Brasilien|in Frankreich;in Südafrika;in Italien|Es war ihr vierter Titel.
+Wer schrieb das Märchen „Der kleine Muck“?|Wilhelm Hauff|Jacob Grimm;Erich Kästner;Michael Ende|Muck hat Pantoffeln, mit denen er blitzschnell laufen kann.
+Wie heißt die Hauptstadt von Schleswig-Holstein?|Kiel|Lübeck;Flensburg;Husum|Dort beginnt ein Kanal, der quer durch das Land führt.
+In welcher Stadt steht die Wartburg hoch auf einem Berg?|in Eisenach|in Weimar;in Gotha;in Jena|Die Burg liegt in Thüringen und ist fast tausend Jahre alt.

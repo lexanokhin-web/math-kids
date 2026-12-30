@@ -418,5 +418,47 @@
   "en": "Sport and games",
   "tr": "Spor ve oyun",
   "hy": "Սպորտ և խաղ"
+ },
+ "Wie spät ist es in {n} Stunde?": {
+  "ru": "Который час будет через {n} час?",
+  "uk": "Котра година буде через {n} годину?",
+  "en": "What time will it be in {n} hour?",
+  "tr": "{n} saat sonra saat kaç olacak?",
+  "hy": "Ժամը քանի՞սը կլինի {n} ժամ հետո։"
+ },
+ "Wie spät ist es in {n} Stunden?": {
+  "ru": "Который час будет через {n} часа?",
+  "uk": "Котра година буде через {n} години?",
+  "en": "What time will it be in {n} hours?",
+  "tr": "{n} saat sonra saat kaç olacak?",
+  "hy": "Ժամը քանի՞սը կլինի {n} ժամ հետո։"
+ },
+ "Wie spät war es vor {n} Stunde?": {
+  "ru": "Который час был {n} час назад?",
+  "uk": "Котра година була {n} годину тому?",
+  "en": "What time was it {n} hour ago?",
+  "tr": "{n} saat önce saat kaçtı?",
+  "hy": "Ժամը քանի՞սն էր {n} ժամ առաջ։"
+ },
+ "Wie spät war es vor {n} Stunden?": {
+  "ru": "Который час был {n} часа назад?",
+  "uk": "Котра година була {n} години тому?",
+  "en": "What time was it {n} hours ago?",
+  "tr": "{n} saat önce saat kaçtı?",
+  "hy": "Ժամը քանի՞սն էր {n} ժամ առաջ։"
+ },
+ "{n} Stunde nach {n} Uhr": {
+  "ru": "Через {n} час после {n}:00",
+  "uk": "Через {n} годину після {n}:00",
+  "en": "{n} hour after {n} o’clock",
+  "tr": "{n} saat sonrası (başlangıç: saat {n})",
+  "hy": "{n} ժամ հետո՝ ժամը {n}-ից"
+ },
+ "{n} Stunden nach {n} Uhr": {
+  "ru": "Через {n} часа после {n}:00",
+  "uk": "Через {n} години після {n}:00",
+  "en": "{n} hours after {n} o’clock",
+  "tr": "{n} saat sonrası (başlangıç: saat {n})",
+  "hy": "{n} ժամ հետո՝ ժամը {n}-ից"
  }
 }

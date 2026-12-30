@@ -39,6 +39,71 @@ Woraus sind die Dünen in der Wüste?|aus Sand|aus Schnee;aus Holz;aus Gras|Manc
 Welches große Tier lebt in Schweden im Wald?|Elch|Löwe;Zebra;Kamel|Elche können auch sehr gut schwimmen.
 Was hilft dir in einer fremden Stadt?|ein Stadtplan|ein Kochbuch;ein Malbuch;ein Notenheft|Darauf findest du alle Straßen und Plätze.
 Womit fährt man hoch auf einen Berg?|mit der Seilbahn|mit der U-Bahn;mit der Fähre;mit dem Boot|Die Kabine schwebt an einem dicken Seil.
+Was isst man in Japan oft mit zwei Stäbchen?|Reis|Joghurt;Kakao;Honig|Die Stäbchen hält man beide in einer Hand.
+In welchem Land wurde die Pizza berühmt?|in Italien|in Norwegen;in Japan;in Island|In Neapel backt man sie schon sehr lange.
+Welches Tier springt in Australien und trägt sein Baby im Beutel?|Känguru|Giraffe;Zebra;Robbe|Das Junge ist bei der Geburt nur so groß wie eine Bohne.
+Welches Tier lebt in der Antarktis auf dem Eis?|Pinguin|Giraffe;Affe;Krokodil|Pinguine können nicht fliegen, aber sehr gut schwimmen.
+Wo lebt der Eisbär?|im hohen Norden|am Südpol;im Regenwald;in der Wüste|Am Südpol gibt es keine Eisbären.
+Was wächst in der Wüste und hat oft Stacheln?|Kaktus|Seerose;Farn;Schilf|Er speichert Wasser in seinem dicken Stamm.
+Welcher Baum trägt Kokosnüsse?|die Palme|die Tanne;die Birke;die Eiche|Kokosnüsse können sogar im Meer weit schwimmen.
+Worauf wachsen Datteln?|auf Palmen|auf Tannen;auf Eichen;auf Gräsern|Datteln schmecken süß wie Bonbons.
+Womit fliegt man schnell in ein fernes Land?|mit dem Flugzeug|mit dem Roller;mit dem Traktor;mit dem Schlitten|Mit dem Schiff dauert die Reise viel länger.
+Was braucht man oft für eine Reise in ein fernes Land?|einen Reisepass|ein Zeugnis;einen Stundenplan;einen Kassenzettel|Darin ist auch ein Foto von dir.
+Worin verstaut man seine Sachen für eine Reise?|in einem Koffer|in einem Herd;in einem Teppich;in einer Badewanne|Viele Koffer haben heute kleine Rollen.
+Wo schläft man oft, wenn man verreist?|im Hotel|im Rathaus;in der Bank;in der Bäckerei|Manche zelten auch lieber draußen.
+Was zeigt dir, wo die Länder liegen?|eine Weltkarte|ein Kalender;ein Fahrschein;ein Wecker|Ein Buch voller Landkarten heißt Atlas.
+Was zeigt die Nadel im Kompass an?|wo Norden ist|wie spät es ist;wie warm es ist;wie weit es noch ist|Die Erde wirkt nämlich wie ein großer Magnet.
+Welche Form hat unsere Erde ungefähr?|eine Kugel|ein Würfel;ein Teller;ein Dreieck|Darum geht die Sonne nicht überall gleichzeitig auf.
+Wie nennt man ein ganz besonders großes Meer?|Ozean|Pfütze;Teich;Brunnen|Die Ozeane hängen alle miteinander zusammen.
+Wo wächst viel Reis?|auf nassen Feldern|auf hohen Gletschern;in Sanddünen;auf Felsen|Die Reisfelder stehen oft unter Wasser.
+Welches Land ist für Sushi bekannt?|Japan|Mexiko;Ägypten;Irland|Sushi macht man mit Reis, oft auch mit Fisch.
+In welchem Land isst man gern Baguette?|in Frankreich|in China;in Indien;in Peru|Das ist ein langes, knuspriges Brot.
+Was ist in Holland oft auf Feldern zu sehen?|bunte Tulpen|große Kakteen;hohe Palmen;lange Bananen|Im Frühling sehen die Felder aus wie bunte Streifen.
+Was dreht sich im Wind und pumpt in Holland Wasser weg?|eine Windmühle|eine Seilbahn;ein Leuchtturm;ein Karussell|Andere Windmühlen mahlten früher Korn.
+Welches Land ist für Schokolade, Uhren und hohe Berge bekannt?|die Schweiz|die Niederlande;Dänemark;Finnland|Dort weiden im Sommer viele Kühe auf den Almen.
+Welches Tier lebt in Australien und sieht aus wie ein Teddybär?|Koala|Tiger;Wolf;Seehund|Er ist kein Bär, sondern ein Beuteltier.
+Welches große Tier mit Rüssel lebt in Afrika und Asien?|Elefant|Nashorn;Büffel;Walross|Mit dem Rüssel kann er trinken, riechen und greifen.
+Welches Tier hat schwarz-weiße Streifen und lebt in Afrika?|Zebra|Panda;Dachs;Skunk|Jedes Zebra hat sein eigenes Streifenmuster.
+Welches Tier in Afrika hat einen sehr langen Hals?|Giraffe|Büffel;Löwe;Nashorn|Sie ist das höchste Tier an Land.
+Welches Tier hat eine große Mähne und lebt in Afrika?|Löwe|Tiger;Leopard;Gepard|Nur die Männchen haben eine Mähne.
+Welches Tier mit großem Maul lauert in warmen Flüssen?|Krokodil|Pinguin;Eisbär;Rentier|Es liegt oft still wie ein Baumstamm im Wasser.
+Was gibt es in der Wüste nur sehr wenig?|Wasser|Sand;Sonne;Steine|Manche Pflanzen warten jahrelang auf einen Regen.
+Was fällt im Winter in Sibirien sehr oft?|Schnee|Sand;Kokosnüsse;Blüten|Dort gibt es sehr lange, kalte Winter.
+Was macht man in den Alpen im Winter gern?|Ski fahren|Surfen;Kamele reiten;Muscheln suchen|Alpen heißt das große Gebirge mitten in Europa.
+Was gibt es an einem Strand viel?|Sand|Schnee;Moos;Lava|Am Strand kann man Muscheln finden.
+Wie heißt ein Berg, der Feuer und Lava spucken kann?|Vulkan|Gletscher;Hügel;Eisberg|Lava ist flüssiges, glühendes Gestein.
+Was ist eine Höhle?|ein Raum im Fels|ein Haus aus Schnee;ein See mit Salz;ein Turm aus Sand|In manchen Höhlen wohnen Fledermäuse.
+Was ist ein Wasserfall?|Wasser stürzt über Felsen hinab|Regen fällt vom Dach;ein Fluss friert zu;das Meer ist ganz ruhig|Beim Aufprall spritzt und rauscht es laut.
+Was führt über einen Fluss, damit du trocken hinüberkommst?|eine Brücke|ein Zaun;ein Brunnen;ein Leuchtturm|Die ersten Brücken waren einfache Baumstämme.
+Wie heißt der Ort, an dem Schiffe anlegen?|Hafen|Bahnhof;Flughafen;Tankstelle|Große Kräne heben dort die Container vom Schiff.
+Wo landen und starten Flugzeuge?|am Flughafen|am Hafen;am Bahnhof;auf dem Markt|Die lange Bahn für Flugzeuge heißt Startbahn.
+Wie nennt man Leute, die aus Neugier ein Land besuchen?|Touristen|Gärtner;Kapitäne;Bäcker|Sie schauen sich Städte, Strände und Berge an.
+Was bringt man oft als Erinnerung von einer Reise mit?|ein Andenken|eine Rechnung;einen Stau;einen Fahrplan|Oft sind es Postkarten, Muscheln oder kleine Figuren.
+Wie begrüßt man sich in Japan oft?|mit einer Verbeugung|mit Nasenreiben;mit Klatschen;mit Fußwippen|Je tiefer man sich verbeugt, desto höflicher ist es.
+Wie heißt „Danke“ auf Englisch?|Thank you|Good night;Sorry;Hello|Englisch wird in sehr vielen Ländern gesprochen.
+In welchem Land sagt man „Ciao“ zur Begrüßung?|in Italien|in Japan;in Schweden;in Island|Man sagt es auch beim Abschied.
+Was heißt „Adiós“ auf Spanisch?|Tschüss|Danke;Bitte;Entschuldigung|Spanisch spricht man auch in vielen Ländern Südamerikas.
+In welchem Land spricht man vor allem Englisch?|in England|in Italien;in Japan;in der Türkei|Auch in Australien und den USA spricht man Englisch.
+Aus welchem Land kommen die Matrjoschka-Puppen?|aus Russland|aus Spanien;aus China;aus Kanada|In jeder großen Puppe steckt eine kleinere.
+Welches Land ist für Flamenco-Tanz bekannt?|Spanien|Norwegen;Japan;Kanada|Dazu spielt man Gitarre und klatscht in die Hände.
+Wo tanzen viele Menschen beim Karneval Samba?|in Brasilien|in Island;in Finnland;in Japan|Die Kostüme sind dort besonders bunt.
+Was ist in China ein beliebtes Fest mit Drachen und Feuerwerk?|das Neujahrsfest|das Erntefest im Herbst;das Muttertagsfest;das Schulfest|Es findet jedes Jahr im Januar oder Februar statt.
+Welche Farbe bringt in China Glück?|Rot|Grau;Braun;Schwarz|Darum sind viele Laternen und Briefumschläge rot.
+Welches Tier zieht in kalten Ländern oft Schlitten?|Hund|Ziege;Schaf;Katze|Huskys laufen sehr gern und frieren kaum.
+Woraus sind in Norwegen viele Häuser gebaut?|aus Holz|aus Sand;aus Glas;aus Stroh|In den großen Wäldern dort wächst viel Holz.
+Wo steht das berühmte Kolosseum?|in Rom|in Paris;in London;in Berlin|Vor langer Zeit sahen dort viele Menschen Spiele.
+In welchem Land stehen große Pyramiden in der Wüste?|in Ägypten|in Polen;in England;in Schweden|Sie sind viele tausend Jahre alt.
+Worauf reiten Menschen in der Wüste oft?|auf Kamelen|auf Zebras;auf Kühen;auf Schwänen|Das Kamel hat breite Füße und sinkt nicht ein.
+Welcher Vogel kann nicht fliegen und läuft in Afrika sehr schnell?|Strauß|Pelikan;Adler;Storch|Er legt die größten Eier aller Vögel.
+Welcher rosa Vogel steht oft auf einem Bein?|Flamingo|Pinguin;Papagei;Pfau|Seine Farbe kommt vom Futter.
+Welches Tier lebt im Meer und ist riesengroß?|Wal|Frosch;Biber;Otter|Wale atmen Luft und müssen auftauchen.
+Wie heißt ein Stück Land, das fast ganz von Wasser umgeben ist?|Halbinsel|Sumpf;Tal;Oase|Italien ist so eine Halbinsel.
+Was ist ein Kontinent?|ein sehr großes Stück Land|ein kleiner Teich;ein hoher Turm;ein langer Weg|Auf den meisten liegen viele Länder.
+Was baut man im Winter im hohen Norden aus großen Eisblöcken, zum Übernachten?|ein Eishotel|ein Baumhaus;einen Leuchtturm;eine Windmühle|In Schweden wird eines jedes Jahr neu gebaut.
+Welches Land besteht aus vielen Inseln und hat viele Vulkane?|Japan|Polen;Österreich;Ungarn|Zu dem Land gehören mehrere tausend Inseln.
+Wie heißt der Hut aus Mexiko mit sehr breitem Rand?|Sombrero|Pudelmütze;Helm;Krone|„Sombra“ heißt auf Spanisch Schatten.
+In welchem Land wachsen sehr viele Oliven?|in Griechenland|in Grönland;in Finnland;in Island|Aus Oliven presst man Öl für Salat und zum Kochen.
+Welches Obst wächst in warmen Ländern und heißt wie eine Farbe?|Orangen|Kartoffeln;Erdbeeren;Möhren|In Spanien stehen die Bäume sogar an den Straßen.
 # 2
 Welcher Kontinent ist der größte?|Asien|Europa;Afrika;Australien|Dort liegen zum Beispiel China, Indien und Japan.
 Wie heißt der größte Ozean der Welt?|Pazifik|Atlantik;Nordsee;Mittelmeer|Er ist größer als alle Kontinente zusammen.
@@ -80,6 +145,71 @@ Zu welchem Land gehört die Insel Kreta?|Griechenland|Italien;Spanien;Portugal|D
 Was ist der Ätna in Italien?|ein Vulkan|ein Schloss;ein Fluss;ein Kuchen|Im Winter kann man auf ihm sogar Ski fahren.
 Wo wachsen Kakaobäume?|in warmen, feuchten Ländern|in trockenen, heißen Wüsten;am kalten Nordpol;hoch oben in den Alpen|Die Früchte hängen direkt am Stamm.
 In welchem Land steht das weiße Bauwerk Taj Mahal?|Indien|Ägypten;Mexiko;Griechenland|Am Morgen schimmert es in der Sonne rosa.
+Wie heißt die Hauptstadt von Frankreich?|Paris|Lyon;Marseille;Nizza|Durch die Stadt fließt der Fluss Seine.
+Wie heißt die Hauptstadt von Spanien?|Madrid|Barcelona;Sevilla;Valencia|Sie liegt fast genau in der Mitte des Landes.
+Wie heißt die Hauptstadt der Slowakei?|Bratislava|Ljubljana;Prag;Zagreb|Sie liegt an der Donau, ganz nah an Österreich.
+Wie heißt die Hauptstadt von England?|London|Liverpool;Manchester;Oxford|Dort fährt die älteste U-Bahn der Welt.
+Wie heißt die Hauptstadt von Griechenland?|Athen|Sparta;Saloniki;Olympia|Die Stadt ist schon mehrere tausend Jahre alt.
+Wie heißt die Hauptstadt von Portugal?|Lissabon|Porto;Faro;Sevilla|Alte gelbe Straßenbahnen fahren dort die Hügel hinauf.
+Wie heißt die Hauptstadt der Niederlande?|Amsterdam|Rotterdam;Utrecht;Brüssel|Die Stadt hat mehr als tausend Brücken.
+Wie heißt die Hauptstadt von Schweden?|Stockholm|Göteborg;Oslo;Kopenhagen|Sie ist auf vielen Inseln gebaut.
+Wie heißt die Hauptstadt von Norwegen?|Oslo|Bergen;Stockholm;Helsinki|Sie liegt am Ende eines langen Fjords.
+Wie heißt die Hauptstadt von Tschechien?|Prag|Brünn;Budapest;Bratislava|Dort gibt es eine sehr alte Uhr am Rathaus.
+Wie heißt die Hauptstadt von Ungarn?|Budapest|Bukarest;Wien;Sofia|Die Donau teilt die Stadt in zwei Teile.
+Wie heißt die Hauptstadt von Japan?|Tokio|Kyoto;Osaka;Peking|Es ist eine der größten Städte der Welt.
+Wie heißt die Hauptstadt von China?|Peking|Shanghai;Tokio;Hongkong|Dort steht der alte Kaiserpalast, die Verbotene Stadt.
+Wie heißt die Hauptstadt von Ägypten?|Kairo|Alexandria;Luxor;Bagdad|Gleich am Rand der Stadt stehen die Pyramiden.
+In welchem Land liegt die Stadt Dublin?|Irland|Schottland;Island;England|Das Land nennt man auch die grüne Insel.
+Wie heißt das Geld in vielen Ländern Europas?|Euro|Dollar;Yen;Rubel|Jedes Land prägt auf eine Seite der Münzen eigene Bilder.
+Womit bezahlt man in England?|mit Pfund|mit Euro;mit Franken;mit Yen|Auf den Münzen ist der König oder die Königin zu sehen.
+Wie heißt das Geld in Japan?|Yen|Yuan;Euro;Dollar|Die 5-Yen-Münze hat ein Loch in der Mitte.
+In welchem Land bezahlt man mit Franken?|in der Schweiz|in Frankreich;in Österreich;in Spanien|Früher hieß auch das Geld in Frankreich so.
+Wie heißt ein Reisgericht aus einer flachen Pfanne in Spanien?|Paella|Sushi;Borschtsch;Gulasch|Sie bekommt oft durch Safran eine gelbe Farbe.
+Welche Suppe aus der Ukraine ist rot von Roter Bete?|Borschtsch|Minestrone;Gazpacho;Miso|Man isst sie gern mit einem Klecks saurer Sahne.
+Woher kommen die Tacos?|aus Mexiko|aus Griechenland;aus Norwegen;aus Japan|Man füllt Fladen aus Mais mit Fleisch oder Gemüse.
+Wie heißt ein dünnes Brot aus Armenien?|Lawasch|Baguette;Knäckebrot;Toast|Man backt es im Ofen an der heißen Wand.
+Welches Gemüsegericht aus Korea ist scharf und eingelegt?|Kimchi|Feta;Hummus;Tofu|Meist besteht es aus Chinakohl.
+Welche Speise ist in Indien beliebt und voller Gewürze?|Curry|Knödel;Sauerkraut;Waffeln|Die gelbe Farbe kommt oft von Kurkuma.
+Welche Farben hat die Flagge von Griechenland?|Blau und Weiß|Rot und Gelb;Grün und Orange;Schwarz und Gold|Oben links ist ein weißes Kreuz.
+Was ist auf der Flagge der Schweiz?|ein weißes Kreuz|ein grüner Baum;ein blauer Stern;ein gelber Kreis|Der Hintergrund ist leuchtend rot.
+Welche Farben hat die Flagge von Schweden?|Blau und Gelb mit Kreuz|Rot und Weiß mit Kreuz;Grün und Weiß mit Stern;Schwarz und Rot mit Kreis|Auch Norwegen und Dänemark haben Kreuze auf der Flagge.
+Welcher Berg in Japan ist auf vielen Bildern zu sehen?|der Fuji|der Ätna;der Everest;der Kilimandscharo|Er ist ein Vulkan und hat oben oft Schnee.
+Wie heißt der höchste Berg Afrikas?|Kilimandscharo|Mount Everest;Zugspitze;Matterhorn|Er ist ein Vulkan und steht in Tansania.
+Welches Gebirge liegt in Österreich und der Schweiz?|die Alpen|die Anden;der Himalaja;der Ural|Die Alpen reichen auch nach Italien und Frankreich.
+Welcher Fluss fließt durch Ägypten?|der Nil|der Rhein;die Themse;der Amazonas|Er fließt von Süden nach Norden ins Mittelmeer.
+Welcher Fluss fließt mitten durch London?|die Themse|die Seine;die Donau;der Nil|Über sie führt die berühmte Tower Bridge.
+Durch welche Stadt fließt die Seine?|Paris|Rom;Wien;Lissabon|Viele Brücken führen dort über den Fluss.
+In welchem Land liegt der Grand Canyon?|in den USA|in Kanada;in Brasilien;in Spanien|Ein Fluss hat das tiefe Tal über lange Zeit gegraben.
+Wo liegt das Great Barrier Reef, ein riesiges Korallenriff?|vor Australien|vor Island;vor Japan;vor Italien|Gebaut haben es winzige Tiere, die Korallenpolypen.
+Welches Land hat den Kiwi-Vogel als Zeichen?|Neuseeland|Kanada;Japan;Chile|Der Kiwi kann nicht fliegen.
+Wo leben Pandas in der Natur?|in China|in Indien;in Australien;in Kanada|Sie fressen Bambus in den Bergwäldern.
+Wo leben Orang-Utans in der Natur?|auf Borneo und Sumatra|in Afrika und Arabien;in Brasilien und Peru;auf Madagaskar und Kuba|Ihr Name bedeutet Waldmensch.
+Welche Sprache spricht man in Ägypten vor allem?|Arabisch|Türkisch;Englisch;Französisch|Arabisch spricht man in vielen Ländern.
+Welche Sprache spricht man in Griechenland?|Griechisch|Italienisch;Türkisch;Bulgarisch|Die griechische Schrift hat eigene Buchstaben.
+In welchem Land spricht man Niederländisch?|in den Niederlanden|in der Schweiz;in Österreich;in Dänemark|Auch ein Teil von Belgien spricht Niederländisch.
+Wo sagt man „Konnichiwa“, um Hallo zu sagen?|in Japan|in China;in Korea;in Indien|Mit „Sayonara“ sagt man dort Auf Wiedersehen.
+Was bedeutet „Obrigado“ auf Portugiesisch?|Danke|Hallo;Tschüss;Entschuldigung|Frauen sagen dort „Obrigada“.
+In welchem Land steht die alte Steinstadt Machu Picchu?|in Peru|in Mexiko;in Spanien;in Ägypten|Sie liegt hoch oben in den Anden.
+Welche Stadt ist für ihr Opernhaus wie Segel bekannt?|Sydney|Tokio;London;Oslo|Die Dächer sehen aus wie weiße Segel im Wind.
+In welchem Land stehen die Steinkreise von Stonehenge?|in England|in Irland;in Frankreich;in Griechenland|Sie sind über 4000 Jahre alt.
+Welches Meer ist so salzig, dass man darin schwebt?|das Tote Meer|die Nordsee;das Rote Meer;die Ostsee|Fische können darin nicht leben.
+Wo kann man sehr große Geysire sehen?|im Yellowstone-Park in den USA|im Schwarzwald in Deutschland;auf der Insel Kreta;in der Sahara|Der berühmte Geysir Old Faithful spritzt sehr regelmäßig.
+Zwischen welchen Ländern liegen die Niagarafälle?|zwischen den USA und Kanada|zwischen Chile und Peru;zwischen Norwegen und Schweden;zwischen Indien und China|Das Wasser stürzt dort mit lautem Donnern herab.
+Zu welchem Kontinent gehört Brasilien?|Südamerika|Afrika;Europa;Asien|Es ist das größte Land in Südamerika.
+Auf welchem Kontinent liegt Ägypten zum größten Teil?|Afrika|Asien;Europa;Australien|Ein kleiner Teil liegt auch in Asien.
+In welcher Richtung geht die Sonne auf?|im Osten|im Westen;im Norden;im Süden|Sie geht im Westen unter.
+Was ist eine Grenze auf der Landkarte?|die Linie zwischen zwei Ländern|der Weg zum Strand;die Spitze eines Berges;der Rand eines Sees|Manchmal verläuft sie entlang von Flüssen.
+Was liegt auf der Erde ganz oben im Norden?|der Nordpol|der Südpol;der Äquator;die Sahara|Dort scheint im Sommer die Sonne auch nachts.
+Was ist eine Weltreise?|eine Reise rund um die Erde|ein Ausflug in den Zoo;eine Fahrt zur Oma;ein Besuch im Museum|Mit dem Schiff dauert sie viele Monate.
+Wie heißen Häuser auf Stangen über dem Wasser?|Pfahlbauten|Zelte;Iglus;Hochhäuser|Man baut sie dort, wo das Wasser oft steigt.
+Welches Zelt aus Filz nutzen Nomaden in der Mongolei?|die Jurte|der Iglu;das Tipi;der Wigwam|Man kann sie abbauen und auf Tieren mitnehmen.
+Welches Land hat viele Seen und Elche und die Hauptstadt Helsinki?|Finnland|Spanien;Griechenland;Irland|Man nennt es das Land der tausend Seen.
+Was gibt es in Island besonders viel?|Vulkane und Gletscher|Palmen und Kamele;Reisfelder und Affen;Sanddünen und Zebras|Dort leben auch viele Papageientaucher.
+Welche Tiere leben in Kanadas Wäldern und bauen Dämme?|Biber|Pinguine;Kamele;Zebras|Der Biber fällt mit seinen Zähnen ganze Bäume.
+Aus welchem Land kommt der Tango?|Argentinien|Polen;China;Schweden|Er wird auch im Nachbarland Uruguay getanzt.
+In welchem Land spricht man vor allem Türkisch?|in der Türkei|in Ungarn;in Griechenland;in Ägypten|Türkisch schreibt man mit lateinischen Buchstaben.
+Welches Land hat die Form eines langen, schmalen Streifens am Pazifik?|Chile|Polen;Ägypten;Österreich|Es ist über 4000 Kilometer lang.
+Wie heißt die Hauptstadt von Dänemark?|Kopenhagen|Stockholm;Oslo;Helsinki|Viele Leute fahren dort mit dem Rad zur Arbeit.
 # 3
 Was ist der Äquator?|eine gedachte Linie um die Erde|ein hohes Gebirge in Afrika;ein warmer Fluss im Meer;ein altes Schiff aus Spanien|Er teilt sie in eine Nordhälfte und eine Südhälfte.
 Warum ist es am Äquator das ganze Jahr warm?|die Sonne steht dort sehr hoch|dort gibt es viele Vulkane;dort weht niemals ein Wind;dort ist das Meer tiefer|Ihre Strahlen fallen fast senkrecht auf die Erde.
@@ -121,3 +251,68 @@ Wie viele Landessprachen hat die Schweiz?|4|1;2;7|Deutsch, Französisch, Italien
 Welche Insel ist die größte der Welt?|Grönland|Madagaskar;Island;Sizilien|Der größte Teil liegt unter dickem Eis.
 Auf welchem Kontinent gibt es die meisten Länder?|Afrika|Asien;Europa;Südamerika|Es sind mehr als fünfzig.
 Was ist ein Gletscher?|ein langsamer Fluss aus Eis|ein tiefes Loch im Meer;ein großer Berg aus Sand;ein warmer See ohne Fische|Er fließt so langsam, dass man es mit den Augen nicht sieht.
+Wie heißt die Hauptstadt von Kanada?|Ottawa|Toronto;Montreal;Vancouver|Toronto ist viel größer, aber nicht die Hauptstadt.
+Wie heißt die Hauptstadt der USA?|Washington|New York;Los Angeles;Chicago|Dort steht das Weiße Haus, in dem der Präsident wohnt.
+Wie heißt die Hauptstadt von Brasilien?|Brasília|Rio de Janeiro;São Paulo;Salvador|Die Stadt wurde um 1960 ganz neu gebaut.
+Wie heißt die Hauptstadt von Argentinien?|Buenos Aires|Santiago;Lima;Montevideo|Der Name bedeutet „gute Lüfte“.
+Wie heißt die Hauptstadt von Peru?|Lima|Cusco;Quito;La Paz|Sie liegt direkt am Pazifik.
+Wie heißt die Hauptstadt von Thailand?|Bangkok|Hanoi;Phnom Penh;Manila|Dort fährt man auch mit Booten auf vielen Kanälen.
+Wie heißt die Hauptstadt von Südkorea?|Seoul|Busan;Peking;Tokio|Fast jeder fünfte Einwohner des Landes lebt dort.
+Wie heißt die Hauptstadt von Marokko?|Rabat|Marrakesch;Casablanca;Fès|Casablanca ist größer, aber nicht die Hauptstadt.
+Wie heißt die Hauptstadt von Kenia?|Nairobi|Kampala;Mombasa;Addis Abeba|Am Stadtrand liegt ein Park mit Giraffen und Löwen.
+Wie heißt die Hauptstadt von Island?|Reykjavík|Oslo;Nuuk;Helsinki|Sie ist eine der nördlichsten Hauptstädte der Welt.
+Wie heißt die Hauptstadt von Belgien?|Brüssel|Antwerpen;Brügge;Luxemburg|Dort gibt es ein berühmtes Bauwerk, das Atomium.
+Wie heißt die Hauptstadt von Rumänien?|Bukarest|Budapest;Sofia;Belgrad|Budapest und Bukarest werden oft verwechselt.
+Wie heißt die Hauptstadt von Bulgarien?|Sofia|Warna;Bukarest;Skopje|Berge stehen gleich vor der Stadt.
+Wie heißt die Hauptstadt von Mexiko?|Mexiko-Stadt|Guadalajara;Acapulco;Cancún|Sie steht auf dem Boden eines alten Sees und sinkt langsam ein.
+Zu welchem Land gehört die Insel Sizilien?|zu Italien|zu Spanien;zu Frankreich;zu Griechenland|Auf der Insel steht der Ätna.
+Welcher Fluss fließt durch die Städte Wien und Budapest?|die Donau|der Rhein;die Elbe;die Weichsel|Er fließt durch zehn Länder.
+Welcher Fluss fließt durch Warschau?|die Weichsel|die Oder;die Donau;der Dnipro|Er ist der längste Fluss Polens.
+Welcher Fluss fließt durch Kyjiw?|der Dnipro|die Wolga;die Donau;die Weichsel|Er mündet ins Schwarze Meer.
+Welcher lange Fluss fließt durch China?|der Jangtse|der Ganges;der Nil;der Mississippi|Er ist der längste Fluss Asiens.
+Welcher große Fluss fließt durch die USA ins Meer bei New Orleans?|der Mississippi|der Amazonas;der Kongo;der Sankt-Lorenz-Strom|Raddampfer mit großen Rädern fuhren früher auf ihm.
+Welches Meer liegt südlich der Ukraine und nördlich der Türkei?|das Schwarze Meer|die Ostsee;das Rote Meer;die Nordsee|Sein Wasser ist weniger salzig als das im Ozean.
+Welches Meer liegt zwischen Afrika und der Arabischen Halbinsel?|das Rote Meer|das Schwarze Meer;das Tote Meer;das Gelbe Meer|Dort leben viele bunte Korallenfische.
+Was verbindet der Suezkanal?|Mittelmeer und Rotes Meer|Atlantik und Pazifik;Nordsee und Ostsee;Schwarzes Meer und Donau|Schiffe sparen sich so den Weg um ganz Afrika.
+Welche Meerenge liegt zwischen Spanien und Afrika?|die Straße von Gibraltar|die Straße von Dover;die Beringstraße;der Bosporus|An der engsten Stelle sind es nur etwa 14 Kilometer.
+Welcher Wasserweg teilt die Stadt Istanbul?|der Bosporus|der Panamakanal;die Themse;die Straße von Dover|Er verbindet das Schwarze Meer mit dem Marmarameer.
+Welches Gebirge trennt Spanien von Frankreich?|die Pyrenäen|die Alpen;die Karpaten;der Ural|Zwischen den Gipfeln liegt das kleine Land Andorra.
+Welches Gebirge trennt Europa und Asien im Osten?|der Ural|die Anden;die Pyrenäen;die Rocky Mountains|In seinen Bergen liegen viele Bodenschätze.
+In welchem Gebirge liegt der Mount Everest?|im Himalaja|in den Anden;in den Alpen;im Kaukasus|Der Name Himalaja bedeutet Wohnort des Schnees.
+Welcher sehr spitze Berg steht zwischen der Schweiz und Italien?|das Matterhorn|die Zugspitze;der Vesuv;der Olymp|Sein Bild sieht man auf vielen Postkarten.
+Wie heißt der höchste Berg Griechenlands?|der Olymp|der Ätna;der Parnass;der Athos|In alten Sagen wohnten dort die Götter.
+Was sind die Rocky Mountains?|ein Gebirge in Nordamerika|eine Inselkette in Asien;eine Wüste in Afrika;ein See in Kanada|Auf Deutsch heißt der Name Felsengebirge.
+Welcher Kontinent hat die wenigsten Menschen?|Antarktis|Australien;Europa;Südamerika|Dort leben nur Forscher für eine gewisse Zeit.
+Welcher Kontinent hat die meisten Menschen?|Asien|Afrika;Europa;Nordamerika|Mehr als die Hälfte aller Menschen lebt dort.
+Welches Land nimmt einen ganzen Kontinent ein?|Australien|Brasilien;Kanada;Indien|Darum ist es zugleich Land und Kontinent.
+Wie heißt die sehr trockene Wüste im Norden von Chile?|Atacama|Gobi;Sahara;Kalahari|An manchen Orten dort regnet es jahrelang nicht.
+In welcher Wüste gibt es rote Sanddünen am Atlantik?|in der Namib|in der Gobi;in der Sahara Ägyptens;in der Atacama|Die Namib liegt in Namibia in Afrika.
+Wie nennt man die kalte Gegend ohne Bäume im hohen Norden?|Tundra|Savanne;Oase;Regenwald|Dort taut der Boden nur an der Oberfläche auf.
+Wie heißen die riesigen Nadelwälder im Norden Asiens?|Taiga|Steppe;Tundra;Savanne|In ihnen leben Bären, Elche und Zobel.
+Wie heißt das Fest im Juni, an dem Schweden um eine Stange tanzen?|Mittsommer|Karneval;Erntedank;Silvester|Im Juni bleibt es dort fast die ganze Nacht hell.
+Was ist ein Polartag?|die Sonne geht nicht unter|es wird den ganzen Tag nicht hell;es schneit den ganzen Tag;es gibt keine Wolken|Das gibt es nur weit im Norden und im Süden.
+Wann ist in Australien Winter?|wenn bei uns Sommer ist|wenn bei uns Winter ist;das ganze Jahr;nur im Dezember|Die Jahreszeiten sind auf den beiden Erdhälften vertauscht.
+Was haben die Flaggen von Polen und Indonesien gemeinsam?|sie sind rot und weiß|sie haben ein Kreuz;sie haben einen Stern;sie sind blau und gelb|Bei Polen ist oben Weiß, bei Indonesien oben Rot.
+Welche Flagge hat einen Baum in der Mitte?|die vom Libanon|die von Japan;die von Schweden;die von Italien|Es ist eine Zeder, ein Baum mit langem Leben.
+Welche Farben hat die Flagge von Italien?|Grün, Weiß und Rot|Blau, Weiß und Rot;Schwarz, Rot und Gold;Rot, Gelb und Blau|Die Streifen stehen senkrecht.
+Welche Farben hat die Flagge von Frankreich?|Blau, Weiß und Rot|Grün, Weiß und Rot;Schwarz, Gelb und Rot;Blau und Gelb|Man nennt sie auch die Trikolore.
+In welcher Sprache sagt man „Efcharisto“ für Danke?|Griechisch|Türkisch;Italienisch;Rumänisch|„Kalimera“ heißt dort Guten Morgen.
+Welche Sprache spricht man in Mexiko vor allem?|Spanisch|Englisch;Portugiesisch;Mexikanisch|Daneben gibt es viele alte Sprachen der Ureinwohner.
+In welcher Sprache sagt man „bom dia“ für Guten Morgen?|Portugiesisch|Italienisch;Spanisch;Französisch|Auf Spanisch heißt es „buenos días“.
+Welche Schriftzeichen nutzt man in China?|Tausende Zeichen für Wörter|26 lateinische Buchstaben;eine arabische Schrift;Runen wie bei den Wikingern|Wer Zeitung lesen will, muss einige Tausend kennen.
+Was ist das Kolosseum in Rom?|ein altes Amphitheater|ein Königsschloss;ein Leuchtturm;ein großer Bahnhof|Es bot Platz für rund 50 000 Menschen.
+In welchem Land liegt die Felsenstadt Petra?|in Jordanien|in Marokko;in Mexiko;in Griechenland|Häuser sind dort direkt in rosa Fels gehauen.
+Wo stehen die riesigen Steinfiguren Moai?|auf der Osterinsel|auf Island;auf Sizilien;auf Madagaskar|Die Insel liegt weit draußen im Pazifik.
+In welcher Stadt steht die Hagia Sophia?|in Istanbul|in Athen;in Rom;in Kairo|Sie hat eine riesige Kuppel und ist sehr alt.
+In welchem Land liegt das Schloss Versailles?|in Frankreich|in Österreich;in England;in Spanien|Sein Spiegelsaal ist weltberühmt.
+Wo findet man viele alte Tempel im Dschungel von Angkor?|in Kambodscha|in Peru;in Mexiko;in Ägypten|Angkor Wat ist sogar auf der Flagge des Landes.
+Welches Volk baute vor langer Zeit Stufenpyramiden in Mexiko?|die Maya|die Wikinger;die Römer;die Perser|Sie konnten auch sehr genau Kalender berechnen.
+Aus welchem Land stammt der Brauch, Papier zu Figuren zu falten?|aus Japan|aus Norwegen;aus Brasilien;aus Ägypten|Das Falten heißt Origami.
+Worin wohnen viele Nomaden in der Wüste?|in Zelten|in Iglus;in Pfahlbauten;in Hochhäusern|So können sie schnell weiterziehen.
+Welches Land hat, so wie China, über eine Milliarde Einwohner?|Indien|Russland;Brasilien;die USA|In beiden Ländern zusammen lebt etwa ein Drittel aller Menschen.
+Welches große Tier mit zwei Höckern stammt aus den Wüsten Asiens?|das Trampeltier|das Dromedar;das Lama;das Gnu|Das Dromedar hat dagegen nur einen Höcker.
+Wozu dienen die Längen- und Breitengrade?|um jeden Ort genau zu finden|um die Temperatur zu messen;um Flüsse zu zählen;um Uhren zu bauen|Sie bilden ein Netz um die Erdkugel.
+Wo verläuft der Nullmeridian, die Linie bei null Grad Länge?|durch Greenwich|durch Paris;durch Berlin;durch Rom|Greenwich ist ein Teil von London.
+Was ist ein Delta?|viele Flussarme an der Mündung|ein hoher Berggipfel;ein Wasserfall im Tal;eine tiefe Höhle|Der Nil bildet ein besonders großes Delta.
+In welchem Land liegt der alte Palast Alhambra?|in Spanien|in Marokko;in der Türkei;in Ägypten|Er steht in der Stadt Granada.
+Welches Land besteht aus zwei großen Inseln weit östlich von Australien?|Neuseeland|Madagaskar;Island;Japan|Dort leben viel mehr Schafe als Menschen.

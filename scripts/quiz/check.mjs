@@ -16,6 +16,8 @@ const FORMS = {
 };
 const formOf = id => FORMS[id] ?? fact;
 const problems = [];
+/** Questions without help in a language */
+const without = {};
 const say = (where, what) => problems.push(`${where}: ${what}`);
 
 export const read = file => {
@@ -115,18 +117,24 @@ if (own) {
         const other = join(SETS, lang, 'texte.txt');
         if (existsSync(other)) checkTranslation('texte', lang, texts, load(other, `${lang}/texte.txt`)); else console.log('texte            no translation:', lang);
     }
-    console.log(`${total} lines in all sets`);
+    console.log(`${total} lines in all sets, without help: ${Object.entries(without).map(([lang, n]) => `${lang} ${n}`).join(', ') || 'none'}`);
 }
 
-/** A translation has the same lines and signs in the same places */
+/** A translation has the same lines and signs in the same places. At the end of a level lines may be missing: then these questions have no help. */
 function checkTranslation(id, lang, list, other) {
-    if (other.length !== list.length) say(`${lang}/${id}`, `${other.length} lines instead of ${list.length}`);
+    for (const level of new Set([...list, ...other].map(l => l.level))) {
+        const own = list.filter(l => l.level === level), there = other.filter(l => l.level === level), less = own.length - there.length;
+        if (less < 0 || (less && !level)) say(`${lang}/${id}`, `level ${level}: ${there.length} lines instead of ${own.length}`);
+        else if (less) without[lang] = (without[lang] ?? 0) + less;
+        compare(id, lang, own, there);
+    }
+}
+function compare(id, lang, list, other) {
     const signs = text => text.replace(/[^|;]/g, '');
     const own = { ru: /[а-яё]/i, uk: /[а-яіїєґ]/i, en: /[a-z]/i, tr: /[a-zçğıöşü]/i, hy: /[ա-և]/i }[lang], foreign = { ru: /[ա-և]/i, uk: /[ա-ևыэёъ]/i, en: /[а-яա-և]/i, tr: /[а-яա-և]/i, hy: /[а-я]/i }[lang];
     list.forEach((l, i) => {
         const o = other[i];
         if (!o) return;
-        if (o.level !== l.level) say(o.at, `level ${o.level} instead of ${l.level}`);
         if (id === 'englisch') { if (/[|;]/.test(o.text)) say(o.at, 'only one word is wanted here'); }
         else if (signs(o.text) !== signs(l.text)) say(o.at, `other signs than in German: ${o.text} | ${l.text}`);
         if (id === 'stimmt-das' && o.text[0] !== l.text[0]) say(o.at, 'begins with another sign than in German');

@@ -8,11 +8,13 @@ import {
 } from '../data/grundwortschatzKlasse2';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { sample } from '../quiz/core';
+import { roundFrom, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import Ask from './ui/Ask';
+import Emoji from './ui/Emoji';
 import GameHeader from './ui/GameHeader';
 import Modal from './ui/Modal';
 import { ChevronDown, Flame, Lightbulb, Volume2 } from 'lucide-react';
@@ -34,8 +36,8 @@ const GENDERS: { id: Gender; name: string }[] = [{ id: 'der', name: 'männlich' 
 const NO_WORDS: Record<Gender, ArtikelKlasse2Item[]> = { der: [], die: [], das: [] };
 
 /** First the easy words, then all, at last only the harder ones */
-const newRound = (level: number, category: 'all' | WortKategorie) => sample(artikelKlasse2List.filter(item =>
-    (category === 'all' || item.category === category) && (level === 2 || (level === 1 ? item.level === 1 : item.level > 1))), 10);
+const newRound = (level: number, category: 'all' | WortKategorie, memory: Memory) => roundFrom(artikelKlasse2List.filter(item =>
+    (category === 'all' || item.category === category) && (level === 2 || (level === 1 ? item.level === 1 : item.level > 1))), item => item.word, 10, memory);
 
 const ArtikelGameView = () => {
     const { later, stop } = useLater();
@@ -49,7 +51,8 @@ const ArtikelGameView = () => {
     const [mode, setMode] = useState<GameMode>('quiz');
 
     // Round items
-    const [currentItems, setCurrentItems] = useState(() => newRound(level, 'all'));
+    const [memory] = useState(() => memoryOf('artikel'));
+    const [currentItems, setCurrentItems] = useState(() => newRound(level, 'all', memory));
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isWrong, setIsWrong] = useState(false);
     const [solved, setSolved] = useState(false);
@@ -64,7 +67,7 @@ const ArtikelGameView = () => {
 
     const restart = (l: number, category: 'all' | WortKategorie) => {
         stop();
-        setCurrentItems(newRound(l, category));
+        setCurrentItems(newRound(l, category, memory));
         setCurrentIndex(0);
         setIsWrong(false);
         setSolved(false);
@@ -98,6 +101,7 @@ const ArtikelGameView = () => {
         }
 
         soundManager.playCorrect();
+        memory.add(currentItem.word);
         setStreak(streak + 1);
         setBasketItems({ ...basketItems, [gender]: [...basketItems[gender], currentItem] });
         setSolved(true);
@@ -137,7 +141,7 @@ const ArtikelGameView = () => {
                     <motion.div key={currentItem.id + currentIndex} className={`sheet picture ${isWrong ? 'is-shaking' : ''}`} initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
                         <span className="sheet-tag"><span aria-hidden>{category?.icon ?? '📚'}</span> {category?.label ?? 'Grundwortschatz'}</span>
                         <button type="button" className="icon-btn quiz-say" onClick={() => speakGerman(currentItem.word)} aria-label="Wort vorlesen"><Volume2 aria-hidden /></button>
-                        <span className="big-emoji" aria-hidden>{currentItem.emoji}</span>
+                        <span className="big-emoji" aria-hidden><Emoji of={currentItem.emoji} /></span>
                         <p className="word-hint" aria-live="polite">{solved && <b className={`article is-${currentItem.gender}`}>{currentItem.gender}</b>} {currentItem.word}</p>
                         {/* Keeps its place, so that the card does not jump */}
                         <p className="word-more">{solved && <>Mehrzahl: <b>{currentItem.plural}</b></>}</p>
@@ -147,7 +151,7 @@ const ArtikelGameView = () => {
                         {GENDERS.map(({ id, name }) => (
                             <button key={id} type="button" className={`key choice article-key is-${id} ${solved && currentItem.gender === id ? 'is-chosen' : ''}`} onClick={() => handleSelect(id)}>
                                 {id}<small>{name}</small>
-                                {mode === 'baskets' && <span className="basket"><b className="basket-count">{basketItems[id].length}</b>{basketItems[id].slice(-3).map(item => <span key={item.id}><span aria-hidden>{item.emoji}</span> {item.word}</span>)}</span>}
+                                {mode === 'baskets' && <span className="basket"><b className="basket-count">{basketItems[id].length}</b>{basketItems[id].slice(-3).map(item => <span key={item.id}><span aria-hidden><Emoji of={item.emoji} /></span> {item.word}</span>)}</span>}
                             </button>
                         ))}
                     </div>

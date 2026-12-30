@@ -1,7 +1,7 @@
 // German syllables data
 export const generateSyllables = (): string[] => {
     const syllables: string[] = [];
-    const consonants = ['b', 'd', 'c', 'g', 'h', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'w', 'z'];
+    const consonants = ['b', 'd', 'c', 'g', 'h', 'k', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'w', 'z', 'f', 'j'];
     const vowels = ['a', 'e', 'i', 'o', 'u'];
 
     for (const c of consonants) {
@@ -10,6 +10,8 @@ export const generateSyllables = (): string[] => {
         }
     }
 
+    // The other way round, as in "Am-pel" and "Un-fall"
+    for (const v of vowels) for (const c of ['l', 'm', 'n', 'r']) syllables.push(v + c);
     return syllables;
 };
 

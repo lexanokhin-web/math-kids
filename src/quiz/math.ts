@@ -13,14 +13,23 @@ export const division: Generator = level => {
         const wrong = [show(n, r === 1 ? r + 1 : r - 1), show(n + 1, r), show(n - 1, r), show(n + 1, r === 1 ? 2 : r - 1)];
         return { key: `${a}:${b}`, q: 'Wie oft passt es hinein? Was bleibt übrig?', big: `${a} : ${b} = ?`, answer: show(n, r), options: withWrong(show(n, r), wrong), hint: `${b} × ${n} = ${b * n}. Bis ${a} fehlt noch ein Rest.` };
     }
-    const b = level === 1 ? pick([2, 5, 10]) : rnd(2, 10);
-    const n = rnd(1, level === 1 ? 5 : 10);
-    return task('Teile gerecht auf!', `${b * n} : ${b} = ?`, n, [n + 1, n - 1, b], { hint: `Welche Zahl mal ${b} ergibt ${b * n}?` });
+    const b = level === 1 ? pick([2, 3, 4, 5, 10]) : rnd(2, 10);
+    const n = rnd(1, 10), chance = Math.random();
+    if (chance < 0.25) return task('Welche Zahl fehlt?', `? × ${b} = ${b * n}`, n, [n + 1, n - 1, b], { twin: `${b * n}:${b}`, hint: `Zähle in ${b}er-Schritten bis ${b * n}.` });
+    if (chance < 0.45) return task('Welche Zahl fehlt?', `${b * n} : ? = ${n}`, b, [b + 1, b - 1, n], { twin: `${b * n}:${b}`, hint: `Welche Zahl mal ${n} ergibt ${b * n}?` });
+    return task('Teile gerecht auf!', `${b * n} : ${b} = ?`, n, [n + 1, n - 1, b], { twin: `${b * n}:${b}`, hint: `Welche Zahl mal ${b} ergibt ${b * n}?` });
 };
 
 export const doppelt: Generator = level => {
-    const max = level === 1 ? 10 : level === 2 ? 50 : 500;
-    const n = level === 3 ? rnd(5, 50) * 10 : rnd(1, max);
+    const n = level === 3 ? (Math.random() < 0.6 ? rnd(5, 50) * 10 : rnd(51, 250)) : rnd(1, level === 1 ? 15 : 50), chance = Math.random();
+    if (level === 1 && chance < 0.2) return task('Wie viel ist das Doppelte?', `${n} + ${n} = ?`, n * 2, [n * 2 + 2, n * 2 - 2, n + 2], { hint: `Doppelt von ${n} heißt: zweimal ${n}.` });
+    if (level === 1 && chance < 0.4) {
+        const more = Math.random() < 0.5;
+        return task('Fast das Doppelte: Wie viel ist das?', more ? `${n} + ${n + 1} = ?` : `${n + 1} + ${n} = ?`, n * 2 + 1, [n * 2, n * 2 + 2, n + 2], { hint: `Rechne ${n} + ${n} und dann noch 1 dazu.` });
+    }
+    if (level < 3 && chance < 0.6) return Math.random() < 0.5
+        ? task('Welche Zahl fehlt?', `Doppelt von ? = ${n * 2}`, n, [n + 1, n - 1, n * 2 + 2], { hint: `Teile ${n * 2} gerecht auf zwei Kinder auf.` })
+        : task('Welche Zahl fehlt?', `Hälfte von ? = ${n}`, n * 2, [n * 2 + 2, n * 2 - 2, n + 2], { hint: `Rechne ${n} + ${n}.` });
     if (Math.random() < 0.5) return task('Wie viel ist das Doppelte?', `Doppelt von ${n}`, n * 2, [n * 2 + 2, n * 2 - 2, n + 2, n * 2 + 10], { hint: `Rechne ${n} + ${n}.` });
     return task('Wie viel ist die Hälfte?', `Hälfte von ${n * 2}`, n, [n + 1, n - 1, n + 10, n * 2 - 2], { hint: 'Teile gerecht auf zwei Kinder auf.' });
 };
@@ -28,10 +37,19 @@ export const doppelt: Generator = level => {
 /* ---------- Kopfrechnen ---------- */
 export const zehnerfreunde: Generator = level => {
     const goal = level === 1 ? 10 : level === 2 ? pick([20, 100, 100]) : 1000;
-    const a = level === 1 ? rnd(0, 10) : goal === 20 ? rnd(1, 19) : goal === 100 ? (Math.random() < 0.5 ? rnd(1, 9) * 10 : rnd(11, 89)) : rnd(1, 19) * 50;
+    const a = level === 1 ? rnd(0, 10) : goal === 20 ? rnd(1, 19) : goal === 100 ? (Math.random() < 0.5 ? rnd(1, 9) * 10 : rnd(11, 89)) : Math.random() < 0.4 ? rnd(1, 19) * 50 : rnd(1, 99) * 10;
     const x = goal - a;
-    const step = goal === 1000 ? 50 : 1;
-    const mistakes = goal === 100 ? [x + 10, x - 10, x + 1] : [];
+    const step = goal === 1000 ? (a % 50 ? 10 : 50) : 1;
+    const mistakes = goal === 100 ? [x + 10, x - 10, x + 1] : step === 10 ? [x + 100, x - 100, x + 10] : [];
+    // There are only eleven pairs that make 10. So three numbers make 10 as well, or something is taken away.
+    const chance = level === 1 ? Math.random() : 1;
+    if (chance < 0.45) {
+        const p = rnd(1, 8), r = rnd(1, 9 - p), left = goal - p - r;
+        return task(`Zusammen sind es immer ${goal}!`, chance < 0.22 ? `${p} + ${r} + ? = ${goal}` : `${p} + ? + ${r} = ${goal}`, left, [p + r], { hint: `Wie viel fehlt von ${p + r} bis ${goal}?`, visual: { kind: 'dots', count: p + r, field: 10 } });
+    }
+    if (chance < 0.65) return chance < 0.55
+        ? task('Welche Zahl fehlt?', `${goal} − ? = ${a}`, x, [a], { hint: `Wie viel fehlt von ${a} bis ${goal}?` })
+        : task('Wie viele Punkte bleiben übrig?', `${goal} − ${a} = ?`, x, [a], { hint: `Wie viel fehlt von ${a} bis ${goal}?`, visual: { kind: 'dots', count: goal, field: 10 } });
     const big = Math.random() < 0.5 ? `${a} + ? = ${goal}` : `? + ${a} = ${goal}`;
     return task(`Zusammen sind es immer ${goal}!`, big, x, mistakes, { hint: `Wie viel fehlt von ${a} bis ${goal}?`, ...(level === 1 ? { visual: { kind: 'dots', count: a, field: 10 } } : {}) }, step);
 };
@@ -93,7 +111,13 @@ export const rechenzeichen: Generator = level => {
 /* ---------- Zahlen entdecken ---------- */
 export const blitzblick: Generator = level => {
     const field = level === 1 ? 10 : level === 2 ? 20 : 100;
-    const count = level === 1 ? rnd(1, 10) : level === 2 ? rnd(6, 20) : rnd(21, 99);
+    const count = level === 1 ? rnd(1, 10) : level === 2 ? rnd(6, 20) : rnd(21, 99), chance = Math.random();
+    if (count < field && chance < 0.3) return { key: `rest${field}-${count}`, q: `Wie viele Punkte fehlen bis ${field}?`, visual: { kind: 'dots', count, field, whole: true }, answer: String(field - count), options: numOptions(field - count, level === 3 ? [field - count + 10, field - count - 10, count] : [count]), hint: level === 3 ? 'Zähle erst bis zur nächsten vollen Reihe, dann die leeren Reihen.' : 'Zähle die leeren Kreise.' };
+    // Not in a row: another picture every time
+    if (level < 3 && count < field && chance < 0.8) {
+        const at = sample(Array.from({ length: field }, (_, i) => i), count).sort((a, b) => a - b);
+        return { key: `at${field}-${at.join()}`, twin: `at${count}`, q: 'Wie viele Punkte siehst du?', visual: { kind: 'dots', count, field, at }, answer: String(count), options: numOptions(count), hint: `Es sind ${field} Kreise. Zähle die vollen oder die leeren.` };
+    }
     return { key: `dots${count}`, q: 'Wie viele Punkte siehst du?', visual: { kind: 'dots', count, field }, answer: String(count), options: numOptions(count, level === 3 ? [count + 10, count - 10] : []), hint: field === 100 ? 'Zähle zuerst die vollen Zehnerreihen.' : 'Eine halbe Reihe hat immer 5 Punkte.' };
 };
 
@@ -106,6 +130,12 @@ export const nachbarzahlen: Generator = level => {
             ? task('Welcher Zehner kommt danach?', `${x} → ?`, up, [down, up + 10, x + 10], {}, 10)
             : task('Welcher Zehner kommt davor?', `? ← ${x}`, down, [up, down - 10, x - 10], {}, 10);
     }
+    if (level === 1 && Math.random() < 0.5) return pick([
+        () => task('Welche Zahl kommt danach?', `${n - 1}, ${n}, ?`, n + 1, [n - 1, n + 2, n + 10]),
+        () => task('Welche Zahl kommt davor?', `?, ${n}, ${n + 1}`, n - 1, [n + 1, n - 2, n + 2]),
+        () => task('Wir zählen rückwärts. Welche Zahl fehlt?', `${n + 2}, ${n + 1}, ?`, n, [n + 3, n - 1, n + 1]),
+        () => task('Wir zählen rückwärts. Welche Zahl fehlt?', `${n + 1}, ?, ${n - 1}`, n, [n + 2, n - 2, n + 1]),
+    ])();
     return pick([
         () => task('Welche Zahl kommt danach?', `${n}, ?`, n + 1, [n - 1, n + 2, n + 10]),
         () => task('Welche Zahl kommt davor?', `?, ${n}`, n - 1, [n + 1, n - 2, n - 10]),
@@ -115,23 +145,23 @@ export const nachbarzahlen: Generator = level => {
 
 export const geradeUngerade: Generator = level => {
     const n = level === 1 ? rnd(1, 20) : level === 2 ? rnd(11, 100) : rnd(101, 999);
-    if (level > 1 && Math.random() < 0.5) {
+    if (Math.random() < (level === 1 ? 0.7 : 0.5)) {
         const wantEven = Math.random() < 0.5;
         const base = level === 2 ? 10 : 100;
-        const make = (even: boolean) => rnd(base / 2, base * 4) * 2 + (even ? 0 : 1);
+        const make = (even: boolean) => (level === 1 ? rnd(0, 9) : rnd(base / 2, base * 4)) * 2 + (even ? 0 : 1);
         const answer = make(wantEven);
         const wrong = new Set<number>();
         while (wrong.size < 3) wrong.add(make(!wantEven));
-        return { key: `${wantEven}${answer}`, q: `Welche Zahl ist ${wantEven ? 'gerade' : 'ungerade'}?`, answer: String(answer), options: shuffle([answer, ...wrong]).map(String), hint: 'Schau nur auf die letzte Ziffer. Gerade sind 0, 2, 4, 6 und 8.' };
+        return { key: `${wantEven}${answer}${level === 1 ? [...wrong].sort((a, b) => a - b) : ''}`, twin: `${wantEven}${answer}`, q: `Welche Zahl ist ${wantEven ? 'gerade' : 'ungerade'}?`, answer: String(answer), options: shuffle([answer, ...wrong]).map(String), hint: 'Schau nur auf die letzte Ziffer. Gerade sind 0, 2, 4, 6 und 8.' };
     }
     return { key: `g${n}`, q: 'Gerade oder ungerade?', big: String(n), answer: n % 2 ? 'ungerade' : 'gerade', options: ['gerade', 'ungerade'], hint: 'Kannst du die Zahl gerecht auf zwei Kinder aufteilen? Dann ist sie gerade.' };
 };
 
 export const stellenwert: Generator = level => {
-    const h = level === 3 ? rnd(1, 4) : 0, z = level === 1 ? 1 : rnd(1, 9), e = rnd(0, 9);
+    const h = level === 3 ? rnd(1, 4) : 0, z = level === 1 ? (Math.random() < 0.4 ? 1 : rnd(2, 5)) : rnd(1, 9), e = rnd(0, 9);
     const n = h * 100 + z * 10 + e;
     const swapped = h * 100 + e * 10 + z;
-    if (level > 1 && Math.random() < 0.4) {
+    if (Math.random() < 0.4) {
         const ask = pick(h ? ['Hunderter', 'Zehner', 'Einer'] : ['Zehner', 'Einer']);
         const answer = ask === 'Hunderter' ? h : ask === 'Zehner' ? z : e;
         return task(`Wie viele ${ask} hat die Zahl?`, String(n), answer, [h, z, e], { key: ask + n, hint: 'Ganz rechts stehen die Einer, links daneben die Zehner.' });
@@ -140,15 +170,21 @@ export const stellenwert: Generator = level => {
 };
 
 export const zahlenstrahl: Generator = level => {
-    const [min, max, tick, label] = level === 1 ? pick([[0, 10, 1, 5], [0, 20, 1, 5], [10, 20, 1, 5]]) : level === 2 ? pick([[0, 100, 10, 50], [0, 100, 5, 20], [50, 100, 5, 10]]) : pick([[0, 1000, 100, 500], [0, 1000, 50, 200], [500, 1000, 50, 100]]);
+    const from = rnd(2, 9) * 10;
+    const [min, max, tick, label] = level === 1 ? pick([[0, 10, 1, 5], [0, 20, 1, 5], [10, 20, 1, 5], [0, 10, 1, 10], [0, 20, 1, 10], [10, 20, 1, 10]]) : level === 2 ? pick([[0, 100, 10, 50], [0, 100, 5, 20], [50, 100, 5, 10], [from, from + 10, 1, 5], [from, from + 10, 1, 10]]) : pick([[0, 1000, 100, 500], [0, 1000, 50, 200], [500, 1000, 50, 100], [from * 10, from * 10 + 100, 10, 50], [from * 10, from * 10 + 100, 10, 100]]);
     let at: number;
     do at = min + rnd(1, (max - min) / tick - 1) * tick; while ((at - min) % label === 0);
-    return { key: `${min}-${max}@${at}`, q: 'Auf welche Zahl zeigt der Pfeil?', visual: { kind: 'line', min, max, tick, label, at }, answer: String(at), options: numOptions(at, [], tick), hint: `Von Strich zu Strich sind es immer ${tick}.` };
+    if (level === 1 && Math.random() < 0.45) return { key: `${min}-${max}/${label}>${at}`, twin: `${at}`, q: `Wie viele Schritte sind es vom Pfeil bis ${max}?`, visual: { kind: 'line', min, max, tick, label, at }, answer: String(max - at), options: numOptions(max - at, [at - min]), hint: 'Von Strich zu Strich ist es ein Schritt.' };
+    return { key: `${min}-${max}/${label}@${at}`, twin: `${at}`, q: 'Auf welche Zahl zeigt der Pfeil?', visual: { kind: 'line', min, max, tick, label, at }, answer: String(at), options: numOptions(at, [], tick), hint: `Von Strich zu Strich sind es immer ${tick}.` };
 };
 
 export const zahlwoerter: Generator = level => {
     // The wrong answers are up to 10 higher, and there are only words for numbers below 1000
     const n = level === 1 ? rnd(0, 20) : level === 2 ? rnd(21, 99) : rnd(101, 989);
+    if (level === 1 && Math.random() < 0.6) {
+        const a = rnd(1, 11), b = rnd(1, 12 - a), plus = Math.random() < 0.5, answer = plus ? a + b : a;
+        return { key: `${a}${plus ? '+' : '-'}${b}`, q: 'Rechne mit Zahlwörtern!', big: plus ? `${inWords(a)} + ${inWords(b)} = ?` : `${inWords(a + b)} − ${inWords(b)} = ?`, answer: inWords(answer), options: numOptions(answer).map(o => inWords(Number(o))), hint: plus ? `Als Zahlen: ${a} + ${b}` : `Als Zahlen: ${a + b} − ${b}` };
+    }
     const flip = Math.floor(n / 100) * 100 + (n % 10) * 10 + Math.floor((n % 100) / 10);
     const options = numOptions(n, level > 1 ? [flip, n + 10] : []);
     const hint = level > 1 ? 'Beim Sprechen kommen die Einer vor den Zehnern.' : undefined;
@@ -193,15 +229,15 @@ export const geld: Generator = level => {
     const pool = level === 1 ? (cents ? [1, 2, 5, 10] : [1, 2, 5]) : cents ? [5, 10, 20, 50, 1, 2] : [1, 2, 5, 10, 20];
     const max = level === 1 ? 20 : 100;
     let coins: number[];
-    do coins = Array.from({ length: rnd(2, level === 1 ? 4 : 5) }, () => pick(pool)); while (coins.reduce((a, b) => a + b, 0) > max);
+    do coins = Array.from({ length: rnd(2, 5) }, () => pick(pool)); while (coins.reduce((a, b) => a + b, 0) > max);
     coins.sort((a, b) => b - a);
     const sum = coins.reduce((a, b) => a + b, 0);
     const unit = cents ? 'ct' : '€';
     return { key: coins.join('+') + unit, q: 'Wie viel Geld ist das?', visual: { kind: 'coins', coins: coins.map(c => `${c} ${unit}`) }, answer: `${sum} ${unit}`, options: numOptions(sum, [sum + coins[0], coins.length], 1, 1).map(o => `${o} ${unit}`), hint: 'Beginne mit dem größten Geldstück und zähle dann weiter.' };
 };
 
-const HEAVY = 'Feder,Maus,Katze,Hund,Pferd,Elefant'.split(',');
-const LONG = 'Ameise,Bleistift,Bett,Bus,Hochhaus,Berg'.split(',');
+const HEAVY = 'Feder,Maus,Katze,Hund,Pferd,Elefant,Blauwal'.split(',');
+const LONG = 'Ameise,Bleistift,Stuhl,Bett,Bus,Hochhaus,Berg'.split(',');
 const MEASURE: [string, string, string][] = [
     ['Womit misst du, wie lang dein Heft ist?', 'Lineal', 'Waage,Uhr,Thermometer'], ['Womit misst du, wie schwer ein Apfel ist?', 'Waage', 'Lineal,Uhr,Thermometer'], ['Womit misst du, wie warm es ist?', 'Thermometer', 'Lineal,Waage,Uhr'], ['Womit misst du, wie lange du läufst?', 'Uhr', 'Lineal,Waage,Thermometer'],
     ['Wie lang ist ein neuer Bleistift ungefähr?', '18 cm', '2 cm,2 m,1 km'], ['Wie hoch ist eine Tür ungefähr?', '2 m', '20 cm,20 m,2 km'], ['Wie schwer ist eine Tafel Schokolade?', '100 g', '1 g,10 kg,100 kg'], ['Wie schwer ist ein Schulkind ungefähr?', '25 kg', '25 g,250 kg,2 kg'],
@@ -209,16 +245,16 @@ const MEASURE: [string, string, string][] = [
 ];
 const UNITS: [string, string, number, number][][] = [
     [],
-    [['m', 'cm', 100, 9], ['€', 'ct', 100, 9], ['cm', 'mm', 10, 12], ['Stunden', 'Minuten', 60, 3], ['Wochen', 'Tage', 7, 6]],
+    [['m', 'cm', 100, 10], ['€', 'ct', 100, 10], ['cm', 'mm', 10, 20], ['Stunden', 'Minuten', 60, 3], ['Wochen', 'Tage', 7, 6]],
     [['km', 'm', 1000, 9], ['kg', 'g', 1000, 9], ['Liter', 'ml', 1000, 6], ['t', 'kg', 1000, 9], ['Minuten', 'Sekunden', 60, 6], ['Stunden', 'Minuten', 60, 8], ['Tage', 'Stunden', 24, 4], ['m', 'cm', 100, 20]],
 ];
 export const masse: Generator = level => {
     if (level === 1 || (level === 2 && Math.random() < 0.3)) {
         if (level === 1 && Math.random() < 0.5) {
             const heavy = Math.random() < 0.5, list = heavy ? HEAVY : LONG, most = Math.random() < 0.6;
-            const at = sample([0, 1, 2, 3, 4, 5], 3).sort();
+            const at = sample([0, 1, 2, 3, 4, 5, 6], 3).sort();
             const names = at.map(i => list[i]);
-            return { key: heavy + names.join() + most, q: `Was ist am ${heavy ? (most ? 'schwersten' : 'leichtesten') : most ? 'größten' : 'kleinsten'}?`, answer: names[most ? 2 : 0], options: shuffle(names) };
+            return { key: heavy + names.join() + most, twin: `${heavy}${most}${names[most ? 2 : 0]}`, q: `Was ist am ${heavy ? (most ? 'schwersten' : 'leichtesten') : most ? 'größten' : 'kleinsten'}?`, answer: names[most ? 2 : 0], options: shuffle(names) };
         }
         const [q, answer, wrong] = pick(MEASURE);
         return { key: q, q, answer, options: withWrong(answer, wrong.split(',')) };
@@ -233,6 +269,14 @@ export const masse: Generator = level => {
 };
 
 const FLAT: Record<string, number> = { Kreis: 0, Dreieck: 3, Quadrat: 4, Rechteck: 4, Fünfeck: 5, Sechseck: 6 };
+const MANY: Record<string, string> = { Kreis: 'Kreise', Dreieck: 'Dreiecke', Quadrat: 'Quadrate', Rechteck: 'Rechtecke', Fünfeck: 'Fünfecke', Sechseck: 'Sechsecke', Würfel: 'Würfel', Kugel: 'Kugeln', Zylinder: 'Zylinder', Kegel: 'Kegel', Pyramide: 'Pyramiden', Quader: 'Quader' };
+/** A square is a rectangle too and a cube is a cuboid. So the two never lie next to each other when one of them is counted. */
+const SAME: Record<string, string> = { Rechteck: 'Quadrat', Quader: 'Würfel' };
+const countShapes = (names: string[], size: number): Question => {
+    const name = pick(names), others = names.filter(n => n !== name && n !== SAME[name]), count = rnd(1, size - 2);
+    const all = shuffle([...Array<string>(count).fill(name), ...Array.from({ length: size - count }, () => pick(others))]);
+    return { key: `${name}:${all.map(n => n.slice(0, 2)).join('')}`, twin: `${name}${count}`, q: `Wie viele ${MANY[name]} siehst du?`, visual: { kind: 'shapes', names: all }, answer: String(count), options: numOptions(count, [], 1, 0), hint: 'Zeige beim Zählen mit dem Finger auf jede Form.' };
+};
 const SOLIDS = ['Würfel', 'Kugel', 'Zylinder', 'Kegel', 'Pyramide', 'Quader'];
 const SOLID_FACTS: [string, string, string, string][] = [
     ['Würfel', 'Wie viele Ecken hat ein Würfel?', '8', '4,6,12'], ['Würfel', 'Wie viele Flächen hat ein Würfel?', '6', '4,8,12'], ['Würfel', 'Wie viele Kanten hat ein Würfel?', '12', '4,6,8'], ['Kugel', 'Wie viele Ecken hat eine Kugel?', '0', '1,2,4'],
@@ -241,12 +285,19 @@ const SOLID_FACTS: [string, string, string, string][] = [
     ['Kugel', 'Welcher Körper kann in alle Richtungen rollen?', 'Kugel', 'Würfel,Quader,Pyramide'], ['Zylinder', 'Wie viele Kreisflächen hat ein Zylinder?', '2', '0,1,4'], ['Würfel', 'Welche Form hat jede Seite eines Würfels?', 'Quadrat', 'Kreis,Dreieck,Rechteck'],
 ];
 export const formen: Generator = level => {
+    const chance = Math.random();
     if (level === 3) {
+        if (chance < 0.35) {
+            const names = Array.from({ length: rnd(2, 3) }, () => pick(Object.keys(FLAT))), sum = names.reduce((n, name) => n + FLAT[name], 0);
+            return { key: `sum${[...names].sort()}`, q: 'Wie viele Ecken haben alle Formen zusammen?', visual: { kind: 'shapes', names }, answer: String(sum), options: numOptions(sum), hint: 'Zähle zuerst die Ecken von jeder Form. Ein Kreis hat keine Ecke.' };
+        }
+        if (chance < 0.6) return countShapes(SOLIDS, rnd(6, 9));
         if (Math.random() < 0.3) { const name = pick(SOLIDS); return { key: name, q: 'Wie heißt dieser Körper?', visual: { kind: 'shape', name }, answer: name, options: withWrong(name, SOLIDS) }; }
         const [name, q, answer, wrong] = pick(SOLID_FACTS);
         return { key: q, q, visual: { kind: 'shape', name }, answer, options: withWrong(answer, wrong.split(',')) };
     }
     const names = level === 1 ? ['Kreis', 'Dreieck', 'Quadrat', 'Rechteck'] : Object.keys(FLAT);
+    if (chance < 0.5) return countShapes(names, level === 1 ? rnd(4, 6) : rnd(6, 9));
     const name = pick(names);
     if (Math.random() < 0.5) return { key: name, q: 'Wie heißt diese Form?', visual: { kind: 'shape', name }, answer: name, options: withWrong(name, names), hint: FLAT[name] ? `Zähle die Ecken: Es sind ${FLAT[name]}.` : 'Diese Form hat keine Ecke.' };
     const things: Record<string, string> = { Kreis: '🕐 Uhr,🍪 Keks,🪙 Münze,🎯 Zielscheibe', Dreieck: '🍕 Pizzastück,⚠️ Warnschild,⛺ Zelt von vorn', Quadrat: '🎲 Würfelseite,♟️ Schachbrett', Rechteck: '🚪 Tür,💶 Geldschein,📺 Fernseher,✉️ Briefumschlag', Fünfeck: '⚽ schwarzes Feld auf dem Fußball', Sechseck: '🐝 Bienenwabe' };
@@ -264,13 +315,43 @@ const CAL: [number, string, string, string][] = [
     [2, 'Wie viele Monate hat ein Jahr?', '12', '7,10,24'], [2, 'Welcher ist der erste Monat im Jahr?', 'Januar', 'März,Juni,Dezember'], [2, 'Welcher ist der letzte Monat im Jahr?', 'Dezember', 'Januar,Oktober,November'], [2, 'In welchem Monat ist Weihnachten?', 'Dezember', 'November,Januar,Oktober'], [2, 'In welcher Jahreszeit ist der Juli?', 'Sommer', 'Winter,Herbst,Frühling'], [2, 'In welcher Jahreszeit ist der Januar?', 'Winter', 'Sommer,Herbst,Frühling'], [2, 'In welcher Jahreszeit ist der Oktober?', 'Herbst', 'Sommer,Winter,Frühling'], [2, 'In welcher Jahreszeit ist der April?', 'Frühling', 'Sommer,Winter,Herbst'],
     [3, 'Wie viele Tage hat ein normales Jahr?', '365', '100,300,356'], [3, 'Wie viele Tage hat ein Schaltjahr?', '366', '360,364,365'], [3, 'Wie viele Wochen hat ein Jahr ungefähr?', '52', '12,30,100'], [3, 'Welcher Monat ist der kürzeste?', 'Februar', 'Januar,April,November'], [3, 'Wie viele Jahre sind ein Jahrhundert?', '100', '10,50,1000'], [3, 'Wie oft gibt es meistens ein Schaltjahr?', 'alle 4 Jahre', 'jedes Jahr,alle 2 Jahre,alle 10 Jahre'],
 ];
+/** What comes before, between and after in the week or in the year. The names stand on the sheet, so that every question is always said in the same words. */
+const calendarRow = (list: string[], i: number, level: number): Question => {
+    const n = list.length, at = (k: number) => list[(i + k + n) % n];
+    const ask = (q: string, big: string, step: number, hint?: string): Question => ({ key: q + big, twin: `${at(0)}${step}`, q, big, answer: at(step), options: withWrong(at(step), list.filter(x => !big.includes(x))), hint });
+    const count = 'Zähle an den Fingern weiter.', back = 'Zähle an den Fingern zurück.';
+    if (level === 1) return pick([
+        () => ask('Welcher Tag kommt danach?', `${at(0)} → ?`, 1), () => ask('Welcher Tag kommt davor?', `? → ${at(0)}`, -1), () => ask('Welcher Tag liegt dazwischen?', `${at(-1)} → ? →\u00a0${at(1)}`, 0),
+        () => ask('Welcher Tag ist heute?', `Morgen: ${at(1)}`, 0), () => ask('Welcher Tag ist heute?', `Gestern: ${at(-1)}`, 0), () => ask('Welcher Tag war vorgestern?', `Heute: ${at(0)}`, -2, back),
+        () => ask('Welcher Tag ist in 3 Tagen?', `Heute: ${at(0)}`, 3, count), () => ask('Welcher Tag ist in 4 Tagen?', `Heute: ${at(0)}`, 4, count), () => ask('Welcher Tag ist in 5 Tagen?', `Heute: ${at(0)}`, 5, count), () => ask('Welcher Tag war vor 3 Tagen?', `Heute: ${at(0)}`, -3, back),
+        () => { const day = i + 1; return { key: `day${day}`, q: 'Der wievielte Tag der Woche ist das?', big: at(0), answer: `${day}.`, options: numOptions(day, [], 1, 1).map(x => `${x}.`), hint: 'Die Woche beginnt mit dem Montag.' }; },
+    ])();
+    return pick([
+        () => ask('Welcher Monat liegt dazwischen?', `${at(-1)} → ? →\u00a0${at(1)}`, 0), () => ask('Welcher Monat ist in 2 Monaten?', `Jetzt: ${at(0)}`, 2, count), () => ask('Welcher Monat ist in 3 Monaten?', `Jetzt: ${at(0)}`, 3, count), () => ask('Welcher Monat war vor 2 Monaten?', `Jetzt: ${at(0)}`, -2, back),
+    ])();
+};
+const DAYS_IN = LENGTHS.map(days => days || 28);
+/** Dates of one month. February always has 28 days here, so its end is left out. */
+const dates = (level: number): Question => {
+    const m = rnd(0, 11), long = DAYS_IN[m], date = (day: number, month = m) => `${day}. ${MONTHS[month % 12]}`;
+    const hint = 'Eine Woche hat 7 Tage.';
+    const ask = (q: string, day: number, step: number, tip?: string): Question => ({ key: `${q}${day}.${m}`, q, big: `Heute: ${date(day)}`, answer: date(day + step), options: withWrong(date(day + step), [day + step + 1, day + step - 1, day + step + 10, day + step - 10, day].filter(x => x > 0 && x <= long).map(x => date(x))), hint: tip });
+    if (level === 2) return pick([() => ask('Welches Datum ist morgen?', rnd(1, long - 1), 1), () => ask('Welches Datum war gestern?', rnd(2, long), -1), () => ask('Welches Datum ist in einer Woche?', rnd(1, long - 7), 7, hint)])();
+    const from = rnd(1, long - 5), to = rnd(from + 3, long), days = to - from;
+    return pick([
+        () => ask('Welches Datum ist in zwei Wochen?', rnd(1, long - 14), 14, hint), () => ask('Welches Datum war vor einer Woche?', rnd(8, long), -7, hint),
+        () => ({ key: `span${from}-${to}.${m}`, q: 'Wie viele Tage sind es noch bis zum Geburtstag?', big: `Heute: ${date(from)}`, text: `Geburtstag: ${date(to)}`, answer: String(days), options: numOptions(days, [days + 10, days - 10]), hint: `Rechne ${to} − ${from}.` }),
+    ])();
+};
 export const kalender: Generator = level => {
     if (Math.random() < 0.35) {
         const [, q, answer, wrong] = pick(CAL.filter(c => c[0] === level));
         return { key: q, q, answer, options: withWrong(answer, wrong.split(',')) };
     }
+    if (level > 1 && Math.random() < 0.35) return dates(level);
     const list = level === 1 || (level === 3 && Math.random() < 0.4) ? DAYS : MONTHS;
     const n = list.length, i = rnd(0, n - 1);
+    if (level < 3 && Math.random() < 0.7) return calendarRow(list, i, level);
     const make = (q: string, at: number, hint?: string): Question => { const answer = list[((at % n) + n) % n]; return { key: q, q, answer, options: withWrong(answer, list.filter(x => x !== list[i])), hint }; };
     if (level === 3) {
         if (list === MONTHS) {

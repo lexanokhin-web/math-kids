@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Lightbulb } from 'lucide-react';
 import { getRandomMultiplicationExercise } from '../data/multiplication';
+import { roundOf, type Memory } from '../quiz/core';
+import { FEW, memoryOf } from '../quiz/memory';
 import { rewardOf, trackMultiplicationAnswer } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import { choiceTask, useVoice } from '../speech/useVoice';
@@ -12,11 +14,14 @@ import VoiceKey from './ui/VoiceKey';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
+const newRound = (level: number, memory: Memory) => roundOf(() => { const task = getRandomMultiplicationExercise(level); return { ...task, key: task.question.de, twin: task.twin }; }, ROUND_LENGTH, memory);
 
 const MultiplicationRound = ({ level }: { level: number }) => {
     const navigate = useNavigate();
-    const [exercise, setExercise] = useState(() => getRandomMultiplicationExercise(level));
+    const [memory] = useState(() => memoryOf('times', FEW));
+    const [exercises, setExercises] = useState(() => newRound(level, memory));
     const [step, setStep] = useState(1);
+    const exercise = exercises[step - 1];
     const [wrongPicks, setWrongPicks] = useState<string[]>([]);
     const [solved, setSolved] = useState(false);
     const [showHint, setShowHint] = useState(false);
@@ -30,7 +35,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
 
     const loadTask = (nextStep: number) => {
         setStep(nextStep);
-        setExercise(getRandomMultiplicationExercise(level));
+        if (nextStep === 1) setExercises(newRound(level, memory));
         setWrongPicks([]);
         setSolved(false);
         setShowHint(false);
@@ -48,6 +53,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
 
         soundManager.playCorrect();
         setSolved(true);
+        memory.add(exercise.key);
         const result = rewardOf(trackMultiplicationAnswer(step === ROUND_LENGTH));
         // Rewards are collected and shown once at the end, so nothing interrupts the round
         const next = { ...result, xp: collected.xp + result.xp, leveledUp: collected.leveledUp || result.leveledUp };

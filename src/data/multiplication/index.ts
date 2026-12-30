@@ -21,6 +21,8 @@ export type UnifiedMultiplicationExercise = {
     emoji: string;
   };
   hint?: { ru: string; de: string };
+  /** Tasks with the same numbers do not come in one round */
+  twin?: string;
 };
 
 export function getRandomMultiplicationExercise(levelId: number): UnifiedMultiplicationExercise {

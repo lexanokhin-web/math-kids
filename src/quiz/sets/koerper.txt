@@ -40,6 +40,70 @@ Wovon werden deine Muskeln stark?|vom Klettern|vom Naschen;vom Liegen;vom Fernse
 Was hilft beim Einschlafen?|eine ruhige Geschichte|eine laute Trommel;ein helles Licht;ein Handyspiel|Im Dunkeln schläft dein Körper besser.
 Wie heißt der Finger neben dem Daumen?|Zeigefinger|Ringfinger;Mittelfinger;kleiner Finger|Mit ihm zeigst du auf etwas. Daher hat er seinen Namen.
 Was ist nicht im Gesicht?|das Knie|die Nase;der Mund;das Kinn|Viele kleine Muskeln bewegen dein Gesicht beim Lachen.
+Wie viele Augen hat ein Mensch?|2|1;3;4|Mit zwei Augen kann man Entfernungen besser schätzen.
+Wie viele Ohren hast du?|2|1;3;5|Weil du zwei hast, merkst du, woher ein Ton kommt.
+Wie viele Zehen hat ein Fuß?|5|4;8;10|Die große Zehe hilft dir beim Gleichgewicht.
+Welcher Finger ist kurz und besonders dick?|der Daumen|der Zeigefinger;der Mittelfinger;der Ringfinger|Mit dem Daumen kannst du gut greifen.
+Welcher Finger ist meistens der längste?|der Mittelfinger|der Daumen;der kleine Finger;der Zeigefinger|Jede Hand sieht ein wenig anders aus.
+Womit läufst du?|mit den Beinen|mit den Ohren;mit der Nase;mit den Zähnen|Beim Laufen arbeiten viele Muskeln zusammen.
+Womit kaust du?|mit den Zähnen|mit den Ohren;mit den Haaren;mit den Knien|Gut gekautes Essen ist leichter zu verdauen.
+Womit sprichst du?|mit dem Mund|mit den Ohren;mit den Füßen;mit dem Bauch|Lippen und Zunge formen dabei die Laute.
+Womit klatschst du?|mit den Händen|mit den Ohren;mit den Knien;mit den Augen|Klatschen kann man auch im Takt.
+Womit kannst du winken?|mit der Hand|mit der Zunge;mit dem Zahn;mit dem Bauch|Winken heißt oft Hallo oder Tschüss.
+Womit kannst du hüpfen?|mit den Füßen|mit den Ohren;mit den Haaren;mit den Zähnen|Hüpfen macht deine Beine stark.
+Was ist oben auf deinem Hals?|der Kopf|der Fuß;der Bauch;das Knie|Im Kopf sitzt das Gehirn.
+Was liegt zwischen Brust und Beinen?|der Bauch|die Stirn;die Schulter;das Kinn|Im Bauch wird das Essen verdaut.
+Was ist unten am Bein?|der Fuß|die Hand;die Nase;der Hals|Deine Füße tragen dich den ganzen Tag.
+Was ist am Ende vom Arm?|die Hand|der Fuß;das Knie;die Ferse|Mit der Hand kannst du greifen.
+Wie heißt der hintere Teil vom Fuß?|die Ferse|die Stirn;die Wange;die Schulter|Auf der Ferse setzt du beim Gehen oft zuerst auf.
+Wo sind deine Augenbrauen?|über den Augen|unter der Nase;an den Ohren;am Kinn|Sie halten Schweiß von den Augen fern.
+Wo sind deine Wangen?|im Gesicht|am Fuß;am Rücken;am Knie|Sie werden rot, wenn dir warm ist.
+Wo ist dein Kinn?|unter dem Mund|über der Stirn;neben dem Knie;hinter dem Ohr|Das Kinn ist der unterste Teil vom Gesicht.
+Wo ist deine Stirn?|über den Augen|unter dem Kinn;am Rücken;zwischen den Zehen|Fieber spürt man oft an der Stirn.
+Wo sind deine Lippen?|am Mund|an den Ohren;an den Knien;am Bauch|Lippen sind sehr empfindlich.
+Was liegt an der Rückseite deines Körpers?|der Rücken|der Bauch;die Brust;das Gesicht|Am Rücken verläuft die Wirbelsäule.
+Was verbindet den Arm mit dem Rumpf?|die Schulter|die Ferse;das Kinn;die Wade|Mit der Schulter kannst du den Arm kreisen.
+Womit fühlst du etwas Weiches?|mit der Haut|mit den Zähnen;mit den Haaren;mit den Nägeln|Besonders gut fühlst du mit den Fingerspitzen.
+Wie schmeckt eine Zitrone?|sauer|süß;salzig;bitter wie Kaffee|Dabei verziehen viele das Gesicht.
+Wie schmeckt Honig?|süß|sauer;salzig;scharf|Zu viel Süßes ist nicht gut für die Zähne.
+Was passiert, wenn du dir die Ohren zuhältst?|alles klingt leiser|alles wird bunter;du riechst besser;du wirst schneller|So schützt du dich vor Lärm.
+Was machst du nach dem Toilettengang?|Hände waschen|Schuhe anziehen;Zähne putzen;Haare föhnen|So spülst du Keime ab.
+Was braucht man zum Zähneputzen?|eine Zahnbürste|eine Schere;einen Kamm;einen Löffel|Dazu gehört ein wenig Zahnpasta.
+Womit machst du deine zerzausten Haare wieder ordentlich?|mit einem Kamm|mit einem Löffel;mit einem Besen;mit einer Gabel|Eine Bürste geht auch gut.
+Womit trocknest du dich nach dem Baden ab?|mit einem Handtuch|mit einem Kissen;mit Papier aus dem Buch;mit einer Jacke|Mit nasser Haut wird dir schnell kalt.
+Was wäschst du mit Shampoo?|die Haare|die Zähne;die Augen;die Fingernägel|Die Augen machst du dabei besser zu.
+Was trägst du im Winter an den Händen?|Handschuhe|Sandalen;einen Helm;Badeschuhe|So bleiben die Finger warm.
+Was schützt die Ohren vor Kälte?|eine Mütze|eine Sonnenbrille;Handschuhe;Sandalen|Auch Ohrenschützer helfen.
+Was ziehst du abends an, bevor du ins Bett gehst?|einen Schlafanzug|eine Regenjacke;einen Schneeanzug;Gummistiefel|Bequeme Kleidung hilft beim Einschlafen.
+Was isst du, um starke Knochen zu bekommen?|Joghurt|Gummibärchen;Chips;Zuckerwatte|Im Joghurt steckt viel Kalzium.
+Welches Essen ist gesund?|eine Möhre|ein Lutscher;Zuckerwatte;Gummibärchen|Gemüse gibt dir viele Vitamine.
+Womit pustest du Seifenblasen?|mit dem Mund|mit dem Ohr;mit dem Knie;mit dem Bauch|Vorher holst du tief Luft.
+Was tut deinem Körper gut?|draußen spielen|den ganzen Tag sitzen;die Nacht durchmachen;nur Süßes essen|Bewegung an der frischen Luft hält fit.
+Was macht dein Herz beim Rennen?|es klopft schneller|es steht still;es wird ganz leise;es wandert in den Bauch|Die Muskeln brauchen dann mehr Sauerstoff.
+Was passiert, wenn du viel läufst?|du schwitzt|du schrumpfst;du wirst blau;du bekommst Federn|Schwitzen kühlt deinen Körper.
+Was machst du mit einem benutzten Papiertaschentuch?|in den Müll werfen|einem Freund schenken;auf den Esstisch legen;zurück in die Packung stecken|So verteilen sich die Keime nicht.
+Wen besuchst du, wenn du krank bist?|den Arzt|den Bäcker;den Gärtner;den Fahrer|Der Arzt untersucht dich und hilft.
+Wer hilft dir bei Zahnschmerzen?|die Zahnärztin|die Friseurin;die Lehrerin;die Bäckerin|Zur Kontrolle gehst du auch ohne Schmerzen.
+Womit misst man die Körpertemperatur?|mit einem Fieberthermometer|mit einem Lineal;mit einer Waage;mit einer Uhr|Hohe Werte bedeuten oft Fieber.
+Womit findet man heraus, wie schwer du bist?|mit einer Waage|mit einem Thermometer;mit einem Wecker;mit einem Kompass|Kinder werden mit der Zeit schwerer.
+Womit misst man, wie groß du bist?|mit einem Maßband|mit einer Waage;mit einer Uhr;mit einem Eimer|Morgens bist du ein wenig größer.
+Wie ist ein Mensch, der gerade lacht, oft gelaunt?|fröhlich|wütend;traurig;ängstlich|Lachen steckt andere oft an.
+Was tust du, wenn du Angst hast?|jemandem davon erzählen|es immer verstecken;laut Türen knallen;andere ärgern|Reden macht vieles leichter.
+Was passiert, wenn du weinst?|Tränen fließen|Federn wachsen;Haare fallen aus;die Zähne wackeln|Nach dem Weinen geht es vielen besser.
+Wie verändert sich dein Gesicht beim Lächeln?|die Mundwinkel gehen hoch|die Nase wächst;die Ohren kippen um;die Stirn wird blau|Ein Lächeln macht auch anderen Freude.
+Was tust du, wenn dein Zahn wackelt?|in Ruhe warten|mit der Zange ziehen;fest dagegenschlagen;ihn mit Kleber befestigen|Irgendwann fällt er von allein aus.
+Welcher Teil des Körpers ist ganz weich und bewegt sich beim Sprechen?|die Zunge|der Knochen;der Zahn;der Fingernagel|Ohne Zunge klingen Wörter undeutlich.
+Was ist hart und sitzt in deinem Mund?|die Zähne|die Zunge;die Lippen;die Wangen|Sie sind härter als deine Knochen.
+Wie viele Herzen hat ein Mensch?|1|2;3;4|Dein Herz schlägt Tag und Nacht.
+Wo legst du deinen Kopf beim Schlafen hin?|auf das Kissen|auf den Teller;auf den Fußboden;auf den Herd|Ein gutes Kissen stützt den Nacken.
+Was braucht dein Körper jede Nacht?|Schlaf|Kuchen;Fernsehen;ein Bad|Im Schlaf erholt sich das Gehirn.
+Was hilft deiner Haut im Sommer?|Sonnencreme|Zahnpasta;Kleber;Mehl|Auch Schatten schützt.
+Wo trägt man einen Schal?|um den Hals|um den Fuß;um die Nase;um den Finger|Ein Schal wärmt den Hals.
+Was machst du oft, wenn du dich freust?|lachen|schimpfen;weglaufen;schmollen|Freude spürt man oft im ganzen Körper.
+Womit kannst du einen Ball fangen?|mit beiden Händen|mit den Haaren;mit den Ohren;mit den Zähnen|Die Augen verfolgen dabei den Ball.
+Was machst du beim Gähnen?|den Mund weit öffnen|die Ohren zuhalten;mit den Füßen stampfen;laut pfeifen|Oft gähnt jemand in der Nähe gleich mit.
+Was bewegt sich beim Atmen?|der Brustkorb|das Ohr;der Fingernagel;die Nasenhaare|Beim Einatmen wird er ein wenig weiter.
+Wann soll man sich die Hände gründlich waschen?|nach dem Spielen draußen|nur am Geburtstag;nur einmal im Jahr;nur im Winter|Auch nach dem Niesen ist es gut.
 # 2
 Welches Organ pumpt das Blut?|das Herz|der Magen;die Lunge;die Leber|Es schlägt etwa hunderttausend Mal am Tag.
 Womit atmest du?|mit der Lunge|mit dem Magen;mit dem Herzen;mit der Leber|Du hast zwei Lungenflügel.
@@ -82,6 +146,70 @@ Was zeigt ein Röntgenbild?|die Knochen|die Träume;die Haare;die Gedanken|So si
 Du rufst die 112 an. Was sagst du zuerst?|wo du bist|was du gern isst;wie alt dein Hund ist;wie das Wetter ist|Leg erst auf, wenn die Helfer alles wissen.
 Du hast dir den Finger verbrannt. Was hilft?|Wasser aus dem Hahn|Butter aus der Dose;Mehl aus der Tüte;Zahnpasta aus der Tube|Nimm kein Eis. Das ist zu kalt für die Haut.
 Was ist ein Muskelkater?|ein Ziehen in den Muskeln|eine Katze mit großen Muskeln;ein Tier aus dem Zoo;ein neuer Sport|Er kommt nach viel Sport und geht von allein weg.
+Welcher Knochen liegt vorne zwischen Hals und Schulter?|das Schlüsselbein|das Schienbein;das Wadenbein;die Kniescheibe|Du kannst es unter der Haut ertasten.
+Welcher flache, dreieckige Knochen liegt links und rechts oben am Rücken?|das Schulterblatt|das Brustbein;das Schienbein;die Kniescheibe|Er bewegt sich mit, wenn du den Arm hebst.
+Wie heißt die lange Knochenreihe im Rücken?|Wirbelsäule|Schädeldecke;Schienbein;Brustbein|Sie besteht aus vielen Wirbeln.
+Was verbindet Muskeln mit Knochen?|die Sehnen|die Adern;die Haare;die Nerven|Die Achillessehne ist an der Ferse.
+Was hält Knochen in einem Gelenk zusammen?|die Bänder|die Venen;die Zähne;die Lippen|Beim Umknicken können sie gezerrt werden.
+Wie heißt der Knochen vorne am Unterschenkel?|Schienbein|Oberarmknochen;Schulterblatt;Kniescheibe|Daneben liegt das Wadenbein.
+Wozu hast du eine Kniescheibe?|sie schützt das Gelenk|sie wärmt den Fuß;sie pumpt das Blut;sie hilft beim Hören|Sie liegt wie ein kleiner Schild vorne am Knie.
+Was passiert, wenn ein Muskel sich zusammenzieht?|er wird kürzer|er wird zum Knochen;er wird flüssig;er verschwindet|Muskeln arbeiten oft paarweise.
+Welcher Muskel beugt deinen Arm?|der Bizeps|die Wade;der Herzmuskel;das Zwerchfell|Sein Gegenspieler ist der Trizeps.
+Wohin fließt das Blut in den Venen?|zum Herzen|in den Magen;zur Haut heraus;in die Luft|Viele Venen haben Klappen, damit nichts zurückfließt.
+Wie nennt man die feinsten Blutgefäße?|Kapillaren|Arterien;Venen;Sehnen|Sie sind dünner als ein Haar.
+Welche Farbe hat unser Blut?|rot|blau;grün;weiß|Auch das Blut in den Venen ist rot.
+Was macht Blut bei einer kleinen Wunde?|es gerinnt|es verdunstet;es wird zu Wasser;es gefriert|Blutplättchen helfen dabei.
+Welche Zellen bringen den Sauerstoff zu den Organen?|die roten Blutkörperchen|die weißen Blutkörperchen;die Blutplättchen;die Hautzellen|Sie enthalten den Farbstoff Hämoglobin.
+Welchen Weg nimmt die Luft beim Einatmen zuerst?|durch Nase oder Mund|durch die Ohren;durch den Magen;durch die Haut|Die Nase wärmt und säubert die Luft.
+Wohin führt die Luftröhre?|in die Lunge|in den Magen;ins Herz;in die Nieren|Kleine Härchen halten Schmutz fest.
+Was passiert, wenn du dich verschluckst?|du musst husten|du schläfst ein;du wirst blind;du bekommst Nasenbluten|So bringt der Körper etwas aus der Luftröhre heraus.
+Was ist Schluckauf?|ein Zucken des Zwerchfells|ein Husten der Nase;ein Knochenknacken;eine Krankheit der Haare|Er hört meist von allein auf.
+Durch welches Rohr rutscht das Essen in den Magen?|durch die Speiseröhre|durch die Luftröhre;durch den Gehörgang;durch die Halsschlagader|Muskeln schieben den Bissen nach unten.
+Was passiert mit Essen im Magen?|es wird verdaut|es wird zu Haaren;es bleibt ganz;es wird zu Stein|Magensaft hilft dabei.
+Wie heißt das lange Organ, das Nährstoffe aufnimmt?|der Darm|die Blase;die Milz;die Galle|Es ist viel länger als du groß bist.
+Wo wird der Urin gesammelt, bis du zur Toilette gehst?|in der Blase|im Magen;in der Lunge;im Herzen|Die Nieren bilden ihn.
+Was braucht dein Körper, um zu wachsen und sich zu reparieren?|Eiweiß|nur Zucker;nur Salz;nur Luft|Eiweiß steckt in Eiern, Bohnen und Milch.
+Welcher Teil vom Essen liefert viel Energie zum Rennen?|Kohlenhydrate|Salz;Wasser;Vitamine|Brot, Reis und Nudeln enthalten sie.
+Warum ist Kalzium wichtig?|es macht Knochen fest|es macht Haare blau;es hilft beim Schielen;es wärmt die Ohren|Milch und grünes Gemüse enthalten viel davon.
+Warum braucht dein Körper Eisen?|um Sauerstoff zu transportieren|um im Dunkeln zu sehen;um Zähne zu schärfen;um lauter zu sprechen|Hülsenfrüchte und Vollkorn liefern Eisen.
+Wobei hilft die Sonne deinem Körper?|beim Bilden von Vitamin D|beim Verdauen von Brot;beim Hören;beim Kauen|Zu viel Sonne schadet aber der Haut.
+Was enthält viele Vitamine?|frisches Gemüse|Lakritz;weißer Zucker;Kaugummi|Am besten bunt durcheinander.
+Wie viel soll ein Kind an einem heißen Tag trinken?|mehr als sonst|gar nichts;nur einen Schluck;immer genau ein Glas|Durst zeigt, dass Wasser fehlt.
+Wie nennt man es, wenn dein Körper zu wenig Wasser hat?|Austrocknen|Frieren;Schwitzen;Gähnen|Kopfschmerzen können ein Zeichen sein.
+Welcher Teil im Auge sieht wie ein kleiner schwarzer Punkt aus?|die Pupille|die Wimper;die Braue;das Lid|Im Dunkeln wird sie größer.
+Was passiert mit der Pupille im hellen Licht?|sie wird kleiner|sie wird viel größer;sie wird rot;sie verschwindet|So schützt sich das Auge vor zu viel Licht.
+Was schützt das Auge beim Blinzeln?|das Augenlid|die Ohrmuschel;die Nasenspitze;das Kinn|Es verteilt Tränenflüssigkeit.
+Was braucht man, wenn man in der Ferne schlecht sieht?|eine Brille|eine Mütze;einen Schal;ein Hörgerät|Kontaktlinsen helfen manchen auch.
+Was hilft jemandem, der schlecht hört?|ein Hörgerät|eine Sonnenbrille;ein Verband;ein Pflaster|Es macht Töne lauter.
+Wie heißt der äußere Teil des Ohrs, den du sehen kannst?|Ohrmuschel|Trommelfell;Hörschnecke;Gehörgang|Sie fängt den Schall auf.
+Womit erkennst du Gerüche?|mit Riechzellen in der Nase|mit dem Trommelfell;mit der Pupille;mit den Fingerspitzen|Gerüche wecken oft Erinnerungen.
+Welche Geschmacksrichtung heißt auch „herzhaft“?|umami|sauer;bitter;süß|Brühe und Käse schmecken so.
+Welches Organ liegt links im Bauch und filtert altes Blut?|die Milz|die Blase;die Leber;der Dünndarm|Sie baut alte rote Blutkörperchen ab.
+Was wächst aus der Haut auf deinem Arm?|feine Härchen|Federn;Schuppen;Stacheln|Sie können sich aufstellen.
+Warum soll man nicht mit Wattestäbchen ins Ohr gehen?|es kann das Ohr verletzen|es macht die Haare blau;es färbt die Zunge grün;es lockert die Zähne|Das Ohr reinigt sich meistens selbst.
+Was ist eine Allergie?|der Körper reagiert zu stark auf etwas|ein Muskel wird zu groß;ein Zahn wächst schief;ein Haar wird grau|Pollen oder Nüsse können sie auslösen.
+Was ist Fieber?|eine erhöhte Körpertemperatur|ein starker Muskelkater;ein leerer Magen;ein wackeliger Zahn|Der Körper wehrt sich damit gegen Keime.
+Wie fühlt sich jemand oft mit Fieber?|schlapp und warm|fit und hungrig;kalt und fröhlich;besonders stark|Viel trinken hilft dann.
+Wie heißt die Krankheit, bei der viele rote juckende Bläschen entstehen?|Windpocken|Karies;Heimweh;Muskelkater|Dagegen gibt es eine Impfung.
+Wozu benutzt man Zahnseide?|zum Säubern zwischen den Zähnen|zum Nähen der Zähne;zum Färben der Zunge;zum Halten der Brille|So kommt man an Stellen, wo die Bürste nicht hinkommt.
+Wann kommt bei Kindern meist der erste bleibende Backenzahn?|mit etwa sechs Jahren|mit zwei Monaten;mit zwanzig Jahren;erst mit dreißig|Er wächst hinter den Milchzähnen.
+Was passiert mit den Milchzähnen?|sie fallen aus|sie werden zu Knochen;sie bleiben für immer;sie wachsen wieder nach|Dann kommen die bleibenden Zähne.
+Was liegt unter dem Zahnschmelz?|das Zahnbein|die Haut;der Knorpel;die Lunge|Es ist etwas weicher als der Schmelz.
+Wozu sind Zahnfleisch und Kieferknochen wichtig?|sie halten die Zähne fest|sie wärmen die Ohren;sie machen Spucke;sie verdauen das Essen|Auch die Wurzeln sitzen darin.
+Was macht Spucke beim Essen?|sie macht den Bissen weich|sie kühlt die Füße;sie zerschneidet Knochen;sie färbt die Zunge grün|Sie enthält auch Stoffe zur Verdauung.
+Was ist der Puls?|die Schläge des Herzens in den Adern|das Knacken der Gelenke;das Knurren im Bauch;das Zucken im Lid|Beim Sport wird er schneller.
+Wie nennt man die Flüssigkeit, die deine Haut abgibt, wenn dir heiß ist?|Schweiß|Speichel;Tränen;Harz|Schweiß ist salzig.
+Wie oft schlägt das Herz eines Kindes etwa in einer Minute?|etwa 90-mal|etwa 5-mal;etwa 10-mal;etwa 500-mal|Beim Rennen schlägt es schneller.
+Was passiert mit deinem Atem beim Rennen?|er wird schneller|er hört auf;er wird zu Eis;er bleibt genau gleich|So kommt mehr Sauerstoff in den Körper.
+Warum ist Bewegung gut für dich?|sie stärkt Muskeln und Herz|sie macht die Haare blau;sie macht die Zähne weich;sie verdünnt die Knochen|Ein Kind soll viel toben.
+Was braucht dein Gehirn zum Lernen besonders?|genug Schlaf|viel Limonade;grelles Licht in der Nacht;Fernsehen bis spät|Im Schlaf wird Gelerntes sortiert.
+Welcher Teil vom Körper sagt dir, dass du satt bist?|das Gehirn|der Nagel;das Haar;der Zeh|Es bekommt Signale vom Magen.
+Womit hört der Arzt dein Herz und deine Lunge ab?|mit dem Stethoskop|mit dem Fernglas;mit dem Mikroskop;mit dem Kompass|Es hat zwei Stöpsel für seine Ohren.
+Was wird bei der Vorsorgeuntersuchung gemessen?|Größe und Gewicht|Lieblingsfarben;Schulnoten;Haustiere|So sieht man, wie gut du wächst.
+Was tut man bei einem aufgeschlagenen Knie zuerst?|die Wunde sanft säubern|Erde darauf reiben;laut stampfen;den Kopf hängen lassen|Danach kommt ein Pflaster darauf.
+Womit stützt man einen verstauchten Fuß?|mit einem Verband|mit einem Lineal;mit einer Schnur;mit einer Mütze|Kühlen und hochlegen hilft auch.
+Was ist dein Trizeps?|ein Muskel am Oberarm|ein Knochen im Fuß;ein Zahn im Kiefer;ein Teil vom Auge|Er streckt den Arm.
+Welcher Körperteil hilft dir, beim Gehen das Gleichgewicht zu halten?|die große Zehe|die Ohrmuschel;die Wimper;die Braue|Ohne sie wäre Laufen schwieriger.
 # 3
 Wie viele Knochen hat ein Erwachsener ungefähr?|206|20;60;1000|Babys haben sogar mehr, einige wachsen zusammen.
 Was bewegt deine Knochen?|die Muskeln|die Nägel;die Haare;das Blut|Muskeln ziehen sich zusammen.
@@ -124,3 +252,68 @@ Dir ist etwas peinlich. Was passiert in deinem Gesicht?|es fließt mehr Blut hin
 Was steht ganz oben in der Ernährungspyramide?|Süßes und Chips|Obst und Gemüse;Wasser und Tee;Brot und Nudeln|Das heißt: Davon isst man am besten nur wenig.
 Wie legst du jemanden hin, der nicht antwortet, aber atmet?|in die stabile Seitenlage|flach auf den Bauch;mit den Beinen nach oben;halb auf einen Stuhl|So bekommt er gut Luft. Ganz wichtig: Ruf sofort die 112 an.
 Was machen die weißen Blutkörperchen?|sie wehren Keime ab|sie färben das Blut weiß;sie pumpen das Blut;sie zählen die Herzschläge|Bei einem Schnupfen haben sie viel zu tun.
+Mit welchem Teil des Gehirns denkst und sprichst du vor allem?|mit dem Großhirn|mit dem Kleinhirn;mit dem Hirnstamm;mit der Hirnhaut|Es ist der größte Teil des Gehirns.
+Welcher Teil des Gehirns hilft besonders beim Gleichgewicht?|das Kleinhirn|das Großhirn;die Hirnhaut;die Schädeldecke|Es sorgt auch für flüssige Bewegungen.
+Was gehört zum Nervensystem?|Gehirn und Rückenmark|Herz und Lunge;Magen und Darm;Leber und Nieren|Von dort gehen Nerven in den ganzen Körper.
+Was ist ein Reflex?|eine Bewegung ganz von selbst|ein Traum mitten im Schlaf;ein Knochen ohne Gelenk;ein Geräusch im Ohr|Der Lidschluss bei Gefahr ist ein Beispiel.
+Wie heißt die Flüssigkeit, die die Nieren herstellen?|Urin|Galle;Speichel;Schweiß|So verlassen Abfallstoffe den Körper.
+Wo wird die Galle gebildet?|in der Leber|in der Lunge;im Herzen;in der Blase|Sie hilft beim Verdauen von Fett.
+Welches Organ bildet Insulin?|die Bauchspeicheldrüse|die Schilddrüse;die Speicheldrüse;die Tränendrüse|Insulin hilft, Zucker in die Zellen zu bringen.
+Was fehlt oder wirkt schlecht bei Diabetes?|das Insulin|das Adrenalin;die Galle;der Speichel|Dann bleibt zu viel Zucker im Blut.
+Wie heißt der Stoff im Blut, der den Sauerstoff trägt?|Hämoglobin|Melanin;Insulin;Keratin|Er macht das Blut rot.
+Aus welchem Stoff bestehen Haare und Nägel vor allem?|Keratin|Kalzium;Wachs;Zucker|Auch Federn und Hörner enthalten ihn.
+Wo werden Blutkörperchen gebildet?|im Knochenmark|in den Nieren;in der Lunge;im Magen|Es liegt im Inneren vieler Knochen.
+Wo in der Lunge geht der Sauerstoff ins Blut über?|in den Lungenbläschen|in den Bronchien;in der Luftröhre;im Zwerchfell|Du hast davon viele Millionen, und sie sind winzig klein.
+Was nimmt im Dünndarm Nährstoffe auf?|die Darmzotten|die Lungenbläschen;die Geschmacksknospen;die Haarwurzeln|Sie vergrößern die Oberfläche riesig.
+Was passiert im Dickdarm vor allem?|Wasser wird entzogen|Essen wird zerkaut;Blut wird gepumpt;Luft wird gewärmt|Was übrig bleibt, verlässt den Körper.
+Welche Kammer des Herzens pumpt das Blut in den Körper?|die linke Herzkammer|die rechte Herzkammer;die linke Vorkammer;die rechte Vorkammer|Ihre Wand ist besonders kräftig.
+Wohin pumpt die rechte Herzkammer das Blut?|in die Lunge|in die Beine;in den Magen;ins Gehirn|Dort holt es neuen Sauerstoff.
+Wie heißt die größte Schlagader?|Aorta|Vene;Kapillare;Lymphe|Sie geht direkt vom Herzen weg.
+Wie heißen die Räume, in die das Blut im Herzen zuerst fließt?|Vorhöfe|Lungenflügel;Nierenbecken;Zotten|Danach fließt es in die Herzkammern.
+Was liegt zwischen den Wirbeln und federt Stöße ab?|Bandscheiben|Kniescheiben;Rippen;Zahnwurzeln|Sie sind innen weich wie ein Gelkissen.
+Wie viele Rippenpaare hat ein Mensch meistens?|zwölf|fünf;acht;zwanzig|Sieben davon sind direkt mit dem Brustbein verbunden.
+Welches Gelenk erlaubt die größte Beweglichkeit?|das Schultergelenk|das Kniegelenk;das Fingergelenk;das Ellbogengelenk|Es ist ein Kugelgelenk.
+Welches Gelenk bewegt sich wie eine Tür im Scharnier?|das Kniegelenk|das Schultergelenk;das Hüftgelenk;das Daumensattelgelenk|Man nennt es darum Scharniergelenk.
+Wie viele Knochen hat eine Hand mit Handgelenk etwa?|27|5;12;60|Die Hand ist darum sehr beweglich.
+Welcher Knochen liegt am Unterarm neben der Speiche?|die Elle|das Schienbein;die Rippe;das Brustbein|Die Speiche liegt auf der Seite des Daumens.
+Wie heißt der kleinste Knochen im Ohr?|Steigbügel|Hammer;Amboss;Trommelstock|Er ist nur wenige Millimeter groß.
+Welches Organ im Ohr wandelt Töne in Nervensignale um?|die Hörschnecke|die Ohrmuschel;das Ohrläppchen;die Nasenhöhle|Sie ist eingerollt wie ein Schneckenhaus.
+Wo liegt die Netzhaut?|hinten im Auge|vorne auf der Wimper;im Ohr;auf der Nasenspitze|Sie enthält Zellen, die Licht wahrnehmen.
+Welche Zellen im Auge erkennen Farben?|die Zapfen|die Stäbchen;die Härchen;die Geschmacksknospen|Die Stäbchen sehen dagegen bei wenig Licht.
+Was bündelt im Auge das Licht wie eine Lupe?|die Linse|die Iris;die Netzhaut;das Lid|Sie ändert ihre Form, um scharf zu sehen.
+Wo sitzen die Geschmacksknospen vor allem?|auf der Zunge|in den Fingern;im Ohr;im Magen|Sie erkennen süß, sauer, salzig, bitter und umami.
+Was ist die Epidermis?|die oberste Hautschicht|ein Knochen im Fuß;ein Teil des Auges;eine Drüse im Bauch|Sie erneuert sich ständig.
+Welches Organ hilft beim Schwitzen, den Körper zu kühlen?|die Haut|die Leber;die Niere;die Milz|Verdunstet der Schweiß, wird es kühler.
+Was brauchen Muskeln, um sich zu bewegen?|Signale und Energie|kalte Luft und Sand;lange Haare;harte Zähne|Die Signale kommen über die Nerven.
+Wie heißt die Abwehr des Körpers gegen Krankheiten?|Immunsystem|Verdauung;Kreislauf;Skelett|Dazu gehören die weißen Blutkörperchen.
+Was sind Antikörper?|Eiweiße, die Krankheitserreger erkennen|kleine Zähne im Darm;winzige Knochen;Stoffe, die Haare färben|Der Körper merkt sich manche Erreger.
+Was sind Bakterien?|winzige Lebewesen aus einer Zelle|kleine Tiere mit sechs Beinen;Steine im Magen;Stoffe aus Plastik|Viele sind harmlos oder sogar nützlich.
+Welche Krankheit wird von Viren ausgelöst?|Schnupfen|Knochenbruch;Sonnenbrand;Karies|Antibiotika wirken nicht gegen Viren.
+Wie heißt ein Mittel, das gegen Bakterien wirkt?|Antibiotikum|Vitamin;Impfstoff;Pflaster|Man nimmt es nur, wenn der Arzt es verordnet.
+Was hilft, Keime im Alltag nicht weiterzugeben?|Hände gründlich waschen|Fingernägel abbeißen;Türgriffe ablecken;Taschentücher teilen|Seife löst Keime von der Haut.
+Wie nennt man die Wissenschaft vom Körper und seinen Teilen?|Anatomie|Astronomie;Geologie;Botanik|Ärzte lernen sie im Studium.
+Welcher Stoff wird dem Speisesalz oft zugesetzt?|Jod|Eisen;Kalk;Zucker|Unsere Schilddrüse braucht ihn.
+Welche Drüse sitzt vorne am Hals und steuert den Stoffwechsel?|die Schilddrüse|die Milz;die Leber;die Galle|Sie braucht dafür Jod.
+Was misst man beim Sehtest?|wie gut die Augen sehen|wie schwer du bist;wie warm du bist;wie schnell dein Herz ist|Dabei liest man Zeichen aus der Ferne.
+Was bedeutet kurzsichtig?|Fernes sieht man unscharf|man sieht gar nichts;man sieht alles doppelt;man sieht Farben nicht|Eine Brille kann helfen.
+Welcher Teil vom Körper speichert Erinnerungen?|das Gehirn|das Herz;die Leber;die Lunge|Üben und Schlafen helfen dem Gedächtnis.
+Was passiert beim Wachsen mit den Knochen?|sie werden länger und dicker|sie werden weich wie Wachs;sie verschwinden;sie werden zu Muskeln|Bei Kindern wachsen sie an den Enden.
+Warum haben Babys mehr Knochen als Erwachsene?|manche wachsen später zusammen|sie verlieren welche beim Zähneputzen;Erwachsene verschlucken sie;sie bekommen später neue Knochen dazu|Bei der Geburt sind es etwa 300.
+Wie heißen die weichen Stellen am Kopf eines Babys?|Fontanellen|Sommersprossen;Grübchen;Ellenbogen|Sie werden mit der Zeit fest.
+Was ist ein Gen?|ein Stück Erbinformation|ein Teil vom Magen;eine Art Haarbürste;ein kleines Blutgefäß|Gene bestimmen zum Beispiel die Augenfarbe mit.
+Wie nennt man den kleinsten Baustein des Körpers?|die Zelle|das Organ;das Gewebe;der Knochen|Dein Körper besteht aus Billionen Zellen.
+Wo liegt die Erbinformation in der Zelle?|im Zellkern|in der Zellwand aus Holz;im Haar;im Fett|Sie ist in Form der DNA gespeichert.
+Was passiert oft, wenn man lange nicht trinkt?|man bekommt Kopfschmerzen|man wächst schneller;man sieht besser;man kann höher springen|Der Körper braucht Wasser für alles.
+Was ist wichtig, um gesund zu bleiben?|Bewegung, Schlaf und gutes Essen|nur Süßigkeiten;nur Fernsehen;nie nach draußen gehen|Auch Freunde tun der Seele gut.
+Welches Organ gehört zum Verdauungssystem?|der Magen|die Lunge;das Gehirn;das Herz|Auch Leber und Darm helfen mit.
+Was passiert beim Gasaustausch in der Lunge?|Sauerstoff rein, Kohlendioxid raus|Wasser rein, Zucker raus;Licht rein, Wärme raus;Salz rein, Eisen raus|Das läuft bei jedem Atemzug von allein.
+Welcher Stoff in der Zahnpasta härtet den Zahnschmelz?|Fluorid|Zucker;Jod;Insulin|Es schützt vor Karies.
+Wie nennt man die Drüsen, die Spucke machen?|Speicheldrüsen|Schweißdrüsen;Talgdrüsen;Tränendrüsen|Schon der Geruch von Essen regt sie an.
+Was liegt hinter der Nase und hilft beim Riechen?|die Riechschleimhaut|die Netzhaut;das Trommelfell;die Gehörknöchelchen|Sie kann sehr viele Gerüche unterscheiden.
+Was enthält die Tränenflüssigkeit auch?|Stoffe gegen Keime|Sand;Zucker;Milch|Sie hält das Auge feucht und sauber.
+Wie heißt das rosa Gewebe rund um deine Zähne?|Zahnfleisch|Zahnschmelz;Zahnbein;Trommelfell|Es liegt wie ein Kragen um den Zahn.
+Welches Vitamin hilft dem Blut beim Gerinnen?|Vitamin K|Vitamin A;Vitamin C;Vitamin D|Grünes Gemüse enthält viel davon.
+Wofür ist Vitamin A besonders wichtig?|für gutes Sehen|für feste Fingernägel;für laute Stimme;für schnelles Rennen|Es steckt zum Beispiel in Möhren.
+Warum braucht der Körper Ballaststoffe?|sie helfen der Verdauung|sie machen das Blut rot;sie härten die Zähne;sie wärmen die Ohren|Vollkorn und Gemüse liefern sie.
+Wo liegen die Schweißdrüsen?|in der Haut|in den Knochen;im Magen;in der Lunge|An Händen und Füßen gibt es besonders viele.
+Welcher Muskel arbeitet, ohne dass du ihn steuern kannst?|der Herzmuskel|der Bizeps;der Wadenmuskel;der Daumenmuskel|Er schlägt ein Leben lang.

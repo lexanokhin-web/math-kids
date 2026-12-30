@@ -1,8 +1,9 @@
 /** Everything a quiz question can show above the answers. Drawn by QuizVisual. */
 export type Visual =
     | { kind: 'coins'; coins: string[] }
-    | { kind: 'dots'; count: number; field: 10 | 20 | 100 }
+    | { kind: 'dots'; count: number; field: 10 | 20 | 100; /** The full places, if they are not simply the first ones */ at?: number[]; /** Empty rows are drawn too */ whole?: boolean }
     | { kind: 'shape'; name: string }
+    | { kind: 'shapes'; names: string[] }
     | { kind: 'line'; min: number; max: number; tick: number; label: number; at: number }
     | { kind: 'place'; h: number; z: number; e: number };
 
@@ -108,15 +109,31 @@ export const numOptions = (answer: number, mistakes: number[] = [], step = 1, mi
 export const withWrong = (answer: string, wrong: readonly string[], n = 3): string[] =>
     shuffle([answer, ...sample([...new Set(wrong)].filter(w => w && w !== answer), n)]);
 
-/** Questions for one round. The ones done before only come again if chance brings nothing new, those from longest ago first. */
-export const buildRound = (make: Generator, level: number, count: number, memory: Memory): Question[] => {
-    const found = new Map<string, Question>();
-    for (let tries = 0, fresh = 0; fresh < count && tries < 400; tries++) {
-        const question = make(level);
-        if (found.has(question.key)) continue;
-        found.set(question.key, question);
-        if (memory.when(question.key) === undefined) fresh++;
+interface Task { key: string; twin?: string }
+/** So many different tasks: first the ones that are new for the child, then those from longest ago. Twins only if there is nothing else. */
+const choose = <T extends Task>(tasks: T[], count: number, memory: Memory): T[] => {
+    const age = (task: Task) => memory.when(task.key) ?? -1;
+    const sorted = shuffle(tasks).sort((a, b) => age(a) - age(b)), twins = new Set<string>(), chosen: T[] = [], rest: T[] = [];
+    // Something known that is different is better than the same thing twice in one round
+    for (const task of sorted) {
+        const twin = task.twin ?? task.key;
+        if (chosen.length === count || twins.has(twin)) rest.push(task);
+        else { twins.add(twin); chosen.push(task); }
     }
-    const age = (q: Question) => memory.when(q.key) ?? -1;
-    return shuffle([...found.values()].sort((a, b) => age(a) - age(b)).slice(0, count));
+    return shuffle([...chosen, ...rest.slice(0, count - chosen.length)]);
 };
+/** One round of tasks that are made up by chance. No task comes twice. */
+export const roundOf = <T extends Task>(make: () => T, count: number, memory: Memory): T[] => {
+    const found = new Map<string, T>(), fresh = new Set<string>();
+    for (let tries = 0; fresh.size < count && tries < 600; tries++) {
+        const task = make();
+        if (found.has(task.key)) continue;
+        found.set(task.key, task);
+        if (memory.when(task.key) === undefined) fresh.add(task.twin ?? task.key);
+    }
+    return choose([...found.values()], count, memory);
+};
+/** One round from a list. No entry comes twice. */
+export const roundFrom = <T,>(list: readonly T[], keyOf: (item: T) => string, count: number, memory: Memory): T[] =>
+    choose([...new Map(list.map(item => [keyOf(item), { key: keyOf(item), item }])).values()], count, memory).map(task => task.item);
+export const buildRound = (make: Generator, level: number, count: number, memory: Memory): Question[] => roundOf(() => make(level), count, memory);

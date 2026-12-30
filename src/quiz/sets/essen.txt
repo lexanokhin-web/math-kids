@@ -39,6 +39,71 @@ Was knuspert beim Kauen?|Knäckebrot|Pudding;Joghurt;Brei|In Schweden isst man e
 Welche Frucht ist am größten?|Wassermelone|Kirsche;Erdbeere;Pflaume|Eine große wiegt so viel wie ein kleines Kind.
 Was machst du nach dem Essen mit dem Teller?|abräumen|anmalen;verstecken;aufessen|Wenn alle helfen, geht es ganz schnell.
 Was isst man oft ganz zum Schluss?|Nachtisch|Vorspeise;Suppe;Salat|Das kann Obst, Eis oder Pudding sein.
+Welches Tier gibt uns die meiste Milch?|die Kuh|die Katze;das Huhn;die Ente|Auch aus Ziegenmilch und Schafsmilch macht man Käse.
+Welches Tier legt die Eier, die wir oft zum Frühstück essen?|das Huhn|das Schwein;das Schaf;das Pferd|Eine Henne legt höchstens ein Ei am Tag.
+Welches Tier macht den Honig?|die Biene|die Ameise;die Fliege;der Marienkäfer|Dafür sammelt sie süßen Saft aus Blüten.
+Welche Farbe hat eine reife Banane?|gelb|blau;lila;grau|Liegt sie lange, bekommt sie braune Punkte.
+Wie schmeckt eine Zitrone?|sauer|süß;salzig;nach nichts|Schon beim Zuschauen läuft manchen das Wasser im Mund zusammen.
+Was streut man aus einem Streuer auf das Frühstücksei?|Salz|Sand;Mehl;Kakao|Zu viel davon macht sehr durstig.
+Womit isst man Suppe?|mit dem Löffel|mit der Gabel;mit dem Messer;mit der Schere|Mit etwas Pusten verbrennst du dir nicht die Zunge.
+Womit piekst du ein Stück Kartoffel auf?|mit der Gabel|mit dem Löffel;mit der Tasse;mit dem Trichter|Die meisten Gabeln haben vier Zinken.
+Woraus trinkt man Kakao?|aus der Tasse|aus dem Teller;aus dem Sieb;aus der Pfanne|Am Henkel kannst du sie gut festhalten.
+Worin brät man Spiegeleier?|in der Pfanne|in der Kanne;in der Dose;in der Brotbüchse|Das Eigelb bleibt dabei in der Mitte wie eine kleine Sonne.
+Was trinkt man, wenn man großen Durst hat?|Wasser|Senf;Essig;Sirup pur|Dein Körper besteht zu einem großen Teil aus Wasser.
+Woraus presst man Apfelsaft?|aus Äpfeln|aus Möhren;aus Zitronen;aus Birnen|Ist er trüb, schwimmen noch kleine Fruchtstückchen darin.
+Was wird aus Trauben, wenn man sie trocknet?|Rosinen|Erbsen;Linsen;Pflaumen|Beim Trocknen werden die Früchte klein und sehr süß.
+Welche Frucht ist gelb, lang und leicht gebogen?|die Banane|die Kirsche;die Orange;die Erdbeere|Bananen wachsen in großen Büscheln.
+Welches Obst wächst zu zweit an einem Stiel und ist rot?|die Kirsche|die Birne;die Banane;die Zitrone|Manche Kinder hängen sich Kirschpaare als Ohrringe an.
+Welches Gemüse ist lang, grün und innen sehr saftig?|die Gurke|die Kartoffel;die Zwiebel;die Tomate|Eine Gurke besteht fast ganz aus Wasser.
+Was bringt dich beim Schneiden zum Weinen?|die Zwiebel|die Gurke;die Kartoffel;die Möhre|Beim Schneiden wird ein Stoff frei, der in den Augen beißt.
+Welches Gemüse ist groß, rund und orange?|der Kürbis|der Lauch;die Gurke;der Spargel|Aus seinen Kernen kann man einen Snack rösten.
+Was wächst an einem Baum?|der Apfel|die Kartoffel;die Möhre;die Erdbeere|Im Frühling blüht der Apfelbaum weiß und rosa.
+Was wächst unter der Erde?|die Kartoffel|die Kirsche;die Birne;die Tomate|Die Knollen holt man meist im Herbst heraus.
+Aus welchem Getreide ist das weiße Mehl meistens?|aus Weizen|aus Reis;aus Linsen;aus Mohn|Der Müller mahlt die Körner ganz fein.
+Wer backt am frühen Morgen Brot und Brötchen?|der Bäcker|der Gärtner;der Maler;der Postbote|Er steht oft auf, wenn andere noch tief schlafen.
+Wo kauft man Brötchen?|in der Bäckerei|in der Apotheke;in der Bücherei;in der Werkstatt|Dort duftet es morgens besonders gut.
+Wie heißt die äußere harte Seite vom Brot?|die Kruste|die Krume;die Wurzel;die Feder|Das weiche Innere heißt Krume.
+Was fällt ab, wenn du Brot schneidest?|Krümel|Federn;Späne;Funken|Vögel freuen sich draußen darüber, doch für sie ist Brot nicht gesund.
+Wie heißt die erste Mahlzeit am Tag?|Frühstück|Abendessen;Mittagessen;Nachtisch|Mit etwas im Bauch lernt es sich leichter.
+Welche Mahlzeit isst man, bevor man ins Bett geht?|Abendessen|Frühstück;Mittagessen;Pausenbrot|In vielen Familien erzählt man dabei vom Tag.
+Was nimmst du für die Pause mit in die Schule?|eine Brotdose|eine Bratpfanne;eine Gießkanne;eine Schultüte|Darin bleibt das Brot sauber und wird nicht zerdrückt.
+Was tust du mit den Händen, bevor du isst?|waschen|anmalen;verstecken;eincremen|Seife spült Schmutz und Keime ab.
+Was machst du mit einem Bissen, bevor du ihn schluckst?|gut kauen|anpusten;wegwerfen;einfrieren|Deine Zähne zerkleinern das Essen für den Magen.
+Womit schmeckst du Süßes und Saures?|mit der Zunge|mit den Ohren;mit den Knien;mit dem Haar|Auch die Nase hilft beim Schmecken mit.
+Womit riechst du den frischen Kuchen?|mit der Nase|mit den Augen;mit der Stirn;mit den Zähnen|Bei Schnupfen schmeckt das Essen oft ganz fade.
+Was brauchst du, um in einen Apfel zu beißen?|die Zähne|die Ohren;die Ellbogen;die Zehen|Nach dem Essen freuen sie sich aufs Putzen.
+Was zündet man auf der Geburtstagstorte an?|Kerzen|Lampen;Wunderkugeln;Luftballons|Beim Auspusten darf man sich still etwas wünschen.
+Was wird aus Wasser im Gefrierfach?|Eiswürfel|Sand;Dampf;Saft|Sie halten Getränke an heißen Tagen kühl.
+Was steigt aus einem Topf mit kochendem Wasser auf?|Dampf|Sand;Schnee;Staub|Vorsicht, auch der Dampf ist sehr heiß.
+Was darfst du in der Küche nur mit Erwachsenen anfassen?|den heißen Herd|die Serviette;den Apfel;das Brötchen|Eine heiße Platte sieht oft genauso aus wie eine kalte.
+Womit wischt man den Tisch nach dem Essen ab?|mit einem Lappen|mit einem Kamm;mit einem Pinsel;mit einer Feile|Mit etwas Wasser verschwinden auch klebrige Flecken.
+Wo landen schmutzige Teller, um sauber zu werden?|in der Spülmaschine|im Kühlschrank;im Mülleimer;im Backofen|Auch mit der Bürste im Spülbecken geht es.
+Wohin kommt die Bananenschale?|in den Biomüll|ins Altglas;ins Altpapier;in den Briefkasten|Aus Bioabfall kann wieder gute Erde werden.
+Wohin kommt ein leeres Marmeladenglas?|ins Altglas|in den Biomüll;ins Altpapier;in die Spüle|Aus altem Glas macht man neues Glas.
+Was ist in einem Obstsalat?|viele Obststücke|viele Kartoffeln;lauter Brötchen;nur Kopfsalat|Ein Spritzer Zitrone hält die Äpfel darin schön hell.
+Was entsteht, wenn man fette Sahne ganz lange schlägt?|Butter|Brot;Honig;Saft|Früher drehte man dafür lange am Butterfass.
+Welches Essen hat einen Boden aus Teig und Tomatensoße obendrauf?|Pizza|Pudding;Müsli;Kompott|Aus Italien ist sie in die ganze Welt gewandert.
+Was isst man in Italien sehr gern in langen, dünnen Fäden?|Spaghetti|Knödel;Zwieback;Pfannkuchen|Man wickelt sie mit der Gabel auf.
+Was mischt man oft mit Milch zum Frühstück?|Haferflocken|Kartoffeln;Senfkörner;Kaffeebohnen|Mit Obst wird daraus ein buntes Müsli.
+Was ist weiß und kommt aus Milch?|Joghurt|Senf;Honig;Ketchup|Kleine Bakterien machen die Milch dabei dick und säuerlich.
+Was kommt aus der Schale, wenn du eine Walnuss knackst?|der Kern|der Stiel;das Blatt;die Blüte|Der Kern sieht ein bisschen aus wie ein winziges Gehirn.
+Welches Tier knackt Nüsse und versteckt sie für den Winter?|das Eichhörnchen|der Frosch;die Schnecke;die Katze|Manche Verstecke findet es nie wieder. Dort kann ein Baum wachsen.
+Welche Frucht hat außen eine Krone aus grünen Blättern?|die Ananas|die Banane;die Pflaume;die Kirsche|Ihre Schale sieht aus wie lauter kleine Schilder.
+Welches Obst ist lila oder gelb und hat innen einen harten Stein?|die Pflaume|der Apfel;die Banane;die Erdbeere|Aus Pflaumen kocht man dickes Mus.
+Was hat der Apfel in seinem Inneren?|kleine Kerne|einen großen Stein;eine Nuss;lauter Federn|Schneidest du ihn quer, siehst du einen Stern.
+Was kann man aus Sahne und Früchten im Gefrierfach selbst machen?|Eis|Brot;Nudeln;Käse|Ab und zu umrühren macht es besonders cremig.
+Welches Getränk kommt direkt aus dem Wasserhahn?|Leitungswasser|Orangensaft;Kakao;Milch|Es löscht den Durst und hat keinen Zucker.
+Was ist oft in einem Kuchenteig?|Mehl und Eier|Senf und Gurken;Reis und Fisch;Sand und Steine|Auch Butter und Zucker gehören oft dazu.
+Womit holt man ein Stück Kuchen vom Blech?|mit dem Kuchenheber|mit dem Schneebesen;mit der Suppenkelle;mit dem Trichter|So bricht das Stück nicht so leicht.
+Womit sticht man Sterne aus dem Plätzchenteig aus?|mit Ausstechformen|mit Eiswürfeln;mit Kochlöffeln;mit Topflappen|Plätzchen gibt es oft in der Zeit vor Weihnachten.
+Was bindest du um, damit dein Pulli beim Backen sauber bleibt?|eine Schürze|einen Schal;einen Gürtel;eine Krawatte|Viele Köche tragen dazu noch eine hohe Mütze.
+Wie heißt das Buch, in dem steht, wie man Essen kocht?|Kochbuch|Malbuch;Wörterbuch;Märchenbuch|Die einzelnen Anleitungen darin heißen Rezepte.
+Wo steht im Restaurant, was man bestellen kann?|auf der Speisekarte|auf der Landkarte;auf dem Fahrplan;auf der Postkarte|Daneben steht meist auch der Preis.
+Was wünscht man sich vor dem Essen?|Guten Appetit|Gute Besserung;Gute Reise;Gute Nacht|Manche Familien fassen sich dabei an den Händen.
+Was isst man meist, wenn es ein Picknick gibt?|mitgebrachtes Essen|Essen vom Kellner;nur heiße Suppe;gar nichts|Ein Picknick findet draußen auf einer Decke statt.
+Wie nennt man den Ort in der Wohnung, wo man kocht?|die Küche|das Bad;der Flur;der Keller|Oft steht dort auch ein kleiner Tisch zum Essen.
+Womit kannst du trinken, ohne das Glas anzuheben?|mit dem Strohhalm|mit der Gabel;mit dem Messer;mit dem Teller|Es gibt Trinkhalme auch aus Papier oder Glas.
+Welches Gebäck sieht aus wie verschlungene Arme und ist oft salzig?|die Brezel|der Keks;das Törtchen;die Waffel|Die groben Körner darauf sind Salz.
 # 2
 Was sammelt sich oben, wenn Milch vom Bauernhof lange steht?|die Sahne|das Salz;der Zucker;das Wasser|In der Sahne steckt das Fett der Milch.
 Was macht die Hefe im Teig?|sie lässt ihn aufgehen|sie macht ihn kalt;sie färbt ihn grün;sie macht ihn salzig|Hefe besteht aus winzigen Pilzen. Sie machen Gasblasen.
@@ -80,6 +145,71 @@ Warum pustest du auf heiße Suppe?|damit sie abkühlt|damit sie wächst;damit si
 Was gehört außer Obst in die Marmelade?|viel Zucker|viel Salz;viel Mehl;viel Essig|Durch den Zucker bleibt sie im Glas lange gut.
 Womit holst du die Suppe aus dem Topf?|mit der Kelle|mit der Gabel;mit der Reibe;mit dem Messer|Sie ist wie ein großer, runder Löffel.
 Welches Brot ist flach und oft rund?|Fladenbrot|Toastbrot;Kastenbrot;Stangenbrot|Es gehört zu den ältesten Broten der Welt.
+Wie heißt das weiche Innere vom Brot?|die Krume|die Kruste;die Schale;die Rinde|Frisches Brot hat eine besonders weiche Krume.
+Welches Getreide nimmt man für dunkles, kräftiges Brot oft?|Roggen|Reis;Mais;Hirse|Roggenbrot bleibt länger saftig als Weizenbrot.
+Womit macht man Brotteig ohne Hefe locker und säuerlich?|mit Sauerteig|mit Zuckerguss;mit Essiggurken;mit Kakaopulver|Sauerteig ist ein Gemisch aus Mehl und Wasser mit winzigen Lebewesen.
+Wie nennt man Brot, das einige Tage alt und hart ist?|altbacken|überreif;angebrannt;eingelegt|Daraus kann man noch Semmelknödel machen.
+Welche Zutat macht Kuchenteig süß?|Zucker|Salz;Essig;Senf|Zu viel Zucker ist nicht gut für die Zähne.
+Was steht in einem Rezept ganz am Anfang?|die Liste der Zutaten|die Note für den Koch;die Uhrzeit zum Essen;der Preis vom Teller|So legst du vor dem Kochen alles bereit.
+Welches Küchengerät misst, wie viel Flüssigkeit man hat?|der Messbecher|der Schneebesen;der Dosenöffner;die Knoblauchpresse|An der Seite stehen Striche mit Zahlen.
+Womit misst man, wie lange die Eier kochen?|mit der Eieruhr|mit der Waage;mit dem Lineal;mit dem Messbecher|Nach der Zeit klingelt oder piept sie.
+Womit öffnet man eine Konserve?|mit dem Dosenöffner|mit dem Nussknacker;mit dem Korkenzieher;mit dem Schneebesen|Manche Dosen haben oben eine Lasche zum Ziehen.
+Womit schält man Kartoffeln?|mit dem Sparschäler|mit der Kelle;mit dem Sieb;mit dem Nudelholz|Er nimmt nur eine ganz dünne Schicht ab.
+Womit knackt man Nüsse?|mit dem Nussknacker|mit dem Sparschäler;mit dem Trichter;mit der Teigrolle|Bei manchen Nüssen braucht man ganz schön Kraft.
+Womit füllt man Saft in eine enge Flasche, ohne zu kleckern?|mit einem Trichter|mit einem Sieb;mit einer Zange;mit einem Spieß|Er ist oben weit und unten schmal.
+Welches Gewürz reibt man aus einer harten Nuss?|Muskat|Dill;Basilikum;Minze|Schon eine Prise davon reicht für einen ganzen Topf Püree.
+Welches Kraut kommt oft auf Tomaten mit Mozzarella?|Basilikum|Lavendel;Löwenzahn;Brennnessel|Es duftet stark, wenn man die Blätter reibt.
+Welches Kraut schmeckt kühl und frisch und steckt oft in Kaugummi?|Minze|Petersilie;Schnittlauch;Dill|Aus Minze macht man auch erfrischenden Tee.
+Welches Kraut sieht aus wie dünne, grüne Röhrchen?|Schnittlauch|Petersilie;Basilikum;Salbei|Er schmeckt ein bisschen nach Zwiebel.
+Welches rote Gewürzpulver gehört in ein Gulasch nach ungarischer Art?|Paprikapulver|Zimt;Vanillezucker;Kakao|Dafür werden reife Schoten getrocknet und gemahlen.
+Was ist Kakao, bevor man Zucker hineinrührt?|ziemlich bitter|sehr süß;sehr salzig;richtig scharf|Erst Zucker und Milch machen ihn mild.
+Wie heißt ganz fein gemahlener Zucker?|Puderzucker|Kandis;Würfelzucker;Sirup|Er löst sich besonders schnell auf.
+Welche Frucht ist innen hellgrün, cremig und hat einen dicken Kern?|die Avocado|die Banane;die Mandarine;die Erdbeere|Viele streichen sie zerdrückt aufs Brot.
+Wie heißen getrocknete Pflaumen auch?|Backpflaumen|Rosinen;Datteln;Feigen|Sie enthalten viele Ballaststoffe und helfen der Verdauung.
+Welche Frucht wächst auf einer Palme und schmeckt sehr süß?|die Dattel|die Himbeere;die Johannisbeere;die Stachelbeere|In der Wüste sind Datteln seit langem ein wichtiges Essen.
+Welches Obst wächst am Strauch?|die Johannisbeere|die Kokosnuss;die Banane;die Wassermelone|Es gibt rote, schwarze und weiße.
+Welche Beere kann grün, gelb oder rot sein und hat eine gestreifte Haut?|die Stachelbeere|die Erdbeere;die Heidelbeere;die Holunderbeere|Beim Pflücken muss man aufpassen, denn die Zweige pieksen.
+Welche Beere macht beim Naschen die Zunge blau?|die Heidelbeere|die Himbeere;die Erdbeere;die Johannisbeere|Man nennt sie auch Blaubeere.
+Was gibt Tee oder Wasser ganz schnell einen frischen, sauren Geschmack?|ein Spritzer Zitrone|eine Prise Salz;ein Löffel Honig;ein Schluck Milch|Zitronensaft lässt auch Apfelstücke nicht so schnell braun werden.
+Welche Frucht sieht aus wie eine kleine Orange und lässt sich leicht schälen?|die Mandarine|die Zitrone;die Grapefruit;die Kiwi|Man bekommt sie vor allem im Winter.
+Welches Obst hat einen großen Stein und eine samtige Haut?|der Pfirsich|die Birne;die Banane;die Melone|Die Nektarine ist sein glatter Verwandter.
+Welches Gemüse ist eine Wurzel?|die Möhre|der Blumenkohl;die Gurke;die Erbse|Auch Rettich und Pastinake sind Wurzeln.
+Welches hellgrüne oder lila Gemüse ist eine Knolle, die über der Erde wächst?|der Kohlrabi|die Karotte;die Gurke;der Lauch|Er ist innen weiß und schmeckt leicht süß.
+Aus welchem Gemüse macht man Sauerkraut?|aus Weißkohl|aus Spinat;aus Salat;aus Zucchini|Der Kohl wird gehobelt, gesalzen und darf gären.
+Was ist eine Zucchini?|eine Kürbisart|eine Möhrenart;eine Zwiebelart;eine Obstart mit Stein|Ihre gelben Blüten kann man sogar füllen und essen.
+Welches Gemüse hat viele Schichten, die man einzeln abziehen kann?|die Zwiebel|die Kartoffel;die Möhre;die Gurke|Unter der Erde speichert sie darin Nahrung.
+Welches Gemüse hat eine stark riechende Knolle mit vielen Zehen?|der Knoblauch|der Sellerie;der Rettich;der Fenchel|Eine einzelne Zehe reicht oft für ein ganzes Essen.
+Was enthält besonders viel Kalzium für starke Knochen?|Milch|Limonade;Gummibärchen;Puderzucker|Auch Käse und Joghurt liefern Kalzium.
+Was ist gut für deine Zähne nach einer süßen Nascherei?|Zähneputzen|noch mehr Kekse;ein Bonbon;eine Limonade|Am besten zweimal am Tag und gründlich.
+Was solltest du am meisten trinken?|Wasser|Limonade;Cola;Sirup|Gemüse und Obst enthalten auch viel Wasser.
+Wovon isst man am besten nur wenig?|von Süßigkeiten|von Gemüse;von Obst;von Vollkornbrot|Ab und zu ein Stück ist aber völlig in Ordnung.
+Was isst man am besten jeden Tag mehrmals?|Obst und Gemüse|Kuchen und Torte;Pommes und Chips;Bonbons und Schokolade|Verschiedene Farben bringen verschiedene Vitamine.
+Welches Brot enthält das ganze Korn?|Vollkornbrot|Toastbrot;Baguette;Milchbrötchen|Darum macht es lange satt.
+Was ist in einem Ei das Durchsichtige?|das Eiklar|der Dotter;die Schale;die Kruste|Beim Erhitzen wird es weiß.
+Woraus schlägt man Eischnee?|aus Eiweiß|aus Eigelb;aus Sahne;aus Butter|Der Schnee wird so fest, dass man die Schüssel umdrehen kann.
+Welches säuerliche Getränk entsteht, wenn Milch mit kleinen Knöllchen gärt?|Kefir|Limonade;Apfelmus;Kakao|Die Knöllchen sehen ein bisschen wie winziger Blumenkohl aus.
+Woraus macht man Quark?|aus Milch|aus Kartoffeln;aus Reis;aus Sahne und Mehl|Er ist ein frischer Käse, der nicht reifen muss.
+Welches Essen kommt ursprünglich aus Italien?|Pizza|Sushi;Tacos;Falafel|Die erste berühmte Pizza kam aus Neapel.
+Aus welchem Land kommt das Croissant, wie man es heute kennt?|Frankreich|China;Mexiko;Ägypten|Ein Blätterteig mit viel Butter macht es so knusprig.
+Welche Speise aus Mexiko ist ein gefalteter Maisfladen?|Taco|Sushi;Strudel;Risotto|Darin stecken Gemüse, Bohnen oder Fleisch.
+Womit essen viele Menschen in China?|mit Stäbchen|mit Strohhalmen;mit Zahnstochern;mit Stricknadeln|Man hält beide mit einer Hand.
+Was ist Risotto?|ein cremiges Reisgericht|eine kalte Gurkensuppe;ein süßes Gebäck;ein scharfer Senf|Man rührt dabei immer wieder heiße Brühe unter.
+Was ist eine Lasagne?|ein Auflauf mit Nudelplatten|eine Suppe mit Obst;ein Brot mit Körnern;ein Eis mit Sahne|Oben drauf kommt meist Käse, der im Ofen braun wird.
+Was ist ein Strudel?|ein gefüllter, gerollter Teig|eine dicke Suppe;ein langer Keks;ein Salat aus Kraut|Berühmt ist der Apfelstrudel aus Österreich.
+Was sind Knödel?|runde Klöße|lange Nudeln;dünne Fladen;kleine Kuchen mit Loch|Man macht sie aus Kartoffeln, Brot oder Grieß.
+Was isst man in Bayern gern zur Brezel?|süßen Senf und Weißwurst|Fisch mit Reis;Sushi mit Ingwer;Pommes mit Zimt|Die Weißwurst wird nur erhitzt und nicht gebraten.
+Was bedeutet „vegan“ beim Essen?|ganz ohne Tierprodukte|nur mit Fleisch;ohne alle Pflanzen;nur mit Rohkost|Auch Eier, Milch und Honig fallen dabei weg.
+Wie heißt es, wenn Essen bei sehr großer Kälte lange haltbar wird?|einfrieren|einkochen;räuchern;rösten|Bei minus 18 Grad hält vieles monatelang.
+Wie heißt das Haltbarmachen von Obst mit Hitze im Glas?|Einkochen|Aufschäumen;Abschmecken;Aufspießen|Früher kochte man so für den ganzen Winter vor.
+Was solltest du tun, bevor du Obst isst?|abwaschen|einsalzen;bemalen;einfrieren|So spült man Schmutz und Reste vom Feld ab.
+Was bedeutet „Bio“ auf einem Lebensmittel?|nach strengeren Regeln angebaut|besonders billig verkauft;sehr lange haltbar;nur aus Fabriken|Beim Anbau sind dafür weniger Spritzmittel erlaubt.
+Woraus gewinnt man Sonnenblumenöl?|aus den Kernen|aus den Blättern;aus den Stängeln;aus den Wurzeln|Die Kerne sitzen dicht in der Blütenscheibe.
+Was steht auf der Verpackung, damit Allergiker sicher sind?|die Zutatenliste|das Wetter;die Uhrzeit;der Name vom Fahrer|Stoffe, die oft Allergien auslösen, werden hervorgehoben.
+Wer mahlt Korn zu Mehl?|der Müller|der Bäcker;der Fleischer;der Fischer|Früher drehten Wind oder Wasser die Mühlsteine.
+Welches Tier gibt uns Wolle und auch Milch für Käse?|das Schaf|das Schwein;das Huhn;die Gans|Aus Schafsmilch macht man zum Beispiel Feta.
+Welcher weiße Käse aus Italien liegt oft in einer Lake?|Mozzarella|Gouda;Emmentaler;Cheddar|Traditionell wird er aus Büffelmilch gemacht.
+Welches Gemüse hat weiße Röschen und einen dicken Strunk?|der Blumenkohl|die Gurke;die Zwiebel;der Lauch|Was wir als Röschen essen, sind junge Blütenstände.
+Womit reibt man Parmesan über die Nudeln?|mit einer feinen Reibe|mit einem Sieb;mit einer Kelle;mit einem Trichter|So schmilzt er schnell auf den warmen Nudeln.
 # 3
 Warum platzt ein Maiskorn zu Popcorn auf?|Wasser im Korn wird zu Dampf|das Korn ist schon zu alt;die Schale ist aus Papier;der Zucker drückt es auf|Der Dampf braucht Platz und sprengt die harte Schale.
 Was meldet dein Mund, wenn du scharfe Chili isst?|Hitze|Kälte;Säure;Süße|Schärfe ist kein Geschmack. Sie täuscht die Nerven im Mund.
@@ -121,3 +251,68 @@ Warum tanzen Wassertropfen auf einer sehr heißen Pfanne?|sie schweben auf Dampf
 Warum wird Essen im Schnellkochtopf so schnell gar?|es wird heißer als 100 Grad|der Topf dreht sich schnell;es ist gar kein Wasser darin;der Topf rührt von allein um|Im dichten Topf steigt der Druck. So wird das Wasser heißer.
 Welchen Teil vom Rhabarber isst man?|die Stiele|die Blätter;die Blüten;die Wurzeln|Die großen Blätter darf man nicht essen.
 Zu welcher Pflanzenfamilie gehört die Vanille?|zu den Orchideen|zu den Kakteen;zu den Rosen;zu den Palmen|Ihre grünen Früchte werden erst nach der Ernte dunkel.
+Aus welchem Stoff besteht ein großer Teil der meisten Gemüsesorten?|Wasser|Fett;Zucker;Salz|Darum erfrischt eine Gurke an heißen Tagen so gut.
+Von welchem Nährstoff steckt besonders viel in Nüssen und Öl?|Fett|Kalzium;Ballaststoffe;Wasser|Der Körper braucht ihn auch, um manche Vitamine aufzunehmen.
+Welcher Mineralstoff hilft deinem Blut, Sauerstoff zu tragen?|Eisen|Kalzium;Jod;Fluor|Er steckt zum Beispiel in Hirse, Linsen und Fleisch.
+Welchen Stoff gibt man dem Speisesalz oft für die Schilddrüse zu?|Jod|Eisen;Koffein;Stärke|Jodsalz ist in vielen Küchen Standard.
+Welches Vitamin steckt besonders viel in Paprika und Zitrusfrüchten?|Vitamin C|Vitamin D;Vitamin B12;Vitamin K|Seeleute bekamen früher Skorbut, weil es ihnen fehlte.
+Welches Vitamin macht der Körper aus dem orangen Farbstoff der Möhre?|Vitamin A|Vitamin C;Vitamin D;Vitamin K|Es ist gut für die Augen. Ein bisschen Fett hilft beim Aufnehmen.
+Was sind Ballaststoffe?|Pflanzenfasern, die satt machen|Zucker, der gleich ins Blut geht;Fette aus der Milch;Stoffe nur im Fleisch|Sie helfen dem Darm, gut zu arbeiten.
+Was passiert mit der Stärke im Brot, wenn du lange kaust?|es schmeckt etwas süß|es wird sauer;es wird scharf;es wird bitter|Der Speichel spaltet die Stärke in Zucker.
+Was gibt deinem Körper beim Essen die meiste Flüssigkeit?|saftiges Obst und Gemüse|trockenes Knäckebrot;Zucker;geröstete Nüsse|Auch Suppen liefern viel Flüssigkeit.
+Was bewirken Bakterien im Sauerkraut?|sie machen es sauer|sie machen es süß;sie färben es blau;sie machen es knusprig|Dabei entsteht Milchsäure.
+Was braucht Hefe, um Gas zu bilden?|Zucker oder Stärke|Salz und Öl;nur Eis;Pfeffer|Bei Wärme arbeitet sie schneller.
+Warum geht ein Teig an einem warmen Ort schneller auf?|die Hefe arbeitet dort fleißiger|das Mehl wird dort schwerer;das Wasser verdampft sofort;das Salz schmilzt dann|Sehr große Hitze würde die Hefe aber zerstören.
+Wie nennt man das Umwandeln von Zucker durch Hefe in Gas?|Gärung|Verdunstung;Kondensation;Verdauung|Dabei entstehen die vielen Löcher im Brot.
+Was macht Essig, wenn man ihn zu Backpulver gibt?|es schäumt und blubbert|es wird fest wie Stein;es leuchtet;es wird eiskalt und hart|Es entsteht Kohlendioxid, ein Gas.
+Warum wird ein angeschnittener Apfel braun?|durch die Luft|durch zu viel Licht;weil er Salz verliert;durch die Kälte|Sauerstoff aus der Luft verändert Stoffe im Fruchtfleisch.
+Was ist Eiweißgerinnung?|Eiweiß wird durch Hitze fest|Eiweiß wird durch Kälte flüssig;Eiweiß wird zu Zucker;Eiweiß fängt an zu schweben|Das passiert beim Spiegelei in der Pfanne.
+Was bedeutet Karamellisieren?|Zucker wird beim Erhitzen braun|Zucker löst sich in kaltem Wasser;Zucker wird zu Salz;Zucker wird pulverisiert|Dabei entstehen neue, würzige Aromen.
+Warum löst sich Öl nicht einfach in Wasser?|Öl und Wasser mischen sich nicht|Öl ist viel schwerer als Wasser;Öl ist gefroren;Öl verdampft sofort|Öl schwimmt oben, weil es leichter ist.
+Was hilft, damit sich Öl und Essig im Dressing länger mischen?|ein Löffel Senf|ein Eiswürfel;eine Prise Salz allein;eine Apfelschale|Senf wirkt wie ein Vermittler zwischen beiden.
+Ab etwa wie viel Grad kocht Wasser auf Höhe des Meeres?|100 Grad|50 Grad;150 Grad;200 Grad|Auf hohen Bergen kocht es schon bei weniger.
+Bei welcher Temperatur gefriert Wasser?|0 Grad|10 Grad;minus 100 Grad;50 Grad|Salzwasser gefriert erst bei noch tieferen Werten.
+Wie viele Gramm sind ein halbes Kilogramm?|500|50;5000;250|Man nennt das auch ein Pfund.
+Wie viele Milliliter sind ein halber Liter?|500|50;250;1000|Viele Trinkflaschen fassen genau so viel.
+Wie viele Portionen sind es, wenn ein Rezept für 4 Personen doppelt gemacht wird?|8|2;4;6|Dann nimmt man von jeder Zutat das Doppelte.
+Ein Rezept für 4 braucht 200 g Mehl. Wie viel braucht man für 2?|100 g|50 g;200 g;400 g|Beim Halbieren müssen alle Zutaten halbiert werden.
+Was zeigt das Mindesthaltbarkeitsdatum vor allem an?|bis wann die Qualität gut ist|ab wann man es essen darf;wann es geerntet wurde;wie viel es wiegt|Bei Fleisch und Fisch steht oft ein Verbrauchsdatum.
+Welches Lebensmittel verdirbt besonders schnell?|Hackfleisch|Nudeln;Reis;Zucker|Darum gehört es sofort in den Kühlschrank und wird bald gegart.
+Was hilft, damit weniger Essen im Müll landet?|nur so viel kaufen, wie man braucht|alles in großen Mengen einkaufen;Reste immer wegwerfen;den Kühlschrank leer lassen|Aus Resten kann man oft noch etwas Leckeres kochen.
+Woraus röstet man Kaffee?|aus Samen roter Früchte|aus getrockneten Blättern;aus Baumrinde;aus den Wurzeln eines Baumes|In jeder Frucht stecken meist zwei Samen, die Kaffeebohnen.
+Aus welchem Teil der Teepflanze macht man schwarzen und grünen Tee?|aus den Blättern|aus den Wurzeln;aus den Früchten;aus der Rinde|Schwarzer Tee wird länger an der Luft verändert als grüner.
+Welches Getreide braucht beim Anbau oft unter Wasser stehende Felder?|Reis|Hafer;Weizen;Roggen|In Asien sind solche Felder häufig.
+Welches Getreide wächst mit großen Kolben?|Mais|Gerste;Hafer;Roggen|Er stammt ursprünglich aus Mittelamerika.
+Wo am Kakaobaum wachsen die großen Früchte?|direkt am Stamm|nur ganz oben an der Spitze;unter der Erde;an den Wurzeln|In jeder Frucht liegen viele Bohnen in weißem Fruchtfleisch.
+Welche Pflanze liefert den Sirup, den man in Kanada gern über Pfannkuchen gießt?|der Ahorn|die Birke;die Eiche;die Tanne|Der Saft wird im Frühling aus dem Stamm gewonnen und eingekocht.
+Was ist Sashimi?|roher Fisch in dünnen Scheiben|gekochte Nudeln in Brühe;gebackene Bananen;saures Gemüse im Glas|Das Gericht stammt aus Japan.
+Aus welchem Land stammt die Paella?|Spanien|Indien;Schweden;Peru|Man kocht sie in einer großen flachen Pfanne.
+Welches Land ist für Kimchi und Bibimbap bekannt?|Korea|Ungarn;Marokko;Chile|Bibimbap ist Reis mit Gemüse in einer Schüssel.
+Welches Gericht aus Indien ist eine würzige Soße mit Gemüse oder Fleisch?|Curry|Sushi;Paella;Gulasch|Es wird oft mit Reis oder Fladenbrot gegessen.
+Aus welchem Land kommt das Fondue, bei dem Brot in Käse getaucht wird?|aus der Schweiz|aus Japan;aus Spanien;aus Norwegen|Alle essen aus demselben Topf.
+Was ist Gazpacho?|eine kalte Gemüsesuppe|ein heißer Obstkuchen;ein scharfer Käse;eine süße Soße|Sie stammt aus dem Süden Spaniens.
+Was ist Guacamole?|eine Creme aus Avocado|eine Soße aus Erdbeeren;ein Brot aus Mais;eine Suppe aus Linsen|Sie kommt aus Mexiko.
+Was ist Hummus?|ein Aufstrich aus Kichererbsen|eine Suppe aus Mais;ein Käse aus Milch;ein Brot mit Nüssen|Dazu kommen meist Sesampaste und Zitrone.
+Was ist Tahini?|eine Paste aus Sesam|eine Soße aus Tomaten;ein Pulver aus Pfeffer;ein Sirup aus Datteln|Man rührt sie auch in Hummus.
+Welcher Käse gilt als typisch für Griechenland?|Feta|Gouda;Parmesan;Camembert|Er wird in Salzlake aufbewahrt.
+Aus welchem Land kommt der Parmesan?|Italien|Holland;England;Österreich|Er wird viele Monate lang gereift.
+Wofür ist Holland beim Essen besonders bekannt?|für Käse wie Gouda|für Sushi mit Fisch;für Tacos aus Mais;für Kimchi aus Kohl|Die Stadt Gouda hat dem Käse den Namen gegeben.
+Wie nennt man das Glätten und Dehnen eines Teigs mit den Händen?|Kneten|Blanchieren;Flambieren;Garnieren|Dabei entsteht ein elastisches Netz aus Klebereiweiß.
+Wie heißt das Eiweiß im Weizen, das den Teig dehnbar macht?|Gluten|Lab;Pektin;Koffein|Manche Menschen vertragen es nicht.
+Was bedeutet Blanchieren?|Gemüse kurz in kochendes Wasser geben|Gemüse im Ofen trocknen;Gemüse in Öl lange braten;Gemüse in Zucker einlegen|Danach kommt es in Eiswasser und bleibt schön bunt.
+Was heißt „passieren“ beim Kochen?|etwas durch ein Sieb drücken|etwas in Scheiben schneiden;etwas sehr lange braten;etwas mit Salz bestreuen|So werden Soßen und Breie ganz fein.
+Was macht man beim Dünsten?|in wenig Flüssigkeit zugedeckt garen|in viel heißem Fett ausbacken;über offenem Feuer rösten;ohne Hitze mischen|So bleibt viel Geschmack erhalten.
+Was bedeutet Marinieren?|in Würzflüssigkeit einlegen|in kaltem Wasser waschen;im Ofen überbacken;mit Mehl bestäuben|Die Würze zieht dann in das Essen ein.
+Welches Elektrogerät erhitzt Essen schnell mit unsichtbaren Wellen?|die Mikrowelle|der Toaster;der Wasserkocher;der Stabmixer|Sie bringt das Wasser im Essen in Bewegung.
+Welche Herdplatte erhitzt nur Töpfe aus passendem Metall durch Magnetkraft?|Induktion|Gasflamme;Kohleofen;Grill|Die Platte selbst wird dabei kaum heiß.
+Wie heißt das Organ, in dem Essen mit Magensaft gemischt wird?|der Magen|die Lunge;das Herz;die Haut|Der Magensaft ist ziemlich sauer und hilft, Keime abzuwehren.
+Wo nimmt der Körper die meisten Nährstoffe ins Blut auf?|im Dünndarm|in der Lunge;im Magen;im Hals|Der Dünndarm ist mehrere Meter lang.
+Was braucht der Körper beim Sport am Sommertag besonders?|viel Trinken|viel Salzgebäck allein;schweres Fett;keine Pause|Beim Schwitzen verliert er Flüssigkeit.
+Was bedeutet es, wenn ein Lebensmittel „saisonal“ ist?|es wird gerade bei uns geerntet|es ist sehr teuer;es kommt aus dem Ausland;es ist gefroren|Saisonales Obst schmeckt oft besonders gut.
+Welches Obst ist bei uns im Herbst typisch reif?|Äpfel|Mangos;Ananas;Bananen|Lagerapfelsorten halten bis zum Frühling.
+Was wird für Marzipan ganz fein gemahlen?|Mandeln|Walnüsse;Erdnüsse;Kokosnüsse|Dazu kommt ziemlich viel Zucker.
+Zu welcher Pflanzengruppe gehören Erbsen, Bohnen und Linsen?|Hülsenfrüchte|Getreide;Kernobst;Wurzelgemüse|Sie liefern viel Eiweiß.
+Zu welcher Obstgruppe zählen Apfel und Birne?|Kernobst|Steinobst;Beeren;Nüsse|Kirsche und Pflaume sind Steinobst.
+Welches Gas lässt Sprudelwasser prickeln?|Kohlendioxid|Sauerstoff;Helium;Stickstoff|Öffnest du die Flasche, entweicht es zischend.
+Was entsteht, wenn man Obst mit viel Zucker lange einkocht?|Konfitüre|Sauerteig;Frischkäse;Eischnee|Ein Stoff aus dem Obst, das Pektin, hilft beim Festwerden.
+Warum salzt man das Kochwasser für Nudeln?|damit sie Geschmack bekommen|damit sie schneller wachsen;damit sie bunt werden;damit sie ungekocht bleiben|Die Nudeln saugen beim Kochen etwas Salzwasser auf.

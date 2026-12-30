@@ -16,5 +16,6 @@ export interface MultiplicationExercise {
     itemsPerGroup: number;
     emoji: string;
   };
+  twin?: string;
   hint?: { ru: string; de: string };
 }

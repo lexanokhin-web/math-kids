@@ -8,7 +8,7 @@ import { canSpeak, findGame } from '../data/catalog';
 import { loadProgress, rewardOf, setGameLevel, trackGeneralGame } from '../utils/progressManager';
 import QuizStage from './QuizStage';
 import { useTranslation } from '../i18n/language';
-import { buildRound, shuffle, type Question } from './core';
+import { buildRound, type Question } from './core';
 import { loadSet } from './loadSet';
 import { memoryOf } from './memory';
 import { QUIZZES } from './registry';
@@ -21,7 +21,7 @@ const QuizGame = ({ id }: { id: string }) => {
     const navigate = useNavigate();
     const found = findGame(`/quiz/${id}`)!;
     const gameId = found.game.levelId!;
-    const [memory] = useState(() => memoryOf(memoryName(id)));
+    const [memory] = useState(() => memoryOf(memoryName(id), isSet(id) ? undefined : 1000));
     const { lang } = useTranslation();
     const [set, setSet] = useState<QuizSet | null>(null);
     useEffect(() => {
@@ -33,7 +33,7 @@ const QuizGame = ({ id }: { id: string }) => {
     const [level, setLevel] = useState(() => Number(loadProgress()[`${gameId}Level`]) || 1);
     const [queue, setQueue] = useState<Question[]>([]);
     const [index, setIndex] = useState(0);
-    const [again, setAgain] = useState<Question[]>([]);
+    const [mistakes, setMistakes] = useState(0);
     const [picking, setPicking] = useState(true);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
@@ -42,7 +42,7 @@ const QuizGame = ({ id }: { id: string }) => {
         setGameLevel(gameId, l);
         setLevel(l);
         setQueue(round);
-        setIndex(0); setAgain([]); setPicking(false);
+        setIndex(0); setMistakes(0); setPicking(false);
     };
     const start = (l: number) => {
         if (!isSet(id)) begin(l, buildRound(QUIZZES[id], l, ROUND, memory));
@@ -51,14 +51,11 @@ const QuizGame = ({ id }: { id: string }) => {
         else loadSet(id, lang).then(s => { setSet(s); begin(l, setRound(s, l, ROUND, memory)); }, () => {});
     };
     const next = (hadMistake: boolean) => {
-        const question = queue[index];
-        const first = index < queue.length - again.length;
-        if (first) memory.add(question.key);
-        // A task with a mistake comes back once at the end of the round
-        const comeback = hadMistake && first ? [...again, { ...question, options: question.options && shuffle(question.options) }] : again;
-        const list = hadMistake && first ? [...queue, comeback[comeback.length - 1]] : queue;
-        if (index + 1 < list.length) { setAgain(comeback); setQueue(list); setIndex(index + 1); return; }
-        const res = trackGeneralGame(gameId, XP, comeback.length <= 2 && (!set || isReady(stockOf(set, level, memory))));
+        // A task with a mistake counts as not done, so it comes back in another round. Never twice in the same one.
+        if (!hadMistake) memory.add(queue[index].key);
+        const wrong = mistakes + Number(hadMistake);
+        if (index + 1 < queue.length) { setMistakes(wrong); setIndex(index + 1); return; }
+        const res = trackGeneralGame(gameId, XP, wrong <= 2 && (!set || isReady(stockOf(set, level, memory))));
         setReward(rewardOf(res));
         setShowReward(true);
         setLevel(Number(res.progress[`${gameId}Level`]) || 1);

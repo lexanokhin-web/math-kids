@@ -183,6 +183,8 @@ button.world-card { cursor: pointer; } .world-pic { flex: none; width: 104px; he
 .order-tiles { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } .order-tiles .key { min-width: 64px; padding: 8px 16px 13px; font-family: var(--font-read); font-size: 1.25rem; font-weight: 400; }
 .order-tiles.is-long { flex-direction: column; } .order-tiles.is-long .key.is-used { display: none; }
 .quiz-next { position: sticky; z-index: 2; bottom: calc(14px + env(safe-area-inset-bottom)); animation: pop-in 0.3s; }
+.shapes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; max-width: 380px; margin: 0 auto; }
+.shapes svg { width: clamp(58px, 17vw, 84px); height: auto; }
 .coins { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .coin { display: grid; place-content: center; text-align: center; border: 6px solid; border-radius: 50%; box-shadow: 0 3px 0 #26304f33; line-height: 1; } .coin b { font-size: 1.1875rem; font-weight: 900; } .coin i { font-size: 0.5625rem; font-style: normal; font-weight: 900; }
 .note { width: 104px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 4px; border: 3px solid #fff; border-radius: 6px; box-shadow: 0 0 0 2px #26304f33, 0 4px 0 #26304f22; font-size: 1.5rem; } .note b { font-weight: 900; } .note i { font-style: normal; font-weight: 900; }

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { expandedRhymeData, type RhymeItem } from '../utils/bigDataStore';
+import { RHYMES } from '../data/wordLevels';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { sample, withWrong } from '../quiz/core';
+import { roundFrom, withWrong, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -11,15 +12,15 @@ import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
-const newRound = (level: number) => {
-    const [from, to] = level === 1 ? [0, 25] : level === 2 ? [15, 42] : [25, expandedRhymeData.length];
-    return sample(expandedRhymeData.slice(from, to), 10).map((item: RhymeItem) => ({ ...item, options: withWrong(item.rhyme, item.distractors) }));
+const newRound = (level: number, memory: Memory) => {
+    return roundFrom(RHYMES[level - 1] ?? RHYMES[0], item => item.word, 10, memory).map(item => ({ ...item, options: withWrong(item.rhyme, item.distractors) }));
 };
 
 const RhymeGameView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().rhymeLevel);
-    const [items, setItems] = useState(() => newRound(level));
+    const [memory] = useState(() => memoryOf('rhyme'));
+    const [items, setItems] = useState(() => newRound(level, memory));
     const [rounds, setRounds] = useState(1);
     const [selected, setSelected] = useState<string | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
@@ -32,7 +33,7 @@ const RhymeGameView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setItems(newRound(l));
+        setItems(newRound(l, memory));
         setRounds(1);
         setSelected(null);
     };
@@ -44,6 +45,7 @@ const RhymeGameView = () => {
     };
 
     const startNextRound = () => {
+        memory.add(currentPair.word);
         if (rounds < items.length) {
             setRounds(rounds + 1);
             setSelected(null);

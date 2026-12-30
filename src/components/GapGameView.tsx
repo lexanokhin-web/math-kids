@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { expandedGapData, type GapItem } from '../utils/bigDataStore';
+import type { GapItem } from '../utils/bigDataStore';
+import { GAPS } from '../data/wordLevels';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { sample, shuffle } from '../quiz/core';
+import { roundFrom, shuffle, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -11,15 +13,16 @@ import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
-const newRound = (level: number): GapItem[] => {
-    const [from, to] = level === 1 ? [0, 30] : level === 2 ? [18, 50] : [36, expandedGapData.length];
-    return sample(expandedGapData.slice(from, to), 10).map(item => ({ ...item, options: shuffle(item.options) }));
+const keyOf = (item: GapItem) => item.sentence.join(' ');
+const newRound = (level: number, memory: Memory): GapItem[] => {
+    return roundFrom(GAPS[level - 1] ?? GAPS[0], keyOf, 10, memory).map(item => ({ ...item, options: shuffle(item.options) }));
 };
 
 const GapGameView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().gapLevel);
-    const [items, setItems] = useState(() => newRound(level));
+    const [memory] = useState(() => memoryOf('gap'));
+    const [items, setItems] = useState(() => newRound(level, memory));
     const [rounds, setRounds] = useState(1);
     const [answer, setAnswer] = useState<string | null>(null);
     const [wrongPick, setWrongPick] = useState<number | null>(null);
@@ -31,7 +34,7 @@ const GapGameView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setItems(newRound(l));
+        setItems(newRound(l, memory));
         setRounds(1);
         setAnswer(null);
         setWrongPick(null);
@@ -44,6 +47,7 @@ const GapGameView = () => {
     };
 
     const startNextRound = () => {
+        memory.add(keyOf(currentItem));
         if (rounds < items.length) {
             setRounds(rounds + 1);
             setAnswer(null);

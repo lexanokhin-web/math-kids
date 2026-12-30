@@ -474,5 +474,257 @@
   "en": "The three children line up by height.",
   "tr": "Üç çocuk boy sırasına giriyor.",
   "hy": "Երեք երեխաները կանգնում են ըստ հասակի։"
+ },
+ "Fast das Doppelte: Wie viel ist das?": {
+  "ru": "Почти вдвое больше: сколько это?",
+  "uk": "Майже вдвічі більше: скільки це?",
+  "en": "Almost double: how much is that?",
+  "tr": "Neredeyse iki katı: Kaç eder?",
+  "hy": "Գրեթե կրկնակին. որքա՞ն է։"
+ },
+ "Wie viele Punkte bleiben übrig?": {
+  "ru": "Сколько точек останется?",
+  "uk": "Скільки крапок залишиться?",
+  "en": "How many dots are left?",
+  "tr": "Kaç nokta kalır?",
+  "hy": "Քանի՞ կետ է մնում։"
+ },
+ "Wie viele Punkte fehlen bis {n}?": {
+  "ru": "Скольких точек не хватает до {n}?",
+  "uk": "Скількох крапок не вистачає до {n}?",
+  "en": "How many dots are missing to make {n}?",
+  "tr": "{n} olması için kaç nokta eksik?",
+  "hy": "Քանի՞ կետ է պակասում մինչև {n}։"
+ },
+ "Wir zählen rückwärts. Welche Zahl fehlt?": {
+  "ru": "Считаем назад. Какого числа не хватает?",
+  "uk": "Рахуємо назад. Якого числа не вистачає?",
+  "en": "We are counting backwards. Which number is missing?",
+  "tr": "Geriye doğru sayıyoruz. Hangi sayı eksik?",
+  "hy": "Հաշվում ենք հետ։ Ո՞ր թիվն է պակասում։"
+ },
+ "Wie viele Schritte sind es vom Pfeil bis {n}?": {
+  "ru": "Сколько шагов от стрелки до {n}?",
+  "uk": "Скільки кроків від стрілки до {n}?",
+  "en": "How many steps is it from the arrow to {n}?",
+  "tr": "Oktan {n} sayısına kaç adım var?",
+  "hy": "Քանի՞ քայլ է սլաքից մինչև {n}։"
+ },
+ "Rechne mit Zahlwörtern!": {
+  "ru": "Считай числами, записанными словами!",
+  "uk": "Рахуй числами, записаними словами!",
+  "en": "Calculate with number words!",
+  "tr": "Yazıyla yazılmış sayılarla hesapla!",
+  "hy": "Հաշվի՛ր բառերով գրված թվերով։"
+ },
+ "Wie viele Ecken haben alle Formen zusammen?": {
+  "ru": "Сколько углов у всех фигур вместе?",
+  "uk": "Скільки кутів у всіх фігур разом?",
+  "en": "How many corners do all the shapes have together?",
+  "tr": "Bütün şekillerin toplam kaç köşesi var?",
+  "hy": "Բոլոր պատկերները միասին քանի՞ անկյուն ունեն։"
+ },
+ "Wie viele Kreise siehst du?": {
+  "ru": "Сколько кругов ты видишь?",
+  "uk": "Скільки кругів ти бачиш?",
+  "en": "How many circles do you see?",
+  "tr": "Kaç daire görüyorsun?",
+  "hy": "Քանի՞ շրջան ես տեսնում։"
+ },
+ "Wie viele Dreiecke siehst du?": {
+  "ru": "Сколько треугольников ты видишь?",
+  "uk": "Скільки трикутників ти бачиш?",
+  "en": "How many triangles do you see?",
+  "tr": "Kaç üçgen görüyorsun?",
+  "hy": "Քանի՞ եռանկյուն ես տեսնում։"
+ },
+ "Wie viele Quadrate siehst du?": {
+  "ru": "Сколько квадратов ты видишь?",
+  "uk": "Скільки квадратів ти бачиш?",
+  "en": "How many squares do you see?",
+  "tr": "Kaç kare görüyorsun?",
+  "hy": "Քանի՞ քառակուսի ես տեսնում։"
+ },
+ "Wie viele Rechtecke siehst du?": {
+  "ru": "Сколько прямоугольников ты видишь?",
+  "uk": "Скільки прямокутників ти бачиш?",
+  "en": "How many rectangles do you see?",
+  "tr": "Kaç dikdörtgen görüyorsun?",
+  "hy": "Քանի՞ ուղղանկյուն ես տեսնում։"
+ },
+ "Wie viele Fünfecke siehst du?": {
+  "ru": "Сколько пятиугольников ты видишь?",
+  "uk": "Скільки п’ятикутників ти бачиш?",
+  "en": "How many pentagons do you see?",
+  "tr": "Kaç beşgen görüyorsun?",
+  "hy": "Քանի՞ հնգանկյուն ես տեսնում։"
+ },
+ "Wie viele Sechsecke siehst du?": {
+  "ru": "Сколько шестиугольников ты видишь?",
+  "uk": "Скільки шестикутників ти бачиш?",
+  "en": "How many hexagons do you see?",
+  "tr": "Kaç altıgen görüyorsun?",
+  "hy": "Քանի՞ վեցանկյուն ես տեսնում։"
+ },
+ "Wie viele Würfel siehst du?": {
+  "ru": "Сколько кубов ты видишь?",
+  "uk": "Скільки кубів ти бачиш?",
+  "en": "How many cubes do you see?",
+  "tr": "Kaç küp görüyorsun?",
+  "hy": "Քանի՞ խորանարդ ես տեսնում։"
+ },
+ "Wie viele Kugeln siehst du?": {
+  "ru": "Сколько шаров ты видишь?",
+  "uk": "Скільки куль ти бачиш?",
+  "en": "How many balls do you see?",
+  "tr": "Kaç küre görüyorsun?",
+  "hy": "Քանի՞ գունդ ես տեսնում։"
+ },
+ "Wie viele Zylinder siehst du?": {
+  "ru": "Сколько цилиндров ты видишь?",
+  "uk": "Скільки циліндрів ти бачиш?",
+  "en": "How many cylinders do you see?",
+  "tr": "Kaç silindir görüyorsun?",
+  "hy": "Քանի՞ գլան ես տեսնում։"
+ },
+ "Wie viele Kegel siehst du?": {
+  "ru": "Сколько конусов ты видишь?",
+  "uk": "Скільки конусів ти бачиш?",
+  "en": "How many cones do you see?",
+  "tr": "Kaç koni görüyorsun?",
+  "hy": "Քանի՞ կոն ես տեսնում։"
+ },
+ "Wie viele Pyramiden siehst du?": {
+  "ru": "Сколько пирамид ты видишь?",
+  "uk": "Скільки пірамід ти бачиш?",
+  "en": "How many pyramids do you see?",
+  "tr": "Kaç piramit görüyorsun?",
+  "hy": "Քանի՞ բուրգ ես տեսնում։"
+ },
+ "Wie viele Quader siehst du?": {
+  "ru": "Сколько прямоугольных коробок ты видишь?",
+  "uk": "Скільки прямокутних коробок ти бачиш?",
+  "en": "How many boxes with rectangular sides do you see?",
+  "tr": "Kaç dikdörtgen prizma görüyorsun?",
+  "hy": "Քանի՞ ուղղանկյունանիստ ես տեսնում։"
+ },
+ "Welcher Tag kommt danach?": {
+  "ru": "Какой день идёт следующим?",
+  "uk": "Який день іде наступним?",
+  "en": "Which day comes next?",
+  "tr": "Sonra hangi gün gelir?",
+  "hy": "Ո՞ր օրն է գալիս հետո։"
+ },
+ "Welcher Tag kommt davor?": {
+  "ru": "Какой день идёт перед ним?",
+  "uk": "Який день іде перед ним?",
+  "en": "Which day comes before?",
+  "tr": "Önce hangi gün gelir?",
+  "hy": "Ո՞ր օրն է դրանից առաջ։"
+ },
+ "Welcher Tag liegt dazwischen?": {
+  "ru": "Какой день между ними?",
+  "uk": "Який день між ними?",
+  "en": "Which day is in between?",
+  "tr": "Arada hangi gün var?",
+  "hy": "Ո՞ր օրն է դրանց միջև։"
+ },
+ "Welcher Tag ist heute?": {
+  "ru": "Какой сегодня день?",
+  "uk": "Який сьогодні день?",
+  "en": "What day is it today?",
+  "tr": "Bugün hangi gün?",
+  "hy": "Այսօր ի՞նչ օր է։"
+ },
+ "Welcher Tag war vorgestern?": {
+  "ru": "Какой день был позавчера?",
+  "uk": "Який день був позавчора?",
+  "en": "What day was it the day before yesterday?",
+  "tr": "Evvelsi gün hangi gündü?",
+  "hy": "Նախանցյալ օրն ի՞նչ օր էր։"
+ },
+ "Welcher Tag ist in {n} Tagen?": {
+  "ru": "Какой день будет через {n} дн.?",
+  "uk": "Який день буде через {n} дн.?",
+  "en": "What day will it be in {n} days?",
+  "tr": "{n} gün sonra hangi gün olacak?",
+  "hy": "Ի՞նչ օր կլինի {n} օր հետո։"
+ },
+ "Welcher Tag war vor {n} Tagen?": {
+  "ru": "Какой день был {n} дн. назад?",
+  "uk": "Який день був {n} дн. тому?",
+  "en": "What day was it {n} days ago?",
+  "tr": "{n} gün önce hangi gündü?",
+  "hy": "Ի՞նչ օր էր {n} օր առաջ։"
+ },
+ "Der wievielte Tag der Woche ist das?": {
+  "ru": "Какой это по счёту день недели?",
+  "uk": "Який це за рахунком день тижня?",
+  "en": "Which number day of the week is it?",
+  "tr": "Bu, haftanın kaçıncı günü?",
+  "hy": "Սա շաբաթվա քանիերո՞րդ օրն է։"
+ },
+ "Welcher Monat liegt dazwischen?": {
+  "ru": "Какой месяц между ними?",
+  "uk": "Який місяць між ними?",
+  "en": "Which month is in between?",
+  "tr": "Arada hangi ay var?",
+  "hy": "Ո՞ր ամիսն է դրանց միջև։"
+ },
+ "Welcher Monat ist in {n} Monaten?": {
+  "ru": "Какой месяц будет через {n} мес.?",
+  "uk": "Який місяць буде через {n} міс.?",
+  "en": "Which month will it be in {n} months?",
+  "tr": "{n} ay sonra hangi ay olacak?",
+  "hy": "Ո՞ր ամիսը կլինի {n} ամիս հետո։"
+ },
+ "Welcher Monat war vor {n} Monaten?": {
+  "ru": "Какой месяц был {n} мес. назад?",
+  "uk": "Який місяць був {n} міс. тому?",
+  "en": "Which month was it {n} months ago?",
+  "tr": "{n} ay önce hangi aydı?",
+  "hy": "Ո՞ր ամիսն էր {n} ամիս առաջ։"
+ },
+ "Welches Datum ist morgen?": {
+  "ru": "Какое число будет завтра?",
+  "uk": "Яке число буде завтра?",
+  "en": "What is the date tomorrow?",
+  "tr": "Yarın ayın kaçı?",
+  "hy": "Վաղն ամսի քանի՞սն է։"
+ },
+ "Welches Datum war gestern?": {
+  "ru": "Какое число было вчера?",
+  "uk": "Яке число було вчора?",
+  "en": "What was the date yesterday?",
+  "tr": "Dün ayın kaçıydı?",
+  "hy": "Երեկ ամսի քանի՞սն էր։"
+ },
+ "Welches Datum ist in einer Woche?": {
+  "ru": "Какое число будет через неделю?",
+  "uk": "Яке число буде через тиждень?",
+  "en": "What will the date be in one week?",
+  "tr": "Bir hafta sonra ayın kaçı olacak?",
+  "hy": "Մեկ շաբաթից ամսի քանի՞սը կլինի։"
+ },
+ "Welches Datum ist in zwei Wochen?": {
+  "ru": "Какое число будет через две недели?",
+  "uk": "Яке число буде через два тижні?",
+  "en": "What will the date be in two weeks?",
+  "tr": "İki hafta sonra ayın kaçı olacak?",
+  "hy": "Երկու շաբաթից ամսի քանի՞սը կլինի։"
+ },
+ "Welches Datum war vor einer Woche?": {
+  "ru": "Какое число было неделю назад?",
+  "uk": "Яке число було тиждень тому?",
+  "en": "What was the date one week ago?",
+  "tr": "Bir hafta önce ayın kaçıydı?",
+  "hy": "Մեկ շաբաթ առաջ ամսի քանի՞սն էր։"
+ },
+ "Wie viele Tage sind es noch bis zum Geburtstag?": {
+  "ru": "Сколько дней осталось до дня рождения?",
+  "uk": "Скільки днів залишилося до дня народження?",
+  "en": "How many days are left until the birthday?",
+  "tr": "Doğum gününe kaç gün kaldı?",
+  "hy": "Քանի՞ օր է մնացել մինչև ծննդյան օրը։"
  }
 }

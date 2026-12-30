@@ -101,6 +101,10 @@
 -Ein Baby hat einen langen Bart.
 -Die Kuh macht miau.
 +Ein Fußball ist rund.
++Ein Schirm schützt vor Regen.
+-Ein Fisch kann Fahrrad fahren.
++Mit einem Schlüssel kann man ein Schloss öffnen.
+-Ein Tisch kann lachen.
 # 2
 +Eine Woche hat sieben Tage.
 -Der Dienstag kommt nach dem Mittwoch.
@@ -203,6 +207,11 @@
 +Drei Dreiecke haben zusammen neun Ecken.
 -Hoch oben im Baum wohnt der Maulwurf.
 +Auf Schienen darf man nie spielen.
++Aus Kaulquappen werden Frösche.
+-Der Freitag kommt vor dem Donnerstag.
++Ein Sechseck hat sechs Ecken.
+-Ein Thermometer misst, wie schwer etwas ist.
++Ein Igel kann sich zu einer Kugel zusammenrollen.
 # 3
 +Wenn zwei Kinder je drei Äpfel haben, sind es sechs Äpfel.
 -Wer als Letzter ankommt, hat das Rennen gewonnen.
@@ -303,3 +312,10 @@
 +Wenn es in Berlin Nacht ist, kann es in Australien Tag sein.
 -Ein halber Liter sind 50 Milliliter.
 +Eine Uhr, die vorgeht, zeigt eine spätere Zeit, als es wirklich ist.
++Ein Jahrzehnt dauert zehn Jahre.
+-Jede Zahl, die auf 3 endet, ist durch 3 teilbar.
++Ein Rechteck hat vier rechte Winkel.
+-Wer um 9 Uhr anfängt und 45 Minuten rechnet, ist um 10 Uhr fertig.
++Wer die Hälfte von 30 nimmt und 5 dazuzählt, bekommt 20.
+-Weil Wale im Wasser leben, atmen sie mit Kiemen.
++Bei gleich großen Pizzas ist ein Viertel mehr als ein Achtel.

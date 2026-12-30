@@ -39,6 +39,70 @@
 Ты хочешь печенье. Что ты скажешь?|A biscuit, please.|A book, please.;I’m a biscuit.;Goodbye, biscuit.|Biscuit произносят примерно так: «бискит».
 Что значит «Good luck»?|Удачи!|Спокойной ночи!;Доброе утро!;Счастливого пути!|Luck звучит почти как «лак», а значит «удача».
 Тебе шесть лет. Как сказать это по-английски?|I’m six.|I’m sick.;I see six.;It’s six.|Sick звучит очень похоже, а значит «больной».
+Что значит «Sit down»?|Садись!|Вставай!;Беги!;Слушай!|Sit значит «сидеть», а down — «вниз».
+Что значит «Come here»?|Подойди сюда!|Уходи!;Стой на месте!;Отвернись!|Here значит «здесь».
+Что значит «Listen»?|Слушай!|Подпевай!;Запиши!;Прочитай вслух!|Букву t в слове listen не произносят.
+Что значит «Look»?|Смотри!|Потрогай!;Угадай!;Подожди!|В слове look две буквы o, как два глаза.
+Что значит «Open your book»?|Открой книгу!|Закрой книгу!;Порисуй в книге!;Дай мне книгу!|Close your book значит «закрой книгу».
+Что значит «Clap your hands»?|Похлопай в ладоши!|Вымой руки!;Подними руки!;Посчитай пальцы!|Слово clap само звучит как хлопок.
+Какое животное «a horse»?|лошадь|дом;собака;заяц|Дом по-английски a house, и звучит это иначе.
+Какое животное «a duck»?|утка|мышь;барсук;коза|Утки по-английски говорят quack.
+Какое животное «a mouse»?|мышь|синица;обезьяна;мопс|Компьютерная мышка тоже называется mouse.
+Какое животное «a frog»?|лягушка|лиса;рыба;муха|Лягушки по-английски квакают: ribbit.
+Какой это цвет — «black»?|чёрный|синий;белый;коричневый|Синий по-английски blue.
+Какой это цвет — «brown»?|коричневый|разноцветный;синий;серый|A brown bear — это бурый медведь.
+Какой это цвет — «pink»?|розовый|фиолетовый;красный;оранжевый|Фиолетовый по-английски purple.
+Какой это цвет — «yellow»?|жёлтый|зелёный;синий;красный|A yellow banana — это спелый банан.
+Какое число «two»?|2|10;3;12|Two произносится как too, а это значит «тоже».
+Какое число «seven»?|7|6;11;17|Семь гномов по-английски seven dwarfs.
+Какое число «nine»?|9|1;5;19|Nine звучит как «найн», и это девять.
+Кто такой «my dad»?|мой папа|мой дедушка;мой дядя;мой брат|Ещё говорят daddy.
+Кто такой «my brother»?|мой брат|моя тётя;мой друг;моя мама|Братья и сёстры вместе — brothers and sisters.
+Что значит «small»?|маленький|узкий;сильный;старый|Small читается «смол».
+Что такое «a book»?|книга|дерево;мяч;лодка|Лодка по-английски a boat.
+Что такое «a ball»?|мяч|кукла;кровать;картинка|Ball читается «бол».
+Что такое «a chair»?|стул|стол;шкаф;дверь|Стол по-английски a table.
+Что такое «an apple»?|яблоко|груша;банан;яйцо|An apple a day — так говорят в Англии.
+Что такое «bread»?|хлеб|каша;масло;крендель|Масло по-английски butter.
+Что такое «water»?|вода|погода;сок;вафля|Букву w произносят как мягкое «у».
+Что такое «a car»?|машина|карта;тележка;свеча|Карта по-английски a card или a map.
+Что такое «a bed»?|кровать|грядка;лодка;скамейка|Идти спать — это go to bed.
+Что такое твой «nose»?|нос|орех;рот;иголка|Своим nose ты нюхаешь.
+Что такое твои «ears»?|уши|глаза;волосы;руки|Одно ухо — это ear.
+Что такое твой «mouth»?|рот|мышь;луна;шапка|Луна по-английски moon.
+Что такое «eyes»?|глаза|яйца;мороженое;уши|Eyes звучит почти как ice, а это «лёд».
+Что такое «sun»?|солнце|сын;лето;звезда|Sun и son звучат одинаково, son — это сын.
+Что такое «a star»?|звезда|старт;камень;палка|Знаменитостей тоже называют звёздами — stars.
+Что такое «a flower»?|цветок|огонь;перо;крыло|Flower и flour звучат одинаково, flour — это мука.
+Что такое «a tree»?|дерево|лестница;сон;три зверя|Число три по-английски three.
+Что значит «happy»?|радостный|голодный;грустный;прыгучий|Happy people любят смеяться.
+Что значит «sad»?|грустный|сытый;кислый;усталый|У sad face уголки рта смотрят вниз.
+Что значит «hungry»?|голодный|хочет пить;венгерский;усталый|Хотеть пить — это thirsty.
+Что значит «cold»?|холодный|старый;смелый;горячий|Горячий по-английски hot.
+Тебя спрашивают: «Are you okay?» Что хотят узнать?|Всё ли у тебя хорошо|Сколько тебе лет;Где ты живёшь;Как тебя зовут|Можно ответить: Yes, I’m okay.
+Что ты крикнешь, если тебе нужна помощь?|Help!|Hello!;Hi!;Hooray!|Help значит и «помощь», и «помогать».
+Ты страшно радуешься. Что ты крикнешь?|Hooray!|Oh no!;Ouch!;Sorry!|Hooray значит «ура».
+Ты ушиб палец на ноге. Что ты скажешь?|Ouch!|Yummy!;Bye!;Wow, cool!|Ouch значит «ай!».
+Еда тебе очень нравится. Что ты скажешь?|Yummy!|Yucky!;Ouch!;Goodbye!|Yummy — «вкуснятина», yucky — «фу, гадость».
+Что сказать, если ты чего-то не понял?|Pardon?|Goodbye.;Thank you.;Happy birthday.|Можно и переспросить: Sorry?
+Что значит «Good job»?|Молодец, отличная работа!|Выздоравливай!;Счастливого пути!;Приятного аппетита!|Так любят говорить учителя.
+Что значит «Happy Easter»?|Счастливой Пасхи!|Счастливого Рождества!;С Новым годом!;Хороших выходных!|На Пасху дети ищут chocolate eggs.
+Что значит «Merry Christmas»?|Счастливого Рождества!|Счастливой Пасхи!;Доброе утро!;С днём рождения!|В Англии приходит Father Christmas.
+Что значит «Goodbye»?|До свидания|Добрый день;Выздоравливай;Приятного аппетита|Можно сказать коротко: Bye.
+Что значит «See you»?|До скорого!|Смотри сюда!;Я ничего не вижу!;Иди дальше!|See значит «видеть», you — «ты».
+Покажи на свой «head». Куда ты покажешь?|на голову|на живот;на руку;на колено|Стойка на голове — это headstand.
+Покажи на свою «foot». Куда ты покажешь?|на ступню|на шею;на руку;на голову|Слово football сложено из foot и ball.
+Какое животное «a bird»?|птица|медведь;бобр;пчела|Медведь по-английски a bear.
+Какое животное «a fish»?|рыба|зяблик;блоха;лиса|Две рыбы — two fish, без всякой s.
+Какое животное «a lion»?|лев|рысь;стрекоза;леопард|Одуванчик по-английски dandelion.
+Какая погода «sunny»?|солнечно|дождь;снег;туман|Sunny — от слова sun, «солнце».
+Ты видишь в саду «snow». Что это?|снег|пена;грязь;песок|A snowman — это снеговик.
+Что значит «Good afternoon»?|Добрый день (после обеда)|Доброе утро;Спокойной ночи;Приятного аппетита|After значит «после», noon — «полдень».
+Ты пишешь «a pencil». Что это?|карандаш|кисточка;стакан;линейка|Линейка по-английски a ruler.
+Что такое «a school bag»?|школьный рюкзак|школьный автобус;школьный двор;класс|Bag значит «сумка».
+Что значит «Drink your milk»?|Пей своё молоко!|Дай мне своё молоко!;Принеси свежее молоко!;Ты любишь молоко?|Drink значит и «пить», и «напиток».
+Что значит «Jump»?|Прыгай!|Беги!;Танцуй!;Спи!|Скакалка по-английски a skipping rope.
+Что такое «an egg»?|яйцо|угол;мороженое;сова|Сова по-английски an owl.
 # 2
 What’s your name? Что ты ответишь?|My name is Mia.|I’m fine.;I’m eight.;Goodbye.|What’s your name значит «как тебя зовут?».
 How are you? Что ты ответишь?|I’m fine.|I’m eight.;It’s blue.;My name is Ben.|How are you значит «как дела?».
@@ -80,6 +144,70 @@ It’s noon. What time is it?|twelve o’clock|eight o’clock;three o’clock;s
 Играя в салки, Мия кричит: «You’re it!» Что это значит?|Ты водишь!|Ты супер!;Ты устал!;Ты слишком шумишь!|It в этой игре — тот, кто водит.
 Новогодняя ночь, ровно полночь. Что все кричат по-английски?|Happy New Year!|Happy birthday!;Good morning!;Merry Christmas!|Это значит «С Новым годом!».
 Вечером в кровати ты слышишь: «Sweet dreams!» Что это значит?|Сладких снов!|Съешь сладкое!;Быстро вставай!;Почисти зубы!|Dream значит «сон».
+Что в Англии часто едят на завтрак?|porridge|pumpkin;pizza;pasta|Porridge — это тёплая овсяная каша.
+Which bird cannot fly but can swim very well?|a penguin|a parrot;an owl;a pigeon|Penguin звучит почти как «пингвин».
+What colour is snow?|white|green;red;brown|A snowball — это снежок.
+What colour is a fire engine in Germany?|red|pink;brown;purple|Fire engine — это пожарная машина.
+Which two days make the weekend?|Saturday and Sunday|Monday and Tuesday;Friday and Monday;Tuesday and Friday|Week значит «неделя», end — «конец».
+How many toes have you got on one foot?|five|four;ten;six|Toe — это палец на ноге.
+Which animal gives us milk?|a cow|a cat;a duck;a frog|Из milk делают и butter — масло.
+Which animal lays eggs?|a hen|a dog;a horse;a cat|Одно яйцо — an egg, несколько — eggs.
+Which animal has a long neck?|a giraffe|a mouse;a pig;a frog|Neck значит «шея».
+Which animal has a trunk?|an elephant|a monkey;a zebra;a tiger|Trunk — это и хобот, и ствол дерева.
+Where does a fish live?|in the water|in a tree;in a nest;in a house|Аквариум называют ещё fish tank.
+Where do you sleep?|in my bed|in the fridge;on the stove;in the sink|Sleep значит «спать».
+What do you use to brush your teeth?|a toothbrush|a spoon;a pencil;a comb|Tooth — «зуб», brush — «щётка».
+What do you use to eat soup?|a spoon|a fork;a brush;a key|Вилка — fork, нож — knife.
+What keeps your hands warm in winter?|gloves|shoes;socks;a belt|Варежки называются mittens.
+What do you put on your head?|a hat|a shoe;a glove;a sock|Cap — это кепка с козырьком.
+Which fruit is small and red with a stone?|a cherry|a banana;a melon;a lemon|Cherry pie — это вишнёвый пирог.
+Which vegetable is orange?|a carrot|a cucumber;a potato;an onion|Vegetable значит «овощ».
+What season comes right after spring?|summer|autumn;winter;April|Четыре времени года — the four seasons.
+What day comes right before Sunday?|Saturday|Monday;Friday;Thursday|Before значит «перед».
+What month comes right after March?|April|February;June;May|Месяцы по-английски всегда пишут с большой буквы.
+What do you say at a birthday party?|Happy birthday!|Merry Christmas!;Good night!;Get well soon!|На празднике часто есть a cake и candles.
+Как спросить: «Можно мне в туалет?»|May I go to the toilet, please?|Where is the garden, please?;I like the toilet.;Can you sing, please?|May I значит «можно мне».
+Как сказать «Я голодный»?|I’m hungry.|I’m angry.;I’m Hungary.;I have a house.|Hungary значит «Венгрия», а звучит похоже.
+Как сказать «Я хочу пить»?|I’m thirsty.|I’m dirty.;I’m thirty.;I’m thirteen.|Thirty — это число 30.
+Как сказать «Мне холодно»?|I’m cold.|It’s my cold.;I’m old.;I have cold.|A cold — это ещё и простуда.
+Что значит «I’m sorry, I don’t know»?|Извини, я этого не знаю.|Я не могу прийти.;Я не хочу есть.;Я ничего не видел.|Know значит «знать», букву k не произносят.
+Кто-то спрашивает: «Can I have a pencil, please?» Что он хочет?|карандаш|кусок пирога;ножницы;яблоко|Can I have значит «можно мне взять».
+Что значит «Here you are»?|Вот, пожалуйста.|Вот ты где!;Где ты?;Сейчас же иди сюда!|Так говорят, когда что-то подают.
+Что значит «Wait a minute»?|Подожди минутку!|Побегай минутку!;Иди вперёд!;Посчитай до ста!|Wait значит «ждать».
+Что значит «Hurry up»?|Поторопись!|Стой смирно!;Тише!;Посмотри вверх!|Hurry значит «спешка».
+Что значит «Be quiet»?|Тише!|Будь смелым!;Не опаздывай!;Будь весёлым!|Quiet — «тихий», а quite — «довольно».
+Что значит «Take a seat»?|Присаживайся.|Возьми мыло.;Принеси стул.;Иди к озеру.|Seat значит «сиденье, место».
+Что значит «Turn around»?|Повернись!|Ложись!;Беги!;Подпрыгни!|Turn значит «поворачивать», around — «кругом».
+Что значит «Line up»?|Встаньте в ряд!|Сядьте в круг!;Бегайте кто куда!;Нарисуйте линию!|Line значит «линия» или «ряд».
+Что значит «Raise your hand»?|Подними руку!|Вымой руку!;Дай руку!;Крикни громко!|Так на уроке просят слова.
+Что значит «Whose turn is it?»|Чья сейчас очередь?|Который час?;Кто это?;Где башня?|Можно ответить: It’s my turn.
+Что значит «Well done»?|Молодец!|Вкусно приготовлено!;До встречи!;Уже готово?|Well значит «хорошо», done — «сделано».
+Что значит «Take care»?|Береги себя!|Поезжай на машине!;Принеси мне печенье!;Не бойся!|Так говорят на прощание.
+Как сказать «Мне девять лет»?|I’m nine years old.|I have nine years.;I’m nine old.;I’m nineteen.|Years значит «годы», а old — «старый».
+Как спросить, как зовут новую девочку?|What’s her name?|What’s his name?;What’s your age?;Where is she?|Her — для девочек и женщин, his — для мальчиков.
+What is the opposite of „up“?|down|left;out;over|Upstairs — «наверху», downstairs — «внизу».
+What is the opposite of „old“ for a person?|young|new;cold;small|Для вещей противоположное слову old — обычно new.
+What is the opposite of „happy“?|sad|hungry;tired;funny|Opposite значит «противоположное».
+What is the opposite of „left“?|right|light;down;front|Right значит ещё и «правильно».
+What is the opposite of „day“?|night|light;week;evening|Good night говорят перед сном.
+Which is bigger: an elephant or a mouse?|an elephant|a mouse;they are the same;neither|Bigger значит «больше».
+What comes right after „eleven“?|twelve|ten;thirteen;twenty|Дюжина по-английски a dozen.
+What is three and four?|seven|six;eight;twelve|«Плюс» по-английски тоже plus.
+Do you wear glasses on your feet?|No, I don’t.|Yes, I do.;Yes, it is.;No, it isn’t.|Glasses — это очки, их носят на носу.
+Is it dark at midnight?|Yes, it is.|No, it isn’t.;Yes, I do.;No, I can’t.|Dark значит «темно».
+Can fish ride a bike?|No, they can’t.|Yes, they can.;No, they aren’t.;Yes, they do.|Ride значит «ехать верхом или на велосипеде».
+Are lemons sweet?|No, they are sour.|Yes, very sweet.;No, they are salty.;Yes, like honey.|Sour значит «кислый».
+Что значит «There is a cat on the roof»?|На крыше кошка.|На дереве сидит кошка.;На крыше крыса.;Под столом кошка.|Roof значит «крыша».
+Что значит «My dog is under the bed»?|Моя собака под кроватью.|Моя собака на кровати.;Моя кошка в корзине.;Моя собака в саду.|Under значит «под», on — «на».
+Что значит «I have got a red bike»?|У меня есть красный велосипед.|У меня есть красный мяч.;У меня есть синий велосипед.;Я хочу новый велосипед.|Have got и have значат одно и то же.
+Что значит «I like strawberries»?|Я люблю клубнику.|Я ем вишни.;Я приношу клубнику.;Я не люблю малину.|Straw — «солома», berry — «ягода».
+Что значит «He is my best friend»?|Он мой лучший друг.|Она моя соседка.;Он мой старший брат.;Он ищет своего друга.|Best значит «лучший».
+Что значит «Let’s go home»?|Пойдём домой!|Давай играть!;Оставайся дома!;Мы идём в кино.|Home — это дом, где живут, а house — здание.
+Что значит «I don’t understand»?|Я не понимаю.|Я не встаю.;Я не могу.;Я не хочу.|Under и stand вместе значат «понимать».
+Что значит «Can you say that again»?|Можешь сказать это ещё раз?|Можешь это записать?;Ты правда этого хочешь?;Можно мне тоже это?|Again значит «ещё раз».
+Что значит «How do you spell it»?|Как это пишется по буквам?|Как это пахнет?;Как в это играют?;Сколько это стоит?|Spell значит ещё и «заклинание».
+Which animal says „baa“?|a sheep|a dog;a duck;a cat|Ягнёнок по-английски lamb, и b в конце не читается.
+Where can you borrow books?|in a library|in a bakery;in a butcher’s shop;in a garage|Borrow значит «брать на время».
 # 3
 Что значит «I can swim»?|Я умею плавать.|Я люблю рыбок.;Я иду домой.;Я устал.|Can значит «мочь» или «уметь».
 Что значит «There are two birds»?|Там две птицы.|У меня две собаки.;Две птицы спят.;Это одна птица.|There are значит «там есть».
@@ -122,3 +250,67 @@ Emma has got two cats, a dog and a fish. How many pets has she got?|four|two;thr
 Mia is faster than Ben, and Ben is faster than Tom. Who is the fastest?|Mia|Ben;Tom;nobody|Fast, faster, fastest значит «быстрый, быстрее, самый быстрый».
 Кто это? My mum’s sister is my …|aunt|grandma;cousin;daughter|Aunt значит «тётя», а uncle — «дядя».
 В лондонском метро ты слышишь: «Mind the gap!» Что это значит?|Осторожно, щель!|Заходите все!;Ваши билеты!;Не шумите!|Это щель между поездом и платформой.
+Какого слова не хватает? My dog ___ under the table.|is|are;am;be|С одним предметом или человеком ставят is.
+Какого слова не хватает? We ___ at school.|are|is;am;be|We, you и they получают are.
+Какого слова не хватает? I ___ ten years old.|am|is;are;be|I am часто сокращают до I’m.
+Какого слова не хватает? ___ you got a bike?|Have|Has;Are;Is|С he и she спрашивают с Has.
+Какого слова не хватает? ___ your sister like cats?|Does|Do;Is;Are|С he, she и it спрашивают с does.
+Какого слова не хватает? ___ you like music?|Do|Does;Are;Is|На это отвечают: Yes, I do.
+Какого слова не хватает? He ___ not like fish.|does|do;is;has|Does not коротко — doesn’t.
+Какого слова не хватает? There ___ a bird in the tree.|is|are;am;be|Про один предмет говорят there is.
+Какого слова не хватает? I can see ___ elephant.|an|a;some;the two|Перед гласным звуком ставят an.
+Какого слова не хватает? The shoes are ___ the box.|in|at;of;to|In значит «в», а into показывает движение внутрь.
+Какого слова не хватает? We have breakfast ___ the morning.|in|on;at;to|И in the evening, и in the afternoon — с in.
+Какого слова не хватает? Mum takes me ___ the station.|to|on;of;as|Station здесь значит «вокзал».
+Какого слова не хватает? My bike is bigger ___ your bike.|than|then;as;that|Then — «потом», а than — «чем».
+Какого слова не хватает? Tom is ___ tall as his dad.|as|like;than;so much|As tall as значит «такой же высокий, как».
+Какого слова не хватает? There aren’t ___ apples in the bag.|any|some;a;one|Any ставят в отрицаниях и во многих вопросах.
+Какого слова не хватает? Can I have ___ water, please?|some|a;an;many|Воду нельзя посчитать, поэтому some.
+Какого слова не хватает? How ___ apples are there?|many|much;long;old|Much — про то, что не считают, many — про то, что считают.
+Какого слова не хватает? How ___ milk do you need?|much|many;few;old|Молоко нельзя посчитать поштучно.
+Какого слова не хватает? This is Ben. ___ is my friend.|He|She;It;They|He — для мальчиков и мужчин.
+Какого слова не хватает? These are my parents. ___ are nice.|They|He;We;It|These — это множественное число от this.
+Какого слова не хватает? That is my dog. ___ name is Bello.|Its|It’s;It;Is|Its пишется без апострофа, а it’s — это it is.
+Какого слова не хватает? Please give ___ the ball.|me|I;my;mine|После give ставят me, а не I.
+Как будет множественное число от «man»?|men|mans;mens;manes|Man превращается в men, а woman — в women.
+Как будет множественное число от «foot»?|feet|foots;feets;footes|В Америке футами (feet) измеряют длину.
+Как будет «fish», если это несколько одинаковых рыб?|fish|fishs;fisches;fishen|Стая рыб называется a school of fish.
+Как будет множественное число от «box»?|boxes|boxs;boxies;boxen|Слова на x получают es.
+Как будет множественное число от «baby»?|babies|babys;babyes;babis|y после согласной меняется на ie перед s.
+Как будет множественное число от «knife»?|knives|knifes;knifs;knive|Так же leaf превращается в leaves.
+Как будет «have» в прошедшем времени?|had|haved;has;having|I had a dream значит «мне приснился сон».
+Как будет «eat» в прошедшем времени?|ate|eated;eats;eating|Третья форма — eaten.
+Как будет «come» в прошедшем времени?|came|comed;comes;coming|В слове welcome тоже спрятано come.
+Как будет «make» в прошедшем времени?|made|maked;makes;making|Made in Germany значит «сделано в Германии».
+Как будет «take» в прошедшем времени?|took|taked;takes;taking|Третья форма — taken.
+Как будет «swim» в прошедшем времени?|swam|swimmed;swims;swimming|Третья форма — swum.
+Как будет «run» в прошедшем времени?|ran|runned;runs;running|A runner — это бегун.
+Как будет «say» в прошедшем времени?|said|sayed;says;saying|Said рифмуется с bed.
+Как будет «buy» в прошедшем времени?|bought|buyed;buys;buying|Буквы gh в bought не читаются.
+Что значит «tomorrow»?|завтра|вчера;сегодня;скоро|See you tomorrow значит «до завтра».
+Что значит «tonight»?|сегодня вечером|сегодня утром;вчера вечером;завтра ночью|Слово tonight сложено из to и night.
+Что значит «sometimes»?|иногда|всегда;никогда;часто|Usually значит «обычно».
+Что значит «behind»?|позади|перед;рядом;между|In front of значит «перед».
+Что значит «next to»?|рядом с|под;за;перед|Next значит ещё и «следующий».
+Что значит «Turn left at the corner»?|Поверни на углу налево.|Поверни на углу направо.;Иди прямо.;Подожди на углу.|Corner значит «угол».
+Что значит «Go straight on»?|Иди прямо.|Иди назад.;Поверни направо.;Зайди за угол.|Straight значит «прямой».
+Что значит «I’m afraid of spiders»?|Я боюсь пауков.|Я люблю пауков.;Я вижу паука.;Я ловлю пауков.|Afraid значит «испуганный».
+Что значит «She is good at drawing»?|Она хорошо рисует.|Она сейчас рисует.;Она не любит картинки.;Она хочет порисовать.|Good at значит «хорошо что-то умеет».
+Что значит «I’d like a lemonade, please»?|Мне лимонад, пожалуйста.|Мне нравится твой лимонад.;У меня есть лимонад.;Я делаю лимонад.|I’d like — это вежливая просьба.
+Что значит «What’s the matter?»|Что случилось?|Что это?;Сколько это стоит?;Где мама?|Matter значит «дело» или «проблема».
+Что значит «Never mind»?|Ничего страшного.|Больше не приходи!;Никогда в одиночку!;Будь внимателен!|Mind значит ещё и «ум».
+Что значит «I’m on my way»?|Я уже в пути.|Я живу на этой улице.;Я заблудился.;Я знаю дорогу.|Way значит «дорога».
+Что значит «It’s your turn»?|Твоя очередь.|Повернись.;Твоя башня стоит.;Ты умный.|Turn здесь значит «очередь».
+Что значит «Keep your fingers crossed»?|Держи за меня кулачки!|Скрести руки!;Посчитай пальцы!;Покажи пальцем!|В Англии для этого скрещивают пальцы.
+Что ещё значит «a piece of cake»?|проще простого|очень дорого;очень сладко;совсем мало|Дословно это «кусок пирога».
+Как в Англии называют лифт?|lift|elevator;stairs;ladder|В Америке говорят elevator.
+Как в Англии называют летние каникулы?|summer holidays|summer school;summer holy;sun days|Holidays значит «каникулы» или «праздники».
+Как по-английски «наручные часы»?|watch|clock;bell;time|A clock — это часы, например на стене.
+Which word is a verb?|jump|table;green;slowly|A verb говорит, что кто-то делает.
+Which word is a colour?|purple|pencil;people;puppy|Purple получается из red и blue.
+Which word doesn’t belong: dog, cat, apple, horse?|apple|dog;cat;horse|Doesn’t belong значит «не подходит».
+Anna is nine. Her brother is two years younger. How old is he?|seven|eleven;nine;two|Younger — «младше», older — «старше».
+It is half past six. Where is the long hand of the clock?|on the six|on the twelve;on the three;on the nine|Большая стрелка называется minute hand.
+Как будет «sing» в прошедшем времени?|sang|singed;sings;singing|A song — это песня.
+Как будет «find» в прошедшем времени?|found|finded;finds;finding|Lost and found значит «потеряно и найдено».
+Что значит «early»?|рано|поздно;честный;серьёзный|Late значит «поздно».

@@ -1,12 +1,13 @@
 import { artikelKlasse2List } from '../data/grundwortschatzKlasse2';
 import { lines, pick, rnd, sample, shuffle, withWrong, type Generator } from './core';
+import { MORE } from './deutschListen';
 
-/** One table per level; each line is "a|b|c" */
-const table = (...levels: string[]) => levels.map(text => lines(text).map(line => line.split('|')));
+/** One table per level; each line is "a|b|c". The first lines are here, more of them in deutschListen.ts. */
+const table = (more: readonly string[], ...levels: string[]) => levels.map((text, i) => lines(`${text}\n${more[i] ?? ''}`).map(line => line.split('|')));
 
 /* ---------- Mehrzahl ---------- */
 // Nouns whose plural is unusual or identical to a mass noun are left out
-const NO_PLURAL = new Set('Milch,Wasser,Käse,Eis,Schokolade,Honig,Reis,Fleisch,Salz,Pfeffer,Zucker,Kakao,Tee,Regen,Schnee,Donner,Nebel,Frühling,Sommer,Herbst,Winter,Sand,Luft,Licht,Pizza,Ananas,Balkon,Onkel,Wort,Schal,Pullover,Schatten,Wind,Feuer,Sonne,Mond,Alphabet,Kreide,Spielzeug,Haar,Turnbeutel,Bonbon'.split(','));
+const NO_PLURAL = new Set('Atlas,Globus,Kohlrabi,Pudding,Löwenzahn,Geschirr,Hahn,Milch,Wasser,Käse,Eis,Schokolade,Honig,Reis,Fleisch,Salz,Pfeffer,Zucker,Kakao,Tee,Regen,Schnee,Donner,Nebel,Frühling,Sommer,Herbst,Winter,Sand,Luft,Licht,Pizza,Ananas,Balkon,Onkel,Wort,Schal,Pullover,Schatten,Wind,Feuer,Sonne,Mond,Alphabet,Kreide,Spielzeug,Haar,Turnbeutel,Bonbon'.split(','));
 const PLURALS = artikelKlasse2List.filter(n => n.plural && !NO_PLURAL.has(n.word)).map(n => ({ ...n, many: n.plural!.replace('die ', '') }));
 const umlaut = (w: string) => w.replace(/^(.*)(au|[aou])/i, (_, a: string, v: string) => a + ({ au: 'äu', a: 'ä', o: 'ö', u: 'ü', A: 'Ä', O: 'Ö', U: 'Ü', Au: 'Äu' }[v] ?? v));
 export const mehrzahl: Generator = level => {
@@ -17,7 +18,7 @@ export const mehrzahl: Generator = level => {
 };
 
 /* ---------- Zusammengesetzte Nomen ---------- */
-const COMPOUNDS = table(
+const COMPOUNDS = table(MORE.baumeister,
     `Haus|Tür|die Haustür|🚪
 Schnee|Mann|der Schneemann|⛄
 Hand|Schuh|der Handschuh|🧤
@@ -103,21 +104,21 @@ Die Lehrerin schreibt an die Tafel.`,
 Wenn die Ampel rot ist, warten wir.
 Emil freut sich, weil bald Ferien sind.
 Bevor ich schlafe, lese ich noch.
-Die Bienen sammeln Nektar und machen Honig.
+Die Bienen sammeln Nektar und machen daraus Honig.
 Gestern haben wir einen Drachen gebaut.
 Der Hund, der dort bellt, heißt Bello.
 Ich glaube, dass Mia gewinnt.
 Als es dunkel wurde, gingen wir heim.
 Nachdem wir gegessen haben, spülen wir ab.
 Paul fragt, ob du mitspielen möchtest.
-Obwohl es kalt ist, essen wir Eis.`].map(lines);
+Obwohl es kalt ist, essen wir Eis.`].map((text, i) => lines(`${text}\n${MORE.satzbau[i]}`));
 export const satzbau: Generator = level => {
     const sentence = pick(SENTENCES[level - 1]);
     return { key: sentence, q: 'Baue den Satz!', order: sentence.split(' '), say: sentence, hint: 'Der Satz beginnt groß und endet mit einem Punkt.' };
 };
 
 /* ---------- Satzzeichen ---------- */
-const MARKS = table(
+const MARKS = table(MORE.satzzeichen,
     `Wie heißt du|?
 Ich habe einen Hund|.
 Wo ist mein Schuh|?
@@ -158,7 +159,7 @@ export const satzzeichen: Generator = level => {
 };
 
 /* ---------- Groß oder klein ---------- */
-const CASES = table(
+const CASES = table(MORE.grossKlein,
     `Der __ bellt.|Hund|hund
 Ich __ gern Eis.|esse|Esse
 Die __ ist rot.|Blume|blume
@@ -200,7 +201,7 @@ export const grossKlein: Generator = level => {
 };
 
 /* ---------- Richtig schreiben ---------- */
-const SPELLING = table(
+const SPELLING = table(MORE.rechtschreiben,
     `Hund|Hunt,Hunnd|🐶
 Biene|Bine,Beine|🐝
 Schule|Schuhle,Shule|🏫
@@ -255,7 +256,7 @@ export const richtigSchreiben: Generator = level => {
 
 /* ---------- Verben ---------- */
 const PERSONS = ['ich', 'du', 'er', 'wir', 'ihr', 'sie alle'];
-const VERBS = table(
+const VERBS = table(MORE.verben,
     `spielen|spiele,spielst,spielt,spielen,spielt,spielen
 malen|male,malst,malt,malen,malt,malen
 lernen|lerne,lernst,lernt,lernen,lernt,lernen
@@ -290,11 +291,11 @@ export const verben: Generator = level => {
     const forms = list.split(','), i = rnd(0, 5);
     return { key: verb + i, q: `Wie heißt es richtig? (${verb})`, big: `${PERSONS[i]} ___`, answer: forms[i], options: withWrong(forms[i], forms) };
 };
-const PAST = table(
+const PAST = table(MORE.vergangenheit,
     `ich spiele|ich spielte|ich spielen,ich gespielt
 ich male|ich malte|ich gemalt,ich malst
 ich lache|ich lachte|ich gelacht,ich lachst
-ich bin|ich war|ich bist,ich wäre
+ich bin|ich war|ich bist,ich seid
 ich habe|ich hatte|ich hast,ich gehabt
 ich koche|ich kochte|ich gekocht,ich kochst
 ich lerne|ich lernte|ich gelernt,ich lernst
@@ -316,7 +317,7 @@ ich gebe|ich gab|ich gebte,ich gib`,
     `sie schreibt|sie schrieb|sie schreibte,sie schreib
 er springt|er sprang|er springte,er sprung
 wir fliegen|wir flogen|wir fliegten,wir flugen
-es brennt|es brannte|es brennte,es brann
+es brennt|es brannte|es gebrannt,es brann
 er denkt|er dachte|er denkte,er dankte
 sie bringt|sie brachte|sie bringte,sie brang
 ihr findet|ihr fandet|ihr findetet,ihr fundet
@@ -330,7 +331,7 @@ export const vergangenheit: Generator = level => {
 };
 
 /* ---------- Steigern ---------- */
-const STEPS = table(
+const STEPS = table(MORE.steigern,
     `klein|kleiner|am kleinsten
 schnell|schneller|am schnellsten
 schön|schöner|am schönsten
@@ -362,7 +363,7 @@ export const steigern: Generator = level => {
     const i = rnd(1, 2), stem = row[0];
     const wrong = i === 1 ? [`${stem}er`, `${stem}erer`, `mehr ${stem}`, `${stem}ste`, umlaut(stem) + 'er'] : [`am ${stem}sten`, `am ${stem}eren`, `am mehr ${stem}`, `am ${umlaut(stem)}eren`];
     // "tiefer/tiefste" style forms that are correct must never be offered as wrong
-    return { key: stem + i, q: 'Welches Wort fehlt?', big: row.map((w, j) => (j === i ? '?' : w)).join(' → '), answer: row[i], options: withWrong(row[i], wrong.filter(w => !row.includes(w) && !(stem === 'dunkel' && w === 'dunkeler') && !(stem === 'teuer' && w === 'teuerer') && !(stem === 'gesund' && w.startsWith('gesunder')) && !(stem === 'gesund' && w === 'am gesundsten')), 2) };
+    return { key: stem + i, q: 'Welches Wort fehlt?', big: row.map((w, j) => (j === i ? '?' : w)).join(' → '), answer: row[i], options: withWrong(row[i], wrong.filter(w => !row.includes(w) && !(/e[lr]$/.test(stem) && w === `${stem}er`) && !(stem === 'gesund' && w.startsWith('gesunder')) && !(stem === 'gesund' && w === 'am gesundsten')), 2) };
 };
 
 /* ---------- ABC ---------- */
@@ -374,7 +375,15 @@ Kamel,Keks,Kind,Koffer,Kuchen
 Mantel,Messer,Milch,Mond,Mund
 Tafel,Tee,Tiger,Topf,Tür
 Schaf,Schere,Schiff,Schnee,Schule
-Salat,Seife,Sofa,Spiegel,Stern,Suppe`.split('\n').map(l => l.split(','));
+Salat,Seife,Sofa,Spiegel,Stern,Suppe
+Fahne,Feder,Fenster,Fisch,Flasche,Frosch
+Gabel,Garten,Geld,Gitarre,Glas,Gras
+Lampe,Leiter,Licht,Loch,Löffel,Luft
+Nadel,Nase,Nest,Nudel,Nuss
+Pferd,Pilz,Pinsel,Pirat,Puppe
+Rabe,Radio,Rakete,Regen,Ring,Rose
+Wald,Wasser,Welle,Wiese,Wind,Wolke
+Zahn,Zaun,Zebra,Zelt,Ziege,Zucker`.split('\n').map(l => l.split(','));
 export const abc: Generator = level => {
     if (level === 1 && Math.random() < 0.6) {
         const i = rnd(1, 24), after = Math.random() < 0.6;
@@ -387,7 +396,7 @@ export const abc: Generator = level => {
 };
 
 /* ---------- Was passt nicht? ---------- */
-const GROUPS = table(
+const GROUPS = table([],
     `Tiere|Hund,Katze,Pferd,Maus,Kuh,Hase
 Obst|Apfel,Birne,Banane,Kirsche,Traube
 Farben|rot,blau,grün,gelb,lila
@@ -415,13 +424,13 @@ Gewässer|See,Fluss,Bach,Meer,Teich`);
 export const wasPasstNicht: Generator = level => {
     const list = GROUPS[level - 1];
     const [a, b] = sample(list, 2);
-    if (Math.random() < 0.35) { const words = sample(a[1].split(','), 3); return { key: a[0] + words.join(), q: 'Wie heißt das Wort für alle?', text: words.join(', '), answer: a[0], options: withWrong(a[0], list.map(g => g[0])) }; }
+    if (Math.random() < 0.35) { const words = sample(a[1].split(','), 3); return { key: a[0] + words.join(), twin: `all ${a[0]}`, q: 'Wie heißt das Wort für alle?', text: words.join(', '), answer: a[0], options: withWrong(a[0], list.map(g => g[0])) }; }
     const odd = pick(b[1].split(','));
-    return { key: a[0] + odd, q: 'Was passt nicht dazu?', answer: odd, options: shuffle([odd, ...sample(a[1].split(','), 3)]), explain: `Die anderen gehören zusammen: ${a[0]}.` };
+    return { key: a[0] + odd, twin: odd, q: 'Was passt nicht dazu?', answer: odd, options: shuffle([odd, ...sample(a[1].split(','), 3)]), explain: `Die anderen gehören zusammen: ${a[0]}.` };
 };
 
 /* ---------- Anfangslaut und Silben ---------- */
-const SOUNDS = table(
+const SOUNDS = table(MORE.anlaute,
     `Affe|A|🐒
 Ball|B|⚽
 Dino|D|🦖
@@ -469,16 +478,16 @@ Pflaster|Pf|🩹
 Fahne|F|🚩
 Chamäleon|Ch|🦎
 Computer|C|💻
-Krone|K|👑
+Krone|Kr|👑
 Yak|Y|🐃`);
-const SOUND_OPTIONS = [[...'ABDEFGHIKLMNOPRSTUWZ'], ['Sch', 'St', 'Sp', 'Ei', 'Au', 'Eu', 'Pf'], ['V', 'F', 'W', 'Pf', 'Qu', 'Ch', 'C', 'K', 'Y']];
+const SOUND_OPTIONS = [[...'ABDEFGHIJKLMNOPRSTUWZ'], ['Sch', 'St', 'Sp', 'Ei', 'Au', 'Eu', 'Pf'], ['V', 'F', 'W', 'Pf', 'Qu', 'Ch', 'C', 'K', 'Y', 'Kn', 'Kr', 'Bl', 'Gl', 'Tr', 'Zw']];
 export const anlaute: Generator = level => {
     const [word, sound, emoji] = pick(SOUNDS[level - 1]);
-    return { key: word, q: 'Womit beginnt das Wort?', big: '_' + word.slice(sound.length), emoji, answer: sound, options: withWrong(sound, SOUND_OPTIONS[level - 1]), say: word };
+    return { key: word, q: 'Womit beginnt das Wort?', big: '_' + word.slice(sound.length), emoji, answer: sound, options: withWrong(sound, SOUND_OPTIONS[level - 1].filter(o => !o.startsWith(sound) && !sound.startsWith(o))), say: word };
 };
 
 /* ---------- Rätsel: Verdrehte Buchstaben, ie/ei, doppelte Mitlaute ---------- */
-const TWINS = table(
+const TWINS = table(MORE.fehlendeLaute,
     `B__ne|ie|ei|🐝
 __s|Ei|Ie|🍦
 Br__f|ie|ei|✉️

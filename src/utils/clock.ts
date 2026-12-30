@@ -7,6 +7,14 @@ export const dayTime = (hour24: number): { key: DayTime; name: string; icon: str
             : hour24 >= 18 && hour24 < 22 ? { key: 'evening', name: 'Abend', icon: '🌇' }
                 : { key: 'night', name: 'Nacht', icon: '🌙' };
 
+/** In some tasks the child reads the clock and then goes some hours on or back. "0" is the time on the clock itself. */
+export const newShift = () => (Math.random() < 0.6 ? 0 : (Math.random() < 0.6 ? 1 : -1) * (1 + Math.floor(Math.random() * 4)));
+export const shiftedHour = (hour: number, shift: number, full: boolean) => (full ? (hour + shift + 24) % 24 : ((hour + shift + 11) % 12) + 1);
+export const askTime = (shift: number) => {
+    const hours = `${Math.abs(shift)} ${Math.abs(shift) === 1 ? 'Stunde' : 'Stunden'}`;
+    return !shift ? 'Wie spät ist es?' : shift > 0 ? `Wie spät ist es in ${hours}?` : `Wie spät war es vor ${hours}?`;
+};
+
 export const formatTime = (h: number, m: number) => `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 
 /** Choices of the child that hold for all clock games */

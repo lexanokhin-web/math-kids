@@ -47,7 +47,6 @@ export const antonymsData: WordPair[] = [
     { word1: "rein",    word2: "raus",     level: 1 },
     { word1: "hier",    word2: "dort",     level: 1 },
     { word1: "Frau",    word2: "Mann",     level: 1 },
-    { word1: "leer",    word2: "voll",     level: 1 },
     { word1: "wild",    word2: "zahm",     level: 1 },
     { word1: "eng",     word2: "weit",     level: 1 },
 

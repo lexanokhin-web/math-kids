@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { expandedWordListData } from '../utils/bigDataStore';
+import { PICTURES } from '../data/wordLevels';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { sample, shuffle } from '../quiz/core';
+import { roundFrom, shuffle, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -18,9 +19,9 @@ interface Card {
     type: 'img' | 'word';
 }
 
-const newCards = (level: number): Card[] => {
-    const [pairs, pool] = level === 1 ? [4, 15] : level === 2 ? [6, 50] : [9, expandedWordListData.length];
-    return shuffle(sample(expandedWordListData.slice(0, pool), pairs).flatMap(({ word, emoji }, i): Card[] => [
+const newCards = (level: number, memory: Memory): Card[] => {
+    const pairs = level === 1 ? 4 : level === 2 ? 6 : 9;
+    return shuffle(roundFrom(PICTURES[level - 1] ?? PICTURES[0], item => item.word, pairs, memory).flatMap(({ word, emoji }, i): Card[] => [
         { id: `i-${i}`, matchId: word, content: emoji, type: 'img' },
         { id: `w-${i}`, matchId: word, content: word, type: 'word' },
     ]));
@@ -29,7 +30,8 @@ const newCards = (level: number): Card[] => {
 const ImageWordMatchView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().imageMatchLevel);
-    const [cards, setCards] = useState(() => newCards(level));
+    const [memory] = useState(() => memoryOf('imageMatch'));
+    const [cards, setCards] = useState(() => newCards(level, memory));
     const [selected, setSelected] = useState<number[]>([]);
     const [matched, setMatched] = useState<string[]>([]);
     const [reward, setReward] = useState<Reward | null>(null);
@@ -39,7 +41,7 @@ const ImageWordMatchView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setCards(newCards(l));
+        setCards(newCards(l, memory));
         setSelected([]);
         setMatched([]);
     };
@@ -65,6 +67,7 @@ const ImageWordMatchView = () => {
             return;
         }
         soundManager.playCorrect();
+        memory.add(first.matchId);
         setMatched([...matched, first.matchId]);
         setSelected([]);
         if (matched.length + 1 === cards.length / 2) {

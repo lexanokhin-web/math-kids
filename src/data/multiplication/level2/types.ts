@@ -11,5 +11,6 @@ export interface MultiplicationExerciseL2 {
   template?: string;
   compareLeft?: string;
   compareRight?: string;
+  twin?: string;
   hint?: { ru: string; de: string };
 }

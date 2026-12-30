@@ -43,6 +43,69 @@ Welches Tier hat einen Ringelschwanz?|Schwein|Pferd;Kuh;Kaninchen|Im Schlamm kü
 Wer wohnt nicht auf dem Bauernhof?|der Löwe|der Hahn;das Schwein;die Kuh|Löwen leben in Afrika, ein paar auch in Indien.
 Wo baut der Storch sein Nest?|auf dem Dach|unter der Erde;im Wasser;im Stall|Jedes Jahr baut er weiter. So wird es riesig.
 Was tust du, wenn du ein Vogelnest siehst?|leise weitergehen|laut singen;am Ast rütteln;die Eier nehmen|So können die Vögel in Ruhe brüten.
+Welches Tier macht „Muh“?|die Kuh|das Schaf;das Huhn;die Maus|Mit dem Muhen ruft eine Kuh zum Beispiel ihr Kalb.
+Welches Tier macht „Mäh“?|das Schaf|das Schwein;der Hund;die Ente|Ein Lamm erkennt seine Mutter an der Stimme.
+Wer kräht am Morgen auf dem Mist?|der Hahn|der Frosch;der Igel;das Schwein|Mit dem Krähen zeigt er: Hier wohne ich!
+Welches Tier wiehert?|das Pferd|die Ziege;die Katze;die Kuh|Pferde schnauben auch, wenn sie entspannt sind.
+Welches Tier schnattert laut?|die Gans|der Hase;der Fisch;die Schnecke|Gänse passen gut auf und warnen sofort.
+Welches Tier piepst leise im Mauseloch?|die Maus|der Elefant;das Pferd;der Frosch|Mäuse haben sehr feine Ohren.
+Welches Tier brüllt in der Savanne?|der Löwe|das Kaninchen;der Schmetterling;die Schildkröte|Sein Brüllen hört man viele Kilometer weit.
+Wo wohnt ein Pferd auf dem Bauernhof?|im Stall|im Teich;im Nest;im Bau unter der Erde|Im Stall liegt weiches Stroh.
+Wo wohnt die Biene?|im Bienenstock|im Teich;im Maulwurfshügel;im Schneckenhaus|Dort leben viele Tausend Bienen zusammen.
+Wo wohnt die Spinne oft?|in ihrem Netz|im Fluss;im Hundekorb;im Vogelkäfig|Das Netz baut sie selbst.
+Wer legt sich in eine Hundehütte?|der Hund|der Fisch;die Biene;die Kuh|Ein Hund hat gern seinen eigenen Platz.
+Wer trägt einen Panzer?|die Schildkröte|das Eichhörnchen;der Frosch;die Ente|Viele Schildkröten ziehen Kopf und Beine hinein.
+Welches Tier hat eine Mähne?|der Löwe|der Frosch;die Ente;das Schwein|Beim Löwen hat nur das Männchen eine große Mähne.
+Welches Tier hat ein Geweih?|der Hirsch|der Hase;das Huhn;die Katze|Jedes Jahr wächst ihm ein neues Geweih.
+Welches Tier hat zwei Scheren?|der Krebs|der Vogel;die Schlange;das Pferd|Damit hält er sein Futter fest.
+Welches Tier hat Flossen?|der Fisch|die Maus;der Hund;das Huhn|Mit den Flossen lenkt er im Wasser.
+Welches Tier hat Federn?|die Ente|der Hund;der Frosch;das Pferd|Federn halten Vögel schön warm.
+Welches Tier hat einen buschigen Schwanz?|das Eichhörnchen|das Schwein;der Frosch;das Meerschweinchen|Beim Springen lenkt es mit dem Schwanz.
+Wer hat einen Schnabel?|die Amsel|die Katze;der Frosch;die Maus|Alle Vögel haben einen Schnabel.
+Welches Tier ist sehr klein und krabbelt?|die Ameise|das Kamel;die Giraffe;der Elefant|Eine Ameise kann viel mehr tragen, als sie wiegt.
+Welches Tier ist sehr groß und grau?|der Elefant|die Maus;die Biene;der Spatz|Elefanten leben in Familien.
+Welches Tier kriecht ganz langsam?|die Schnecke|der Gepard;das Pferd;der Hase|Sie gleitet auf einer Spur aus Schleim.
+Welches Tier kann gut hüpfen?|der Frosch|die Schnecke;die Schildkröte;das Schwein|Seine langen Hinterbeine sind sehr stark.
+Welches Tier lebt im Meer?|der Delfin|der Igel;der Maulwurf;das Eichhörnchen|Delfine springen oft aus dem Wasser.
+Wer klettert flink auf Bäume?|das Eichhörnchen|das Schwein;die Ente;das Schaf|Mit seinen Krallen hält es sich an der Rinde fest.
+Was frisst ein Pferd gern?|Heu und Möhren|Fisch und Fleisch;Käse und Wurst;Fliegen und Würmer|Pferde fressen viele Stunden am Tag.
+Was frisst ein Huhn gern?|Körner|Fische;Holz;Knochen|Es pickt auch Würmer vom Boden.
+Was frisst ein Affe gern?|Bananen|Heu;Brot mit Wurst;Holz|Viele Affen fressen auch Blätter, Nüsse und Insekten.
+Wo bewahrt ein Hamster seinen Vorrat auf?|in seinem Bau|auf einem Baum;im Teich;in einem Netz|Dort legt er eine Art Speisekammer an.
+Welches Tier sammelt Futter in den Backen?|der Hamster|die Kuh;der Frosch;das Huhn|So bringt er seinen Vorrat ins Versteck.
+Was fängt die Katze gern?|Mäuse|Elefanten;Kühe;Pferde|Beim Anschleichen ist sie ganz leise.
+Was braucht jedes Haustier jeden Tag?|frisches Wasser|ein neues Halsband;ein Stück Kuchen;ein Bad|Ohne Wasser werden Tiere krank.
+Wo lebt ein Goldfisch als Haustier?|im Aquarium|im Vogelkäfig;im Hundekorb;in der Schublade|Das Wasser muss immer sauber sein.
+Wie heißt ein Pferd, das auch erwachsen klein bleibt?|Pony|Kalb;Lamm;Ferkel|Ein Pony ist klein, aber sehr stark.
+Wie heißt das Kind von der Ente?|Küken|Ferkel;Welpe;Fohlen|Entenküken schwimmen gleich hinter der Mutter her.
+Wie heißt das Kind vom Löwen?|Löwenjunges|Löwenkalb;Löwenferkel;Löwenfohlen|Ein junger Löwe spielt gern wie ein Kätzchen.
+Wie heißt die Mutter vom Kalb?|die Kuh|die Stute;die Sau;die Henne|Die Kuh leckt ihr Kalb nach der Geburt trocken.
+Wie heißt die Mutter vom Fohlen?|die Stute|die Kuh;die Sau;die Henne|Die Stute säugt ihr Fohlen viele Monate.
+Welches Tier ist schwarz und weiß und frisst Bambus?|der Pandabär|das Zebra;der Pinguin;die Elster|Pandas fressen viele Stunden am Tag.
+Welcher Vogel watschelt auf dem Eis?|der Pinguin|der Spatz;die Amsel;der Papagei|Im Wasser schwimmt er sehr schnell.
+Welches Tier hat Höcker auf dem Rücken?|das Kamel|das Pferd;die Ziege;der Hirsch|Kamele kommen gut mit Hitze zurecht.
+Welches Tier baut im Frühling gern unter dem Dach ein Nest aus Lehm?|die Schwalbe|der Pinguin;der Specht;die Ente|Sie fängt Mücken im Flug.
+Welches Tier ist grün und sonnt sich gern auf warmen Steinen?|die Eidechse|der Regenwurm;der Pinguin;der Hamster|Die Sonne macht sie wieder flink.
+Welches Tier hat rotes Fell und schläft im Bau?|der Fuchs|der Pinguin;die Ente;der Frosch|Die weiße Spitze am Schwanz sieht man gut.
+Welcher Vogel ist oft in der Stadt und gurrt?|die Taube|der Pinguin;der Strauß;der Papagei|Tauben finden den Weg nach Hause sehr gut.
+Welcher kleine braune Vogel tschilpt?|der Spatz|der Storch;der Schwan;der Adler|Spatzen leben gern in kleinen Gruppen.
+Welcher Vogel ist weiß und hat einen langen Hals?|der Schwan|die Amsel;die Eule;der Spatz|Schwäne bleiben oft lange als Paar zusammen.
+Wer summt um die Blumen?|die Biene|die Schnecke;der Regenwurm;die Maus|Ihr Summen kommt von den schnellen Flügeln.
+Welches Tier wohnt in der Erde und ist lang und rosa?|der Regenwurm|die Biene;der Spatz;die Schildkröte|Er macht den Boden locker.
+Wer hat lange Schnurrhaare und jagt leise?|die Katze|das Huhn;die Schnecke;der Fisch|Katzen sehen im Dämmerlicht sehr gut.
+Welches Tier kann an der Leine spazieren gehen?|der Hund|der Fisch;die Biene;der Regenwurm|Ein Hund lernt auch „Sitz“ und „Platz“.
+Welches Tier zieht oft einen Wagen?|das Pferd|die Katze;das Huhn;die Maus|Ein Pferd kann sogar im Stehen dösen.
+Welches Tier wohnt oft im Garten und wirft kleine Hügel auf?|der Maulwurf|die Gans;das Schaf;der Schwan|Er hat große Schaufelhände.
+Wer hat lange Ohren und sagt „I-a“?|der Esel|der Hase;das Kaninchen;das Pferd|Esel können schwere Lasten tragen.
+Welches Tier hat einen breiten, flachen Schwanz?|der Biber|der Hund;die Maus;das Schwein|Mit dem Schwanz klatscht er aufs Wasser.
+Welches Insekt hat bunte Flügel?|der Schmetterling|die Ameise;der Floh;die Mücke|Er trinkt mit einem langen Rüssel aus Blüten.
+Welches Tier sticht und saugt Blut?|die Mücke|der Schmetterling;der Marienkäfer;die Schnecke|Nur die Weibchen der Mücken stechen.
+Welcher Vogel fliegt nachts und ruft „Schuhu“?|die Eule|die Ente;der Hahn;die Taube|Ihre Flügel sind beim Fliegen ganz leise.
+Welches kleine Haustier quiekt und knabbert gern Heu?|das Meerschweinchen|der Goldfisch;der Löwe;die Schwalbe|Allein ist es unglücklich, es braucht Gesellschaft.
+Wie gehst du auf ein Kaninchen zu?|langsam und leise|laut klatschend;schnell und wild;mit viel Geschrei|So erschrickt das Tier nicht.
+Welcher Vogel ist schwarz und weiß und hat einen langen Schwanz?|die Elster|der Schwan;der Flamingo;der Spatz|Elstern sind sehr schlaue Vögel.
+Welches Tier hat einen langen Schwanz und schaukelt in Bäumen?|der Affe|der Bär;die Kuh;der Pinguin|Manche Affen nutzen den Schwanz wie eine fünfte Hand.
+Welches große Tier mag Honig und klettert auf Bäume?|der Bär|die Kuh;das Nashorn;der Elefant|Bären können auch gut schwimmen.
 # 2
 Wie viele Beine hat ein Insekt?|6|4;8;10|Bienen, Käfer und Ameisen haben alle sechs Beine.
 Wie viele Beine hat eine Spinne?|8|4;6;10|Mit acht Beinen ist sie kein Insekt.
@@ -90,6 +153,70 @@ Eine Spur im Schnee hat vorne drei dünne Zehen. Wer war da?|ein Vogel|ein Hund;
 Was tust du, wenn ein fremder Hund kommt?|ruhig stehen bleiben|laut schreien;schnell wegrennen;am Schwanz ziehen|Frag immer, bevor du einen Hund streichelst.
 Wie nennt man Tiere, die nur Pflanzen fressen?|Pflanzenfresser|Fleischfresser;Allesfresser;Raubtiere|Kühe, Rehe und Hasen gehören dazu.
 Wie nennt man Tiere, die nur Fleisch fressen?|Fleischfresser|Pflanzenfresser;Allesfresser;Wiederkäuer|Löwe, Luchs und Adler gehören dazu.
+Wie heißt das Kind von der Ziege?|Zicklein|Ferkel;Fohlen;Küken|Zicklein springen schon bald übermütig herum.
+Wie heißt das Kind vom Esel?|Eselfohlen|Eselkalb;Eselwelpe;Eselferkel|Es kann schon kurz nach der Geburt laufen.
+Wie nennt man das weibliche Schwein mit Ferkeln?|Sau|Stute;Kuh;Henne|Eine Sau erkennt ihre Ferkel am Geruch.
+Wie heißt das Männchen vom Rind?|Bulle|Eber;Ganter;Rüde|Ein Bulle kann sehr schwer werden.
+Wie heißt das Männchen vom Hund?|Rüde|Kater;Hengst;Ganter|Eine Hündin bekommt meist mehrere Welpen.
+Wie heißt das Männchen von der Katze?|Kater|Rüde;Hahn;Hengst|Kater streifen oft weit umher.
+Wie heißt das Männchen vom Pferd?|Hengst|Bulle;Ganter;Bock|Das Weibchen heißt Stute.
+Wie heißt das Männchen der Gans?|Ganter|Erpel;Rüde;Eber|Der Ganter verteidigt seine Familie mutig.
+Wie heißt das Männchen der Ente?|Erpel|Ganter;Hahn;Kater|Der Erpel der Stockente hat einen grünen Kopf.
+Wie viele Beine hat ein Regenwurm?|keine|zwei;vier;sehr viele|Er zieht sich zusammen und streckt sich wieder.
+Wie heißt eine Gruppe von Kühen?|Herde|Rudel;Schwarm;Meute|In der Herde fühlen sich Rinder sicher.
+Wie nennt man eine Gruppe von Bienen?|Volk|Rudel;Herde;Meute|In einem Bienenvolk gibt es nur eine Königin.
+Was legt die Schildkröte in den Sand?|Eier|Samen;Muscheln;Federn|Die Sonne wärmt den Sand und brütet sie aus.
+Wo legt der Frosch seine Eier ab?|im Wasser|in einem Nest;im Stall;im Baumloch|Die Eier sehen aus wie ein Klumpen Gelee.
+Was ist Froschlaich?|die Eier vom Frosch|das Futter vom Frosch;das Haus vom Frosch;der Ruf vom Frosch|Aus dem Laich schlüpfen Kaulquappen.
+Was hat eine Kaulquappe, das ein Frosch nicht hat?|einen Schwanz|Augen;ein Maul;eine Haut|Damit schwimmt sie durch den Teich.
+Welches Tier häutet sich und lässt die ganze Haut zurück?|die Schlange|das Schaf;der Fisch;das Huhn|Sie braucht eine neue Haut, weil sie wächst.
+Wer trägt sein Skelett außen als Panzer?|der Käfer|die Maus;der Frosch;der Vogel|So etwas nennt man Außenskelett.
+Welches Tier wohnt im Winter in einem Nest aus Laub?|der Igel|die Schwalbe;der Storch;der Kuckuck|Ein Laubhaufen im Garten hilft ihm sehr.
+Was passiert mit manchen Nüssen, die ein Eichhörnchen vergisst?|sie wachsen zu neuen Bäumen|sie verwandeln sich in Steine;sie werden zu Pilzen;sie fliegen weg|So hilft das Eichhörnchen dem Wald.
+Was tut der Zugvogel im Frühling?|er kommt zurück|er schläft lange;er bleibt für immer weg;er verliert alle Federn|Dann brütet er wieder bei uns.
+Welcher Vogel ist ein Zugvogel?|Schwalbe|Spatz;Elster;Specht|Im Herbst sammeln sich Schwalben auf Leitungen.
+Welcher Vogel kann rückwärts fliegen?|Kolibri|Adler;Strauß;Pinguin|Er flattert so schnell, dass es summt.
+Welcher Vogel aus Neuseeland kann nicht fliegen?|der Kiwi|der Spatz;die Ente;der Adler|Seine Nasenlöcher sitzen vorne an der Schnabelspitze.
+Welches Tier schläft im Meer manchmal Pfote in Pfote?|der Seeotter|der Hai;der Wal;die Qualle|So treiben die Tiere nicht voneinander weg.
+Wo sitzen die Ohren der Eule?|unter den Federn am Kopf|vorne auf dem Schnabel;außen an den Flügeln;unten an den Füßen|Was bei manchen Eulen wie Ohren aussieht, sind nur Federn.
+Welches Tier kann mit dem Rüssel trompeten?|der Elefant|der Ameisenbär;die Mücke;der Tapir|Damit ruft er auch seine Familie.
+Was sind die langen Zähne beim Elefanten?|Stoßzähne|Hörner;Geweihe;Krallen|Mit ihnen gräbt er auch nach Wasser.
+Was tut der Hirsch jedes Jahr mit seinem Geweih?|er wirft es ab|er versteckt es im Wald;er schleift es zu einem Horn;er legt es in den Teich|Danach wächst sofort ein neues.
+Welches Tier hat Hörner, die nicht abfallen?|der Steinbock|der Hirsch;der Elch;das Reh|Seine Hörner wachsen ein Leben lang.
+Welches Tier klettert gut in steilen Bergen?|der Steinbock|das Schwein;das Huhn;der Regenwurm|Seine Hufe halten sich an kleinen Vorsprüngen fest.
+Welches Nagetier pfeift in den Bergen, wenn Gefahr droht?|das Murmeltier|der Biber;das Meerschweinchen;die Ratte|Auf den Pfiff rennen alle in den Bau.
+Was macht das Murmeltier im Winter?|es hält Winterschlaf|es fliegt nach Süden;es baut einen Damm;es wechselt in den Teich|Es schläft viele Monate in seinem Bau.
+Welches Tier lebt in der Wüste und trinkt selten?|das Kamel|der Biber;der Frosch;der Fischotter|Wenn es trinkt, trinkt es sehr viel auf einmal.
+Welches Tier lebt am liebsten in Flüssen und spielt gern?|der Fischotter|das Kamel;der Strauß;die Giraffe|Sein dichtes Fell hält ihn warm.
+Was frisst der Ameisenbär?|Ameisen und Termiten|Gras und Blätter;Mäuse und Vögel;Obst und Nüsse|Dafür hat er eine sehr lange Zunge.
+Was frisst der Koala am liebsten?|Eukalyptusblätter|Bananen;Gras;Fische|Er schläft viele Stunden am Tag.
+Wo lebt der Koala in der Natur?|in Australien|in Afrika;in Europa;in Amerika|Er sitzt meist auf Eukalyptusbäumen.
+Wo leben wilde Löwen vor allem?|in Afrika|in Europa;in Australien;am Nordpol|Löwen leben in Gruppen.
+Wie nennt man eine Löwenfamilie?|Rudel|Schwarm;Herde;Volk|Meistens jagen die Weibchen.
+Welches Tier lebt im Meer und hat fünf Arme?|der Seestern|die Qualle;die Krabbe;der Hai|Verliert er einen Arm, kann er nachwachsen.
+Welches Tier hat keine Knochen?|die Qualle|die Forelle;der Frosch;die Ente|Eine Qualle besteht fast nur aus Wasser.
+Welches Tier gibt Tinte ab, wenn es Angst hat?|der Tintenfisch|der Delfin;die Schildkröte;der Seestern|In der dunklen Wolke kann er fliehen.
+Was bedeckt die Haut der meisten Fische?|Schuppen|Federn;Haare;Stacheln|Die Schuppen liegen wie Dachziegel übereinander.
+Wer atmet mit Lungen, obwohl er im Wasser lebt?|der Wal|der Hai;die Forelle;der Seestern|Durch das Blasloch holt er Luft.
+Welches Tier ist ein Säugetier?|der Delfin|der Hai;der Pinguin;die Eidechse|Die Kinder trinken Milch bei der Mutter.
+Wozu hat der Maulwurf breite Vorderpfoten?|zum Graben|zum Fliegen;zum Nüsseknacken;zum Klettern auf Bäume|Damit schiebt er die Erde zur Seite.
+Was macht der Regenwurm mit alten Blättern?|er zieht sie in die Erde|er baut ein Nest;er verkauft sie;er fliegt damit weg|So entsteht neuer, guter Boden.
+Was macht eine Weinbergschnecke, wenn es lange trocken ist?|sie verschließt ihr Haus|sie fliegt in den Süden;sie gräbt sich einen Teich;sie wirft ihr Haus weg|Der Deckel aus Schleim schützt sie, bis es wieder regnet.
+Was tust du, wenn du einen Igel im Herbst siehst?|ihn in Ruhe lassen|ihn mit ins Bett nehmen;ihm Milch geben;ihn in den Teich setzen|Wenn er krank wirkt, hole einen Erwachsenen.
+Womit verteidigt sich die Biene?|mit ihrem Stachel|mit ihren Ohren;mit ihrem Schwanz;mit ihrem Geweih|Nur die Weibchen haben einen Stachel.
+Woraus bauen Bienen ihre Waben?|aus Wachs|aus Lehm;aus Holz;aus Gras|Das Wachs kommt aus Drüsen an ihrem Bauch.
+Was legt die Bienenkönigin?|Eier|Waben;Honig;Blüten|Sie legt an einem Tag sehr viele.
+Wie heißen männliche Bienen?|Drohnen|Kater;Eber;Erpel|Drohnen haben keinen Stachel.
+Womit findet sich eine Fledermaus im Dunkeln vor allem zurecht?|mit den Ohren|mit den Füßen;mit den Flügeln;mit dem Schwanz|Sie ruft und hört auf das Echo.
+Welches Tier hat einen Schnabel, obwohl es kein Vogel ist?|die Schildkröte|das Krokodil;die Eidechse;der Frosch|Sie hat keine Zähne, sondern einen harten Hornschnabel.
+Welches Tier wechselt im Herbst zu dickerem Fell?|der Fuchs|der Frosch;die Schlange;der Fisch|Im Frühling verliert er die dicken Haare.
+Was macht eine Kuh mit dem Gras, das sie geschluckt hat?|sie kaut es noch einmal|sie versteckt es im Stall;sie legt es zurück auf die Wiese;sie macht ein Nest daraus|Das nennt man wiederkäuen.
+Aus wie vielen Teilen besteht der Magen einer Kuh?|aus vier|aus einem;aus zwei;aus zehn|Der größte Teil heißt Pansen.
+Wie trinkt ein Elefant?|er spritzt Wasser ins Maul|er leckt mit der Zunge im Teich;er trinkt durch die Füße;er schlürft mit dem Ohr|Vorher saugt er das Wasser in den Rüssel.
+Welcher Vogel sieht sehr gut und kreist hoch am Himmel?|der Adler|der Kiwi;der Strauß;das Huhn|Er sieht Beute aus großer Höhe.
+Wo baut der Adler sein Nest?|hoch oben|im Teich;unter der Erde;in einem Keller|Oft wählt er steile Felsen oder hohe Bäume.
+Wie groß ist ein Känguru, wenn es geboren wird?|so klein wie eine Bohne|so groß wie ein Fußball;so groß wie ein Schaf;so groß wie die Mutter|Es klettert dann ganz allein in den Beutel.
+Welches Tier hat einen Rüssel und trinkt Blütensaft?|der Schmetterling|der Marienkäfer;die Spinne;die Libelle|Sein Rüssel ist zusammengerollt, wenn er ruht.
 # 3
 Zu welcher Gruppe gehört der Wal?|Säugetiere|Fische;Vögel;Reptilien|Wale atmen Luft und säugen ihre Jungen.
 Welches Säugetier kann richtig fliegen?|Fledermaus|Eichhörnchen;Pinguin;Maulwurf|Sie findet ihren Weg mit Echos.
@@ -135,3 +262,65 @@ Welche Form hat der Kot vom Wombat?|Würfel|Kugel;Stern;Ring|Wombats leben in Au
 Was machen Kaninchen, Feldhasen aber nicht?|sie graben Gänge|sie fressen Gras;sie hoppeln weg;sie putzen ihr Fell|Feldhasen ruhen in einer flachen Mulde.
 Welches Tier ist ein Pflanzenfresser?|Biber|Igel;Fuchs;Dachs|Er frisst Rinde, Blätter und Gräser, aber keine Fische.
 Welches Tier ist ein Fleischfresser?|Luchs|Biber;Reh;Feldhase|Er jagt vor allem Rehe.
+Wie heißt ein junger Lurch mit Kiemen, der noch im Wasser lebt?|Larve|Puppe;Küken;Frischling|Erst später bekommt er Lungen und geht an Land.
+Welche Tiere gehören zu den Säugetieren?|Fledermäuse|Haie;Pinguine;Frösche|Säugetiere säugen ihre Jungen mit Milch.
+Welches Tier gehört zu den Vögeln?|Pinguin|Fledermaus;Schnabeltier;Flughörnchen|Alle Vögel haben Federn.
+Welches Tier ist ein Fisch?|Hai|Wal;Delfin;Robbe|Haie haben Kiemen und ein Skelett aus Knorpel.
+Welches Tier ist ein Weichtier?|Schnecke|Regenwurm;Krebs;Ameise|Auch Muscheln und Tintenfische gehören dazu.
+Welches Tier ist ein Krebstier?|Kellerassel|Spinne;Käfer;Regenwurm|Die Assel atmet mit kiemenähnlichen Organen.
+Wie nennt man Tiere ohne Wirbelsäule?|Wirbellose|Wirbeltiere;Säugetiere;Reptilien|Die meisten Tierarten haben keine Wirbelsäule.
+Wie nennt man Tiere, deren Körperwärme von außen kommt?|wechselwarm|gleichwarm;winterfest;nachtaktiv|Eidechsen wärmen sich darum gern in der Sonne.
+Welches Tier ist gleichwarm?|Amsel|Eidechse;Frosch;Forelle|Vögel halten ihre Körperwärme selbst gleich.
+Wie nennt man Tiere, die nachts wach sind?|nachtaktiv|tagaktiv;wechselwarm;wasserscheu|Dachse und Igel gehören dazu.
+Wie nennt man die Tiere, die andere Tiere jagen?|Raubtiere|Beutetiere;Nagetiere;Huftiere|Ihr Gebiss hat spitze Eckzähne.
+Wie nennt man Tiere, die von anderen gefressen werden?|Beutetiere|Raubtiere;Allesfresser;Haustiere|Viele von ihnen haben die Augen seitlich am Kopf.
+Wie heißt der Weg der Nahrung von der Pflanze zum Raubtier?|Nahrungskette|Winterschlaf;Metamorphose;Vogelzug|Am Anfang steht fast immer eine Pflanze.
+Womit nagen Nagetiere?|mit ihren Schneidezähnen|mit ihren Backenzähnen;mit den Krallen;mit dem Schwanz|Die Zähne wachsen ihr Leben lang nach.
+Welches Tier ist ein Nagetier?|Eichhörnchen|Maulwurf;Igel;Fledermaus|Auch Biber und Mäuse sind Nagetiere.
+Welches Tier ist ein Huftier?|Reh|Bär;Hund;Katze|Huftiere laufen auf harten Hufen.
+Wie nennt man Küken, die nach dem Schlüpfen lange im Nest bleiben?|Nesthocker|Nestflüchter;Zugvögel;Greifvögel|Sie kommen oft nackt und blind zur Welt.
+Welches Küken ist ein Nestflüchter?|Entenküken|Amselküken;Meisenküken;Schwalbenküken|Es kann gleich nach dem Schlüpfen laufen.
+Welcher Vogel ist ein Greifvogel?|Bussard|Specht;Amsel;Taube|Er packt seine Beute mit scharfen Krallen.
+Welcher Vogel brütet mitten im eisigen Winter der Antarktis?|Kaiserpinguin|Eisvogel;Schwalbe;Papagei|Das Männchen wärmt das Ei auf seinen Füßen.
+Was ist ein Gewölle?|Knäuel aus Fell und Knochen|ein Nest aus Wolle;eine Feder der Eule;ein Ei ohne Schale|Die Eule würgt das Unverdauliche wieder aus.
+Welches Tier baut eine Burg mit Eingang unter Wasser?|Biber|Fischotter;Frosch;Ente|So kommen Feinde schwer hinein.
+Wie heißt die Wohnung vom Dachs?|Bau|Horst;Kobel;Stock|Dachse bauen lange Gänge mit vielen Kammern.
+Wie heißt das Nest vom Eichhörnchen?|Kobel|Horst;Bau;Wabe|Es ist eine Kugel aus Zweigen und Moos.
+Wie heißt das große Nest der Greifvögel?|Horst|Kobel;Bau;Stock|Manche Paare nutzen ihn viele Jahre.
+Welches Tier nutzt Steine, um Muscheln zu öffnen?|Seeotter|Seepferdchen;Qualle;Walross|Er legt den Stein auf seinen Bauch.
+Welche Tiere angeln Termiten mit einem Stock?|Schimpansen|Zebras;Giraffen;Elche|Sie lernen das von ihrer Mutter.
+Welches Tier hat einen Schnabel mit großem Kehlsack?|Pelikan|Flamingo;Kolibri;Specht|Der Kehlsack hilft ihm beim Fischen.
+Wozu braucht der Specht seine lange Zunge?|um Insekten herauszuholen|um Nüsse zu knacken;um Wasser zu sprühen;um sich zu putzen|Die Zunge ist klebrig und hat kleine Haken.
+Womit filtert ein Blauwal kleine Krebse aus dem Wasser?|mit seinen Barten|mit seinen Kiemen;mit seiner Schwanzflosse;mit seinen spitzen Zähnen|Barten sind Hornplatten, die wie ein Kamm vom Oberkiefer hängen.
+In wie viele Räume ist das Herz eines Säugetiers geteilt?|vier|einen;zwei;acht|Das gilt auch für dich.
+Was brauchen Reptilien, um in Schwung zu kommen?|Wärme|viel Regen;Schnee;Dunkelheit|Deshalb sonnen sie sich auf Steinen.
+Welches Tier ist ein Reptil, das im Wasser leben kann?|Krokodil|Frosch;Molch;Hai|Krokodile legen ihre Eier an Land.
+Was ist der Molch?|ein Lurch|ein Fisch;ein Reptil;ein Insekt|Lurche haben eine feuchte Haut.
+Welches Tier ist ein Lurch?|Erdkröte|Blindschleiche;Zauneidechse;Ringelnatter|Im Frühling wandert sie zu ihrem Teich.
+Was ist die Blindschleiche wirklich?|eine Echse ohne Beine|eine Schlange mit Gift;ein langer Wurm;ein Fisch|Sie kann ihre Augen schließen, sie ist nicht blind.
+Wie heißt die Zeit, in der Fische Eier ablegen?|Laichzeit|Brunftzeit;Mauser;Winterruhe|In dieser Zeit darf man viele Fische nicht angeln.
+Welcher Fisch schwimmt zum Ablaichen weit den Fluss hinauf?|Lachs|Goldfisch;Seepferdchen;Flunder|Er kehrt dorthin zurück, wo er geschlüpft ist.
+Wie nennt man die Paarungszeit beim Hirsch?|Brunft|Mauser;Laichzeit;Balzflug|Dann röhren die Hirsche laut im Wald.
+Was macht ein Pfau mit seinen langen Federn?|er schlägt ein Rad|er fliegt damit zum Mond;er baut ein Nest;er legt sie ins Wasser|Damit will er einem Weibchen gefallen.
+Welches Tier hält Winterruhe und wacht ab und zu auf?|Eichhörnchen|Storch;Forelle;Schwalbe|Es holt dann seine Vorräte.
+Welches Tier hält richtigen Winterschlaf?|Siebenschläfer|Rothirsch;Feldhase;Wildschwein|Er schläft oft sieben Monate und länger.
+Was passiert im Körper beim Winterschlaf?|das Herz schlägt langsamer|das Herz schlägt schneller;die Temperatur steigt;der Hunger wird riesig|So spart das Tier viel Energie.
+Wozu nimmt ein Tier vor dem Winterschlaf zu?|um Vorrat im Körper zu haben|um schneller zu laufen;um besser zu sehen;um lauter zu rufen|Das Fett ist sein Vorrat für die langen Monate.
+Welche Tiere haben eine Schutzfarbe, die zum Laub passt?|Laubfrösche|Pfauen;Flamingos;Feuersalamander|Der Laubfrosch kann auch dunkler werden.
+Welche Tiere zeigen mit leuchtenden Farben, dass man sie nicht fressen soll?|Pfeilgiftfrösche|Schafe;Feldmäuse;Spatzen|Die Farbe warnt vor dem Gift in ihrer Haut.
+Wie nennt man es, wenn ein Tier wie ein anderes aussieht, um sich zu schützen?|Nachahmung|Mauser;Brunft;Fütterung|Fachleute sagen dazu Mimikry.
+Welches harmlose Tier sieht einer Wespe ähnlich?|Schwebfliege|Hornisse;Biene;Libelle|Sie hat keinen Stachel.
+Welche Tiere sind Hautflügler und bauen Waben?|Bienen|Käfer;Libellen;Heuschrecken|Sie haben vier durchsichtige Flügel.
+Wie viele Beine hat eine Zecke, wenn sie ausgewachsen ist?|8|4;6;10|Zecken sind Spinnentiere.
+Zu welcher Gruppe gehört die Zecke?|Spinnentiere|Insekten;Würmer;Krebstiere|Nach dem Spiel im Gras schaut man nach Zecken.
+Welches Tier kann unter Wasser mit der Haut atmen?|Frosch|Ente;Wal;Robbe|Seine feuchte Haut nimmt Sauerstoff auf.
+Welches Tier ist eine Robbe?|Seehund|Delfin;Seepferdchen;Fischotter|Robben ruhen gern an Land aus.
+Welches Tier hat große Stoßzähne und lebt am Eismeer?|Walross|Seehund;Pinguin;Eisfuchs|Es zieht sich damit aufs Eis.
+Welches Tier lebt in Australien?|Wombat|Koyote;Murmeltier;Elch|Sein Beutel öffnet sich nach hinten.
+Welches Tier lebt vor allem in Südamerika?|Lama|Känguru;Koala;Orang-Utan|Menschen halten es seit sehr langer Zeit.
+Wo leben Orang-Utans in der Natur?|in Asien|in Europa;in Südamerika;in Australien|Ihr Name bedeutet Waldmensch.
+Welches Tier lebt wild in Deutschland?|Wildschwein|Zebra;Känguru;Krokodil|Wildschweine wühlen mit der Schnauze nach Futter.
+Wie heißt ein Kind vom Wildschwein?|Frischling|Kitz;Fohlen;Lamm|Frischlinge haben Streifen im Fell.
+Was sind die Stacheln vom Stachelschwein?|umgewandelte Haare|lange Zähne;harte Federn;dünne Knochen|Sie fallen aus und wachsen wieder nach.
+Welches Organ lässt viele Fische im Wasser schweben?|Schwimmblase|Lunge;Magen;Herz|Sie ist mit Gas gefüllt.
+Wie nennt man Tiere, die wir wegen Milch, Eiern oder Wolle halten?|Nutztiere|Wildtiere;Raubtiere;Beutetiere|Kühe, Schafe und Hühner gehören dazu.

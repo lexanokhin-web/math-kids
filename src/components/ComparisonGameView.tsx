@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { rnd } from '../quiz/core';
+import { rnd, roundOf, type Memory } from '../quiz/core';
+import { FEW, memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -26,14 +27,17 @@ const newProblem = (level: number) => {
     }
     // By chance alone both sides would hardly ever be equal
     const right = Math.random() < 0.18 ? left : rnd(1, max);
-    return { left, right, leftLabel, rightLabel: String(right) };
+    return { key: `${leftLabel}|${right}`, left, right, leftLabel, rightLabel: String(right) };
 };
+const newRound = (level: number, memory: Memory) => roundOf(() => newProblem(level), 10, memory);
 
 const ComparisonGameView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().comparisonLevel);
-    const [problem, setProblem] = useState(() => newProblem(level));
+    const [memory] = useState(() => memoryOf(`comparison`, FEW));
+    const [problems, setProblems] = useState(() => newRound(level, memory));
     const [rounds, setRounds] = useState(1);
+    const problem = problems[rounds - 1];
     const [answer, setAnswer] = useState<'<' | '>' | '=' | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
@@ -44,7 +48,7 @@ const ComparisonGameView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setProblem(newProblem(l));
+        setProblems(newRound(l, memory));
         setRounds(1);
         setAnswer(null);
     };
@@ -56,9 +60,9 @@ const ComparisonGameView = () => {
     };
 
     const startNextRound = () => {
+        memory.add(problem.key);
         if (rounds < 10) {
             setRounds(rounds + 1);
-            setProblem(newProblem(level));
             setAnswer(null);
             return;
         }

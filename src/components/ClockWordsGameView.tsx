@@ -7,7 +7,9 @@ import { useLater } from '../utils/useLater';
 import { getSmartGermanTime, type GermanTimeInfo } from '../utils/germanTime';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
-import { dayTime, formatTime, readClockPrefs, saveColored, saveUse24 } from '../utils/clock';
+import { askTime, dayTime, formatTime, newShift, readClockPrefs, saveColored, saveUse24, shiftedHour } from '../utils/clock';
+import { roundOf, type Memory } from '../quiz/core';
+import { FEW, memoryOf } from '../quiz/memory';
 import { Hint } from '../i18n/Translation';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -29,6 +31,12 @@ interface ClockWordsProblem {
     targetDigital: string;
     germanTime: GermanTimeInfo;
     options: ClockWordsOption[];
+    /** Hours between the clock and the time that is asked for */
+    shift: number;
+    shown24: number;
+    shown12: number;
+    key: string;
+    twin: string;
 }
 
 const generateClockWordsProblem = (level: number, use24Hour: boolean): ClockWordsProblem => {
@@ -161,6 +169,10 @@ const generateClockWordsProblem = (level: number, use24Hour: boolean): ClockWord
         }
     }
 
+    // The easy levels have few times, so the child also goes on or back from the time on the clock
+    const shift = level === 3 ? 0 : newShift(), shown24 = shiftedHour(hour24, -shift, use24Hour), shownPhrase = getSmartGermanTime(shown24, minute).colloquialRule;
+    if (shift && !usedPhrases.has(shownPhrase)) distractorOptions[0] = { phrase: shownPhrase, isCorrect: false, digitalHint: formatTime(shown24, minute) };
+
     // Combine correct option and distractors, then shuffle
     const allOptions: ClockWordsOption[] = [
         {
@@ -182,9 +194,16 @@ const generateClockWordsProblem = (level: number, use24Hour: boolean): ClockWord
         minute,
         targetDigital,
         germanTime,
-        options: allOptions
+        options: allOptions,
+        shift,
+        shown24,
+        shown12: shown24 % 12 === 0 ? 12 : shown24 % 12,
+        key: `${targetDigital}${shift}`,
+        // In words 3 o'clock and 15 o'clock are the same
+        twin: correctPhrase
     };
 };
+const newRound = (level: number, use24Hour: boolean, memory: Memory) => roundOf(() => generateClockWordsProblem(level, use24Hour), 10, memory);
 
 const ClockWordsGameView = () => {
     const navigate = useNavigate();
@@ -193,13 +212,15 @@ const ClockWordsGameView = () => {
     const [picking, setPicking] = useState(false);
     const [prefs, setPrefs] = useState(readClockPrefs);
     const { use24, colored } = prefs;
-    const [problem, setProblem] = useState(() => generateClockWordsProblem(level, use24));
+    const [memory] = useState(() => memoryOf('clockWords', FEW));
+    const [problems, setProblems] = useState(() => newRound(level, use24, memory));
     const [round, setRound] = useState(1);
+    const problem = problems[round - 1];
     const [picked, setPicked] = useState<ClockWordsOption | null>(null);
     const [help, setHelp] = useState(false);
     const [reward, setReward] = useState<Reward | null>(null);
 
-    const load = (l: number, full: boolean) => { stop(); setPicked(null); setProblem(generateClockWordsProblem(l, full)); };
+    const load = (l: number, full: boolean) => { stop(); setPicked(null); setProblems(newRound(l, full, memory)); };
     const toggle24 = () => { saveUse24(!use24); setPrefs({ ...prefs, use24: !use24 }); load(level, !use24); };
     const toggleColors = () => { saveColored(!colored); setPrefs({ ...prefs, colored: !colored }); };
     const chooseLevel = (l: number) => { setLevel(l); setGameLevel('clockWords', l); setPicking(false); setRound(1); load(l, use24); };
@@ -214,15 +235,16 @@ const ClockWordsGameView = () => {
             return;
         }
         soundManager.playCorrect();
+        memory.add(problem.key);
         speak();
         // Only a finished round counts as a game
         if (round >= 10) {
             const won = rewardOf(trackGeneralGame('clockWords', 35));
             later(() => setReward(won), 1300);
-        } else later(() => { setRound(round + 1); load(level, use24); }, 1800);
+        } else later(() => { setRound(round + 1); setPicked(null); }, 1800);
     };
 
-    const day = dayTime(problem.hour24), solved = picked?.isCorrect === true;
+    const day = dayTime(problem.shown24), solved = picked?.isCorrect === true;
     return (
         <div className="play clock-play" data-subject="math" data-sky={day.key}>
             <GameHeader title="Uhrzeit in Worten" step={round} total={10} level={level} onLevel={() => setPicking(true)}>
@@ -235,9 +257,9 @@ const ClockWordsGameView = () => {
                 <Ask>
                     {solved
                         ? <p className="clock-says"><strong>{problem.germanTime.colloquialRule}</strong> {problem.germanTime.formal24} <button type="button" className="icon-btn" onClick={speak} aria-label="Nochmal auf Deutsch anhören"><Volume2 aria-hidden /></button></p>
-                        : <><h2 className="play-q">Wie spät ist es?</h2><p className="ask-says"><span aria-hidden>{day.icon}</span> {day.name}<Hint of={day.name} /></p></>}
+                        : <><h2 className="play-q">{askTime(problem.shift)}</h2>{problem.shift !== 0 && <Hint of={askTime(problem.shift)} />}<p className="ask-says"><span aria-hidden>{day.icon}</span> {day.name}<Hint of={day.name} /></p></>}
                 </Ask>
-                <Clock hour={problem.hour12} minute={problem.minute} time={day.key} colored={colored} minutes={level > 1} afternoon={use24} mark={problem.hour24} />
+                <Clock hour={problem.shown12} minute={problem.minute} time={day.key} colored={colored} minutes={level > 1} afternoon={use24} mark={problem.shown24} />
                 <div className="choices choices-words">
                     {problem.options.map((o, i) => <button key={`${o.phrase}-${i}`} type="button" className={`key choice ${picked === o ? (o.isCorrect ? 'is-right' : 'is-wrong') : ''}`} onClick={() => choose(o)}>{o.phrase}</button>)}
                 </div>

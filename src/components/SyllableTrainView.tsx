@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { expandedSyllableData } from '../utils/bigDataStore';
+import { SYLLABLES } from '../data/wordLevels';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { mixed, sample } from '../quiz/core';
+import { mixed, roundFrom, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -12,17 +13,17 @@ import Ask from './ui/Ask';
 import Emoji from './ui/Emoji';
 
 /** Two syllables, then two or three, then three and more. Some words are in the list twice. */
-const newRound = (level: number) => {
+const newRound = (level: number, memory: Memory) => {
     const [min, max] = level === 1 ? [2, 2] : level === 2 ? [2, 3] : [3, 9];
-    const fitting = expandedSyllableData.filter(({ syllables }) => syllables.length >= min && syllables.length <= max);
-    const words = [...new Map(fitting.map(item => [item.word, item])).values()];
-    return sample(words, 10).map(item => ({ ...item, parts: mixed(item.syllables) }));
+    const fitting = SYLLABLES.filter(({ syllables }) => syllables.length >= min && syllables.length <= max);
+    return roundFrom(fitting, item => item.word, 10, memory).map(item => ({ ...item, parts: mixed(item.syllables) }));
 };
 
 const SyllableTrainView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().syllableLevel);
-    const [items, setItems] = useState(() => newRound(level));
+    const [memory] = useState(() => memoryOf('syllable'));
+    const [items, setItems] = useState(() => newRound(level, memory));
     const [rounds, setRounds] = useState(1);
     /** Places of the tapped syllables, in the order of the word */
     const [picked, setPicked] = useState<number[]>([]);
@@ -37,7 +38,7 @@ const SyllableTrainView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setItems(newRound(l));
+        setItems(newRound(l, memory));
         setRounds(1);
         setPicked([]);
         setWrongPick(null);
@@ -50,6 +51,7 @@ const SyllableTrainView = () => {
     };
 
     const startNextRound = () => {
+        memory.add(currentWord.word);
         if (rounds < items.length) {
             setRounds(rounds + 1);
             setPicked([]);

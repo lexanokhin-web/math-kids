@@ -39,6 +39,72 @@ Womit hebt man auf der Baustelle schwere Balken?|mit dem Kran|mit dem Besen;mit 
 Was zieht der Zauberer aus dem Hut?|ein Kaninchen|ein Pferd;ein Auto;ein Klavier|Zaubern ist viel Übung. Dahinter steckt ein Trick.
 Was braucht ein Fensterputzer?|Wasser und Lappen|Mehl und Eier;Nadel und Faden;Hammer und Nägel|Manche putzen sogar ganz oben an Hochhäusern.
 Was macht eine Autorin?|sie schreibt Bücher|sie repariert Autos;sie backt Torten;sie fliegt Raketen|Für ein dickes Buch braucht sie oft über ein Jahr.
+Wer backt Brot und Brötchen?|der Bäcker|der Maler;der Pilot;der Förster|In der Backstube riecht es wunderbar.
+Wer kocht im Restaurant das Essen?|die Köchin|die Gärtnerin;die Pilotin;die Briefträgerin|In einer großen Küche arbeiten viele zusammen.
+Wer schneidet dir die Haare?|der Friseur|der Schreiner;der Fischer;der Busfahrer|Danach fühlt sich der Kopf ganz leicht an.
+Wer hilft dir, wenn ein Zahn wehtut?|die Zahnärztin|die Försterin;die Bäckerin;die Kapitänin|Zweimal im Jahr lohnt sich ein Besuch zum Nachschauen.
+Wer untersucht dich, wenn du krank bist?|der Arzt|der Maurer;der Pilot;der Gärtner|Manche Ärzte sind nur für Kinder da.
+Wer bringt dir in der Schule das Lesen bei?|die Lehrerin|die Bäuerin;die Busfahrerin;die Kellnerin|Mit Buchstaben öffnen sich ganz neue Welten.
+Wer regelt bei einer kaputten Ampel den Verkehr?|der Polizist|der Konditor;der Friseur;der Clown|Mit ausgestreckten Armen zeigt er, wer fahren darf.
+Wer streicht die Wände bunt an?|der Maler|der Bäcker;der Bademeister;der Kellner|Vorher klebt er die Ränder gut ab.
+Wer mauert die Wände eines neuen Hauses?|der Maurer|der Koch;die Erzieherin;der Zauberer|Stein auf Stein wächst die Mauer.
+Wer fliegt ein Flugzeug?|die Pilotin|die Kapitänin;die Lokführerin;die Taxifahrerin|Meistens sitzen zwei Personen im Cockpit.
+Wer fährt den Zug?|der Lokführer|der Busfahrer;der Kapitän;der Pilot|Er achtet genau auf die Signale neben den Gleisen.
+Wer fährt den großen Bus zur Schule?|die Busfahrerin|die Kapitänin;die Pilotin;die Försterin|Sie wartet, bis alle gut eingestiegen sind.
+Wer bestellt das Feld und kümmert sich um die Tiere im Stall?|der Bauer|der Kellner;der Friseur;der Lehrer|Man sagt auch Landwirt.
+Wer näht ein Kleid nach Maß?|die Schneiderin|die Fischerin;die Fotografin;die Müllerin|Sie näht mit Nadel, Faden und Nähmaschine.
+Wer fängt Fische im Meer?|der Fischer|der Imker;der Förster;der Gärtner|Oft fährt er schon in der Nacht hinaus.
+Wer macht schöne Bilder mit der Kamera?|der Fotograf|der Tischler;der Schornsteinfeger;der Schaffner|Beim Fotografieren sagen viele: Bitte lächeln!
+Wer hilft kranken Tieren?|die Tierärztin|die Floristin;die Optikerin;die Friseurin|Sie untersucht Hunde, Katzen und manchmal sogar Pferde.
+Womit misst der Arzt deine Temperatur?|mit dem Thermometer|mit dem Lineal;mit der Küchenwaage;mit der Sanduhr|Ab 38 Grad hat man Fieber.
+Was klebt der Arzt auf eine kleine Wunde?|ein Pflaster|einen Aufkleber;ein Etikett;eine Briefmarke|So bleibt der Schmutz draußen.
+Womit fegt die Straßenkehrerin den Gehweg?|mit dem Besen|mit dem Kamm;mit dem Löffel;mit der Zahnbürste|Eine Kehrmaschine hat riesige runde Bürsten.
+Womit gräbt der Gärtner ein Loch?|mit dem Spaten|mit der Gießkanne;mit dem Sieb;mit der Schere|Danach kommt vielleicht ein kleiner Baum hinein.
+Womit gibt die Gärtnerin den Blumen Wasser?|mit der Gießkanne|mit der Schubkarre;mit der Harke;mit der Säge|Manche Pflanzen mögen viel Wasser, andere nur wenig.
+Womit macht der Schreiner aus einem langen Brett zwei kurze?|mit der Säge|mit der Zange;mit der Bürste;mit dem Schraubenzieher|Sie hat viele kleine scharfe Zähne.
+Womit schlägt man einen Nagel in die Wand?|mit dem Hammer|mit dem Löffel;mit dem Pinsel;mit der Gießkanne|Ein Nagel hält Bilder gut fest.
+Welches Werkzeug hat vorn oft eine Spitze wie ein Kreuz?|Schraubendreher|Hammer;Säge;Zange|Man sagt auch Schraubenzieher.
+Womit näht die Schneiderin?|mit Nadel und Faden|mit Hammer und Nagel;mit Pinsel und Farbe;mit Spaten und Eimer|Ein Fingerhut schützt dabei die Fingerkuppe.
+Womit misst die Schneiderin den Bauch?|mit dem Maßband|mit der Sanduhr;mit dem Thermometer;mit dem Fernglas|Das weiche Band lässt sich um jede Form legen.
+Was hat die Feuerwehr, um Wasser zu spritzen?|einen Schlauch|ein Fischernetz;eine Angel;einen Besen|Das Wasser kommt mit sehr viel Druck heraus.
+Womit fährt die Feuerwehr zu einem Brand?|mit dem Löschfahrzeug|mit dem Müllauto;mit dem Traktor;mit der Straßenbahn|Mit Martinshorn und Blaulicht machen alle Platz.
+Welche Farbe hat ein Feuerwehrauto bei uns meistens?|rot|braun;rosa;schwarz|So erkennt man es schon von Weitem.
+Was trägt die Ärztin oft bei der Arbeit?|einen weißen Kittel|einen Taucheranzug;einen Umhang mit Sternen;eine Rüstung|Ein sauberer Kittel ist leicht zu waschen.
+Was setzt der Chirurg bei der Operation auf?|einen Mundschutz|eine Taucherbrille;eine Krone;einen Helm|So kommen keine Keime in die Wunde.
+Was zieht man an, um bei schmutziger Arbeit die Hände zu schützen?|Handschuhe|Socken;Ohrringe;Gürtel|Es gibt dicke für Dornen und dünne für das Labor.
+Wo arbeitet die Lehrerin?|in der Schule|im Hafen;auf der Baustelle;im Zoo|Nach dem Unterricht korrigiert sie oft noch Hefte.
+Wo arbeitet der Bäcker?|in der Backstube|auf dem Schiff;im Büro;im Stall|Nachts heizt er schon den großen Ofen an.
+Wo arbeitet eine Landwirtin?|auf dem Bauernhof|in der Stadtbücherei;in der Bank;in der Post|Dort gibt es oft Kühe, Schweine oder Hühner.
+Wo arbeitet ein Kellner?|im Restaurant|in der Werkstatt;im Wald;im Flugzeughangar|Er merkt sich viele Bestellungen.
+Wo arbeitet eine Verkäuferin?|im Laden|im Stall;im Wald;auf dem Kran|Sie berät Kundinnen und Kunden.
+Wo arbeitet der Kapitän?|auf dem Schiff|in der Bücherei;im Zug;in der Schule|Auf See ist er der Chef der ganzen Mannschaft.
+Wo arbeitet eine Mechanikerin?|in der Werkstatt|im Theater;auf der Wiese;im Aquarium|Dort riecht es oft nach Öl.
+Wohin bringst du das Rezept vom Arzt?|in die Apotheke|in die Bäckerei;in die Bücherei;in die Werkstatt|Dort erklärt man dir, wie du die Medizin richtig nimmst.
+Wer passt in der Nacht auf ein großes Gebäude auf?|der Wachmann|der Florist;der Kellner;der Friseur|Mit der Taschenlampe geht er seine Runden.
+Was verkauft der Fleischer?|Wurst und Fleisch|Blumen und Vasen;Schuhe und Socken;Bücher und Hefte|Man nennt ihn auch Metzger.
+Wer verkauft Medikamente?|die Apothekerin|die Buchhändlerin;die Kellnerin;die Floristin|Manche Arzneien gibt es nur mit einem Rezept.
+Wer verkauft auf dem Markt Äpfel und Möhren?|die Gemüsehändlerin|die Pilotin;die Zahnärztin;die Schornsteinfegerin|Manches davon wurde erst am selben Morgen geerntet.
+Wer sorgt dafür, dass das Büro und die Schule sauber sind?|die Reinigungskraft|die Kapitänin;die Klavierlehrerin;die Richterin|Wenn alle gegangen sind, beginnt oft ihre Arbeit.
+Wer räumt den Schnee von den Straßen?|der Winterdienst|der Blumenladen;der Frisiersalon;die Bücherei|Gegen Glätte streut er auch Salz oder Splitt.
+Wer schreibt die Geschichten in Büchern?|die Autorin|die Druckerin;die Buchbinderin;die Verkäuferin|Manche denken sich Abenteuer mit Drachen aus.
+Wer malt die Bilder in deinem Bilderbuch?|der Illustrator|der Dirigent;der Taucher;der Kassierer|Er zeichnet Figuren zu jeder Seite.
+Wer spielt am Klavier oder auf der Geige vor?|die Musikerin|die Maurerin;die Fischerin;die Imkerin|Vor dem Konzert übt sie viele Stunden.
+Wer hat eine rote Nase und bringt alle zum Lachen?|der Clown|der Richter;der Schaffner;der Müller|Seine Schuhe sind oft viel zu groß.
+Wer turnt im Zirkus hoch oben am Seil?|die Artistin|die Optikerin;die Sekretärin;die Briefträgerin|Unter ihr ist oft ein Netz gespannt.
+Wer dreht sich und springt auf der Bühne zu Musik?|die Tänzerin|die Kassiererin;die Imkerin;die Briefträgerin|Sie trainiert täglich ihre Muskeln.
+Wer misst in der Klinik Fieber und bringt die Medizin?|der Krankenpfleger|der Bademeister;der Förster;der Schaffner|Auch viele Frauen arbeiten in diesem Beruf.
+Wer fährt auf Schienen mitten durch die Stadt?|die Straßenbahnfahrerin|die Hubschrauberpilotin;die Kapitänin;die Taxifahrerin|Sie klingelt, wenn jemand im Weg steht.
+Was trägt der Briefträger auf dem Rücken oder im Wagen?|die Post|die Milch;die Kohlen;die Ziegel|Jeden Tag füllt er viele Briefkästen.
+Was bekommt ein Brief, damit die Post ihn bringt?|eine Briefmarke|eine Eintrittskarte;ein Pflaster;ein Preisschild|Manche Menschen sammeln die kleinen Bildchen.
+Was braucht die Polizei, um schnell voranzukommen?|ein Auto mit Blaulicht|einen Kinderwagen;ein Ruderboot;einen Heißluftballon|Mit dem Funkgerät sprechen die Polizisten miteinander.
+Wer macht aus heißem Asphalt neue Wege für Autos?|der Straßenbauer|der Klavierlehrer;der Optiker;der Konditor|Eine schwere Walze drückt den Asphalt glatt.
+Womit gräbt man auf der Baustelle ein tiefes Loch?|mit dem Bagger|mit der Walze;mit dem Kran;mit dem Besen|In seine Schaufel passt sehr viel Erde.
+Was schleppt der Müllwerker zum Müllauto?|die Tonnen|die Briefe;die Kisten mit Torten;die Blumentöpfe|Sortierter Müll kann wiederverwertet werden.
+Womit fährt der Landwirt über das Feld?|mit dem Traktor|mit dem Segelboot;mit dem Zug;mit dem Skateboard|Der Traktor kann schwere Geräte ziehen.
+Wer bringt Autos und Menschen auf einem flachen Schiff über den Fluss?|der Fährmann|der Lokführer;der Pilot;der Taxifahrer|Er kennt das Wasser und die Strömung genau.
+Wer erzählt im Fernsehen, was heute auf der Welt passiert ist?|die Nachrichtensprecherin|die Friedhofsgärtnerin;die Kranführerin;die Hebamme|Sie liest ruhig und deutlich.
+Wer zeigt dir an einem großen Gebiss, wie man richtig putzt?|die Zahnarzthelferin|die Kellnerin;die Reiseführerin;die Lokführerin|Sie reicht dem Zahnarzt auch die Geräte.
+Was sagt man oft zu einer Köchin, wenn es geschmeckt hat?|Das war sehr lecker|Das war sehr laut;Gute Reise;Frohe Ostern|Ein Lob freut jeden bei der Arbeit.
 # 2
 Womit hört die Ärztin dein Herz ab?|mit dem Stethoskop|mit dem Mikroskop;mit dem Teleskop;mit dem Kaleidoskop|Damit hört sie auch, wie du atmest.
 Wer hält Bienen und erntet ihren Honig?|die Imkerin|der Förster;die Müllerin;der Jäger|Ein Schleier schützt ihr Gesicht vor Stichen.
@@ -80,6 +146,71 @@ Wobei hilft ein Altenpfleger alten Menschen?|beim Waschen und Anziehen|beim Tauc
 Was macht ein Detektiv?|er sucht nach Spuren|er pflanzt Bäume;er steuert Züge;er backt Brezeln|Er muss gut beobachten und viel Geduld haben.
 Wer leitet eine Stadt?|die Bürgermeisterin|die Hausmeisterin;die Bademeisterin;die Weltmeisterin|Ihr Büro ist im Rathaus.
 Womit macht der Tischler ein Brett glatt?|mit dem Hobel|mit dem Bügeleisen;mit dem Kamm;mit dem Hammer|Dabei fallen dünne, gerollte Späne herunter.
+Wie nennt man eine Frau, die Dachstühle aus Holzbalken baut?|die Zimmerin|die Malerin;die Glaserin;die Fliesenlegerin|Zimmerleute tragen oft eine schwarze Weste und einen Hut.
+Wer klebt im Bad glatte Kacheln an die Wand?|der Fliesenleger|der Tapezierer;der Dachdecker;der Schreiner|Dazwischen bleiben schmale Fugen.
+Wer klebt Bahnen aus Papier an die Wand?|der Tapezierer|der Glaser;der Maurer;der Heizungsbauer|Die Bahnen werden mit Kleister bestrichen.
+Wer setzt kaputte Fensterscheiben neu ein?|die Glaserin|die Malerin;die Elektrikerin;die Zimmerin|Zum Tragen großer Scheiben nimmt sie Saugheber.
+Wen rufst du, wenn es im Winter in der ganzen Wohnung kalt bleibt?|den Heizungsbauer|den Fliesenleger;den Optiker;den Gärtner|Im Winter ist sein Telefon besonders oft besetzt.
+Wer kehrt den Ruß aus dem Kamin?|die Schornsteinfegerin|die Straßenkehrerin;die Zimmerin;die Fensterputzerin|Sie prüft auch, ob Öfen und Heizungen sicher sind.
+Wer führt Besucher durch ein Schloss und erzählt davon?|der Gästeführer|der Hausmeister;der Kellner;der Archivar|Bei manchen Führungen bekommt man Filzpantoffeln.
+Wer begleitet eine Gruppe im Urlaub und kümmert sich um alles?|die Reiseleiterin|die Lokführerin;die Fluglotsin;die Bibliothekarin|Sie weiß, wann der Bus abfährt.
+Wer bedient im Hotel am Empfang?|der Rezeptionist|der Zimmermann;der Fensterputzer;der Kapitän|Er gibt den Gästen ihre Schlüssel oder Karten.
+Wer trägt den Gästen die Koffer aufs Zimmer?|der Page|der Koch;der Gärtner;der Bademeister|In manchen Hotels trägt er eine Uniform mit goldenen Knöpfen.
+Wer züchtet in großen Gewächshäusern Pflanzen?|der Gärtner|der Förster;der Tierpfleger;der Müller|Auch im Winter ist es dort angenehm warm.
+Wer pflegt die Bäume im Wald und plant, welche gefällt werden?|die Försterin|die Gärtnerin;die Imkerin;die Winzerin|Ein gesunder Wald hat junge und alte Bäume.
+Wer baut Weintrauben an?|der Winzer|der Imker;der Förster;der Fischer|Im Herbst helfen viele bei der Weinlese.
+Wer zieht mit einer großen Herde über die Wiesen?|der Schäfer|der Jäger;der Förster;der Kutscher|Am Abend zählt er, ob alle Tiere da sind.
+Wer füttert und reitet die Tiere auf einem Reiterhof?|die Pferdewirtin|die Tierärztin;die Hufschmiedin;die Sattlerin|Sie mistet auch die Boxen aus.
+Wer passt Pferden neue Eisen an?|der Hufschmied|der Uhrmacher;der Sattler;der Tierpfleger|Dem Pferd tut das nicht weh, so wie dir das Nägelschneiden.
+Wer näht aus dickem Leder Sachen für Pferd und Reiter?|die Sattlerin|die Schneiderin;die Weberin;die Hutmacherin|Dafür braucht sie besonders kräftige Nadeln.
+Was flicht ein Handwerker aus Weidenruten?|Körbe|Teller;Fenster;Schlüssel|Die Ruten werden vorher eingeweicht, damit sie biegsam sind.
+Wer macht Hüte nach Maß?|die Modistin|die Friseurin;die Weberin;die Sattlerin|Man nennt sie auch Hutmacherin.
+Wer baut ein Instrument mit tausenden Pfeifen?|der Orgelbauer|der Geigenbauer;der Klavierbauer;der Trommelbauer|An einem großen Instrument arbeitet man manchmal Jahre.
+Wer reinigt und pflegt als Beruf die Haut im Gesicht?|die Kosmetikerin|die Friseurin;die Hebamme;die Optikerin|Sie weiß, welche Creme zu wem passt.
+Wer hilft dir, wenn du die Schrift an der Tafel verschwommen siehst?|die Augenärztin|die Zahnärztin;die Hebamme;die Tierärztin|Sie misst, ob du eine Brille brauchst.
+Wer nimmt den Notruf an und schickt Hilfe los?|die Disponentin|die Dirigentin;die Dekorateurin;die Diplomatin|In Europa erreicht man sie mit der Nummer 112.
+Wer macht in der Klinik Bilder von deinen Knochen?|die Röntgenassistentin|die Konditorin;die Försterin;die Bibliothekarin|Die Strahlen dafür kann man nicht sehen und nicht spüren.
+Wer untersucht mit dem Mikroskop Blut und andere Proben?|der Laborant|der Portier;der Müller;der Drucker|Bei der Arbeit trägt er Handschuhe und Kittel.
+Wer stellt mit großen Maschinen aus Papier und Farbe Zeitungen her?|der Drucker|der Kutscher;der Imker;der Pilot|Die Maschinen schaffen viele tausend Seiten in kurzer Zeit.
+Wer gestaltet Plakate und Buchumschläge?|die Grafikerin|die Fluglotsin;die Richterin;die Imkerin|Farben und Schriften wählt sie mit Bedacht.
+Wer gestaltet Seiten für das Internet?|der Webdesigner|der Weber;der Uhrmacher;der Sattler|Auf einer guten Seite findet man sich leicht zurecht.
+Wer filmt im Fernsehstudio die Gäste?|der Kameramann|der Beleuchter;der Autor;der Zuschauer|Er sorgt dafür, dass alles scharf im Bild ist.
+Wer schneidet die Filmszenen zu einem Film zusammen?|die Cutterin|die Kostümbildnerin;die Kamerafrau;die Souffleuse|Aus vielen Stunden Material wird ein kurzer Film.
+Wer sagt den Schauspielern, wie sie spielen sollen?|die Regisseurin|die Maskenbildnerin;die Kostümschneiderin;die Kartenverkäuferin|Bei den Proben erklärt sie jede Szene.
+Wer schminkt die Schauspieler vor dem Auftritt?|der Maskenbildner|der Tontechniker;der Beleuchter;der Dirigent|Er kann jemanden mit ein paar Strichen alt aussehen lassen.
+Wer stellt die Scheinwerfer auf der Bühne ein?|der Beleuchter|der Bühnenmaler;der Tontechniker;der Platzanweiser|Mit Licht zaubert er Tag oder Nacht.
+Wer malt für das Theater den Wald oder die Stadt im Hintergrund?|die Bühnenmalerin|die Maskenbildnerin;die Souffleuse;die Platzanweiserin|Die Leinwand ist oft viele Meter breit.
+Wer zeigt dir an der Musikschule, wie man den Bogen hält?|die Geigenlehrerin|die Geigenbauerin;die Dirigentin;die Sängerin|Mit Geduld übt sie Ton für Ton mit dir.
+Wer übt mit einer Kinderfußballmannschaft?|der Trainer|der Schiedsrichter;der Platzwart;der Zuschauer|Vor dem Spiel sagt er, wer auf welchem Platz spielt.
+Wer pfeift beim Fußball nach einem Foul?|die Schiedsrichterin|die Trainerin;die Torhüterin;die Stadionsprecherin|Sie läuft in einem Spiel oft mehrere Kilometer.
+Wer mäht und bewässert den Rasen im Stadion?|der Platzwart|der Stadionsprecher;der Torwart;der Kassierer|Vor dem Spiel zieht er auch die weißen Linien nach.
+Wer hilft dir, wenn du Geld aufs Sparbuch bringen willst?|die Bankkauffrau|die Floristin;die Apothekerin;die Erzieherin|Sie erklärt, wie ein Konto funktioniert.
+Wer schreibt im Büro Briefe und plant die Termine?|der Sekretär|der Kranführer;der Koch;der Tänzer|Er weiß immer, wann die nächste Besprechung ist.
+Wie nennt man jemanden, der Kisten mit dem Gabelstapler bewegt?|der Lagerist|der Winzer;der Imker;der Sattler|Im Lager stapelt er Waren bis fast an die Decke.
+Wer fährt mit dem Lkw Ware zum Supermarkt?|der Berufskraftfahrer|der Straßenbahnfahrer;der Lokführer;der Fährmann|Zwischendurch muss er Pausen machen, damit er wach bleibt.
+Wer füllte früher meistens das Benzin in die Autos?|der Tankwart|der Bahnwärter;der Apotheker;der Schornsteinfeger|Heute tanken die meisten Leute selbst.
+Wer repariert Fahrräder?|die Zweiradmechanikerin|die Schreinerin;die Uhrmacherin;die Schornsteinfegerin|Sie wechselt Schläuche und stellt die Bremsen ein.
+Wer repariert die Waschmaschine zu Hause?|der Servicetechniker|der Konditor;der Fitnesstrainer;der Gärtner|Oft erkennt er den Fehler schon am Geräusch.
+Wer kommt, wenn der Lift zwischen zwei Stockwerken stecken bleibt?|der Aufzugmonteur|der Fliesenleger;der Glaser;der Maler|Im Lift gibt es dafür einen Knopf mit einer Glocke.
+Wer baut Roboter in der Fabrik und programmiert sie?|die Mechatronikerin|die Modistin;die Schmuckverkäuferin;die Winzerin|Das Wort verbindet Mechanik und Elektronik.
+Wer macht den Teig für Brezeln und schlingt sie?|der Bäcker|der Metzger;der Kellner;der Töpfer|Vor dem Backen taucht er sie in Lauge.
+Womit prüft die Bauarbeiterin, ob eine Wand gerade ist?|mit der Wasserwaage|mit der Küchenwaage;mit dem Kompass;mit der Sanduhr|Eine kleine Luftblase zeigt, ob es stimmt.
+Womit misst man auf der Baustelle eine lange Strecke?|mit dem Maßband|mit dem Senkblei;mit dem Kran;mit dem Kompressor|Manche messen auch mit einem Laser.
+Womit verteilt der Fliesenleger den Kleber?|mit einer Zahnkelle|mit einem Kuchenheber;mit einem Kamm;mit einem Pinsel|Die Zacken ziehen gleichmäßige Rillen.
+Worauf schreibt die Ärztin, welche Medizin du brauchst?|auf ein Rezept|auf eine Speisekarte;auf eine Eintrittskarte;auf einen Fahrplan|Mit dem Zettel geht man in die Apotheke.
+Welche Farbe hat die Jacke, die viele Köche tragen?|weiß|braun;rosa;lila|Sie hat oft zwei Knopfreihen. So kann man einen Fleck verdecken.
+Was trägt eine Imkerin vor dem Gesicht?|einen Schleier|eine Taucherbrille;einen Helm aus Eisen;eine Karnevalsmaske|Durch das feine Netz kann sie gut sehen.
+Was trägt der Schweißer vor dem Gesicht?|eine dunkle Maske|eine Sonnenkappe;einen Schal aus Wolle;eine Badekappe|Das helle Licht beim Schweißen kann die Augen verletzen.
+Was trägt eine Waldarbeiterin beim Sägen mit der Motorsäge?|eine Schnittschutzhose|eine Schlafanzughose;eine Badehose;eine Lederhose mit Trägern|Im Stoff sind zähe Fäden, die die Säge stoppen.
+Wie nennt man einen Platz, an dem junge Leute einen Beruf lernen?|Lehrstelle|Urlaubsplatz;Stammtisch;Spielecke|Dort lernen sie ihren Beruf Schritt für Schritt.
+Wie heißt das Geld, das man jeden Monat für seine Arbeit bekommt?|Gehalt|Eintritt;Trinkgeld;Pfand|Davon bezahlt man Essen und Miete.
+Was ist eine Bewerbung?|ein Brief, mit dem man Arbeit sucht|ein Brief an den Weihnachtsmann;eine Werbung für neues Spielzeug;ein Zettel für den Einkauf|Darin erzählt man, was man kann.
+Was macht ein Kellner, wenn die Gäste gehen wollen?|er bringt die Rechnung|er repariert das Dach;er mäht den Rasen;er ölt die Kette|Manche Gäste geben ihm Trinkgeld.
+Wer hilft Kindern, wenn sie in der Schule Sorgen haben?|die Schulsozialarbeiterin|die Schulköchin;die Hausmeisterin;die Schulbusfahrerin|Mit ihr kann man in Ruhe reden.
+Wer schneidet in der Kita das Gemüse und teilt das Essen aus?|die Küchenhilfe|die Rektorin;die Logopädin;die Sekretärin|Danach räumt sie das Geschirr in die Spülmaschine.
+Wer ist der Chef einer Schule?|der Rektor|der Hausmeister;der Elternsprecher;der Schulbusfahrer|Man nennt ihn auch Schulleiter.
+Wer gießt den festen Boden, auf dem ein Haus steht?|der Betonbauer|der Glaser;der Buchbinder;der Optiker|Dieser Boden heißt Fundament und muss erst hart werden.
+Wer leimt und näht die Seiten eines Buches zusammen?|die Buchbinderin|die Autorin;die Bibliothekarin;die Buchhändlerin|Am Ende bekommt das Buch einen festen Deckel.
 # 3
 Wer gräbt nach Scherben und Mauern aus alten Zeiten?|die Archäologin|der Meteorologe;die Astronomin;der Chemiker|Oft arbeitet sie mit Pinsel und kleiner Kelle.
 Was muss ein Tierfilmer im Wald am besten können?|warten|singen;rennen;rechnen|Für wenige Minuten Film sitzt er manchmal wochenlang im Versteck.
@@ -121,3 +252,68 @@ Wer verteidigt jemanden vor Gericht?|der Anwalt|der Richter;der Zeuge;der Zuscha
 Was misst eine Vermesserin?|Grundstücke und Straßen|Fieber und Blutdruck;Regen und Wind;Mehl und Zucker|Ihr Messgerät steht draußen auf drei Beinen.
 In welcher Sprache funken Piloten meistens auf der ganzen Welt?|Englisch|Latein;Spanisch;Chinesisch|So versteht man sich über alle Grenzen hinweg.
 Was macht ein Choreograf?|er denkt sich Tänze aus|er leitet einen Chor;er malt Bühnenbilder;er stimmt Geigen|Dann übt er mit den Tänzern jeden Schritt.
+Was erforscht eine Astronomin?|Sterne und Planeten|Steine und Höhlen;Pflanzen und Pilze;Fische und Wale|Große Teleskope stehen oft auf hohen Bergen.
+Was tut ein Astronaut auf der Raumstation?|er forscht und repariert|er zählt die Wolken;er züchtet Wale;er baut Straßen auf dem Mond|Auf der Raumstation schwebt alles, auch das Werkzeug.
+Was machen Forscher, bevor ein neues Medikament verkauft wird?|sie prüfen es lange|sie färben es bunt;sie frieren es ein;sie verschenken es|Das dauert oft mehrere Jahre.
+Womit arbeitet ein Chemiker?|mit Säuren und Salzen|mit Liedern und Tänzen;mit Sternen und Monden;mit Nadeln und Wolle|Im Labor trägt er Schutzbrille und Kittel.
+Was untersucht eine Physikerin?|wie Kräfte und Energie wirken|wie man Kuchen verziert;welche Kleider modern sind;wann Briefe ankommen|Von ihren Ideen stammt vieles, was wir heute täglich nutzen.
+Was macht ein Informatiker?|er schreibt Programme|er spinnt Wolle zu Garn;er züchtet Bienen;er streicht große Schiffe|Fehler in Programmen nennt man oft Bugs.
+Woraus gießt man meistens Kirchenglocken?|aus Bronze|aus Holz;aus Glas;aus Porzellan|Die Form dafür wird sorgfältig aus Lehm gebaut.
+Wer plant Parks und Grünflächen?|der Landschaftsarchitekt|der Fahrkartenverkäufer;der Zimmermann;der Gerichtsdiener|Er überlegt auch, wo Regenwasser versickern kann.
+Wer plant, wie Städte und Stadtteile wachsen sollen?|die Stadtplanerin|die Stadtführerin;die Gärtnerin;die Briefträgerin|Sie denkt an Wohnungen, Wege, Schulen und Parks.
+Wer prüft, ob es in Restaurantküchen sauber genug ist?|die Lebensmittelkontrolleurin|die Verkehrspolizistin;die Reiseleiterin;die Archivarin|Sie schaut in Kühlräume und nimmt manchmal Proben mit.
+Wer schaut bei der Hauptuntersuchung nach, ob ein Auto sicher ist?|der Prüfingenieur|der Tankwart;der Schaffner;der Fahrlehrer|Er testet zum Beispiel die Bremsen und das Licht.
+Wer bringt Menschen das Autofahren bei?|der Fahrlehrer|der Lokführer;der Kapitän;der Pilot|In seinem Auto gibt es auch auf dem Beifahrersitz Pedale.
+Wer ordnet und bewahrt die alten Urkunden einer Stadt?|die Archivarin|die Archäologin;die Autorin;die Buchbinderin|Alte Papiere lagert sie kühl und trocken.
+Wer versteigert Gegenstände?|der Auktionator|der Notar;der Kioskverkäufer;der Pfandleiher|Er nennt Preise, bis niemand mehr höher bietet.
+Wer beglaubigt wichtige Verträge, zum Beispiel beim Hauskauf?|der Notar|der Schöffe;der Gerichtsdiener;der Bürgermeister|Er liest den Vertrag vor und erklärt ihn.
+Wer hilft, Streit ohne Gericht zu schlichten?|die Mediatorin|die Moderatorin;die Meteorologin;die Masseurin|Sie hört beiden Seiten zu und sucht mit ihnen eine Lösung.
+Wer leitet eine Fernsehsendung und stellt Gäste vor?|der Moderator|der Kameramann;der Regisseur;der Cutter|Er führt durch das Programm.
+Wer überträgt Bücher in eine andere Sprache?|die Übersetzerin|die Lektorin;die Buchhändlerin;die Verlegerin|Ein dicker Roman kann viele Monate Arbeit sein.
+Wer prüft Texte vor dem Druck auf Fehler?|die Lektorin|die Illustratorin;die Druckerin;die Kassiererin|Sie achtet auf Rechtschreibung und auf verständliche Sätze.
+Wer denkt sich die Szenen und Gespräche für einen Film aus?|der Drehbuchautor|der Kameramann;der Komponist;der Bühnenbildner|Danach lernen die Schauspieler ihren Text.
+Wer entwirft neue Kleider für die nächste Saison?|die Modedesignerin|die Schaufensterdekorateurin;die Näherin in der Fabrik;die Modelagentin|Zuerst zeichnet sie Skizzen, dann werden Muster genäht.
+Wer entwirft Möbel, Geräte oder Verpackungen?|der Produktdesigner|der Möbelverkäufer;der Lagerist;der Paketbote|Er denkt daran, wie sich Dinge gut anfassen und benutzen lassen.
+Was macht eine Kunstpädagogin?|sie zeigt Kindern und Erwachsenen Kunst|sie verkauft Farben im Laden;sie bewacht das Museum nachts;sie malt Wände in Häusern|Auch Museen bieten oft Führungen zum Mitmachen an.
+Was tut ein Bildhauer?|er formt Figuren aus Stein oder Holz|er hackt Holz für den warmen Ofen;er fotografiert alte Gebäude;er druckt Plakate|Mit Hammer und Meißel arbeitet er oft wochenlang an einer Figur.
+Was macht ein Steinmetz?|er bearbeitet Steine für Bauwerke|er bricht Kohle im Bergwerk;er fertigt Glasflaschen;er legt Stromkabel|An alten Kirchen reparieren Steinmetze verwitterte Figuren.
+Was macht eine Bergarbeiterin?|sie holt Rohstoffe aus der Erde|sie führt Touristen auf Gipfel;sie misst die Höhe der Berge;sie baut Skilifte|Die Gänge unter der Erde heißen Stollen.
+Wer arbeitet in der Kläranlage?|die Abwasserfachkraft|die Brunnenbauerin;die Meteorologin;die Imkerin|Dort reinigen auch winzige Bakterien das Wasser.
+Wer stellt im Stellwerk Weichen und Signale für die Züge?|die Fahrdienstleiterin|die Schaffnerin;die Lokführerin;die Kioskverkäuferin|Viele Weichen bewegt sie heute mit dem Computer.
+Wie heißt ein Garten, in dem Pflanzen aus aller Welt erforscht werden?|botanischer Garten|Schrebergarten;Obstgarten;Kindergarten|Oft stehen dort Schilder mit lateinischen Namen.
+Wer leitet ein Museum?|die Direktorin|die Aufseherin;die Kassiererin;die Garderobiere|Sie entscheidet mit, welche Ausstellungen gezeigt werden.
+Wer gibt einem kranken Elefanten eine Spritze?|der Zootierarzt|der Zoodirektor;der Kassierer;der Gärtner|Er kennt sich mit winzigen und riesigen Tieren aus.
+Wer forscht über Wale, Algen und Korallen?|die Meeresbiologin|die Kapitänin;die Fischhändlerin;die Rettungsschwimmerin|Auf Forschungsschiffen ist sie oft wochenlang unterwegs.
+Wer untersucht einen Berg, aus dem Lava fließt?|der Vulkanologe|der Heizungsbauer;der Gletscherforscher;der Förster|Messgeräte verraten ihm, wenn sich im Berg etwas regt.
+Wer untersucht Erdbeben?|die Seismologin|die Astronomin;die Botanikerin;die Zoologin|Ihre Messgeräte heißen Seismografen.
+Was erforscht ein Botaniker?|Pflanzen|Vögel;Sterne;Steine|Von vielen Pflanzen gibt es gepresste Blätter in Sammlungen.
+Wer erforscht, wie sich Wörter und Sätze mit der Zeit verändern?|die Sprachwissenschaftlerin|die Logopädin;die Biologin;die Nachrichtensprecherin|Auf der Erde gibt es mehrere tausend Sprachen.
+Wer erforscht die Vergangenheit anhand alter Schriften?|der Historiker|der Geologe;der Meteorologe;der Informatiker|Briefe, Urkunden und Karten verraten ihm viel.
+Was macht eine Psychologin?|sie hilft bei Sorgen und Gefühlen|sie röntgt Knochen;sie repariert Zähne;sie verkauft Medizin und Cremes|Sie hört zu und behält das Gesagte für sich.
+Was lernt man in einer Lehre zum Goldschmied zuerst?|feilen, sägen und löten|kochen und backen;mauern und streichen;melken und säen|Die Ausbildung dauert meist mehr als drei Jahre.
+Was baut ein Handwerker, um den höchsten Titel im Beruf zu bekommen?|das Meisterstück|das Gesellenstück;das Frühstück;das Fundstück|Daran zeigt man, was man wirklich kann.
+Wie heißt der Vertrag, den Lehrling und Betrieb unterschreiben?|Ausbildungsvertrag|Mietvertrag;Kaufvertrag;Friedensvertrag|Darin steht zum Beispiel, wie lange die Ausbildung dauert.
+Was bekommt man, wenn man die Lehre im Handwerk bestanden hat?|den Gesellenbrief|den Meisterbrief;den Führerschein;den Taufschein|Danach darf man sich Geselle oder Gesellin nennen.
+Wer unterrichtet Studierende an der Universität?|die Professorin|die Tagesmutter;die Grundschullehrerin;die Hausmeisterin|Viele forschen neben dem Unterricht.
+Was ist ein Praktikum?|eine Zeit zum Ausprobieren eines Berufs|eine Prüfung für den Führerschein;ein Fest nach der Arbeit;ein Urlaub in den Bergen|Viele Schüler schnuppern so in mehrere Berufe.
+Was bedeutet „Gleitzeit“ bei der Arbeit?|den Arbeitsbeginn selbst wählen|auf dem Eis arbeiten;gar nicht arbeiten;immer nur in der Nacht arbeiten|Meist gibt es eine Kernzeit, in der alle da sein sollen.
+Was bedeutet Schichtarbeit?|man wechselt sich zeitlich ab|man arbeitet nur im Keller;man trägt viele Kleider übereinander;man arbeitet ohne Pause|So läuft ein Krankenhaus Tag und Nacht.
+Was bedeutet „Teilzeit“?|man arbeitet weniger Stunden als üblich|man arbeitet im Ausland;man arbeitet ganz ohne Lohn;man arbeitet nur im Sommer oder Winter|So bleibt mehr Zeit für anderes.
+Was ist ein Betriebsrat?|eine Vertretung der Beschäftigten|ein guter Tipp für den Einkauf;der Chef mit dem größten Büro;ein Gespräch beim Arzt|Er wird von den Mitarbeitern gewählt.
+Was bedeutet der Ruhestand?|man arbeitet nicht mehr im Beruf|man bleibt ganz still stehen;man hat Schulferien;man ist im Krankenhaus|Viele haben dann Zeit für Hobbys und Enkel.
+Wer entwickelt neue Medikamente im Labor mit?|die Pharmazeutin|die Floristin;die Sattlerin;die Müllerin|Sie kennt sich mit Arzneimitteln genau aus.
+Woraus baute man früher viele Hauswände, wenn Steine zu teuer waren?|aus Lehm|aus Papier;aus Blech;aus Kork|Auch heute gibt es wieder Lehmbauer.
+Wer gibt einem verkratzten Auto wieder eine glatte Farbe?|die Fahrzeuglackiererin|die Kosmetikerin;die Kunstmalerin;die Glaserin|Sie trägt dabei eine Atemmaske.
+Wer baut Anlagen aufs Dach, die aus Sonnenlicht Strom machen?|der Solarteur|der Sattler;der Winzer;der Steinmetz|In dem Wort steckt „sol“, das lateinische Wort für Sonne.
+Wer kontrolliert, ob eine Firma richtig gerechnet hat?|der Wirtschaftsprüfer|der Schiedsrichter;der Briefsortierer;der Fahrkartenkontrolleur|Er schaut sich Einnahmen und Ausgaben genau an.
+Wer hilft, wenn man dem Finanzamt sein Einkommen melden muss?|die Steuerberaterin|die Stadtführerin;die Reiseleiterin;die Geologin|Sie kennt die Regeln zum Geld für den Staat.
+Was tut eine Sozialarbeiterin?|sie unterstützt Menschen in Not|sie baut Brücken;sie repariert alte kaputte Aufzüge;sie verkauft Autos|Sie vermittelt zum Beispiel Hilfe bei Wohnung oder Schule.
+Wer hilft Menschen mit kleinen Geräten, besser zu hören?|der Akustiker|der Klavierstimmer;der Radiosprecher;der Optiker|Er stellt jedes Gerät genau auf das Ohr ein.
+Was stellt eine Zahntechnikerin her?|Kronen und Zahnspangen|Zahnbürsten aus Holz;Sessel für die Praxis;Bonbons ohne Zucker|Sie arbeitet im Labor mit winzigen Werkzeugen.
+Was macht ein Bademeister außer aufpassen?|er prüft die Wasserqualität|er backt frische Waffeln;er streicht Häuser;er fliegt Flugzeuge|Das Wasser im Becken muss sauber bleiben.
+Wer hält die Zügel, wenn Pferde einen Wagen durch die Stadt ziehen?|der Kutscher|der Hufschmied;der Pferdewirt;der Stallbursche|Er sitzt oben auf dem Bock.
+Was war früher ein Laufbursche?|ein Junge, der Botengänge machte|ein Sportler beim Wettrennen;ein Tänzer auf Festen;ein Gehilfe des Kochs|Er lief zu Fuß von Haus zu Haus.
+Was tat früher ein Stadtschreiber?|er führte Listen und Urkunden|er malte alle Häuser an;er bewachte das große Tor;er brachte Wasser in die Häuser|Damals konnten viele Menschen nicht schreiben.
+Was tat früher ein Postillion?|er lenkte die Postkutsche|er druckte die Briefmarken;er malte Postkarten;er baute Briefkästen|Mit einem Horn kündigte er seine Ankunft an.
+Wer klettert hinauf, wenn die Zeiger am Kirchturm stehen bleiben?|der Uhrmacher|der Glöckner;der Dachdecker;der Fensterputzer|Die Zahnräder dort können sehr groß und schwer sein.
+Was macht eine Bibliothekarin außer Bücher verleihen?|sie ordnet und sucht Informationen|sie druckt alle Bücher selbst;sie bindet neue Zeitungen;sie malt die Buchdeckel|Sie zeigt auch, wie man eine gute Quelle findet.

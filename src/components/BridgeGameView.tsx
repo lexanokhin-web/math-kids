@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { numOptions, pick, rnd } from '../quiz/core';
+import { numOptions, pick, rnd, roundOf, type Memory } from '../quiz/core';
+import { FEW, memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
@@ -20,18 +21,21 @@ const minus = (from: [number, number], take: (x: number) => [number, number]): T
 const TASKS: (() => Task)[][] = [
     [() => { const x = rnd(1, 10), y = rnd(1, 10); return [`${x} + ${y}`, x + y]; }, () => minus([5, 19], x => [1, x])],
     [() => { const x = rnd(2, 10), y = rnd(2, 9); return [`${x} × ${y}`, x * y]; }, () => minus([50, 99], () => [10, 49])],
-    [() => { const x = rnd(1, 10), y = rnd(2, 10); return [`${x * y} : ${y}`, x]; }],
+    [() => { const x = rnd(1, 10), y = rnd(2, 10); return [`${x * y} : ${y}`, x]; }, () => { const x = rnd(3, 9), y = rnd(11, 19); return [`${x} × ${y}`, x * y]; }],
 ];
 const newProblem = (level: number) => {
     const [q, a] = pick(TASKS[level - 1])();
-    return { q, a, options: numOptions(a, [pick([a - 10, a + 10])], 1, 0, 3).map(Number) };
+    return { key: q, q, a, options: numOptions(a, [pick([a - 10, a + 10])], 1, 0, 3).map(Number) };
 };
+const newRound = (level: number, memory: Memory) => roundOf(() => newProblem(level), 10, memory);
 
 const BridgeGameView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().bridgeLevel);
-    const [problem, setProblem] = useState(() => newProblem(level));
+    const [memory] = useState(() => memoryOf('bridge', FEW));
+    const [problems, setProblems] = useState(() => newRound(level, memory));
     const [rounds, setRounds] = useState(1);
+    const problem = problems[rounds - 1];
     const [isStepping, setIsStepping] = useState(false);
     const [charPos, setCharPos] = useState(0);
     const [wrongPick, setWrongPick] = useState<number | null>(null);
@@ -43,7 +47,7 @@ const BridgeGameView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setProblem(newProblem(l));
+        setProblems(newRound(l, memory));
         setRounds(1);
         setCharPos(0);
         setIsStepping(false);
@@ -57,9 +61,9 @@ const BridgeGameView = () => {
     };
 
     const startNextRound = () => {
+        memory.add(problem.key);
         if (rounds < 10) {
             setRounds(rounds + 1);
-            setProblem(newProblem(level));
             setIsStepping(false);
             return;
         }

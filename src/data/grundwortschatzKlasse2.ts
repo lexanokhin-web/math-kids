@@ -1,6 +1,11 @@
 // Grundwortschatz Klasse 2 für Grundschulen in Deutschland
 // Nomen mit Begleitern (der, die, das) und Wortarten (Nomen, Verben, Adjektive)
 
+import { NOUNS } from './moreNouns';
+
+const more = <T,>(texts: string[], make: (fields: string[], level: 1 | 2 | 3) => T): T[] =>
+    texts.flatMap((text, i) => text.split('\n').filter(Boolean).map(line => make(line.trim().split('|'), (i + 1) as 1 | 2 | 3)));
+
 export type Gender = 'der' | 'die' | 'das';
 export type Wortart = 'nomen' | 'verb' | 'adjektiv';
 export type WortKategorie = 'schule' | 'tiere' | 'haus' | 'essen' | 'koerper' | 'natur' | 'alltag';
@@ -29,7 +34,7 @@ export interface WortartKlasse2Item {
 // ----------------------------------------------------
 // 1. ARTIKEL-WÖRTER (DER, DIE, DAS) FÜR KLASSE 2
 // ----------------------------------------------------
-export const artikelKlasse2List: ArtikelKlasse2Item[] = [
+const nouns: ArtikelKlasse2Item[] = [
     { id: 'a_buch', word: 'Buch', gender: 'das', emoji: '📖', plural: 'die Bücher', category: 'schule', level: 1 },
     { id: 'a_heft', word: 'Heft', gender: 'das', emoji: '📒', plural: 'die Hefte', category: 'schule', level: 1 },
     { id: 'a_stift', word: 'Bleistift', gender: 'der', emoji: '✏️', plural: 'die Bleistifte', category: 'schule', level: 1 },
@@ -280,7 +285,7 @@ export const artikelKlasse2List: ArtikelKlasse2Item[] = [
 // ----------------------------------------------------
 // 2. WORTARTEN (NOMEN, VERBEN, ADJEKTIVE) FÜR KLASSE 2
 // ----------------------------------------------------
-export const wortartenKlasse2List: WortartKlasse2Item[] = [
+const kinds: WortartKlasse2Item[] = [
     // === NOMEN (Namenwörter) - Immer großgeschrieben, Begleiter: der/die/das ===
     {
         id: 'w_hund',
@@ -857,6 +862,11 @@ export const wortartenKlasse2List: WortartKlasse2Item[] = [
         probe: 'wie ist es? weich'
     }
 ];
+
+/** "Ordner|der|die Ordner|schule|📁" */
+export const artikelKlasse2List: ArtikelKlasse2Item[] = [...nouns, ...more(NOUNS.nomen, ([word, gender, plural, category, emoji], level) => ({ id: `a_${word}`, word, gender: gender as Gender, emoji, plural, category: category as WortKategorie, level }))];
+/** "Maus|nomen|🐭|explanation|sentence|die Maus" */
+export const wortartenKlasse2List: WortartKlasse2Item[] = [...kinds, ...more(NOUNS.wortarten, ([word, type, emoji, explanation, exampleSentence, probe], level) => ({ id: `w_${word}`, word, type: type as Wortart, emoji, explanation, exampleSentence, level, probe }))];
 
 // Hilfsfunktion: Hole Nomen für Der/Die/Das nach Kategorie und Stufe
 export const getArtikelWords = (category: 'all' | WortKategorie, level: number = 1): ArtikelKlasse2Item[] => {

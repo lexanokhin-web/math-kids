@@ -2,38 +2,46 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { numOptions, rnd } from '../quiz/core';
+import { numOptions, pick, rnd, roundOf, type Memory } from '../quiz/core';
+import { FEW, memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import LevelSelectionOverlay from './LevelSelectionOverlay';
 import GameHeader from './ui/GameHeader';
 import Ask from './ui/Ask';
 
-/** Steps of one or two, then forwards or backwards up to 100, then doubling and tripling */
+/** Steps of one, two, five or ten, then forwards or backwards up to 100, then doubling and tripling */
 const newProblem = (level: number) => {
     let start: number, next: (n: number) => number, mistake: number;
     if (level === 3) {
-        const factor = rnd(2, 3);
-        start = rnd(2, 7);
-        next = n => n * factor;
-        mistake = start * factor ** 2 * 2 - start * factor; // the last step once more instead of multiplied
+        // Doubling, tripling, doubling and one more or less, or steps that grow
+        const factor = rnd(2, 3), more = rnd(-1, 1), grow = Math.random() < 0.4, first = rnd(1, 6);
+        start = grow ? rnd(1, 30) : rnd(3, factor === 2 ? 25 : 12);
+        let step = first;
+        next = grow ? n => n + step++ : n => n * factor + more;
+        const [b, c] = grow ? [start + first, start + 2 * first + 1] : [next(start), next(next(start))];
+        mistake = c + (c - b); // the last step once more
     } else {
         const back = level === 2 && Math.random() < 0.5;
-        const step = (back ? -1 : 1) * (level === 1 ? rnd(1, 2) : rnd(2, 6));
-        start = level === 1 ? rnd(1, 10) : back ? rnd(30, 100) : rnd(1, 50);
+        const step = (back ? -1 : 1) * (level === 1 ? pick([1, 1, 2, 2, 5, 10]) : rnd(2, 9));
+        start = level === 1 ? rnd(0, 30) : back ? rnd(30, 100) : rnd(1, 50);
         next = n => n + step;
         mistake = start + step * 4; // one number too far
     }
-    const trail = [start, next(start), next(next(start))];
-    const answer = next(trail[2]);
-    return { sequence: [...trail, null], answer, options: numOptions(answer, [mistake], 1, 0, 3).map(Number) };
+    const trail = [start];
+    while (trail.length < 4) trail.push(next(trail[trail.length - 1]));
+    const answer = trail.pop()!;
+    return { key: trail.join(), sequence: [...trail, null], answer, options: numOptions(answer, [mistake], 1, 0, 3).map(Number) };
 };
+const newRound = (level: number, memory: Memory) => roundOf(() => newProblem(level), 10, memory);
 
 const SequenceGameView = () => {
     const { later, stop } = useLater();
     const [level, setLevel] = useState(() => loadProgress().sequenceLevel);
-    const [currentSeq, setCurrentSeq] = useState(() => newProblem(level));
+    const [memory] = useState(() => memoryOf('sequence', FEW));
+    const [sequences, setSequences] = useState(() => newRound(level, memory));
     const [rounds, setRounds] = useState(1);
+    const currentSeq = sequences[rounds - 1];
     const [selected, setSelected] = useState<number | null>(null);
     const [reward, setReward] = useState<Reward | null>(null);
     const [showReward, setShowReward] = useState(false);
@@ -43,7 +51,7 @@ const SequenceGameView = () => {
     const restart = (l: number) => {
         stop();
         setLevel(l);
-        setCurrentSeq(newProblem(l));
+        setSequences(newRound(l, memory));
         setRounds(1);
         setSelected(null);
     };
@@ -55,9 +63,9 @@ const SequenceGameView = () => {
     };
 
     const startNextRound = () => {
+        memory.add(currentSeq.key);
         if (rounds < 10) {
             setRounds(rounds + 1);
-            setCurrentSeq(newProblem(level));
             setSelected(null);
             return;
         }

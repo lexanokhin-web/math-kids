@@ -79,6 +79,32 @@ Am Strand baust du aus mir eine Burg.|der Sand|das Gras;das Holz|🏖️
 Wirf mich in den See! Plumps, schon bin ich weg.|der Stein|das Blatt;der Ball|🪨
 Nachts rufe ich Huhu. Zum Glück gibt es mich gar nicht!|das Gespenst|die Eule;der Wolf|👻
 Ich habe noch keine Zähne und trinke nur Milch.|das Baby|der Opa;die Kuh|👶
+Ich habe Zinken. Mit mir pikst du deine Kartoffel auf.|die Gabel|der Löffel;das Glas|🍴
+Aus mir trinkst du deinen Kakao. Ich habe einen Henkel.|die Tasse|der Teller;die Gabel|☕
+Du ziehst mich an, wenn es draußen kühl ist. Ich habe zwei Ärmel.|die Jacke|die Hose;die Mütze|🧥
+Du machst mich auf und zu, wenn du ins Zimmer gehst.|die Tür|der Teppich;die Lampe|🚪
+Du schaust durch mich hinaus in den Garten.|das Fenster|der Schrank;das Kissen|🪟
+Mit mir und Wasser wäschst du deine Hände. Ich schäume.|die Seife|das Handtuch;der Kamm|🧼
+Ich bin eine große Katze mit orangem Fell und schwarzen Streifen.|der Tiger|der Bär;das Zebra|🐯
+Ich klettere gern, schaukle an Ästen und mache Faxen.|der Affe|das Schwein;die Kuh|🐵
+Ich bin riesig, lebe im Meer und puste Wasser in die Luft.|der Wal|die Ente;der Frosch|🐳
+Ich bin winzig, habe sechs Beine und schleppe Krümel nach Hause.|die Ameise|die Schnecke;der Regenwurm|🐜
+Ich habe lange rote Beine und klappere mit dem Schnabel.|der Storch|die Henne;der Spatz|🐦
+Ich grabe unter der Wiese und mache kleine Erdhügel.|der Maulwurf|das Eichhörnchen;die Katze|⛰️
+Ich bin weiß, habe einen langen Hals und gleite über den See.|der Schwan|das Küken;der Hahn|🦢
+Ich bin rot und saftig. Aus mir macht man Ketchup.|die Tomate|die Banane;die Kartoffel|🍅
+Ich bin lang, grün und kühl. Im Salat werde ich in Scheiben geschnitten.|die Gurke|die Karotte;die Kirsche|🥒
+Ich bin rot und trage viele kleine Körnchen auf der Haut.|die Erdbeere|die Zitrone;die Birne|🍓
+Ich schwimme auf dem See, und du kannst mit mir rudern.|das Boot|das Fahrrad;der Schlitten|🚣
+Ich habe große Räder und helfe dem Bauern auf dem Feld.|der Traktor|der Bus;das Flugzeug|🚜
+Du stehst mit einem Fuß auf mir und stößt dich mit dem anderen ab.|der Roller|das Auto;der Zug|🛴
+Du ziehst mich an und aus und legst mich ins kleine Bett.|die Puppe|der Ball;die Trommel|🪆
+Du kletterst die Leiter hoch, und dann geht es auf dem Po hinunter.|die Rutsche|die Wippe;die Treppe|🛝
+Ich hänge an zwei Seilen. Du schwingst auf mir vor und zurück.|die Schaukel|die Rutsche;der Sandkasten|🌳
+Ich bin weich. Nachts legst du deinen Kopf auf mich.|das Kissen|der Stuhl;der Teller|😴
+Du wickelst mich um den Hals, wenn der Wind kalt ist.|der Schal|der Gürtel;die Brille|🧣
+Ich komme aus dem Ofen und dufte. Du bestreichst mich mit Butter.|das Brot|die Suppe;der Saft|🍞
+Ich bin groß, habe weißes Fell und lebe im hohen Norden auf dem Eis.|der Eisbär|der Pinguin;das Schaf|🐻‍❄️
 # 2
 Ich habe Zeiger, aber keine Hände. Ich ticke Tag und Nacht.|die Uhr|die Waage;das Radio|⏰
 Ich habe viele Blätter, aber ich bin kein Baum.|das Buch|der Tisch;der Stein|📖
@@ -161,6 +187,32 @@ Vor mir sperren alle den Mund auf, aber zu essen gibt es bei mir nichts.|die Zah
 Ich habe immer einen Besen dabei, aber gefegt habe ich damit noch nie.|die Hexe|der Hausmeister;die Prinzessin|🧙‍♀️
 Ich arbeite Tag und Nacht und werde nie müde. Statt Brot esse ich Strom.|der Roboter|der Bäcker;die Biene|🤖
 Du pustest in mich hinein, aber ich platze nie. Dafür werde ich laut.|die Trompete|der Luftballon;die Geige|🎺
+Ich bin eine Kugel mit allen Ländern. Du kannst mich drehen.|der Globus|der Fußball;die Orange|🌍
+Ich zeige an, wie warm oder kalt es ist.|das Thermometer|die Waage;die Uhr|🌡️
+Du legst Äpfel auf mich, und ich sage dir, wie schwer sie sind.|die Waage|das Lineal;der Korb|⚖️
+Ich bin gerade und habe viele Striche. Mit mir misst du.|das Lineal|der Bleistift;der Kamm|📏
+Ich mache deine Bleistiftfehler weg und werde dabei krümelig.|der Radiergummi|der Spitzer;der Klebestift|✏️
+Ich bin klein. Du drehst den Stift in mir, bis er wieder schreibt.|der Spitzer|die Schere;der Pinsel|✏️
+Ich habe eine lange Nase mit Löchern und gebe den Blumen zu trinken.|die Gießkanne|der Eimer;die Teekanne|🪴
+Ich brumme durch die Wohnung und verschlucke Staub und Krümel.|der Staubsauger|der Besen;der Mülleimer|🧹
+Ich habe eine runde Tür und drehe deine schmutzigen Sachen im Schaum.|die Waschmaschine|die Badewanne;der Kühlschrank|🛁
+Ich puste warme Luft, damit deine Haare trocknen.|der Föhn|das Handtuch;der Ofen|💨
+Durch mich sehen winzige Dinge auf einmal groß aus.|die Lupe|der Spiegel;das Fenster|🔍
+Du hältst mich vor beide Augen, und Fernes wird ganz nah.|das Fernglas|die Sonnenbrille;die Kamera|🔭
+Meine Nadel zeigt nach Norden, damit du dich nicht verläufst.|der Kompass|die Uhr;das Thermometer|🧭
+Ich stehe an der Küste und schicke den Schiffen nachts mein Licht.|der Leuchtturm|der Anker;die Ampel|🗼
+Ich gehe mitten durch den Berg. In mir fahren Züge im Dunkeln.|der Tunnel|die Brücke;die Höhle|🚇
+Auf mir stehst du still und kommst trotzdem im Kaufhaus nach oben.|die Rolltreppe|die Leiter;die Rutsche|🏬
+Ich öffne mich hoch am Himmel und lasse dich langsam landen.|der Fallschirm|der Regenschirm;der Drachen|🪂
+Ich bin rund, schillere bunt und zerplatze, wenn du mich anfasst.|die Seifenblase|die Murmel;der Regenbogen|🛁
+Ich hänge im Kirchturm und läute, wenn die Stunde schlägt.|die Glocke|die Trompete;der Wecker|🔔
+Ich bin aus Papier, und in mir brennt ein Licht. Du trägst mich am Stab.|die Laterne|die Kerze;die Taschenlampe|🏮
+Ich habe viele kleine Zähne und schließe deine Jacke mit einem Ratsch.|der Reißverschluss|der Knopf;der Gürtel|🤐
+Ich schwimme im Meer, bin kein Fisch und springe gern aus dem Wasser.|der Delfin|der Hai;der Oktopus|🐬
+Ich trage einen Panzer und gehe ganz gemütlich.|die Schildkröte|der Igel;der Frosch|🐢
+Ich bin dick und grau, liege den ganzen Tag im Wasser und reiße mein Maul weit auf.|das Nilpferd|der Elefant;das Krokodil|🦛
+Ich reise mit zur Schule und halte dein Essen für die Pause frisch.|die Brotdose|der Schulranzen;die Trinkflasche|🍱
+Du drückst mich aufs Kissen mit Farbe und dann aufs Papier. Schon ist ein Bild da.|der Stempel|der Pinsel;die Kreide|🖼️
 # 3
 Ich werde kleiner, je länger ich lebe, und weine heiße Tropfen.|die Kerze|der Schneemann;die Zwiebel|🕯️
 Ich folge dir bei Sonne überallhin, doch fangen kannst du mich nie.|der Schatten|der Hund;der Wind|👤
@@ -243,3 +295,29 @@ Wenn du sitzt, ist die Katze gern auf mir. Stehst du auf, bin ich verschwunden.|
 Ich habe einen Hals und eine Schnecke. Unter deinem Kinn fange ich an zu singen.|die Geige|die Giraffe;die Flöte|🎻
 Stell mich hinter ein Ei, und du kannst es im Sommer lutschen.|der Buchstabe S|der Buchstabe N;der Buchstabe L|🔤
 Am Telefon erkennt man dich an mir, doch gesehen hat mich noch niemand.|die Stimme|das Gesicht;die Frisur|🗣️
+Ich habe keinen Anfang und kein Ende, und du kannst mich mit dem Zirkel zeichnen.|der Kreis|das Quadrat;das Dreieck|⭕
+Jedes Kind lernt mich in der ersten Klasse. Ich habe 26 Bewohner in fester Reihenfolge.|das Alphabet|das Einmaleins;der Kalender|🔤
+Legst du mich auf die Seite, stehe ich plötzlich für unendlich.|die Acht|die Null;die Drei|♾️
+Ich führe durch Wiesen und Dörfer und bleibe doch immer liegen.|der Weg|der Fluss;der Wind|🛤️
+Am Morgen glitzere ich in kleinen Tropfen im Gras, obwohl es gar nicht geregnet hat.|der Tau|der Schnee;der Nebel|💧
+Ich steige aus dem Schornstein nach oben, ohne eine Leiter zu brauchen.|der Rauch|der Regen;der Schatten|💨
+Man holt mich aus dem Meer oder aus dem Berg. Nimmst du zu viel von mir, ist die Suppe verdorben.|das Salz|der Zucker;der Sand|🧂
+Ich habe lauter Löcher. Das Wasser lasse ich laufen, die Nudeln halte ich fest.|das Sieb|der Schwamm;der Topf|🍝
+Du siehst mich nicht, doch ohne mich kann kein Mensch leben. Ich fülle jedes leere Glas.|die Luft|das Wasser;das Licht|🌬️
+Ich wachse mit jedem Geburtstag, doch niemand kann mich wieder kleiner machen.|das Alter|der Baum;das Haar|🎂
+Ich habe zwölf Kinder mit verschiedenen Namen. Manche haben 30 Tage, manche 31 und eines noch weniger.|das Jahr|die Woche;der Tag|📅
+Du hast mich nur, wenn du warten kannst. Beim Angeln bin ich sehr nützlich.|die Geduld|der Hunger;der Mut|⏳
+Ich bringe dich dazu, Fragen zu stellen und in Kisten zu schauen.|die Neugier|die Angst;die Müdigkeit|🧐
+Ich entstehe in deinem Kopf, und niemand kann mich hören, solange du schweigst.|der Gedanke|das Echo;das Lied|💭
+Ich bewahre deinen ersten Schultag in dir auf, ganz ohne Kamera.|die Erinnerung|das Foto;das Tagebuch|🧠
+Wer mich schießt, ärgert sich, und die andere Mannschaft jubelt.|das Eigentor|der Elfmeter;der Eckball|🥅
+Ich reise von Mund zu Ohr und werde dabei immer größer, auch wenn ich nicht stimme.|das Gerücht|das Geheimnis;der Luftballon|🗣️
+Ich werde aus Buchstaben gebaut. Du kannst mich sagen, schreiben oder auf die Goldwaage legen.|das Wort|die Zahl;der Ton|📝
+Im Märchen hat man mich oft dreimal frei, und bei einer Sternschnuppe denkst du still an mich.|der Wunsch|der Zauberstab;der Schatz|🌠
+Ich habe viele Knoten, doch ich bin kein Seil. Fischer werfen mich aus.|das Netz|der Anker;das Segel|🎣
+Ich komme nach dem Herbst, bleibe ungefähr drei Monate und lasse Seen erstarren.|der Winter|der Frühling;der Nebel|☃️
+Ich stehe im Garten, zeige die Stunden mit einem Schatten und arbeite nur bei schönem Wetter.|die Sonnenuhr|die Sanduhr;der Wetterhahn|☀️
+Ich liege in deinem Mund und helfe beim Sprechen, doch ich stecke auch in jedem Schnürschuh.|die Zunge|der Zahn;die Lippe|👅
+In mir sitzen die Zuschauer im Kreis, und Clowns stolpern durch den Sand.|der Zirkus|das Kino;die Bücherei|🎪
+Ich stehe vorn im Alphabet, und ohne mich gäbe es weder Ananas noch Apfel.|der Buchstabe A|der Buchstabe B;der Buchstabe Z|🅰️
+Ich habe Wurzeln, doch ich bin keine Pflanze. Ich sitze fest im Kiefer und kaue mit.|der Zahn|der Knochen;der Fingernagel|🦷

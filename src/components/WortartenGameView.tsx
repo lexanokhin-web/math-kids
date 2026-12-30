@@ -8,11 +8,13 @@ import {
 } from '../data/grundwortschatzKlasse2';
 import { trackGeneralGame, loadProgress, rewardOf, setGameLevel } from '../utils/progressManager';
 import { useLater } from '../utils/useLater';
-import { pick, sample, shuffle } from '../quiz/core';
+import { pick, roundFrom, shuffle, type Memory } from '../quiz/core';
+import { memoryOf } from '../quiz/memory';
 import { soundManager } from '../utils/soundManager';
 import { speakGerman } from '../utils/germanSpeech';
 import RewardCelebration, { type Reward } from './RewardCelebration';
 import Ask from './ui/Ask';
+import Emoji from './ui/Emoji';
 import GameHeader from './ui/GameHeader';
 import Modal from './ui/Modal';
 import { Flame, House, Lightbulb, RotateCcw, Volume2 } from 'lucide-react';
@@ -34,9 +36,9 @@ const NO_WORDS: SortedColumns = { nomen: [], verb: [], adjektiv: [] };
 const START = 'Wähle die passende Spalte für das Zauberwort!';
 
 /** Ten words: three of each kind and one more */
-const newRound = (level: number) => {
+const newRound = (level: number, memory: Memory) => {
     const extra = pick(COLUMNS).type;
-    return shuffle(COLUMNS.flatMap(({ type }) => sample(getWortartenWords(level).filter(w => w.type === type), type === extra ? 4 : 3)));
+    return shuffle(COLUMNS.flatMap(({ type }) => roundFrom(getWortartenWords(level).filter(w => w.type === type), w => w.word, type === extra ? 4 : 3, memory)));
 };
 
 const WortartenGameView = () => {
@@ -47,7 +49,8 @@ const WortartenGameView = () => {
     const [showRulesModal, setShowRulesModal] = useState(false);
 
     // Game Session Items
-    const [roundItems, setRoundItems] = useState(() => newRound(level));
+    const [memory] = useState(() => memoryOf('wortarten'));
+    const [roundItems, setRoundItems] = useState(() => newRound(level, memory));
     const [currentIndex, setCurrentIndex] = useState(0);
 
     // Sorted words per column
@@ -70,7 +73,7 @@ const WortartenGameView = () => {
 
     const restart = (l: number) => {
         stop();
-        setRoundItems(newRound(l));
+        setRoundItems(newRound(l, memory));
         setCurrentIndex(0);
         setSortedColumns(NO_WORDS);
         setIsWrong(false);
@@ -130,6 +133,7 @@ const WortartenGameView = () => {
                 isSuccess: true
             });
 
+            memory.add(currentWord.word);
             // Read the success explanation
             speakGerman(`Richtig! ${currentWord.word} ist ein ${
                 targetType === 'nomen' ? 'Nomen' : targetType === 'verb' ? 'Verb' : 'Adjektiv'
@@ -208,7 +212,7 @@ const WortartenGameView = () => {
                 {!roundComplete && (
                     <motion.div key={currentWord.id + currentIndex} className={`sheet picture is-dragging ${isWrong ? 'is-shaking' : ''}`} initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} draggable onDragStartCapture={handleDragStart}>
                         <button type="button" className="icon-btn quiz-say" onClick={() => speakGerman(currentWord.word)} aria-label="Wort anhören"><Volume2 aria-hidden /></button>
-                        <span className="big-emoji" aria-hidden>{currentWord.emoji}</span>
+                        <span className="big-emoji" aria-hidden><Emoji of={currentWord.emoji} /></span>
                         <p className="word-hint">{currentWord.word}</p>
                     </motion.div>
                 )}
@@ -221,7 +225,7 @@ const WortartenGameView = () => {
                                 <strong>{col.title}</strong><small>{col.subtitle}</small><em>{col.badge}</em><small className="probe">{col.probe}</small>
                             </button>
                             <ul>
-                                {sortedColumns[col.type].map(item => <li key={item.id}><button type="button" onClick={() => speakGerman(item.word)} aria-label={`${item.word} anhören`}><span aria-hidden>{item.emoji}</span> {item.word}</button></li>)}
+                                {sortedColumns[col.type].map(item => <li key={item.id}><button type="button" onClick={() => speakGerman(item.word)} aria-label={`${item.word} anhören`}><span aria-hidden><Emoji of={item.emoji} /></span> {item.word}</button></li>)}
                             </ul>
                         </div>
                     ))}

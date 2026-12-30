@@ -39,6 +39,71 @@ Welches Tier steht beim Schach auf dem Brett?|Pferd|Hund;Katze;Fisch|Die Figur h
 Was macht man mit den Karten vor dem Spiel?|mischen|waschen;bügeln;bemalen|So weiß niemand, welche Karten er bekommt.
 Was sind Murmeln?|kleine Kugeln|kleine Autos;kleine Puppen;kleine Würfel|Viele sind aus buntem Glas.
 Woran ziehen zwei Gruppen beim Tauziehen?|an einem Seil|an einem Wagen;an einem Baum;an einem Boot|Früher gab es das sogar bei den Olympischen Spielen.
+Womit spielt man Fußball vor allem?|mit den Füßen|mit den Händen;mit einem Schläger;mit dem Ellbogen|Auch der Kopf darf den Ball berühren.
+Was wirft man beim Dart auf die runde Scheibe?|kleine Pfeile|große Bälle;runde Steine;alte Löffel|Auf der Scheibe stehen die Zahlen von 1 bis 20.
+Worüber fliegt der Ball beim Tennis?|über ein Netz|über eine Mauer;über ein Tor;über einen Graben|Bleibt er darin hängen, bekommt der andere den Punkt.
+Womit fängt man beim Baseball den Ball?|mit einem Handschuh|mit einem Hut;mit einer Mütze;mit einem Eimer|Der Handschuh ist groß und dick gepolstert.
+Was ziehst du zum Joggen an?|Sportschuhe|Gummistiefel;Hausschuhe;Stöckelschuhe|Gute Schuhe schonen die Gelenke beim Laufen.
+Was ziehst du zum Schwimmen an?|Badesachen|einen Wintermantel;einen Schlafanzug;eine Latzhose|Nasse Sachen zieht man danach schnell aus.
+Was hilft kleinen Kindern, sich im Wasser oben zu halten?|Schwimmflügel|Bleischuhe;Handschuhe;Ohrenschützer|Sie füllt man mit Luft. Trotzdem passen Erwachsene auf.
+Was trägst du beim Radfahren auf dem Kopf?|einen Helm|eine Krone;eine Haube;eine Pudelmütze|Der Helm schützt beim Hinfallen.
+Was schützt beim Rollschuhlaufen vor aufgeschürften Beinen?|Knieschützer|Topflappen;Schals;Armbänder|So tut ein Sturz weniger weh.
+Womit kann man bei Schnee den Hang hinunterrutschen?|mit einem Schlitten|mit einem Skateboard;mit einem Kahn;mit einem Einrad|Lenken kann man ihn mit den Füßen.
+Womit fährt man, wenn man die Pedale tritt?|mit dem Fahrrad|mit dem Schlitten;mit dem Kanu;mit dem Skateboard|Beim Fahren treiben deine Beine die Räder an.
+Was schwingst du mit den Händen und hüpfst jedes Mal darüber?|das Springseil|den Reifen;den Ball;den Stab|Boxer nutzen es oft zum Training.
+Wohin soll eine Wurfscheibe fliegen, wenn du sie wirfst?|zu deinem Mitspieler|in dein Glas;unter den Teppich;in den Ofen|Die Scheibe dreht sich und bleibt so ruhig in der Luft.
+Was wirfst du auf einen Turm aus leeren Dosen?|Bälle|Eier;Teller;Kissen mit Federn|Alle Dosen umzuwerfen macht großen Spaß.
+Womit kegelt man?|mit einer Kugel|mit einem Würfel;mit einem Stock;mit einem Kissen|Die Kugel rollt auf einer glatten Bahn.
+Wohin schießt man beim Minigolf den Ball?|ins Loch|ins Netz;in den Korb;in den Eimer|Auf dem Weg stehen Hindernisse und Brücken.
+Wo bauen Kinder auf dem Spielplatz Burgen?|im Sandkasten|auf der Rutsche;auf der Wippe;unter der Bank|Mit etwas Wasser hält die Burg besser.
+Woran kannst du draußen schwingen?|an einer Schaukel|an einer Rutsche;an einer Bank;an einem Zaun|Mit den Beinen holst du selbst Schwung.
+Worauf sitzen sich zwei Kinder gegenüber und gehen hoch und runter?|auf einer Wippe|auf einer Rutsche;auf einer Schaukel;auf einer Bank|Ist ein Kind schwerer, rückt es näher zur Mitte.
+Worauf saust du auf dem Spielplatz im Sitzen nach unten?|auf der Rutsche|auf der Wippe;auf der Leiter;auf dem Zaun|Im Sommer kann sie sehr heiß werden.
+Woran hangelst du dich auf dem Spielplatz entlang?|am Klettergerüst|am Gartenschlauch;am Sandkasten;am Mülleimer|Starke Arme und ein fester Griff helfen dabei.
+Wo ist der Sportunterricht, wenn es draußen regnet?|in der Turnhalle|in der Bücherei;im Keller voller Kisten;im Museum|Dort stehen Matten, Bänke und Sprossenwände.
+Was braucht man, um Fangen zu spielen?|viel Platz zum Laufen|ein Klavier;einen Fernseher;eine Waage|Wer abgeschlagen wird, muss die anderen fangen.
+Was machst du beim Verstecken, wenn dich jemand entdeckt?|du kommst heraus|du schreist um Hilfe;du schläfst ein;du läufst heim|In der nächsten Runde sucht oft ein anderes Kind.
+Was ruft der Trainer am Anfang eines Spiels oft?|Los geht's!|Gute Nacht!;Guten Appetit!;Frohe Ostern!|Am Ende geben sich viele die Hand.
+Was macht man oft vor dem Spiel zur Begrüßung?|sich die Hand geben|sich anstarren;sich verstecken;sich den Rücken zudrehen|So zeigen die Gegner, dass sie fair sein wollen.
+Wer passt beim Fußball auf, dass alle die Regeln einhalten?|der Schiedsrichter|der Zuschauer;der Balljunge;der Kassierer|Er pfeift, wenn etwas nicht erlaubt ist.
+Woran hörst du, dass der Schiedsrichter das Spiel unterbricht?|am Pfiff|am Klingeln;am Trommeln;am Hupen|Ein langer Ton beendet oft die ganze Partie.
+Wer sagt der Mannschaft, wie sie spielen soll?|der Trainer|der Zuschauer;der Eisverkäufer;der Busfahrer|Er plant auch die Übungen beim Training.
+Wer holt beim Tennisturnier die Bälle schnell vom Platz?|die Ballkinder|die Zuschauer;die Trainer;die Kassierer|Sie müssen flink und leise sein.
+Wer möchte beim Fußball vor allem Tore schießen?|der Stürmer|der Torwart;der Trainer;der Zuschauer|Stürmer spielen meistens nah am gegnerischen Tor.
+Der Ball fliegt beim Fußball ins Netz des Gegners. Was ist das?|ein Tor|eine Pause;ein Foul;eine Ecke|Danach beginnt man wieder in der Mitte.
+Wie nennt man Leute, die beim Spiel zuschauen und anfeuern?|Fans|Schiedsrichter;Trainer;Spieler|Manche tragen Schals in den Farben ihrer Mannschaft.
+Was tun viele Fans, wenn ihre Mannschaft ein Tor schießt?|sie jubeln|sie gähnen;sie weinen;sie schlafen ein|Manche springen dabei von ihren Sitzen.
+Was bekommt oft die Siegermannschaft?|einen Pokal|eine Rechnung;einen Besen;einen Schirm|Manchmal trinken die Spieler daraus Saft.
+Was hängt man dem Sieger beim Wettlauf um den Hals?|eine Medaille|einen Schlüssel;eine Krawatte;eine Kette aus Wurst|Die Medaille hängt an einem bunten Band.
+Wie heißt das Treppchen, auf dem die Sieger stehen?|Siegerpodest|Startblock;Tribüne;Sprungturm|Der erste Platz steht in der Mitte am höchsten.
+Wo wartest du vor einem Wettlauf auf das „Los!“?|hinter einer Linie|auf der Tribüne;im Ziel;in der Umkleide|Wer zu früh losrennt, macht einen Fehlstart.
+Wo endet ein Wettlauf?|im Ziel|im Startblock;auf der Matte;auf der Rutsche|Oft ist dort ein Band gespannt.
+Wie läuft man beim Staffellauf?|nacheinander als Team|jeder allein für sich;alle zusammen huckepack;immer rückwärts|Jeder trägt den Stab ein Stück weit.
+Was braucht man zum Radfahren nicht?|einen Schläger|zwei Räder;einen Sattel;Pedale|Eine Klingel und Licht gehören auch ans Rad.
+Was macht man mit dem Ball beim Völkerball?|abwerfen und fangen|kochen;verstecken;bemalen|Wer getroffen wird, geht auf die andere Seite.
+Was macht man beim Yoga?|ruhige Übungen|sehr laut schreien;mit Autos fahren;Ball werfen|Dabei atmet man langsam und tief.
+Was macht man beim Ballett?|tanzen|schwimmen;angeln;rudern|Die Bewegungen werden viele Jahre lang geübt.
+Womit fährt man auf dem Fluss beim Rudern?|mit einem Boot|mit einem Schlitten;mit einem Skateboard;mit einem Roller|Die Ruder ziehen das Boot durchs Wasser.
+Welches Boot wird vom Wind geschoben?|das Segelboot|das Ruderboot;das U-Boot;das Tretboot|Der Wind drückt gegen das große Tuch.
+Was macht ein Angler?|er fängt Fische|er springt vom Turm;er fährt Ski;er reitet|Beim Angeln braucht man viel Ruhe.
+Womit steigt man auf eine Wand in der Kletterhalle?|mit Händen und Füßen|mit dem Fahrrad;mit Schlittschuhen;mit dem Paddel|Die bunten Griffe zeigen den Weg nach oben.
+Was brauchen Kinder nach dem Sport besonders?|etwas zu trinken|einen Wintermantel;einen Wecker;eine Brille|Beim Schwitzen verliert man Wasser.
+Was machst du nach dem Sport, wenn du verschwitzt bist?|duschen|zum Friseur gehen;Kuchen backen;Fenster putzen|Frische Kleidung fühlt sich danach gut an.
+Wie heißt im Schwimmbad der Raum, in dem du die Kleider wechselst?|die Umkleide|die Dusche;die Kasse;das Becken|Deine Sachen kommen danach in ein Schließfach.
+Was federt im Schwimmbad, wenn du ins tiefe Wasser hüpfst?|das Sprungbrett|der Liegestuhl;die Dusche;das Handtuch|Vor dem Sprung schaut man, ob unten frei ist.
+Wie heißt im Schwimmbad die lange Röhre, durch die du ins Wasser saust?|Wasserrutsche|Sprungbrett;Schwimmnudel;Startblock|Unten landest du mit einem großen Platsch.
+Was ist eine Schwimmnudel?|eine weiche bunte Stange|eine Nudel für die Suppe;ein Schwimmring aus Holz;eine lange Badehose|Sie hilft beim Üben im Wasser.
+Was formst du im Winter mit den Händen und wirfst es?|Schneebälle|Murmeln;Kissen;Luftballons|Wirf nie ins Gesicht, das tut weh.
+Welche Jahreszeit ist am besten zum Rodeln?|der Winter|der Sommer;der Frühling;der Herbst|Dafür braucht es genug Schnee.
+Was sagt dir bei vielen Brettspielen, wie weit du ziehen darfst?|der Würfel|das Lineal;die Uhr;der Bleistift|Bei manchen Spielen nimmt man sogar zwei davon.
+Wie viele Seiten hat ein normaler Spielwürfel?|6|4;8;10|Auf jeder Seite sind Augen, von eins bis sechs.
+Wie nennt man die Punkte auf einem Spielwürfel?|Augen|Ohren;Nasen;Münder|Die höchste Zahl auf dem Würfel ist die Sechs.
+Was macht man beim Puzzeln?|Teile zusammensetzen|Bälle werfen;Seile ziehen;Bahnen schwimmen|Meist beginnt man mit den Randstücken.
+Was machst du im Herbst mit einem Lenkdrachen auf der Wiese?|steigen lassen|vergraben;füttern;einseifen|Der Wind hebt ihn in die Höhe. Halte die Schnur gut fest.
+Wer spielt beim Schachspiel gegeneinander?|zwei Personen|zehn Personen;nur eine Person allein;hundert Personen|Jede Seite hat sechzehn Figuren.
+Was zeigt die Anzeigetafel im Stadion?|den Spielstand|das Wetter von gestern;die Speisekarte;den Stundenplan|Dort sieht man auch, wie viel Zeit vorbei ist.
+Worin stecken die Beine beim Wettrennen, bei dem alle hüpfen?|in einem Sack|in einem Eimer;in einem Karton;in Gummistiefeln|Dieses lustige Spiel heißt Sackhüpfen.
+Was tust du, damit ein Luftballon beim Spielen nicht den Boden berührt?|ihn hochtippen|ihn zerstechen;ihn einfrieren;ihn anmalen|Er sinkt nur langsam. So bleibt dir genug Zeit.
 # 2
 Wie viele Spieler hat jede Fußballmannschaft auf dem großen Feld?|11|5;15;20|Einer davon steht im Tor. Kinder spielen oft mit weniger.
 Wie lange dauert ein Fußballspiel bei Erwachsenen normalerweise?|90 Minuten|30 Minuten;60 Minuten;3 Stunden|Nach 45 Minuten ist Pause. Dann tauschen die Mannschaften die Seiten.
@@ -80,6 +145,71 @@ Worauf tanzen Ballerinas in ihren besonderen Schuhen?|auf den Zehenspitzen|auf d
 Womit lernt man Jonglieren am leichtesten?|mit leichten Tüchern|mit schweren Keulen;mit großen Fußbällen;mit rohen Eiern|Tücher fallen langsam. So hast du mehr Zeit.
 Bei welchem Tanz drehen sich manche sogar auf dem Kopf?|Breakdance|Walzer;Polka;Tango|Im Jahr 2024 war er in Paris bei den Olympischen Spielen dabei.
 Wann darfst du auf einen zugefrorenen See?|wenn er freigegeben ist|wenn es nachts kalt war;wenn das Eis schön glänzt;wenn keiner zuschaut|Das Eis muss dick genug sein. Frag vorher immer Erwachsene.
+Wie viele Spieler einer Handballmannschaft stehen gleichzeitig auf dem Feld?|7|5;9;11|Einer davon ist der Torwart.
+Wie viele Spieler einer Basketballmannschaft sind gleichzeitig auf dem Feld?|5|3;7;11|Die Ersatzspieler warten auf der Bank.
+Wie viele Spieler stehen beim Hallenvolleyball pro Team auf dem Feld?|6|4;8;11|Sie wechseln im Kreis die Plätze.
+Wie viele Spieler sind beim Beachvolleyball in einem Team?|2|4;6;7|Gespielt wird barfuß im Sand.
+Wie heißt der Schlag, mit dem ein Volleyballspiel beginnt?|Aufschlag|Einwurf;Eckstoß;Abstoß|Der Ball wird hochgeworfen und übers Netz geschlagen.
+Wie heißt der Schuss, bei dem der Ball neben der Fahne am Spielfeldrand liegt?|Eckstoß|Einwurf;Elfmeter;Abstoß|Ihn bekommt man, wenn die Abwehr den Ball über die Torlinie lenkt.
+Eine Verteidigerin lenkt den Ball aus Versehen ins falsche Tor. Wie heißt das?|Eigentor|Hattrick;Abseits;Rückpass|Das passiert auch den besten Spielern.
+Was bedeutet die gelbe Karte beim Fußball?|eine Verwarnung|ein Tor;eine Pause;ein Platzverweis für immer|Wer zwei davon bekommt, muss das Feld verlassen.
+Was ist beim Dribbeln im Basketball verboten?|mit beiden Händen prellen|ganz langsam gehen;rückwärts laufen;die Hand wechseln|Man nennt das auch ein Doppeldribbling.
+Wie viele Punkte gibt beim Basketball ein Treffer von ganz weit außen?|3|1;2;5|Dafür steht man hinter einer besonderen Linie. Näher gibt es zwei.
+Womit spielt man beim Hockey den Ball?|mit einem gebogenen Schläger|mit den Füßen;mit einem Netz am Stiel;mit einem flachen Brett|Beim Feldhockey darf man nur eine Seite des Schlägers benutzen.
+Wie nennt man beim Volleyball das Abwehren eines Schlages direkt am Netz?|Block|Pass;Einwurf;Abstoß|Dabei springen Spieler mit erhobenen Armen hoch.
+Was hält beim Eishockey den Puck auf dem Spielfeld?|eine Bande|ein Graben;eine Hecke;ein Seil|Sie geht rund um das ganze Eis.
+Womit ist der Eishockeytorwart besonders gut geschützt?|mit dicken Polstern|mit Gummistiefeln;mit einer Kochschürze;mit einem Strohhut|Der Puck fliegt manchmal sehr schnell.
+Wie heißt der Tennisschlag, bei dem die Handfläche nach vorn zeigt?|Vorhand|Rückhand;Schmetterball;Lob|Bei der Rückhand zeigt der Handrücken nach vorn.
+Wie nennt man beim Tennis das Spiel mit je zwei Spielern?|Doppel|Einzel;Staffel;Mixstaffel|Beim Einzel steht jeder allein auf seiner Seite.
+Ein Becken ist 25 Meter lang. Wie viele Bahnen sind 100 Meter?|4|2;8;10|Eine Bahn geht einmal von einem Ende zum anderen.
+Was trägt man beim Schwimmen, damit kein Chlorwasser in die Augen kommt?|eine Schwimmbrille|eine Sonnenbrille;eine Skibrille;eine Lupe|Auch eine Badekappe hilft, die Haare zu bändigen.
+Wie heißt der Sprung ins Wasser, bei dem die Hände zuerst eintauchen?|Kopfsprung|Fußsprung;Paketsprung;Bauchklatscher|Man streckt dabei die Arme über den Kopf.
+Was solltest du niemals tun, wenn du ins Wasser springst, ohne die Tiefe zu kennen?|kopfüber springen|langsam hineingehen;am Rand sitzen;vorher nachfragen|Im flachen Wasser kann man sich schwer verletzen.
+Wie viele Meter schwimmt man beim Seepferdchen?|25|5;100;500|Außerdem muss man sicher vom Beckenrand springen.
+Wie heißt der Sport, bei dem man zu Musik gemeinsam Figuren im Wasser zeigt?|Synchronschwimmen|Wasserball;Turmspringen;Rettungsschwimmen|Die Sportler halten dabei oft lange die Luft an.
+Welche Ausrüstung brauchen Taucher, um lange unter Wasser zu atmen?|Pressluftflaschen|Ballons;Strohhalme aus Holz;Wasserpistolen|Tauchen lernt man nur mit einem erfahrenen Lehrer.
+Wie heißt das schmale Boot, in dem man mit nach vorn gestreckten Beinen sitzt?|Kajak|Floß;Fähre;Segeljacht|Gepaddelt wird darin mit zwei Blättern an einer Stange.
+Wie heißt das Fahren auf einem Brett mit Segel auf dem Wasser?|Windsurfen|Wellenreiten;Wasserski;Kanufahren|Der Wind füllt das Segel und zieht das Brett.
+Was braucht ein Segelboot, um voranzukommen?|Wind|Schnee;Strom aus der Steckdose;Sand|Ist es windstill, bleibt es fast stehen.
+Womit läuft man beim Langlauf?|mit Skiern und Stöcken|mit Schlittschuhen;mit Rollschuhen;mit Holzschuhen|Die Skier sind dafür besonders schmal und leicht.
+Wie heißt das Rodeln im Eiskanal mit großem Schlitten und Teams?|Bobfahren|Curling;Skispringen;Eiskunstlauf|Beim Start schieben die Fahrer ihren Schlitten kräftig an.
+Welche Sportart verbindet Skilanglauf und Schießen?|Biathlon|Triathlon;Slalom;Bobfahren|Zwischen den Laufrunden wird auf Scheiben geschossen.
+Wie heißen die langen Metallschienen unter Schlittschuhen?|Kufen|Stollen;Rollen;Spikes|Geschliffene Kufen greifen gut ins Eis.
+Was tragen Sprinter an den Sohlen, um nicht zu rutschen?|Spikes|Kufen;Rollen;Flossen|Spikes sind kleine Dornen unter den Schuhen.
+Wovon drücken sich Sprinter beim Loslaufen mit den Füßen ab?|von Startblöcken|von Sprungbrettern;von Hürden;von Sandsäcken|Aus der Hocke kommt man so schnell los.
+Was passiert, wenn eine Läuferin beim Hürdenlauf eine Hürde umstößt?|sie läuft weiter|sie muss sie aufstellen;sie beginnt von vorn;sie muss zweimal springen|Nur mit Absicht darf man keine umwerfen.
+Womit springt man beim Stabhochsprung?|mit einer langen Stange|mit einer Leiter;mit einem Seil;mit einem Trampolin|Der Stab biegt sich und schnellt den Springer hoch.
+Welches Sportgerät muss mit der Spitze zuerst landen?|der Speer|der Diskus;die Kugel;der Hammer|Man wirft ihn nach einem langen Anlauf.
+Wo hält man beim Kugelstoßen die Kugel vor dem Stoß?|am Hals|am Bauch;hinter dem Rücken;am Knie|Werfen wie einen Ball darf man sie nicht.
+Wie heißt die runde Scheibe, die man in der Leichtathletik wirft?|Diskus|Puck;Reifen;Teller|Der Werfer dreht sich dabei im Kreis.
+Was tun Turner, die am Reck hängen?|sie schwingen um eine Stange|sie laufen auf einem Brett;sie springen ins Wasser;sie fahren auf Rollen|Das Reck ist eine Stange, die oben quer liegt.
+Woraus besteht ein Barren zum Turnen?|aus zwei langen Stangen|aus einem hängenden Seil;aus zwei Ringen;aus einem dicken Kasten|Arme und Schultern brauchen dabei viel Kraft.
+Woran hängen die Turnringe?|an zwei langen Seilen|an einem Brett;an einer Mauer;an einem Pfosten|Ruhig in den Ringen zu bleiben, ist sehr schwer.
+Worüber springt man in der Turnhalle oft mit Anlauf und Sprungbrett?|über den Kasten|über die Sprossenwand;über das Reck;über die Ringe|Seine Höhe kann man durch einzelne Teile verändern.
+Wozu dient die Sprossenwand?|zum Klettern und Hängen|zum Schwimmen;zum Laufen auf Rollen;zum Werfen|Man kann daran auch Dehnübungen machen.
+Wie heißen Sportarten wie Judo und Karate zusammen?|Kampfsport|Wassersport;Wintersport;Ballsport|Dabei lernt man auch Selbstbeherrschung.
+Was bedeutet der farbige Gürtel beim Judo?|wie weit man gelernt hat|wie alt man ist;wie schwer man ist;welcher Verein gewonnen hat|Weiß ist der Anfang, schwarz steht für viel Können.
+Was trägt man beim Judo?|einen Anzug mit Gürtel|eine Rüstung aus Blech;eine Skijacke;einen Taucheranzug|Der Anzug heißt Judogi.
+Was tun Fechter miteinander?|sie kämpfen mit Degen oder Säbel|sie werfen Speere;sie ringen auf der Matte;sie boxen mit Handschuhen|Sie tragen Masken und weiße Anzüge.
+Wozu tragen Boxer dicke Handschuhe?|um sich und den Gegner zu schützen|um sich zu wärmen;um besser zu fangen;um schneller zu rennen|Auch der Mundschutz gehört dazu.
+Wo trainieren Mitglieder gemeinsam ihren Sport?|im Verein|in der Bank;im Kino;im Rathaus|Viele Kinder sind schon mit fünf Jahren dabei.
+Wie heißt eine Reihe von Spielen, bei denen am Ende ein Sieger steht?|Turnier|Konzert;Ausflug;Unterricht|Oft scheiden die Verlierer nach und nach aus.
+Wie heißt das letzte Spiel um den ersten Platz?|Finale|Halbzeit;Vorrunde;Pause|Die Sieger bekommen oft eine Medaille.
+Was ist beim Fußball in der Halbzeit?|eine Pause|die Siegerehrung;ein Elfmeterschießen;ein neues Spiel|In dieser Zeit erholen sich alle.
+Wie lange dauert die Verlängerung beim Fußball?|zweimal 15 Minuten|genau 5 Minuten;eine ganze Stunde;zweimal 45 Minuten|Sie kommt, wenn ein Sieger feststehen muss.
+Was geschieht beim Elfmeterschießen?|beide Teams schießen abwechselnd|alle schießen gleichzeitig;nur der Torwart schießt;es wird nachgespielt ohne Tore|Es entscheidet, wenn nach der Verlängerung Gleichstand ist.
+Wie heißt das Spiel, bei dem man im Kreis sitzt und ein Tuch hinter jemanden legt?|Plumpsack|Stille Post;Topfschlagen;Reise nach Jerusalem|Wer das Tuch hinter sich findet, springt auf und läuft.
+Was musst du bei „Ochs am Berg“ tun, wenn sich das Kind vorne umdreht?|ganz still stehen|laut singen;weiterlaufen;auf den Boden klopfen|Wer sich noch bewegt, muss zurück zum Start.
+Wie viele Karten hat ein Spiel Skat?|32|24;48;64|Man spielt Skat zu dritt.
+Bei welchem Kartenspiel legt man nur gleiche Farbe oder gleiche Zahl ab?|Mau-Mau|Skat;Quartett;Schwarzer Peter|Wer nur noch eine Karte hat, sagt es laut an.
+Viele Bildkarten liegen verdeckt auf dem Tisch. Was musst du finden?|zwei gleiche Bilder|vier gleiche Farben;drei Tiere;alle Buchstaben|Wer sich die Plätze merkt, gewinnt leichter.
+Was ist auf den Hälften eines gewöhnlichen Dominosteins zu sehen?|Punkte|Buchstaben;Tiere;Farbkleckse|Man legt Steine mit gleichen Hälften aneinander.
+Wie schlägt man beim Brettspiel „Dame“ einen Stein des Gegners?|man springt darüber|man pustet ihn weg;man würfelt eine Sechs;man dreht ihn um|Gespielt wird nur auf den dunklen Feldern.
+Bei welchem Spiel zieht man vorsichtig Klötze aus einem hohen Stapel?|Wackelturm|Mühle;Schach;Domino|Wer den Stapel umwirft, hat verloren.
+Wie nennt man die Fußballspieler, die vor allem Angriffe abwehren?|Verteidiger|Stürmer;Balljungen;Linienrichter|Sie stehen meist näher am eigenen Tor.
+Wie bringt man den Ball zurück, wenn er über die Seitenlinie gerollt ist?|mit einem Einwurf|mit einem Elfmeter;mit dem Anstoß;mit einem Kopfstand|Die andere Mannschaft wirft ihn mit den Händen ein.
+Was passiert beim Weitsprung, wenn man über den Absprungbalken tritt?|der Versuch zählt nicht|man darf doppelt springen;man bekommt Extrapunkte;der Sand wird gewechselt|Deshalb üben Springer ihren Anlauf ganz genau.
+Wie nennt man die Sportart, bei der man auf dem Eis Sprünge und Drehungen zeigt?|Eiskunstlauf|Eishockey;Eisschnelllauf;Curling|Die Läufer tanzen dabei oft zu Musik.
 # 3
 Wie zählt man beim Tennis die ersten Punkte?|15, 30, 40|1, 2, 3;5, 10, 15;10, 20, 30|Warum das so ist, weiß heute niemand ganz genau.
 Wie viele Schritte darf man beim Handball höchstens mit dem Ball machen?|3|1;5;10|Dann muss man prellen, abgeben oder werfen.
@@ -121,3 +251,68 @@ Warum sind Tennisbälle heute gelb und nicht mehr weiß?|damit man sie besser si
 Wozu trägt ein Taucher Gewichte aus Blei?|damit er nach unten sinkt|damit er stärker wird;damit er nicht friert;damit er schneller atmet|Mit seinem Anzug würde er sonst oben schwimmen wie ein Korken.
 Wozu gehst du beim Landen nach einem Sprung in die Knie?|um den Stoß abzufedern|um größer zu wirken;um schneller zu rennen;um dich auszuruhen|Deine Beine arbeiten dann wie eine Feder. Das schont die Gelenke.
 Wie entsteht im Stadion eine „Welle“?|die Leute stehen nacheinander auf|die Leute klatschen alle im Takt;die Leute schwenken große Fahnen;die Leute laufen im Kreis|Jeder steht nur kurz auf, und schon läuft die Welle rundherum.
+Wie nennt man im Fußball die Regel, die verhindert, dass Stürmer nur vorne warten?|Abseits|Elfmeter;Einwurf;Handspiel|Es kommt darauf an, wo die Spieler beim Abspiel stehen.
+Was pfeift man, wenn ein Feldspieler den Ball mit dem Arm ins Tor lenkt?|Handspiel|Abseits;Eckstoß;Eigentor|Im eigenen Strafraum gibt es dafür sogar einen Elfmeter.
+Wie nennt man beim Fußball den verbotenen Angriff auf den Gegner?|Foul|Pass;Flanke;Dribbling|Dafür bekommt die andere Mannschaft einen Freistoß.
+Wie nennt man das Zuspielen des Balls an einen Mitspieler?|Pass|Schuss;Foul;Sprint|Gute Teams spielen sich den Ball schnell zu.
+Was gilt beim indirekten Freistoß im Fußball?|ein zweiter muss den Ball berühren|man darf nur mit dem Kopf schießen;der Torwart muss das Tor verlassen;alle stehen hinter dem Ball|Erst danach zählt ein Tor.
+Wer hilft der Schiedsrichterin an der Seitenlinie mit einer Fahne?|die Assistentin|das Ballkind;die Trainerin;der Platzwart|Sie zeigt zum Beispiel Abseits und Einwurf an.
+Wie oft findet die Fußball-Weltmeisterschaft statt?|alle vier Jahre|jedes Jahr;alle zwei Jahre;alle sechs Jahre|Frauen und Männer haben jeweils ein eigenes Turnier.
+Wie viele Sätze braucht man beim Volleyball in der Halle meist zum Sieg?|drei|eins;zwei;sechs|Ein Satz geht meist bis 25 Punkte.
+Was ist ein „Ass“ beim Tennis?|ein Aufschlag, den keiner erreicht|ein sehr hoher Ball vom Gegner;ein Schlag mitten ins Netz;ein Sieg ganz ohne zu spielen|Dafür schlägt man schnell und genau ins Feld.
+Wie heißt beim Tennis der Stand 40:40?|Einstand|Vorteil;Spiel;Satzball|Danach braucht man zwei Punkte hintereinander.
+Wie oft darf der Ball beim Tennis höchstens aufspringen, bevor man ihn zurückschlägt?|einmal|gar nicht;zweimal;dreimal|Man darf ihn auch direkt aus der Luft schlagen.
+Viele Tennisplätze in Europa haben Sand. Welche Farbe hat er meist?|rot|weiß;schwarz;blau|Er besteht aus fein zermahlenen Ziegeln.
+Bei welchem Sport schlägt man den Ball in einem Raum gegen die Wand?|Squash|Badminton;Curling;Fechten|Der kleine Gummiball springt erst richtig, wenn er warm ist.
+Wie heißt beim Golf der ganz kurz gemähte Rasen um das Loch?|Grün|Bunker;Rough;Abschlag|Dort rollt man den Ball vorsichtig mit dem Putter.
+Wie nennt man beim Golf die Sandfläche, die ein Hindernis ist?|Bunker|Loipe;Grün;Abschlag|Den Ball da herauszuschlagen, ist knifflig.
+Wie nennt man die zehn Figuren, die man beim Bowling umwirft?|Pins|Bälle;Ringe;Bunker|Sie stehen im Dreieck am Ende der Bahn.
+Was bedeutet ein „Strike“ beim Bowling?|alle zehn Pins fallen beim ersten Wurf|der Ball rollt in die Rinne;man darf noch einmal würfeln;der Gegner gibt auf|Er gibt besonders viele Punkte.
+Wie heißt der Zielkreis beim Curling?|Haus|Tor;Korb;Grün|Punkte gibt es für die Steine, die der Mitte am nächsten liegen.
+Was bewegt sich beim Curling über das Eis zum Ziel?|ein runder Stein mit Griff|ein Ball aus Leder;eine Scheibe aus Holz;ein Schneeball|Die Steine werden aus Granit gemacht.
+Wie heißt die Rampe in Form eines halben Rohres beim Snowboarden?|Halfpipe|Loipe;Schanze;Bande|Darin springen die Fahrer von Wand zu Wand.
+Was ist beim Skifahren die „Piste“?|die gewalzte Abfahrtsstrecke|die Seilbahn zum Berg;die Hütte auf dem Gipfel;die Spur für den Langlauf|Pistenraupen machen sie glatt.
+Womit kommen Skifahrer bequem wieder den Berg hinauf?|mit dem Lift|mit dem Bob;mit dem Schlitten;mit dem Snowboard|Beim Schlepplift bleiben die Skier dabei am Boden.
+Welche Sportart wird im Winter auf einem Brett stehend gefahren?|Snowboarden|Bobfahren;Rodeln;Eiskunstlauf|Beide Füße stecken dabei in Bindungen auf demselben Brett.
+Wie heißt das Rodeln, bei dem man bäuchlings mit dem Kopf voran fährt?|Skeleton|Bob;Slalom;Curling|Die Fahrer erreichen dabei sehr hohe Geschwindigkeiten.
+Was braucht man beim Skispringen für eine hohe Wertung außer Weite?|eine schöne Haltung|laute Rufe;bunte Kleidung;viele Sprünge auf einmal|Punktrichter bewerten Flug und Landung.
+Wie heißt die Bahn um das Fußballfeld in vielen Stadien?|Laufbahn|Loipe;Kegelbahn;Rennstrecke für Autos|Meist ist sie aus rötlichem Kunststoff.
+Mit welcher Disziplin endet der Zehnkampf der Männer?|mit einem 1500-Meter-Lauf|mit dem Weitsprung;mit dem Kugelstoßen;mit dem Stabhochsprung|Der ganze Wettkampf dauert zwei Tage.
+Wie viele Hürden stehen beim 400-Meter-Hürdenlauf auf jeder Bahn?|10|4;25;40|Von der letzten Hürde bis zum Ziel sind es noch 40 Meter.
+Wie ist ein Sprint?|kurz und sehr schnell|lang und gemütlich;rückwärts und langsam;nur unter Wasser|Die bekannteste Sprintstrecke sind 100 Meter.
+Wie heißt das Laufen über lange Strecken mit gleichmäßigem Tempo?|Ausdauerlauf|Sprint;Hürdenlauf;Staffelsprint|Beim langsamen Laufen kann man noch sprechen.
+Was trainiert man beim Krafttraining vor allem?|die Muskeln|die Haarfarbe;die Sehschärfe;die Körpergröße|Auch Liegestütze gehören dazu.
+Wie nennt man den Muskelschmerz ein, zwei Tage nach ungewohnter Anstrengung?|Muskelkater|Seitenstechen;Schnupfen;Krampf beim Essen|Er geht nach ein paar Tagen von selbst weg.
+Was hilft beim Laufen oft gegen Seitenstechen?|langsamer werden und ruhig atmen|noch viel schneller rennen;ganz viel essen;lange die Luft anhalten|Es kommt oft, wenn man kurz vorher viel gegessen hat.
+Was misst man, wenn man den Puls fühlt?|den Herzschlag|die Körpertemperatur;die Muskelkraft;das Gewicht|Nach dem Laufen klopft er viel schneller.
+Was braucht der Körper beim Sport, um Energie zu gewinnen?|Sauerstoff und Nährstoffe|nur Kälte und Schlaf;nur Wasser ohne Essen;eine Menge Salz allein|Der Sauerstoff kommt über die Lunge ins Blut.
+Was soll man nach einer Verletzung beim Sport zuerst tun?|pausieren und kühlen|weiterlaufen;fest reiben;heiß baden|Ein Erwachsener sollte nachsehen.
+Was heißt „Doping“ im Sport?|verbotene Mittel nehmen|sehr viel Wasser trinken;mit Spezialschuhen laufen;vor dem Start etwas essen|Wer erwischt wird, wird gesperrt.
+Was versprechen die Sportler beim olympischen Eid?|fair und nach den Regeln zu kämpfen|nur für viel Geld zu starten;niemals im Leben zu verlieren;jeden Tag zehn Stunden zu üben|Er wird bei der Eröffnungsfeier gesprochen.
+Wo fanden die Olympischen Spiele im Altertum statt?|in Griechenland|in Ägypten;in Rom;in China|Der Ort hieß Olympia.
+Welche Stadt war 2024 Gastgeber der Olympischen Sommerspiele?|Paris|London;Tokio;Peking|Die Eröffnung fand auf dem Fluss Seine statt.
+Wie heißen die Spiele für Menschen mit geistiger Behinderung?|Special Olympics|Deaflympics;World Games;Weltspiele der Senioren|Dort steht das Mitmachen im Mittelpunkt.
+Aus welchem Land kommt das Judo?|Japan|China;Korea;Brasilien|Der Name bedeutet so viel wie sanfter Weg.
+In welchem Land wurde Tischtennis erfunden?|England|China;Japan;Schweden|Man spielte es zuerst auf dem Esstisch.
+Woher kommt das Spiel Cricket, wie man es heute kennt?|aus England|aus Kanada;aus Spanien;aus Norwegen|Es ist heute auch in Indien sehr beliebt.
+Wer hat Basketball erfunden?|James Naismith|Thomas Edison;Albert Einstein;Alfred Nobel|Er war Sportlehrer und wollte ein Spiel für die Halle.
+Wie nennt man eine Runde über viele Spieltage, in der jeder gegen jeden spielt?|Liga|Finale;Doppel;Halbzeit|Am Ende zählt, wer die meisten Punkte gesammelt hat.
+Wie heißt die Turnierform, bei der der Verlierer sofort ausscheidet?|K.-o.-System|Liga;Staffel;Vorrunde|Das K. und das O. stehen für „knock out“.
+Wie heißt Deutschlands höchste Spielklasse im Fußball?|Bundesliga|Kreisliga;Oberliga;Regionalliga|Gespielt wird meist am Wochenende.
+Wie viele Punkte bekommt eine Fußballmannschaft in der Liga für einen Sieg?|3|1;2;5|Bei einem Unentschieden gibt es für jede einen Punkt.
+Was versteht man beim Fußball unter einer „Flanke“?|einen Ball von der Seite vor das Tor|einen Schuss ins eigene Tor;eine Pause zur Halbzeit;einen Wurf über die Mauer|Ein Mitspieler köpft ihn dann oft ins Tor.
+Wozu dient die Mauer beim Freistoß?|den Weg zum Tor zu versperren|den Platz zu teilen;den Ball aufzuheben;den Zuschauern die Sicht zu nehmen|Die Spieler stellen sich dicht nebeneinander.
+In welchem Ballspiel schwimmen alle und werfen den Ball ins Tor?|Wasserball|Wasserski;Wellenreiten;Synchronschwimmen|Die Feldspieler dürfen sich nicht auf den Boden stellen.
+Was braucht man beim Wellenreiten außer Wellen?|ein Surfbrett|ein Segel;ein Paddelboot;Skier|Man wartet auf eine Welle und steht auf.
+Wie nennt man das Klettern ohne Seil in niedriger Höhe über dicken Matten?|Bouldern|Canyoning;Abseilen;Eisklettern|Die Kletterrouten heißen dort „Boulder“.
+Was macht ein Kletterer mit dem Sicherungspartner vor dem Start?|beide prüfen Gurt und Knoten|beide tauschen die Schuhe;beide singen ein Lied;beide ziehen Handschuhe an|Der Partnercheck ist wichtig für die Sicherheit.
+Was für Schuhe tragen Kletterer meist in der Halle?|enge mit Gummisohle|weite mit Absatz;schwere aus Holz;warme mit Fell|So haften die Füße auch auf kleinen Tritten.
+Was ist beim Schach eine „Rochade“?|König und Turm ziehen zugleich|zwei Bauern tauschen den Platz;die Dame springt über alle;der Läufer geht zurück|Sie bringt den König in Sicherheit.
+Wie zieht der Läufer beim Schach?|nur schräg|nur gerade;in einem L;ein Feld in jede Richtung|Deshalb bleibt jeder Läufer immer auf seiner Feldfarbe.
+Wie zieht der Turm beim Schach?|gerade nach vorn, hinten oder zur Seite|nur schräg in alle Richtungen;immer im Zickzack;nur ein Feld vorwärts|Am Anfang stehen die Türme in den Ecken.
+Wie viele Steine hat jeder Spieler am Anfang beim Mühlespiel?|9|6;12;16|Zuerst setzt man sie abwechselnd auf das Brett, dann wird gezogen.
+Wie viele Figuren hat jede Seite am Anfang beim Schach?|16|8;12;20|Acht davon sind Bauern.
+Wer beginnt beim Schach?|Weiß|Schwarz;der Jüngere;der Größere|Darum lost man oft aus, wer welche Farbe bekommt.
+Womit beginnt ein Fußballspiel?|mit dem Anstoß|mit einem Elfmeter;mit einer Ecke;mit einem Einwurf|Der Ball liegt dafür in der Mitte des Feldes.
+Wozu dient ein Tor beim Slalom auf Skiern?|man muss zwischen den Stangen durch|man schießt einen Ball hinein;man ruht sich dort aus;man wirft dort den Stock ab|Wer eines auslässt, scheidet aus.
+Wie heißt das schnelle Rennen auf Schlittschuhen um eine ovale Bahn?|Eisschnelllauf|Eiskunstlauf;Eishockey;Curling|Die Kufen dafür sind besonders lang.

@@ -41,6 +41,71 @@ Wo fährst du mit einem Tretroller?|auf dem Gehweg|auf der Straße;auf dem Radwe
 Was hat oben einen großen Propeller?|der Hubschrauber|das Segelboot;der Bus;der Traktor|Er kann in der Luft stehen bleiben.
 Was machst du mit dem Ranzen im vollen Bus?|abnehmen|herumwerfen;ausleeren;draußen lassen|Sonst stößt du damit andere Kinder an.
 Was zeigt Schiffen in der Nacht den Weg?|der Leuchtturm|der Kirchturm;die Ampel;das Riesenrad|Sein Licht sieht man weit über das Meer.
+Was setzt du beim Radfahren auf den Kopf?|einen Helm|eine Krone;einen Kochtopf;eine Badekappe|Er schützt deinen Kopf, wenn du stürzt.
+Was ziehst du am Lenker, um zu bremsen?|den Bremshebel|die Klingel;den Gepäckträger;die Luftpumpe|Dann wird das Rad immer langsamer.
+Worauf stellst du beim Radfahren die Füße?|auf die Pedale|auf den Lenker;auf das Schutzblech;auf den Gepäckträger|Wenn du trittst, dreht die Kette das Hinterrad.
+Womit lenkst du ein Fahrrad?|mit dem Lenker|mit dem Sattel;mit dem Ständer;mit der Klingel|Drehst du ihn nach links, fährt das Rad nach links.
+Was füllst du in einen platten Reifen?|Luft|Sand;Wasser;Watte|Dafür nimmst du eine Pumpe.
+Welches Fahrzeug bringt Kranke schnell ins Krankenhaus?|der Rettungswagen|das Müllauto;der Möbelwagen;der Eiswagen|Darin gibt es eine Liege und viele Sachen zum Helfen.
+Wen rufen wir, wenn ein Haus brennt?|die Feuerwehr|die Müllabfuhr;die Post;den Friseur|Sie löscht mit viel Wasser.
+Welches Fahrzeug bringt Briefe und Pakete?|das Postauto|das Müllauto;der Rettungswagen;der Betonmischer|In Deutschland sind viele davon gelb.
+Was hat eine lange Leiter auf dem Dach?|das Feuerwehrauto|das Taxi;das Rennauto;der Kinderwagen|Die Leiter reicht bis zu hohen Fenstern.
+Wer steuert einen Zug?|der Lokführer|der Kapitän;der Pilot;der Gärtner|Er sitzt ganz vorne und achtet auf die Signale.
+Wer ist der Chef auf einem großen Schiff?|der Kapitän|der Lokführer;der Busfahrer;der Schaffner|Viele Leute an Bord helfen ihm dabei.
+Wo startet und landet ein Flugzeug?|am Flughafen|am Bahnhof;im Parkhaus;an der Tankstelle|Dort gibt es sehr lange, glatte Bahnen.
+Wo steigst du in einen Fernzug ein?|am Bahnhof|am Flughafen;im Hafen;an der Ampel|Große Bahnhöfe haben viele Gleise nebeneinander.
+Wo legen Schiffe an?|im Hafen|im Bahnhof;in der Garage;im Tunnel|Dort bindet man sie mit dicken Seilen fest.
+Wo steht das Auto über Nacht oft, damit es trocken bleibt?|in der Garage|im Kühlschrank;in der Badewanne;im Kleiderschrank|Dort liegt im Winter kein Schnee auf den Scheiben.
+Wohin fährt ein Auto, wenn das Benzin fast leer ist?|zur Tankstelle|zur Bibliothek;zum Friseur;zur Turnhalle|Elektroautos laden ihren Strom an Ladesäulen.
+Wie viele Räder hat ein Motorrad?|zwei|eins;drei;vier|Auf dem Motorrad muss man immer einen Helm tragen.
+Was hat zwei große Flügel und bringt Leute in ferne Länder?|das Flugzeug|das Schiff;der Zug;der Traktor|Es fliegt oft höher als die Wolken.
+Was schwimmt auf dem Wasser?|das Boot|der Bus;das Fahrrad;der Bagger|Manche Boote haben ein Segel, andere einen Motor.
+Was treibt ein Segelboot an?|der Wind|die Pedale;die Schienen;eine Kette|Er bläst in das große Tuch und schiebt das Boot.
+Welche Farbe blinkt auf dem Dach vom Polizeiauto?|blau|grün;lila;rosa|Auch Rettungswagen und Feuerwehr haben dieses Blinklicht.
+Was hörst du, wenn die Feuerwehr es eilig hat?|eine laute Sirene|leise Musik;Vogelgezwitscher;eine Schulglocke|Der Ton ruft: Macht bitte Platz!
+Wie gehst du mit deinem kleinen Bruder an der Straße?|Hand in Hand|um die Wette;weit voraus;jeder für sich|So kann er nicht plötzlich loslaufen.
+Du gehst mit Papa an der Straße. Wo gehst du am besten?|auf der Häuserseite|auf der Straßenseite;auf dem Radweg;weit hinter ihm|So ist ein Erwachsener zwischen dir und den Autos.
+An der Ampel ist ein Kasten mit Knopf. Was tust du?|drücken und warten|dagegen treten;hineinrufen;daran hochklettern|Die Ampel merkt dann, dass jemand hinüber möchte.
+Wodurch fährt ein Zug, wenn er mitten durch einen Berg muss?|durch einen Tunnel|über eine Rutsche;durch ein Ofenrohr;über eine Leiter|Darin ist es dunkel wie in der Nacht.
+Was führt über einen Fluss?|eine Brücke|eine Sackgasse;eine Haltestelle;eine Garage|So kommen alle trocken auf die andere Seite.
+Welches Fahrzeug hat viele Sitze und bringt Kinder zur Schule?|der Schulbus|der Kran;der Bagger;das Motorrad|Auf dem Land fahren viele Kinder damit.
+Womit hebt man auf der Baustelle schwere Teile ganz hoch?|mit dem Kran|mit dem Roller;mit dem Taxi;mit dem Schlitten|Er hat einen langen Arm mit einem Haken.
+Welches Fahrzeug bringt viele Waren in den Supermarkt?|der Lastwagen|das Rennauto;der Tretroller;das Dreirad|Hinten hat er viel Platz zum Laden.
+Worin liegt ein Baby beim Spazierengehen?|im Kinderwagen|im Traktor;im Einkaufskorb;im Koffer|Der Wagen wird langsam geschoben.
+Was hat Kufen und rutscht über den Schnee?|der Schlitten|das Fahrrad;der Zug;das Segelboot|Kufen sind glatte Schienen an der Unterseite.
+Was drückst du im Bus, wenn du aussteigen willst?|den Halteknopf|die Hupe;den Lichtschalter;die Notbremse|Dann weiß der Fahrer, dass er halten soll.
+Was musst du kaufen, bevor du mit dem Zug fahren darfst?|eine Fahrkarte|einen Führerschein;eine Schultüte;eine Angel|Kleine Kinder fahren oft umsonst mit.
+Wer kontrolliert im Zug die Fahrkarten?|die Schaffnerin|die Köchin;die Tierärztin;die Gärtnerin|Man nennt diesen Beruf auch Zugbegleiterin.
+Wann können dich Autofahrer besonders schlecht sehen?|bei dichtem Nebel|bei Sonnenschein;am hellen Mittag;am Vormittag|Im Nebel sieht man nur ein kurzes Stück weit.
+Was ziehst du im Dunkeln über die Jacke, damit du leuchtest?|eine Warnweste|eine Schürze;eine Schwimmweste;einen Bademantel|Ihre Streifen strahlen im Licht der Autos.
+Warum spielst du nicht zwischen parkenden Autos?|sie können plötzlich losfahren|sie sind aus dünnem Glas;sie fallen ganz leicht um;sie können laut niesen|Beim Rückwärtsfahren sieht man kleine Kinder kaum.
+Darfst du während der Fahrt die Arme aus dem Autofenster strecken?|nein, das ist gefährlich|ja, wenn die Sonne scheint;ja, zum Winken;ja, auf der Autobahn|Draußen fahren andere Autos ganz dicht vorbei.
+Wann darfst du dich im Auto abschnallen?|wenn das Auto geparkt ist|mitten auf der Fahrt;gleich beim Losfahren;in einer Kurve|Sonst könnte dich ein plötzliches Bremsen nach vorne werfen.
+Wer sitzt im Auto am Lenkrad?|der Fahrer|das Baby;der Hund;der Teddy|Dafür braucht man einen Führerschein.
+Was macht ein Auto, wenn jemand auf die Bremse tritt?|es wird langsamer|es wird schneller;es hebt ab;es hupt laut|Hinten leuchten dabei rote Lichter auf.
+Womit macht ein Auto laut „Tuut“?|mit der Hupe|mit dem Blinker;mit dem Reifen;mit dem Spiegel|Sie ist vor allem zum Warnen da.
+Womit kann der Fahrer im Auto sehen, was hinter ihm ist?|mit dem Spiegel|mit dem Lenkrad;mit dem Auspuff;mit der Hupe|Trotzdem sieht er nicht alles.
+Was macht bei Regen vorne am Auto die Sicht frei?|der Scheibenwischer|der Besen;der Handfeger;der Blinker|Er schiebt die Tropfen immer wieder zur Seite.
+Womit leuchtet ein Auto nachts die Straße vor sich an?|mit den Scheinwerfern|mit den Rädern;mit den Sitzen;mit dem Auspuff|Vorne ist das Licht weiß.
+Welches Fahrzeug macht im Winter die Straße wieder frei?|der Schneepflug|der Mähdrescher;die Straßenbahn;das Segelboot|Er schiebt den Schnee einfach zur Seite.
+Welches Tier führt blinde Menschen sicher durch die Stadt?|der Hund|die Katze;der Hamster;der Papagei|Lenke so ein Tier nicht ab, wenn es arbeitet.
+Welche Tiere ziehen meistens eine Kutsche?|Pferde|Katzen;Hühner;Schildkröten|So reisten die Leute, als es noch keine Autos gab.
+Wo fährt die Straßenbahn?|auf Schienen|auf dem Wasser;auf dem Gehweg;in der Luft|Sie kann nicht ausweichen, also pass gut auf.
+Du willst über die Straße, aber überall parken Autos. Was ist gut?|eine freie Stelle suchen|schnell losrennen;unter ein Auto kriechen;auf die Motorhaube klettern|Dort sehen dich die Fahrer viel besser.
+Wie läufst du am besten über die Straße?|auf geradem Weg|im Zickzack;im großen Kreis;schräg und langsam|So bist du am schnellsten drüben.
+Es gibt keine Ampel. Wann gehst du über die Straße?|wenn kein Fahrzeug kommt|wenn du gerade Lust hast;wenn ein Lastwagen naht;wenn alle drängeln|Schau vorher in beide Richtungen.
+Womit merkst du, dass ein Auto kommt?|mit Augen und Ohren|mit Nase und Mund;mit Knien und Fingern;mit Haaren und Zähnen|Oft hört man ein Auto, bevor man es sieht.
+Wo kannst du gut Radfahren lernen?|auf einem freien Hof|auf der Landstraße;auf dem Bahnsteig;auf einer Treppe|Dort kommen keine Autos und du hast viel Platz.
+Womit üben kleine Kinder das Gleichgewicht, bevor sie radeln?|mit dem Laufrad|mit dem Kinderwagen;mit der Schubkarre;mit dem Bollerwagen|Sie stoßen sich dabei mit den Füßen ab.
+Welches Schiff kann unter Wasser fahren?|das U-Boot|das Segelboot;das Floß;das Schlauchboot|Von dort aus schaut man manchmal durch ein Sehrohr.
+Was schwebt am Himmel und trägt unten einen Korb für die Gäste?|der Heißluftballon|der Hubschrauber;das Segelflugzeug;die Seilbahn|Eine Flamme macht die Luft in der Hülle warm.
+Womit kommt man schwebend auf einen hohen Berg?|mit der Seilbahn|mit dem U-Boot;mit der Fähre;mit dem Traktor|Die Kabinen hängen dabei an dicken Stahlseilen.
+Was steht oft an einer Kreuzung und leuchtet in Farben?|die Ampel|der Briefkasten;die Parkbank;der Brunnen|Sie sagt allen, wann sie an der Reihe sind.
+Wie heißt das Auto, das dich gegen Geld nach Hause fährt?|Taxi|Traktor;Kipplaster;Müllauto|Oben trägt es meistens ein gelbes Schild.
+Was fährst du, wenn du dich mit einem Fuß abstößt und oben stehst?|einen Roller|ein Auto;ein Boot;einen Schlitten|Vorne hat er eine Stange zum Lenken.
+Wohin kommt dein großer Koffer, wenn ihr mit dem Auto verreist?|in den Kofferraum|auf das Lenkrad;auf den Kindersitz;in den Motor|Lose Sachen könnten beim Bremsen nach vorne fliegen.
+Was machst du, wenn du dich auf dem Weg verlaufen hast?|bei Erwachsenen Hilfe suchen|allein weit weiterlaufen;dich im Gebüsch verstecken;in ein fremdes Auto steigen|Frag zum Beispiel in einem Geschäft nach Hilfe.
+Ein fremder Mensch will dich im Auto mitnehmen. Was tust du?|Nein sagen und weggehen|einsteigen und danken;die Tasche hineinlegen;lange mit ihm plaudern|Erzähl es gleich einem Erwachsenen, den du gut kennst.
 # 2
 Welche Form hat das Stoppschild?|Achteck|Kreis;Dreieck;Rechteck|So erkennt man es sogar von hinten.
 Was braucht ein sicheres Fahrrad?|Licht und Bremsen|einen Fernseher;ein Dach;ein Radio|Auch eine Klingel gehört dazu.
@@ -83,6 +148,72 @@ Dein Ball fällt auf die Gleise. Was tust du?|Hilfe vom Bahnpersonal holen|selbs
 Ein Schild zeigt einen springenden Hirsch. Was heißt das?|Tiere können auf die Straße laufen|hier beginnt ein Park mit vielen Tieren;hier wohnt der Förster;hier darf man Rehe füttern|Morgens und abends sind Rehe besonders oft unterwegs.
 Warum nimmst du an der Straße die Kopfhörer ab?|damit du Autos hörst|damit sie nicht nass werden;damit die Haare gut liegen;damit du schneller gehst|Elektroautos sind oft besonders leise.
 Was bekommt das Auto für Schnee und Eis?|Winterreifen|Schlittschuhe;Wollsocken;Skier|Ihr Gummi bleibt auch bei Kälte weich. So rutschen sie weniger.
+Ein blaues rundes Schild zeigt einen Erwachsenen mit Kind. Was ist hier?|ein Gehweg|ein Spielplatz;ein Kindergarten;eine Turnhalle|Größere Radfahrer dürfen dort nur mit einem Zusatzschild fahren.
+Auf blauem Schild: oben Fußgänger, ein Querstrich, unten ein Fahrrad. Was heißt das?|beide teilen sich den Weg|Räder sind hier verboten;Fußgänger sind hier verboten;hier findet ein Wettrennen statt|Dort nehmen alle aufeinander Rücksicht.
+Ein weißes rundes Schild mit rotem Rand zeigt ein Fahrrad. Was heißt das?|Radfahren ist hier verboten|hier ist ein langer Radweg;hier kann man Räder leihen;hier wird ein Rad repariert|Du darfst dein Rad aber auf dem Gehweg schieben.
+Eine Ampel blinkt nur noch gelb. Was heißt das?|besonders vorsichtig sein|sofort wieder umkehren;möglichst schnell fahren;an dieser Stelle parken|Dann gelten auch die Schilder an der Kreuzung.
+Die Autoampel zeigt Rot und Gelb zugleich. Was kommt als Nächstes?|Grün|nur Rot;Blau;gar nichts|Losfahren darf man trotzdem erst, wenn es so weit ist.
+Wo ist ein Kind im Auto am sichersten?|hinten im Kindersitz|vorne ohne Gurt;im offenen Kofferraum;zwischen den Vordersitzen|Vorne sitzen Kinder näher an der Stelle, wo es kracht.
+Wie muss ein Fahrradhelm sitzen?|fest und gerade|weit im Nacken;locker wie ein Hut;schief über einem Ohr|Der Riemen unter dem Kinn gehört immer geschlossen.
+Dein Helm hat bei einem Sturz einen harten Schlag bekommen. Was nun?|einen neuen Helm besorgen|ihn bunt anmalen;ihn gründlich waschen;ihn weiter benutzen wie bisher|Innen kann er kaputt sein, auch wenn man nichts sieht.
+Warum nimmst du den Fahrradhelm auf dem Klettergerüst ab?|du kannst damit hängen bleiben|er wird dort schnell schmutzig;er macht dich langsamer;er passt nicht zur Kleidung|Der Riemen kann sich an Stangen oder Seilen verfangen.
+Wie viele Bremsen braucht ein Fahrrad in Deutschland mindestens?|zwei|eine;vier;fünf|Sie müssen unabhängig voneinander wirken.
+Welche Farbe haben die Rückstrahler an Fahrradpedalen?|gelb|blau;grün;rosa|So sehen andere, dass sich deine Füße auf und ab bewegen.
+Darfst du freihändig Rad fahren?|nein, das ist verboten|ja, wenn es bergab geht;ja, sobald du Helm trägst;ja, auf breiten Wegen|Nur mit den Händen am Lenker kannst du rasch reagieren.
+Du willst mit dem Rad nach links. Womit gibst du das Zeichen?|mit ausgestrecktem linkem Arm|mit dreimaligem Klingeln;mit dem rechten Bein;mit lautem Rufen|Vorher schaust du über die Schulter nach hinten.
+In welcher Klasse machen viele Kinder die Fahrradprüfung?|in der vierten Klasse|in der ersten Klasse;in der siebten Klasse;in der zehnten Klasse|Oft üben Polizistinnen und Polizisten mit den Kindern.
+Ein blaues Schild mit rotem Rand und rotem Kreuz. Was heißt das?|hier dürfen Autos nicht halten|hier ist eine große Kreuzung;hier ist eine Apotheke;hier dürfen nur Busse wenden|Nicht einmal ganz kurz darf man dort stehen bleiben.
+Auf einem runden Schild mit rotem Rand steht eine 30. Was heißt das?|höchstens 30 km/h fahren|30 Meter Abstand halten;noch 30 Kilometer fahren;nur 30 Minuten parken|So ein Schild steht oft vor Schulen.
+Was ist eine Fahrradstraße?|eine Straße vor allem für Räder|ein Laden voller Fahrräder;eine Straße nur für Busse;eine Bahn für Autorennen|Autos dürfen nur mit Zusatzschild hinein und müssen langsam fahren.
+An einem Auto blinken alle Blinker zugleich. Was bedeutet das?|Achtung, hier stimmt etwas nicht|gleich fährt es besonders schnell;der Fahrer hat Geburtstag;es biegt nach beiden Seiten ab|Vielleicht hat das Auto eine Panne oder steht am Ende eines Staus.
+Was stellt man nach einer Panne ein Stück vor dem Auto auf?|ein Warndreieck|ein kleines Zelt;einen Liegestuhl;einen Sonnenschirm|Es warnt die anderen schon von Weitem.
+Das Auto bleibt auf der Autobahn liegen. Wo wartest du?|hinter der Leitplanke|auf der Rückbank;mitten auf der Fahrbahn;direkt vor dem Auto|Dort bist du vor den schnellen Wagen geschützt.
+Dürfen Fußgänger auf der Autobahn spazieren?|nein, niemals|ja, ganz am Rand;ja, bei wenig Verkehr;ja, am Sonntag|Auch Fahrräder sind dort verboten.
+Wie heißt der Streifen am Autobahnrand, auf dem man bei Pannen hält?|Standstreifen|Radweg;Bürgersteig;Zebrastreifen|Ohne Notfall darf man dort nicht anhalten.
+Welche Nummer wählst du, damit ein Rettungswagen kommt?|112|115;120;123|Der Anruf ist kostenlos und klappt in ganz Europa.
+Was ist beim Notruf besonders wichtig zu sagen?|wo etwas passiert ist|welche Schuhe du trägst;was es zu essen gab;wann du Geburtstag hast|Leg erst auf, wenn niemand mehr etwas fragt.
+Warum braucht ein voller Lastwagen länger zum Anhalten als ein kleines Auto?|er ist viel schwerer|er ist viel höher;er ist viel bunter;er hat mehr Fenster|Geh deshalb nie knapp vor ihm über die Straße.
+Du wartest mit dem Rad, ein Lastwagen will abbiegen. Wo stehst du gut?|ein Stück hinter ihm|dicht neben dem Vorderrad;direkt an seiner Seite;ganz nah vor der Stoßstange|Lass ihn lieber zuerst fahren, auch wenn du Vorfahrt hättest.
+Im roten Dreieck steht ein Mann mit Schaufel. Was bedeutet das?|hier wird an der Straße gearbeitet|hier beginnt ein Sandstrand;hier darf man Blumen pflanzen;hier wird ein Schatz gesucht|Autos müssen dort langsam und aufmerksam fahren.
+Ein rotes Dreieck zeigt einen Zug. Was kommt gleich?|ein Bahnübergang|ein Spielzeugladen;ein Eisenbahnmuseum;ein Kohlenlager|Autofahrer sollen rechtzeitig langsamer werden.
+Auf einem gelben Schild steht „Umleitung“. Was bedeutet das?|man nimmt einen anderen Weg|man muss das Wasser umleiten;man darf hier länger parken;man fährt hier besonders schnell|Meistens ist die gewohnte Straße gerade gesperrt.
+Du liest auf einem gelben Schild einen Ortsnamen. Was beginnt hier?|der Ort mit diesem Namen|ein Parkplatz mit diesem Namen;ein Fluss;eine Autobahn|Ab dort dürfen Autos meistens nur noch 50 fahren.
+Woran sehen Autofahrer, dass ein Ort zu Ende ist?|sein Name ist durchgestrichen|eine Ampel blinkt dreimal;dort steht ein blaues H;die Straße wird plötzlich gelb|Der Strich auf dem gelben Schild ist rot.
+Wie nennt man die schnelle Straße ohne Ampeln und Kreuzungen?|Autobahn|Feldweg;Gasse;Spielstraße|Man kommt nur über besondere Auffahrten darauf.
+Wann darf man im Zug die Notbremse ziehen?|nur bei großer Gefahr|wenn man aussteigen will;wenn die Fahrt langweilig ist;wenn man etwas vergessen hat|Wer sie ohne Grund zieht, muss eine Strafe bezahlen.
+Womit kann man im Notfall ein Busfenster zerschlagen?|mit dem Nothammer|mit dem Haustürschlüssel;mit dem Regenschirm;mit dem Lineal|Er hängt meistens rot neben den Fenstern.
+Ein grünes Schild zeigt eine Figur, die durch eine Tür läuft. Was ist dort?|ein Notausgang|eine Sporthalle;eine Umkleide;eine Toilette|Er führt im Notfall schnell ins Freie.
+Du nimmst dein Rad mit in den Zug. Wohin gehört es?|ins Fahrradabteil|auf die Sitzplätze;mitten in den Gang;in die Toilette|An der Tür ist dort oft ein Rad abgebildet.
+Woran erkennst du am Bahnsteig, wo dein Zug abfährt?|an der Gleisnummer|an der Wagenfarbe;an der Bahnhofsuhr;am Papierkorb|Eine Tafel zeigt auch, ob er Verspätung hat.
+Was steht auf der großen Anzeigetafel am Flughafen?|wann die Flüge starten|was die Piloten essen;wie alt die Flugzeuge sind;wer am Fenster sitzt|Man findet dort auch, zu welchem Ausgang man gehen muss.
+Was machst du mit dem großen Koffer, bevor du ins Flugzeug steigst?|am Schalter abgeben|auf das Rollfeld stellen;selbst in den Motor laden;an die Flugzeugtür hängen|Er reist unten im Bauch des Flugzeugs mit.
+Was gehört zum Start im Flugzeug dazu?|angeschnallt sitzen|im Gang herumlaufen;das Fenster öffnen;auf dem Sitz hüpfen|Die Flugbegleiter prüfen vorher alle Gurte.
+Von welcher Bahn am Flughafen heben die Flugzeuge ab?|von der Startbahn|von der Autobahn;von der Seilbahn;von der Straßenbahn|Sie ist oft mehrere Kilometer lang.
+Was ist ein Zeppelin?|ein riesiges Luftschiff|ein schnelles Rennboot;ein alter Güterzug;ein Fahrrad für zwei|Die ersten stiegen am Bodensee in die Luft.
+Wie heißt ein Fahrrad, auf dem zwei hintereinander treten?|Tandem|Dreirad;Einrad;Laufrad|Nur die vordere Person kann lenken.
+Was ist ein Lastenrad?|ein Rad mit großer Transportkiste|ein besonders schweres Auto;ein Anhänger für Pferde;ein Rad ganz ohne Sattel|Manche Familien bringen damit ihre Kinder in die Kita.
+Was hilft dir beim E-Bike, wenn du in die Pedale trittst?|ein Motor mit Akku|ein kleines Segel;eine große Feder;ein Propeller|Den Akku lädt man an der Steckdose wieder auf.
+Was braucht ein Erwachsener, um selbst Auto fahren zu dürfen?|einen Führerschein|eine Fahrkarte;einen Büchereiausweis;eine Schwimmurkunde|Dafür muss man eine Prüfung bestehen.
+Woran kann man jedes Auto eindeutig erkennen?|am Kennzeichen|an der Lackfarbe;an der Reifengröße;am Autoradio|Die ersten Buchstaben zeigen, wo es angemeldet wurde.
+Womit beginnt das Kennzeichen eines Autos aus Hamburg?|HH|HA;HB;HM|HH steht für Hansestadt Hamburg, HB gehört zu Bremen.
+Warum tragen Leute von der Straßenreinigung leuchtend orange Kleidung?|damit man sie gut sieht|damit sie nie frieren;damit sie nicht nass werden;damit sie schneller fegen|Auch die Müllwerker sind so angezogen.
+Was ist eine Unterführung?|ein Weg unter Straße oder Gleisen|eine Brücke hoch über dem Fluss;ein Parkplatz auf dem Dach;eine Rampe nur für Lastwagen|So kommt man hinüber, ohne auf den Verkehr zu warten.
+Warum ticken oder piepen manche Ampeln?|damit Blinde sie nutzen können|damit die Autos leiser fahren;damit Vögel weggeflogen sind;weil die Lampe bald kaputt ist|Das Geräusch sagt, wo die Ampel ist und wann man gehen kann.
+Was sagt dir ein Navi im Auto?|wohin man abbiegen muss|was es zu essen gibt;wie alt der Fahrer ist;wann die Schule beginnt|Es bekommt dafür Signale von Satelliten.
+Was macht ein Abschleppwagen?|er holt liegen gebliebene Autos|er wäscht schmutzige Autos;er baut neue Straßen;er bringt die Post|Er bringt den Wagen oft in eine Werkstatt.
+Was bedeutet Stau?|Autos stehen dicht hintereinander|die Straße wird neu angemalt;alle Ampeln sind zugleich grün;ein Zug fährt über die Straße|In den Ferien passiert das auf Autobahnen oft.
+Welche Maschine macht den neuen Asphalt glatt?|die Straßenwalze|der Schneepflug;die Kehrmaschine;der Müllwagen|Der Asphalt ist dabei noch sehr heiß.
+Welches Fahrzeug dreht Bürsten und putzt die Straße?|die Kehrmaschine|der Kipplaster;der Betonmischer;der Tankwagen|Die Bürsten schieben den Schmutz dorthin, wo er eingesaugt wird.
+Was liefert ein Tanklaster an die Tankstelle?|Benzin und Diesel|Heu und Stroh;Sand und Kies;Obst und Gemüse|Der Treibstoff fließt dort in große Behälter unter der Erde.
+Was schaufelte der Heizer früher ins Feuer der Dampflok?|Kohle|Sand;Schnee;Mehl|Die Hitze machte aus Wasser Dampf, und der trieb die Räder an.
+Wie hieß die erste Dampflok, die in Deutschland Fahrgäste zog?|Adler|Falke;Schwalbe;Storch|Sie fuhr 1835 von Nürnberg nach Fürth.
+Warum sollst du bei Nässe mit dem Rad langsamer fahren?|die Reifen rutschen leichter weg|das Rad wird viel schwerer;die Klingel rostet sofort;der Sattel wird zu glatt|Auch die Bremsen greifen dann erst später.
+Wo stellst du dich auf, wenn die Straßenbahn in der Straßenmitte hält?|auf dem Gehweg, bis sie da ist|mitten zwischen die Schienen;hinter ein fahrendes Auto;auf die andere Spur|Autos müssen warten, wenn Fahrgäste zur Tür gehen.
+Wann darfst du an einem Bahnübergang die Gleise überqueren?|bei offener Schranke|wenn die Schranke sich senkt;wenn das rote Licht blinkt;wenn der Zug ganz nah ist|Blinkt ein rotes Licht, bleibst du auch ohne Schranke stehen.
+Was tust du, wenn deine Jacke beim Aussteigen in der Bustür hängt?|laut rufen, damit der Fahrer wartet|still neben dem Bus herlaufen;kräftig gegen die Räder treten;einfach die Augen zumachen|Bänder und Kordeln können sich leicht einklemmen.
+Ein rundes blaues Schild zeigt ein Pferd mit Reiter. Was ist hier?|ein Reitweg|ein Pferderennen;ein Bauernhof;eine Tierarztpraxis|Dort haben Pferde ihren eigenen Weg.
+Was kannst du an der Haltestelle auf dem Fahrplan lesen?|wann der Bus kommt|wie der Fahrer heißt;wie viel der Bus wiegt;wo der Bus gebaut wurde|Am Wochenende gelten oft andere Zeiten als an Schultagen.
+Was zeigt der Tacho im Auto an?|wie schnell man fährt|wie spät es gerade ist;wie warm es draußen ist;wie schwer das Auto ist|Die Zahlen bedeuten Kilometer in der Stunde.
 # 3
 Was gilt an Kreuzungen ohne Schilder?|rechts vor links|links vor rechts;groß vor klein;schnell vor langsam|Wer von rechts kommt, fährt zuerst.
 Was ist der tote Winkel?|ein Bereich, den der Fahrer nicht sieht|eine Ecke, in der es sehr dunkel ist;ein kaputtes Schild;ein Parkplatz ohne Autos|Bleib nie direkt neben einem Lkw stehen.
@@ -124,3 +255,69 @@ Ein Bus steht mit Warnblinklicht an der Haltestelle. Wie fahren Autos vorbei?|nu
 Welche Farbe haben die Wegweiser auf deutschen Autobahnen?|blau|gelb;rot;grün|Auf der Landstraße sind sie gelb, auf Autobahnen in Italien grün.
 Warum geht ein Schiff aus Stahl nicht unter?|es ist innen voller Luft|Stahl ist leichter als Wasser;der Motor hält es oben;Fische tragen es|Darum ist es im Ganzen leichter als gleich viel Wasser.
 Wie alt musst du sein, um E-Scooter zu fahren?|mindestens 14 Jahre|mindestens 6 Jahre;mindestens 8 Jahre;mindestens 10 Jahre|Zu zweit auf einem Roller ist es für alle verboten.
+Ein Auto fährt 100 km/h. Wie viel Abstand rät die Regel „halber Tacho“?|etwa 50 Meter|etwa 5 Meter;etwa 15 Meter;etwa 500 Meter|Der Tacho zeigt das Tempo, und davon nimmt man die Hälfte.
+Wie weit rollt ein Auto mit 50 km/h in nur einer Sekunde ungefähr?|14 Meter|1 Meter;3 Meter;80 Meter|Darum ist schon ein kurzer Blick aufs Handy gefährlich.
+Was passiert mit dem Bremsweg, wenn ein Auto doppelt so schnell fährt?|er wird etwa viermal so lang|er bleibt genau gleich lang;er wird ein bisschen kürzer;er wird nur um einen Meter länger|Schon kleine Unterschiede beim Tempo machen viel aus.
+Was nennt man beim Autofahren den Reaktionsweg?|die Strecke bis zum Bremsen|die Strecke bis zur Arbeit;den Weg um eine Baustelle;den Platz zum Einparken|Der Fahrer braucht etwa eine Sekunde, bis er auf die Bremse tritt.
+Ab welchem Alter darf man in Deutschland allein Auto fahren?|ab 18 Jahren|ab 14 Jahren;ab 16 Jahren;ab 21 Jahren|Mit 17 geht es schon, wenn eine eingetragene Person mitfährt.
+In welchem dieser Länder fährt man auf der linken Straßenseite?|in Japan|in Frankreich;in Spanien;in Österreich|Auch in Australien und Indien ist das so.
+Wer baute mit seinem „Reitwagen“ 1885 eines der ersten Motorräder?|Gottlieb Daimler|Karl Drais;Rudolf Diesel;Ferdinand von Zeppelin|Das Gefährt hatte Räder aus Holz.
+Nach welchem Erfinder ist ein Motor benannt, der in vielen Lastwagen steckt?|Rudolf Diesel|Karl Drais;Otto Lilienthal;Werner von Siemens|Auch der Treibstoff dafür trägt seinen Namen.
+Wer zeigte 1879 in Berlin eine der ersten elektrischen Lokomotiven?|Werner von Siemens|Johannes Gutenberg;Albert Einstein;Wilhelm Grimm|Damit durften Besucher einer Ausstellung im Kreis fahren.
+Welche Brüder flogen 1903 erstmals mit einem Motorflugzeug?|die Brüder Wright|die Brüder Grimm;die Brüder Montgolfier;die Brüder Humboldt|Der erste Flug dauerte nur wenige Sekunden.
+Wer flog 1927 als Erster allein und ohne Halt über den Atlantik?|Charles Lindbergh|Otto Lilienthal;Neil Armstrong;Juri Gagarin|Er war länger als einen ganzen Tag und eine Nacht in der Luft.
+In welcher Stadt fuhr 1863 die erste U-Bahn der Welt?|in London|in Berlin;in Paris;in New York|Damals zogen noch Dampfloks die Wagen durch die Tunnel.
+Wie heißt der Tunnel unter dem Meer zwischen England und Frankreich?|der Eurotunnel|der Elbtunnel;der Gotthardtunnel;der Brennertunnel|Autos fahren dort nicht selbst hindurch, sondern werden auf Züge geladen.
+Welcher Kanal verbindet das Mittelmeer mit dem Roten Meer?|der Suezkanal|der Panamakanal;der Ärmelkanal;der Kielkanal|Schiffe müssen dadurch nicht um ganz Afrika herum.
+Welcher Kanal verbindet den Atlantik mit dem Pazifik?|der Panamakanal|der Suezkanal;der Ärmelkanal;der Kielkanal|Schleusen heben die Schiffe dort hoch und wieder hinunter.
+In welcher Einheit misst man das Tempo von Schiffen?|in Knoten|in Schleifen;in Schritten;in Faden|Ein Knoten ist eine Seemeile in der Stunde.
+Wie heißt das vordere Ende eines Schiffes?|Bug|Heck;Kiel;Mast|Das hintere Ende heißt Heck.
+Womit sorgt ein Schiff dafür, dass es vor der Küste nicht wegtreibt?|mit dem Anker|mit der Handbremse;mit dem Steuerrad;mit dem Fernglas|Er gräbt sich am Meeresboden fest.
+Welches Gerät zeigt Seeleuten, wo Norden ist?|der Kompass|das Thermometer;die Wasserwaage;die Stoppuhr|Seine Nadel richtet sich nach dem Magnetfeld der Erde aus.
+Welche Farbe hat die Lampe an der linken Flügelspitze eines Flugzeugs?|rot|grün;gelb;blau|Rechts leuchtet Grün. So erkennt man nachts die Flugrichtung.
+Welche Farbe hat die „Blackbox“ im Flugzeug in Wirklichkeit?|orange|schwarz;durchsichtig;dunkelblau|Sie speichert Flugdaten und soll nach einem Unfall gefunden werden.
+Was hält ein Flugzeug während des Fluges oben?|der Auftrieb an den Flügeln|ein leichtes Gas im Rumpf;ein starker Magnet im Himmel;die Drehung der Räder|Die Flügel lenken die Luft nach unten.
+Warum steigt ein Heißluftballon?|warme Luft ist leichter als kalte|der Korb zieht ihn nach oben;der Wind drückt stets von unten;die Hülle ist aus Federn|Darum heizt man mit einer Flamme immer wieder nach.
+Wie weit kommt ein Auto mit 60 km/h in einer halben Stunde?|30 Kilometer|6 Kilometer;60 Kilometer;120 Kilometer|In einer ganzen Stunde wäre es doppelt so weit.
+Was ist ein Airbag?|ein Luftkissen, das bei Unfällen schützt|eine Tasche für das Urlaubsgepäck;ein Gerät, das im Auto kühlt;ein Ersatzreifen zum Aufpumpen|Er bläst sich in Bruchteilen einer Sekunde auf.
+Wozu hat ein Auto einen Katalysator?|er macht die Abgase sauberer|er macht den Motor lauter;er kühlt die Reifen ab;er lädt das Autoradio auf|Er sitzt zwischen Motor und Auspuff.
+Welches Gas aus dem Auspuff erwärmt unser Klima?|Kohlendioxid|Sauerstoff;Helium;Wasserstoff|Man kürzt es auch mit CO2 ab.
+Was ist Carsharing?|viele teilen sich dieselben Autos|alle fahren im selben Stau;Autos werden bunt bemalt;man verschenkt alte Reifen|Man bucht ein Auto nur dann, wenn man es braucht.
+Wozu gibt es eigene Busspuren?|damit Busse am Stau vorbeikommen|damit Autos dort parken können;damit Kinder dort spielen;damit die Straße schöner aussieht|So sind die Busse pünktlicher.
+An einer roten Ampel hängt ein Schild mit grünem Pfeil. Was darf man?|nach dem Anhalten rechts abbiegen|ohne Anhalten geradeaus fahren;links abbiegen ohne zu schauen;auf der Kreuzung wenden|Dabei darf man niemanden behindern oder gefährden.
+Was bedeutet eine durchgezogene weiße Linie in der Straßenmitte?|man darf sie nicht überfahren|hier darf man gut überholen;hier beginnt ein Parkplatz;hier endet bald die Straße|Sie steht oft vor unübersichtlichen Kurven.
+Ein Auto biegt ab, du gehst bei Grün geradeaus. Wer muss warten?|das Auto|du als Fußgänger;immer beide;niemand|Schau trotzdem, ob der Fahrer dich wirklich gesehen hat.
+Ein Auto kommt aus einer Grundstücksausfahrt. Wer fährt zuerst?|wer schon auf der Straße ist|das Auto aus der Ausfahrt;das größere Fahrzeug;wer lauter hupt|Das gilt auch beim Wegfahren vom Straßenrand.
+Welche Form haben die meisten Gefahrzeichen in Deutschland?|Dreieck mit rotem Rand|Kreis mit blauem Grund;gelbe Raute;grünes Rechteck|Sie warnen früh, damit man langsamer werden kann.
+Ab wie viel Jahren darf man nach einer kleinen Prüfung Mofa fahren?|ab 15 Jahren|ab 8 Jahren;ab 10 Jahren;ab 12 Jahren|Ein Mofa fährt höchstens 25 Kilometer in der Stunde.
+Wie alt muss man sein, um ein radelndes Kind auf dem Gehweg zu begleiten?|mindestens 16 Jahre|mindestens 10 Jahre;mindestens 12 Jahre;mindestens 30 Jahre|So darf zum Beispiel eine große Schwester mitfahren.
+Dürfen Radfahrer nebeneinander fahren, wenn sie niemanden behindern?|ja, das ist erlaubt|nein, unter keinen Umständen;nur zur Nachtzeit;nur auf der Autobahn|Wird es eng, fahren sie wieder hintereinander.
+Welches Tempo wird auf deutschen Autobahnen empfohlen?|130 km/h|60 km/h;90 km/h;250 km/h|Man nennt das Richtgeschwindigkeit. Ein Verbot ist es nicht.
+Wie schnell dürfen normale Autos auf der Landstraße höchstens fahren?|100 km/h|60 km/h;130 km/h;160 km/h|Lastwagen müssen dort deutlich langsamer sein.
+Was ist Aquaplaning?|Reifen schwimmen auf dem Wasser|ein Auto fährt in die Waschanlage;ein Boot fährt auf der Straße;Regen kühlt den Motor|Dann kann man kaum noch lenken oder bremsen.
+Warum streut der Winterdienst Salz auf vereiste Straßen?|damit das Eis taut|damit der Schnee glitzert;damit Tiere etwas lecken;damit die Straße härter wird|Salzwasser gefriert erst bei größerer Kälte.
+Warum werden Brücken im Winter oft früher glatt als die Straße davor?|kalte Luft kühlt sie auch von unten|sie liegen näher an der Sonne;auf ihnen fährt niemand;sie sind aus weichem Gummi|Ein Zusatzschild warnt an manchen Stellen davor.
+Wofür steht die Abkürzung ÖPNV?|Öffentlicher Personennahverkehr|Österreichische Post und Verwaltung;Ohne Pause nach vorne;Örtlicher Parkplatz neben Villen|Gemeint sind Busse und Bahnen in der Nähe, die alle nutzen können.
+Wofür steht die Abkürzung ICE bei der Bahn?|Intercity-Express|Internationale Eisenbahn;Irre cooler Express;Innenstadt-Express|So heißen die schnellsten Züge in Deutschland.
+Was braucht eine Magnetschwebebahn beim schnellen Fahren nicht?|rollende Räder|elektrischen Strom;eine feste Strecke;Türen zum Einsteigen|Starke Magnete halten sie ein kleines Stück über dem Weg.
+Wodurch wechselt ein Zug auf ein anderes Gleis?|über eine Weiche|mit dem Lenkrad;über eine Rampe;durch eine Drehtür|Ein Stück der Schienen wird dafür verstellt.
+Woran erkennt der Lokführer, ob die Strecke frei ist?|an den Signalen|an den Wolken;an den Fahrkarten;an der Bahnhofsuhr|Rotes Licht am Gleis bedeutet auch für Züge Halt.
+Womit kann ein Zug auch sehr steile Berge hochfahren?|mit einem Zahnrad|mit einem Segel;mit einem Anker;mit einem Propeller|Es greift in eine gezackte Schiene. So geht es auch auf die Zugspitze.
+Wie heißen die großen Metallkisten auf Frachtschiffen?|Container|Tresore;Paletten;Fässer|Sie passen auch auf Güterzüge und Lastwagen.
+Wie heißt eine Brücke, die sich für hohe Schiffe öffnet?|Klappbrücke|Hängebrücke;Steinbrücke;Fußgängerbrücke|Solange sie oben steht, müssen Autos warten.
+Was macht ein Lotse im Hafen?|er führt Schiffe sicher hinein|er verkauft die Fahrkarten;er kocht für die Matrosen;er streicht die Rettungsboote|Er kennt dort jede flache Stelle.
+Mit welchem Funkzeichen bittet ein Schiff in Not um Hilfe?|SOS|ABC;USB;XYZ|Gemorst sind das drei kurze, drei lange und drei kurze Zeichen.
+Was ziehst du auf einem Boot an, damit du nicht untergehst?|eine Rettungsweste|eine Warnweste;eine dicke Winterjacke;Gummistiefel|Auch gute Schwimmer sollten sie tragen.
+Warum soll man beim Autofahren nicht aufs Handy schauen?|man übersieht leicht Gefahren|der Akku wird sonst heiß;das Auto verbraucht mehr;die Scheiben beschlagen|Wer das tut, muss eine Strafe zahlen.
+Was sollte ein sehr müder Autofahrer tun?|anhalten und Pause machen|etwas schneller weiterfahren;kurz die Augen zumachen;das Radio leiser stellen|Am besten schläft er eine Weile auf einem Rastplatz.
+Was bedeutet die Warnung vor einer Fahrbahnverengung?|die Straße wird schmaler|die Straße wird steiler;die Straße wird nass;die Straße ist zu Ende|Oft muss dann einer den anderen vorlassen.
+Auf 100 Meter Weg geht es 10 Meter nach oben. Was steht auf dem Schild?|10 % Steigung|10 % Gefälle;100 % Steigung;1 % Steigung|Geht es hinunter, spricht man vom Gefälle.
+Wofür brauchen manche Autos eine grüne Plakette an der Scheibe?|für die Fahrt in Umweltzonen|für das Parken im eigenen Hof;für die Wäsche in der Anlage;für das Fahren bei Nacht|Sie zeigt, dass das Auto wenig Ruß ausstößt.
+Darf man auf einem Zebrastreifen parken?|nein, das ist verboten|ja, für fünf Minuten;ja, am Wochenende;ja, mit Warnblinker|Auch kurz davor darf kein Auto stehen, sonst sieht man Kinder schlecht.
+Wann darf man einen Linienbus auf keinen Fall überholen?|wenn er blinkend zur Haltestelle fährt|wenn draußen die Sonne scheint;wenn er fast leer ist;wenn er gelb lackiert ist|Gemeint ist das Warnblinklicht. Es heißt: Gleich steigen Leute aus.
+Welcher Verkehrsweg braucht keine Straßen und Schienen?|der Luftweg|der Radweg;der Gehweg;der Feldweg|Flugzeuge folgen trotzdem festen Routen.
+Was ist eine Fußgängerzone?|Straßen vor allem zum Gehen|ein Laden für Wanderschuhe;ein Parkplatz vor dem Kino;eine Strecke für Wettläufe|Autos dürfen dort nur in Ausnahmefällen fahren.
+Ein rundes blaues Schild zeigt drei Pfeile, die sich im Kreis jagen. Was kommt?|ein Kreisverkehr|eine Waschanlage;ein Karussell;eine Sackgasse|Beim Hineinfahren blinkt man nicht, beim Hinausfahren schon.
+Du hast auf der Autobahn die Ausfahrt verpasst. Was ist richtig?|bis zur nächsten weiterfahren|rückwärts dorthin zurückrollen;auf der Fahrbahn umdrehen;quer über den Grünstreifen fahren|Wenden und Rückwärtsfahren sind dort streng verboten.
+Auf welcher Spur soll man auf der Autobahn normalerweise fahren?|auf der rechten|auf der linken;auf der mittleren;auf dem Standstreifen|Das nennt man Rechtsfahrgebot.
+Auf welcher Seite überholt man auf der Autobahn normalerweise?|links|rechts;egal wo;auf dem Seitenstreifen|Danach wechselt man wieder zurück.

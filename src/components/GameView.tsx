@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Grid2x2, Keyboard, Lightbulb, Trophy } from 'lucide-react';
 import type { GameMode, MathProblem } from '../utils/gameLogic';
 import { generateProblem, getModeTitle, getSymbol, isVertical } from '../utils/gameLogic';
+import { roundOf, type Memory } from '../quiz/core';
+import { FEW, memoryOf } from '../quiz/memory';
 import { rewardOf, trackGeneralGame, trackMathAnswer, type Achievement } from '../utils/progressManager';
 import { soundManager } from '../utils/soundManager';
 import { choiceTask, useVoice } from '../speech/useVoice';
@@ -16,6 +18,7 @@ import RewardCelebration, { type Reward } from './RewardCelebration';
 
 const ROUND_LENGTH = 10;
 const XP_PER_ROUND = 10;
+const newRound = (mode: GameMode, difficulty: number, memory: Memory) => roundOf(() => generateProblem(mode, difficulty), ROUND_LENGTH, memory);
 
 type InputMode = 'choice' | 'manual';
 
@@ -46,9 +49,11 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
         (localStorage.getItem('mathkids_input_mode') as InputMode | null) ??
         (gameMode.startsWith('manual') ? 'manual' : 'choice')
     );
-    const [problem, setProblem] = useState<MathProblem>(() => generateProblem(gameMode, difficulty));
+    const [memory] = useState(() => memoryOf('plusminus', FEW));
+    const [problems, setProblems] = useState<MathProblem[]>(() => newRound(gameMode, difficulty, memory));
     const [taskId, setTaskId] = useState(0);
     const [step, setStep] = useState(1);
+    const problem = problems[step - 1];
     const [typed, setTyped] = useState('');
     const [wrongPicks, setWrongPicks] = useState<number[]>([]);
     const [mistakes, setMistakes] = useState(0);
@@ -71,7 +76,6 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
     };
 
     const nextProblem = () => {
-        setProblem(generateProblem(gameMode, difficulty));
         setTaskId(id => id + 1);
         setTyped('');
         setWrongPicks([]);
@@ -99,6 +103,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
 
         soundManager.playCorrect();
         setSolved(true);
+        memory.add(problem.key);
         const answerResult = trackMathAnswer(step === ROUND_LENGTH);
         gained.current.xp += answerResult.xp;
         gained.current.leveledUp ||= answerResult.leveledUp;
@@ -166,14 +171,14 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
         gained.current = { xp: 0, leveledUp: false };
         setReward(null);
         setStep(1);
-        setProblem(generateProblem(gameMode, difficulty));
+        setProblems(newRound(gameMode, difficulty, memory));
         setTaskId(id => id + 1);
         setTyped('');
         setWrongPicks([]);
         setMistakes(0);
         setSolved(false);
         setShowHint(false);
-    }, [gameMode, difficulty]);
+    }, [gameMode, difficulty, memory]);
 
     const answerText = solved ? String(problem.correctAnswer) : typed || '?';
     const answerClass = `answer-slot ${solved ? 'is-right' : shake ? 'is-wrong' : typed ? 'is-typed' : ''}`;
@@ -214,7 +219,7 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
             <div className="play-stage">
                 <Ask voice={<VoiceKey voice={voice} offer="answer" confirm={inputMode === 'manual' ? 'Sag „Ja“ oder tippe auf den Haken.' : undefined} />}>
                     {showHint ? (
-                        <MathHint first={problem.firstNumber} second={problem.secondNumber} operation={problem.operation ?? '+'} />
+                        <MathHint {...problem.hint} />
                     ) : (
                         <button type="button" className="btn btn-quiet" onClick={() => setShowHint(true)}>
                             <Lightbulb aria-hidden /> Hilfe
@@ -237,11 +242,14 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
                         </div>
                     ) : (
                         <div className="sum">
-                            <span>{problem.firstNumber}</span>
-                            <span className="op">{symbol}</span>
-                            <span>{problem.secondNumber}</span>
-                            <span className="op">=</span>
-                            <span className={answerClass} aria-live="polite">{answerText}</span>
+                            {(['first', 'second', 'result'] as const).map((place, i) => (
+                                <Fragment key={place}>
+                                    {i > 0 && <span className="op">{i === 1 ? symbol : '='}</span>}
+                                    {place === problem.missing
+                                        ? <span className={answerClass} aria-live="polite">{answerText}</span>
+                                        : <span>{[problem.firstNumber, problem.secondNumber, problem.result][i]}</span>}
+                                </Fragment>
+                            ))}
                         </div>
                     )}
                 </motion.div>
