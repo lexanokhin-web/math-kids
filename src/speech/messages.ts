@@ -4,12 +4,12 @@
  */
 export type Extra = 'yes' | 'no' | 'help' | 'next' | 'back' | 'up' | 'down';
 
-/** What the app wants to hear */
+/** What the app wants to hear. `asks` are the texts of the question on the screen: many children read them aloud first, and that is no answer. */
 export type Task =
     /** One of the visible answers. For each of them everything that may be said, see phrases.ts. `right` is null where all of them are fine, like in a menu. */
-    | { kind: 'answers'; forms: string[][]; right: number | null; extras?: Extra[] }
+    | { kind: 'answers'; forms: string[][]; right: number | null; extras?: Extra[]; asks?: string[] }
     /** Any number, for games where it is typed */
-    | { kind: 'number'; upTo: number; right: number; extras?: Extra[] }
+    | { kind: 'number'; upTo: number; right: number; extras?: Extra[]; asks?: string[] }
     /** The words of a text in their order */
     | { kind: 'reading'; words: string[]; extras?: Extra[] };
 

@@ -34,10 +34,10 @@ interface Listener {
 const isExtra = (verdict: Verdict): verdict is Extra => verdict in EXTRAS;
 const toggle = () => (getListening().phase === 'off' ? switchOn() : switchOff());
 
-/** The task for a choice of answers */
-export const choiceTask = (answers: string[], right: string): Task | 'no' => {
+/** The task for a choice of answers. `asks` are the texts of the question as they stand on the screen. */
+export const choiceTask = (answers: string[], right: string, asks?: string[]): Task | 'no' => {
     const forms = answerForms(answers);
-    return forms ? { kind: 'answers', forms, right: answers.indexOf(right) } : 'no';
+    return forms ? { kind: 'answers', forms, right: answers.indexOf(right), asks } : 'no';
 };
 
 /** Has a grown-up switched it on, and is everything there? */

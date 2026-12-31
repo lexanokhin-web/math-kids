@@ -132,9 +132,11 @@ const MathGame = ({ gameMode }: { gameMode: GameMode }) => {
         if (typed) handleAnswer(parseInt(typed, 10));
     };
 
-    const spoken = useMemo(() => (inputMode === 'choice'
-        ? choiceTask(problem.options.map(String), String(problem.correctAnswer))
-        : { kind: 'number' as const, upTo: Math.max(20, difficulty), right: problem.correctAnswer }), [problem, inputMode, difficulty]);
+    const spoken = useMemo(() => {
+        const { firstNumber, secondNumber, result, operation, missing } = problem, [a, b, c] = (['first', 'second', 'result'] as const).map((place, i) => (place === missing ? '' : [firstNumber, secondNumber, result][i]));
+        const asks = [`${a} ${operation} ${b} = ${c}`];
+        return inputMode === 'choice' ? choiceTask(problem.options.map(String), String(problem.correctAnswer), asks) : { kind: 'number' as const, upTo: Math.max(20, difficulty), right: problem.correctAnswer, asks };
+    }, [problem, inputMode, difficulty]);
     const voice = useVoice({
         task: solved || shake || reward ? null : spoken,
         round: taskId,

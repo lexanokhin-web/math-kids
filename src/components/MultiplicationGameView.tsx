@@ -70,7 +70,7 @@ const MultiplicationRound = ({ level }: { level: number }) => {
     };
 
     const options = exercise.options;
-    const spoken = useMemo(() => (options && correct ? choiceTask(options, correct) : 'no'), [options, correct]);
+    const spoken = useMemo(() => (options && correct ? choiceTask(options, correct, [exercise.question.de]) : 'no'), [options, correct, exercise]);
     const voice = useVoice({
         task: solved || reward ? null : spoken,
         round: step,

@@ -72,6 +72,11 @@ export const spokenForms = (answer: string): string[] => {
     return noun === words ? [words] : [words, noun];
 };
 
+/** A question the way it is read aloud, word by word: "7 + 3 = ?" as "sieben plus drei" */
+export const readAloud = (text: string): string[] => tidy(text
+    .replace(/(\d) ?[:÷] ?(?=\d)/g, '$1 geteilt durch ').replace(/ ?[+−×·=<>] ?/g, sign => ` ${SIGNS[sign.trim()][0]} `).replace(/(\d) - (?=\d)/g, '$1 minus ')
+    .replace(/\d+/g, n => ` ${numberForms(Number(n))[0] ?? ''} `)).replace(/ gleich$/, '').split(' ').filter(Boolean);
+
 /** What may be said for the names in a menu. The others still work where nothing can be said for one of them. */
 export const menuForms = (names: string[]): string[][] => {
     const all = names.map(name => spokenForms(name.replace(/&/g, ' und ').replace(/\bABC\b/g, 'a b c')));

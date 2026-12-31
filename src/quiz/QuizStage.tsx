@@ -77,7 +77,7 @@ const QuizStage = ({ question, onDone, voice: canSay = true }: Props) => {
         if (now.length === order!.length) finish(); else soundManager.playClick();
     };
 
-    const spoken = useMemo(() => (options && question.answer ? choiceTask(options, question.answer) : 'no'), [options, question.answer]);
+    const spoken = useMemo(() => (options && question.answer ? choiceTask(options, question.answer, [question.q, question.big, question.text].filter(text => text !== undefined)) : 'no'), [options, question]);
     const listens = canSay && !order;
     const voice = useVoice({
         use: listens,

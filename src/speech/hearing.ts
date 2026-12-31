@@ -1,5 +1,6 @@
 import { inWords } from '../utils/numberWords';
 import { numberForms } from './phrases';
+import { follow } from './reading';
 import { soundDistance, soundsLikePart } from './sounds';
 
 /**
@@ -19,7 +20,7 @@ const times = (text: string, n: number) => Array<string>(n).fill(text);
  * The list for the recogniser. The more often a text is in it, the likelier it is: the answers count `weight` times.
  * Words that sound like an answer are left out, they would only steal it.
  */
-export const wordList = (answers: string[][], { weight = 12, others = NUMBERS }: { weight?: number; others?: string[] } = {}): string[] => {
+export const wordList = (answers: string[][], { weight = 12, others = NUMBERS, asks = [] }: { weight?: number; others?: string[]; asks?: string[] } = {}): string[] => {
     const said = [...new Set(answers.flat().flatMap(form => form.split(' ')))];
     const steals = (word: string) => said.some(s => soundDistance(word, s) <= 1.5 || soundsLikePart(word, s));
     return [
@@ -27,6 +28,8 @@ export const wordList = (answers: string[][], { weight = 12, others = NUMBERS }:
         ...(others === NUMBERS ? NUMBERS.filter(word => !said.some(s => soundDistance(word, s) <= 1.5)) : others),
         ...[...BEFORE, ...TALK].filter(text => !text.split(' ').some(steals)),
         // Whoever can say "ja" can say "nein", it must not become "neun"
+        // The question itself, for those who read it aloud
+        ...asks.flatMap(text => times(text, 3)),
         ...(said.includes('ja') && !said.includes('nein') ? times('nein', 4) : []),
         ...times(NOISE, 4),
     ];
@@ -106,7 +109,7 @@ const inOrder = (a: string[], b: string[]) => {
 };
 
 /** The list for any number up to `upTo`. What children usually say instead of the right one counts more: a little beside it, ten off, digits swapped. */
-export const numberList = (right: number, upTo: number, extras: string[][] = []) => {
+export const numberList = (right: number, upTo: number, extras: string[][] = [], asks: string[] = []) => {
     const near = new Set([0, 1, -1, 2, -2, 3, -3, 10, -10].map(d => right + d));
     if (right > 9 && right < 100) near.add((right % 10) * 10 + Math.floor(right / 10));
     const others = [
@@ -115,5 +118,53 @@ export const numberList = (right: number, upTo: number, extras: string[][] = [])
         ...(upTo >= 100 ? ['hundert'] : []), ...(upTo >= 1000 ? ['tausend'] : []),
         // Among so many numbers "null" is heard as "neun"
     ].filter(word => right || word !== 'neun');
-    return wordList([...[...near].filter(n => n >= 0 && n <= upTo).map(numberForms), ...extras], { weight: 4, others });
+    return wordList([...[...near].filter(n => n >= 0 && n <= upTo).map(numberForms), ...extras], { weight: 4, others, asks });
+};
+
+/** The question on the screen while a child may still be reading it aloud */
+export interface Asked {
+    /** Its words, null where the recogniser does not know one */
+    parts: (string | null)[];
+    /** Where each of its texts ends */
+    ends: number[];
+    /** So many of them were read already */
+    read: number;
+}
+/**
+ * Takes the reading aloud out of what was heard. Gives back what is left as an answer, or null if nobody has answered yet.
+ * "Was reimt sich auf Haus" is no answer, "Was reimt sich auf Haus … Maus" is one. `busy`: the child is probably still reading.
+ */
+export const withoutQuestion = (words: Word[], asked: Asked, answers: string[][], busy: boolean): Word[] | null => {
+    const { parts } = asked, inAnswers = new Set(answers.flat().flatMap(form => form.split(' ')));
+    // Words that can only come from the question
+    const own = new Set(parts.filter((p): p is string => p !== null && !inAnswers.has(p)));
+    const last = words.map(w => own.has(w.word)).lastIndexOf(true), reads = words.filter(w => own.has(w.word)).length;
+    if (last >= 0) {
+        const text = words.map(w => w.word);
+        asked.read = Math.max(asked.read, follow(parts, asked.read, text));
+        // "das ist sieben" may share a small word with the question
+        if (reads === 1 && !busy && asked.read < 2) return words;
+        // What comes behind the last words of the question is the answer. The end of the question may be a word of an answer: "3 + 4", "7 oder 9".
+        for (const [i, end] of asked.ends.entries()) {
+            const piece = parts.slice(i ? asked.ends[i - 1] : 0, end), at = piece.map(p => p !== null && own.has(p)).lastIndexOf(true);
+            if (at < 0 || piece[at] !== text[last]) continue;
+            const tail = piece.slice(at + 1).filter(p => p !== null), rest = words.slice(last + 1).filter(w => w.word !== NOISE);
+            if (rest.length <= tail.length || !tail.every((p, k) => rest[k].word === p)) continue;
+            asked.read = Math.max(asked.read, end);
+            return rest.slice(tail.length);
+        }
+        return null;
+    }
+    // In the middle of the question: the next word of it, not the answer
+    if (asked.read > 0 && asked.read < parts.length && busy && words.length === 1 && parts.slice(asked.read, asked.read + 3).includes(words[0].word)) { asked.read += 1; return null; }
+    const strange = words.filter(w => w.word === NOISE).length;
+    // Much that is unknown: a text is read or people talk
+    return strange > 2 && strange < words.length ? null : words;
+};
+
+/** Several answers one after the other: the child reads aloud what there is to choose from. Gives back the last one of them. "Acht, nein, neun" is a child that thinks again. */
+export const readsAnswers = (words: Word[], answers: string[][]): number | null => {
+    const text = ` ${words.map(w => w.word).join(' ')} `;
+    const at = answers.map(forms => Math.max(...forms.map(form => text.lastIndexOf(` ${form} `))));
+    return !text.includes(' nein ') && at.filter(i => i >= 0).length > 1 ? at.indexOf(Math.max(...at)) : null;
 };

@@ -1,8 +1,8 @@
 // Listens on this device in a thread of its own. The sound stays in memory for one utterance and is thrown away then.
 import createVosk, { type Model, type Recognizer, type Vosk } from '@lichess-org/vosk-browser/dist/vosk.worker.js';
-import { mayGoOn, NOISE, numberList, understand, understandWish, wishList, wordList, type Word } from './hearing';
+import { mayGoOn, NOISE, numberList, readsAnswers, understand, understandWish, wishList, withoutQuestion, wordList, type Asked, type Word } from './hearing';
 import type { Extra, FromWorker, Task, ToWorker, Verdict } from './messages';
-import { EXTRAS, numberForms } from './phrases';
+import { EXTRAS, numberForms, readAloud } from './phrases';
 import { follow } from './reading';
 import { isAlike, soundDistance } from './sounds';
 import { makeVocabulary } from './vocabulary';
@@ -14,6 +14,11 @@ const tell = (message: FromWorker) => page.postMessage(message);
 const LOWER = 1.2;
 /** All times in pieces of 0.1 s, see microphone.worklet.ts */
 const BEFORE = 4, RIGHT_AFTER = 3, OVER_AFTER = 10, LONGEST = 80;
+/**
+ * So long a child may need to read a word of the question or of the answers. As long as it may be reading, a short pause does not make an answer:
+ * the next one of the answers may follow, up to `NEXT_ONE` later.
+ */
+const READ_WORD = 7, READING_PAUSE = 8, NEXT_ONE = 12, WAIT = 5;
 
 let vosk: Vosk;
 let model: Model;
@@ -70,7 +75,7 @@ interface Job {
     /** Long words are heard in parts, `of` says which word of the text a part belongs to */
     text?: { parts: (string | null)[]; of: number[]; count: number; read: number; shown: number; words: Answers };
 }
-interface Answers { forms: string[][]; count: number; extras: Extra[]; right: number | null; typed: boolean }
+interface Answers { forms: string[][]; count: number; extras: Extra[]; right: number | null; typed: boolean; asked?: Asked; /** While the child may be reading */ busy?: number; /** The answer that was said last, and when */ last?: { answer: number; at: number } }
 const prepare = (id: number, task: Task): Job | null => {
     const { extras = [] } = task, known = (list: string[]) => [...new Set(list.flatMap(form => vocabulary.spell(form) ?? []))];
     if (task.kind === 'reading') {
@@ -92,11 +97,19 @@ const prepare = (id: number, task: Task): Job | null => {
     if (!forms.every(list => list.length)) return null;
     // Where an answer sounds like "ja", only the answer counts. "nein" and "neun" are told apart.
     const more = extras.map(name => known(EXTRAS[name]).filter(word => typed || name === 'no' ? !forms.flat().includes(word) : !forms.flat().some(form => soundDistance(form, word) <= 1.5)));
-    const phrases = task.kind === 'number' ? numberList(task.right, task.upTo, more) : wordList([...forms, ...more]);
-    return { id, phrases: JSON.stringify(phrases), answers: { forms: [...forms, ...more], count: forms.length, extras, right, typed } };
+    const texts = (task.asks ?? []).map(text => readAloud(text).flatMap<string | null>(word => vocabulary.spell(word)?.split(' ') ?? [null])).filter(text => text.length);
+    const parts = texts.flat(), ends = texts.map((_, i) => texts.slice(0, i + 1).flat().length), asks = texts.map(text => text.map(p => p ?? NOISE).join(' '));
+    const phrases = task.kind === 'number' ? numberList(task.right, task.upTo, more, asks) : wordList([...forms, ...more], { asks });
+    return { id, phrases: JSON.stringify(phrases), answers: { forms: [...forms, ...more], count: forms.length, extras, right, typed, asked: parts.length ? { parts, ends, read: 0 } : undefined, busy: parts.length ? 10 + READ_WORD * (parts.length + (typed ? 0 : forms.reduce((n, list) => n + list[0].split(' ').length, 0))) : 0 } };
 };
 
 let job: Job | null = null;
+/** Pieces of sound since the task is there */
+let since = 0;
+/** An answer that only counts if nothing more is said */
+let waiting: { until: number; go: () => void } | null = null;
+/** Is the child perhaps still reading? */
+const isBusy = ({ busy = 0 }: Answers) => since < busy;
 interface Utterance { recognizer: Recognizer; pieces: Float32Array[]; quiet: number; loud: number }
 let now: Utterance | null = null;
 /** How loud the room is when nobody speaks */
@@ -125,15 +138,30 @@ const report = (verdict: Verdict, answer: number | null, { count, right }: Answe
     if (verdict === 'right' && right !== null) job = null;
 };
 const hearing = ({ right, count }: Answers) => (right === null && count ? understandWish : understand);
-const judge = (words: Word[], task: Answers, pieces: Float32Array[]) => {
-    const { forms, count, extras, right, typed } = task, find = hearing(task), first = find(words, forms, count);
-    if (right !== null && first.answer === right) { report('right', right, task); return; }
+const judge = (words: Word[], task: Answers, { pieces, quiet }: Utterance) => {
+    const { forms, count, extras, right, typed, asked } = task, find = hearing(task), busy = isBusy(task);
+    const heard = asked ? withoutQuestion(words, asked, forms, busy) : words;
+    // The question was read aloud
+    if (!heard) return;
+    const first = find(heard, forms, count);
+    if (right !== null && !typed) {
+        const many = first.answer === null ? readsAnswers(heard, forms.slice(0, count)) : null, { last } = task, named = first.answer ?? many;
+        // One answer after the other in their order on the screen, with long pauses
+        const goesOn = busy && last && named === last.answer + 1 && since - pieces.length - last.at <= NEXT_ONE;
+        task.last = named === null ? undefined : { answer: named, at: since - quiet };
+        if (many !== null || goesOn) return;
+    }
+    // The first of the answers may be the beginning of reading them all: wait whether the child goes on
+    const say = (verdict: Verdict, said: number) => { if (busy && !typed && said === 0) waiting = { until: since + WAIT, go: () => report(verdict, said, task) }; else report(verdict, said, task); };
+    if (right !== null && first.answer === right) { say('right', right); return; }
     // Not the right answer: listen once more, now without the lower voice
     const again = listenAt(rate);
     for (const piece of pieces) if (give(again, piece)) break;
-    const second = find(wordsOf(again.FinalResult()), forms, count);
+    const wordsAgain = wordsOf(again.FinalResult()), heardAgain = asked ? withoutQuestion(wordsAgain, asked, forms, busy) : wordsAgain;
     again.delete();
-    if (right !== null && second.answer === right) { report('right', right, task); return; }
+    if (!heardAgain) return;
+    const second = find(heardAgain, forms, count);
+    if (right !== null && second.answer === right) { say('right', right); return; }
     const answer = first.answer ?? second.answer;
     if (answer === null) {
         // Much longer than any answer: people are talking to each other
@@ -145,7 +173,7 @@ const judge = (words: Word[], task: Answers, pieces: Float32Array[]) => {
     const [less, more] = [first.sure, second.sure].sort((a, b) => a - b), clear = first.answer === second.answer && more >= 0.9 && less >= (right === null && count ? 0.6 : 0.9);
     if (answer >= count) report(clear ? extras[answer - count] : 'nothing', null, task);
     else if (right === null) report(clear ? 'right' : 'maybe', answer, task);
-    else report(clear && !typed && !isAlike(forms[right][0], forms[answer][0]) ? 'wrong' : 'maybe', answer, task);
+    else say(clear && !typed && !isAlike(forms[right][0], forms[answer][0]) ? 'wrong' : 'maybe', answer);
 };
 
 const readOn = (text: NonNullable<Job['text']>, heard: string, over: boolean) => {
@@ -157,14 +185,14 @@ const readOn = (text: NonNullable<Job['text']>, heard: string, over: boolean) =>
 };
 
 const finish = (json: string) => {
-    const words = wordsOf(json), { pieces, loud } = now!;
+    const words = wordsOf(json), said = now!, { pieces, loud } = said;
     end(false);
     if (job?.text) {
         const { text } = job, { read } = text;
         readOn(text, words.map(w => w.word).join(' '), true);
         // Nothing of the text was read: perhaps "weiter" or "zurück"
-        if (text.read === read && words.length && text.words.extras.length) judge(words, text.words, pieces);
-    } else if (job?.answers && words.length) judge(words, job.answers, pieces);
+        if (text.read === read && words.length && text.words.extras.length) judge(words, text.words, said);
+    } else if (job?.answers && words.length) judge(words, job.answers, said);
     // Listening twice takes a moment on a phone, Foxi is still busy until here
     tell({ type: 'hearing', on: false });
     // A fan or a street: this is how loud the room is
@@ -179,14 +207,16 @@ const hear = (sound: Float32Array, level: number) => {
     if (give(recognizer, sound)) { finish(recognizer.Result()); return; }
     const partial = () => (JSON.parse(recognizer.PartialResult()) as { partial?: string }).partial ?? '';
     if (job?.text) readOn(job.text, partial(), false);
-    else if (now!.quiet >= RIGHT_AFTER && job?.answers) {
-        const { forms, right, count } = job.answers, text = partial(), { answer } = hearing(job.answers)(text.split(' ').map(word => ({ word, conf: 1 })), forms, count);
+    else if (job?.answers && now!.quiet >= (isBusy(job.answers) ? READING_PAUSE : RIGHT_AFTER)) {
+        const { forms, right, count, asked } = job.answers, said = partial().split(' ').map(word => ({ word, conf: 1 }));
+        const words = asked ? withoutQuestion(said, { ...asked }, forms, isBusy(job.answers)) ?? [] : said, text = words.map(w => w.word).join(' '), { answer } = hearing(job.answers)(words, forms, count);
         if (answer !== null && (answer >= count || (right === null ? !mayGoOn(text, forms, answer) : answer === right))) { finish(recognizer.FinalResult()); return; }
     }
     if (now && (now.quiet >= OVER_AFTER || pieces.length >= LONGEST)) finish(recognizer.FinalResult());
 };
 
 const onSound = (sound: Float32Array) => {
+    since += 1;
     let sum = 0;
     for (const x of sound) sum += x * x;
     const level = Math.sqrt(sum / sound.length);
@@ -196,7 +226,9 @@ const onSound = (sound: Float32Array) => {
     // One loud piece alone is a knock or a click
     const loud = level > Math.max(0.006, floor * 3), speaks = loud && loudBefore;
     loudBefore = loud;
+    if (waiting && !loud && since >= waiting.until) { const { go } = waiting; waiting = null; go(); }
     if (!job || !speaks) return;
+    waiting = null;
     now = { recognizer: listenAt(rate / LOWER), pieces: [], quiet: 0, loud: 0 };
     tell({ type: 'hearing', on: true });
     const start = before;
@@ -211,6 +243,8 @@ page.onmessage = ({ data }) => {
     else safely(() => {
         end();
         job = data.task && prepare(data.id, data.task);
+        since = 0;
+        waiting = null;
         if (data.task) tell({ type: 'able', id: data.id, able: job !== null });
     });
 };
